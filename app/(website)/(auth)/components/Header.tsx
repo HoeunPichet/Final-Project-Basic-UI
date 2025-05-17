@@ -1,8 +1,8 @@
-'use client'
+"use client";
 
-import React from 'react'
-import Image from 'next/image'
-import { SwitchLanguage } from '@/components/feature/website/button/SwitchLanguage'
+import React from "react";
+import Image from "next/image";
+import { SwitchLanguage } from "@/components/feature/button/SwitchLanguage";
 
 export const HeaderLayout = () => {
     return (
@@ -12,5 +12,5 @@ export const HeaderLayout = () => {
                 <SwitchLanguage />
             </div>
         </div>
-    )
-}
+    );
+};

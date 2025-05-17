@@ -11,7 +11,6 @@ export const LoginForm = () => {
 
     return (
         <form className="mx-auto w-[33.5rem] flex flex-col justify-start">
-            <div className="text-[#554554] text-3xl">Hello</div>
             <div className="flex flex-col">
                 <h2 className="text-4xl text-red-700 font-bold">
                     Welcome to SeilaMunty !
