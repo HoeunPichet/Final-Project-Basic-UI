@@ -2,10 +2,10 @@
 import { Eye, EyeSlash, Key, Sms } from "iconsax-reactjs";
 import Image from "next/image";
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { FC, useState } from "react";
 
-export const LoginForm = () => {
-    const [hide, setHide] = useState(true);
+export const LoginForm: FC = () => {
+    const [hide, setHide] = useState<boolean>(true);
     const eyeClass =
         "cursor-pointer absolute top-1/2 right-2 -translate-y-1/2 stroke-gray-400";
 

@@ -1,12 +1,12 @@
-import React from "react";
+import React, { JSX } from "react";
 import { LoginForm } from "../components/Login";
 import Image from "next/image";
-import { HeaderLayout } from "../components/Header";
+import { AuthHeader } from "@/components/layout/AuthHeader";
 
-export default function LoginPage() {
+export default function LoginPage(): JSX.Element {
     return (
         <div className="relative w-full min-h-screen p-6 flex items-center justify-between">
-            <HeaderLayout />
+            <AuthHeader />
             <LoginForm />
             <div className="absolute bottom-0 left-0">
                 <Image
