@@ -1,5 +1,8 @@
-import ParticlesComponent from "@/components/feature/lib/Particles";
+import { PopularMuseum } from "@/components/feature/card/popular-museum";
+import HeadingTitle from "@/components/feature/label/heading-title";
+import ParticlesComponent from "@/components/feature/lib/particles";
 import ViewArtifact from "@/components/feature/lib/view-artifact";
+import MuseumEventCarousel from "@/components/feature/slider/museum-event";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "iconsax-reactjs";
 import Link from "next/link";
@@ -7,7 +10,8 @@ import { JSX } from "react";
 
 export default function ExplorePage(): JSX.Element {
     return (
-        <div className="grid w-full">
+        <div className="grid w-full gap-12">
+            {/* Banner Section */}
             <section className="bg-white relative h-[32rem]">
                 <ParticlesComponent />
                 <div className="absolute top-1/2 left-1/10 -translate-y-1/2 flex flex-col gap-5">
@@ -29,6 +33,35 @@ export default function ExplorePage(): JSX.Element {
                     </div>
                 </div>
             </section>
+
+            <div className="container grid gap-12">
+                {/* Popular Museum Section */}
+                <section className="flex flex-col gap-12 w-full px-10">
+                    <div className="flex w-full items-center justify-between gap-5">
+                        <HeadingTitle title="Popular" highlight="Museum" />
+                        <Link href="/museum" className="w-fit text-primary-700 flex gap-2 group">
+                            <span className="text-p1 transition-all group-hover:font-bold">Read more</span>
+                            <ArrowRight size={24} className="stroke-primary-700 [&>*]:transition-all group-hover:[&>*]:stroke-2" />
+                        </Link>
+                    </div>
+                    <div className="grid grid-cols-2 gap-x-6 gap-y-10">
+                        <PopularMuseum />
+                        <PopularMuseum first={false} />
+                        <PopularMuseum />
+                        <PopularMuseum first={false} />
+                    </div>
+                </section>
+
+                {/* Museum Event Section */}
+                <section className="flex flex-col gap-12 w-full px-10">
+                    <div className="flex w-full items-center justify-between gap-5">
+                        <HeadingTitle title="Museum's" highlight="Event" />
+                    </div>
+                    <div className="grid">
+                        <MuseumEventCarousel />
+                    </div>
+                </section>
+            </div>
         </div>
     );
 }
