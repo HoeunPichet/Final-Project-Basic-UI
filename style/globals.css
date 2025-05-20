@@ -43,7 +43,7 @@
     /* Define optional color for project */
     --color-yellow: #f3ae00;
     /*focus color input*/
-    --color-focus: #357AE8;
+    --color-focus: #357ae8;
 
     --color-background: var(--background);
     --color-foreground: var(--foreground);

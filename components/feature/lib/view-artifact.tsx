@@ -30,10 +30,10 @@ const ViewArtifact = ({ src }: ViewArtifactProps) => {
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
         // Lighting
-        const ambientLight = new THREE.AmbientLight(0xffffff, 1);
+        const ambientLight = new THREE.AmbientLight(0xffffff, 2);
         scene.add(ambientLight);
 
-        const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+        const directionalLight = new THREE.DirectionalLight(0xffffff, 4);
         directionalLight.position.set(10, 10, 10);
         directionalLight.castShadow = true;
 
