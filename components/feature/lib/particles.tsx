@@ -28,7 +28,7 @@ const ParticlesComponent: React.FC = () => {
                                 "value": 40, // Fewer nodes for a cleaner look
                                 "density": {
                                     "enable": true,
-                                    "value_area": 200
+                                    "value_area": 300
                                 }
                             },
                             "color": {

@@ -6,7 +6,7 @@ import { FC } from "react"
 export const Footer: FC = () => {
     return (
         <footer className="bg-white pt-10 w-full">
-            <section className="px-10 grid sm:grid-cols-2 lg:grid-cols-9 2xl:lg:grid-cols-8 gap-12 lg:gap-5">
+            <section className="container px-10 grid sm:grid-cols-2 lg:grid-cols-9 2xl:lg:grid-cols-8 gap-12 lg:gap-5">
                 {/* Logo */}
                 <div className="lg:col-span-2 flex flex-col gap-2">
                     <Image src="/logo.svg" width={79} height={92} alt="Logo" />
@@ -57,7 +57,7 @@ export const Footer: FC = () => {
             </section>
 
             {/* Footer Image */}
-            <div className="mt-10 md:mt-20 w-full max-w-full overflow-hidden flex justify-between">
+            <div className="container mt-10 md:mt-20 w-full max-w-full overflow-hidden flex justify-between">
                 <Image
                     src="/footer/footer.svg"
                     className="mx-auto w-full object-cover"

@@ -44,7 +44,7 @@ export default function ExplorePage(): JSX.Element {
                             <ArrowRight size={24} className="stroke-primary-700 [&>*]:transition-all group-hover:[&>*]:stroke-2" />
                         </Link>
                     </div>
-                    <div className="grid grid-cols-2 gap-x-6 gap-y-10">
+                    <div className="grid lg:grid-cols-2 gap-x-6 gap-y-10">
                         <PopularMuseum />
                         <PopularMuseum first={false} />
                         <PopularMuseum />
