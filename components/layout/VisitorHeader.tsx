@@ -28,7 +28,7 @@ export const VisitorHeader: FC = () => {
 
     return (
         <>
-            <header className="bg-primary-700 border-b">
+            <header className="bg-primary-700">
                 <article className="h-10 flex items-center w-full justify-between px-10">
                     <div className="flex items-center gap-3">
                         <Facebook color="#ffffff" size={24} />
