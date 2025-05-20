@@ -1,6 +1,6 @@
 import { PopularMuseum } from "@/components/feature/card/popular-museum";
 import HeadingTitle from "@/components/feature/label/heading-title";
-import ParticlesComponent from "@/components/feature/lib/particles";
+import ParticlesComponent from "@/components/feature/lib/Particles";
 import ViewArtifact from "@/components/feature/lib/view-artifact";
 import MuseumEventCarousel from "@/components/feature/slider/museum-event";
 import { Button } from "@/components/ui/button";
