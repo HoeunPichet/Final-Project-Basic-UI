@@ -9,6 +9,7 @@ const MuseumEventCarousel: FC = () => {
     const [loaded, setLoaded] = useState(false)
     const [sliderRef, instanceRef] = useKeenSlider<HTMLDivElement>({
         initial: 0,
+        loop: true,
         slideChanged(slider) {
             setCurrentSlide(slider.track.details.rel)
         },
