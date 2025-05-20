@@ -29,7 +29,7 @@ export const VisitorHeader: FC = () => {
     return (
         <>
             <header className="bg-primary-700">
-                <article className="h-10 flex items-center w-full justify-between px-10">
+                <article className="h-10 flex items-center w-full justify-between pd-screen">
                     <div className="flex items-center gap-3">
                         <Facebook color="#ffffff" size={24} />
                         <SmsTracking color="#ffffff" size={24} />
@@ -38,7 +38,7 @@ export const VisitorHeader: FC = () => {
                         <SwitchLanguage color={"text-white"} />
                     </div>
                 </article>
-                <div className="h-24 flex items-center justify-between bg-white px-10">
+                <div className="h-24 flex items-center justify-between bg-white pd-screen">
                     <Image
                         src={"/logo.svg"}
                         width={57}
@@ -57,11 +57,10 @@ export const VisitorHeader: FC = () => {
                                     <Link
                                         key={item.href}
                                         href={item.href}
-                                        className={`transition-colors hover:text-primary-700 ${
-                                            isActive
+                                        className={`transition-colors hover:text-primary-700 ${isActive
                                                 ? "text-s2 text-primary-700"
                                                 : "text-p1 text-black"
-                                        }`}
+                                            }`}
                                     >
                                         {item.name}
                                     </Link>

@@ -172,4 +172,8 @@
     .container {
         @apply w-full max-w-[1640px] mx-auto;
     }
+
+    .pd-screen {
+        @apply px-5 sm:px-10;
+    }
 }
