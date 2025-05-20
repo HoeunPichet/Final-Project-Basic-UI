@@ -62,22 +62,11 @@ export const PopularMuseum: React.FunctionComponent<PopularMuseumProps> = ({ fir
                         <Image src="/card/white-romdol.svg" className="absolute -top-2 left-0" width={40} height={40} alt="Romdol" />
                     </>
                 )}
+                <div className="absolute -left-6 -top-12 bg-white rounded-full w-12 h-12"></div>
+                <div className="absolute -left-6 -bottom-12 bg-white rounded-full w-12 h-12"></div>
+                <div className="absolute -right-6 -top-12 bg-white rounded-full w-12 h-12"></div>
+                <div className="absolute -right-6 -bottom-12 bg-white rounded-full w-12 h-12"></div>
             </div>
-            {first ? (
-                <>
-                    <div className="absolute right-1/3 translate-x-6 -top-6 bg-white rounded-full w-12 h-12"></div>
-                    <div className="absolute right-1/3 translate-x-6 -bottom-6 bg-white rounded-full w-12 h-12"></div>
-                    <div className="absolute right-0 translate-x-6 -top-6 bg-white rounded-full w-12 h-12"></div>
-                    <div className="absolute right-0 translate-x-6 -bottom-6 bg-white rounded-full w-12 h-12"></div>
-                </>
-            ) : (
-                <>
-                    <div className="absolute left-1/3 -translate-x-6 -top-6 bg-white rounded-full w-12 h-12"></div>
-                    <div className="absolute left-1/3 -translate-x-6 -bottom-6 bg-white rounded-full w-12 h-12"></div>
-                    <div className="absolute left-0 -translate-x-6 -top-6 bg-white rounded-full w-12 h-12"></div>
-                    <div className="absolute left-0 -translate-x-6 -bottom-6 bg-white rounded-full w-12 h-12"></div>
-                </>
-            )}
         </div>
     );
 }

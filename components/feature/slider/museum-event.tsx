@@ -1,0 +1,40 @@
+import { Clock, Location } from 'iconsax-reactjs';
+import Image from 'next/image';
+import React, { FC } from 'react';
+
+const MuseumEvent: FC = () => {
+
+    return (
+        <div className="flex gap-10 justify-between">
+            <div className="basis-1/2 flex flex-col p-10 rounded-md bg-primary-50 gap-8">
+                <div className="relative overflow-hidden">
+                    <div className="absolute left-0 top-0 rounded-ee-md rounded-ss-md bg-primary-700">
+                        <h4 className="text-s2 text-white px-5 py-1">NATIONAL MUSEUM OF CAMBODIA</h4>
+                    </div>
+                    <Image src={"/card/event-1.jpg"} className="w-full h-[180px] object-cover rounded-md" width={550} height={180} alt="Event 1" />
+                </div>
+                <div className="flex gap-8">
+                    <Image src={"/card/event-2.jpg"} className="w-full h-[180px] object-cover rounded-md" width={250} height={180} alt="Event 2" />
+                    <Image src={"/card/event-3.jpg"} className="w-full h-[180px] object-cover rounded-md" width={250} height={180} alt="Event 3" />
+                </div>
+            </div>
+            <article className="pt-10 basis-1/2 flex flex-col gap-5">
+                <h3 className="text-h3 text-grey-900 line-clamp-2">International Museum Day</h3>
+                <h5 className="text-h5 text-grey-900 line-clamp-2">A Global Celebration of Museums and Their Impact</h5>
+                <p className="text-p1 text-grey-800 line-clamp-4">International Museum Day (IMD) is an annual event held on May 18 , organized by the International Council of Museums (ICOM) in cooperation with UNESCO. This special day unites museums, cultural institutions, and communities around the world to highlight the essential role that museums play in preserving heritage, promoting education, fostering intercultural dialogue, and driving sustainable development</p>
+                <div className="w-full">
+                    <div className="flex items-center gap-2 border-b pb-5">
+                        <Clock size={20} className="[&>*]:stroke-primary-700" />
+                        <p className="text-p1">12 January 2025 - 27 February 2024</p>
+                    </div>
+                    <div className="flex items-center gap-2 pt-5">
+                        <Location size={20} className="[&>*]:stroke-primary-700" />
+                        <p className="text-p1">No. 24, Street 562, Sangkat Boeung Kak I, Khan Toul Kork, Phnom Penh, Cambodia</p>
+                    </div>
+                </div>
+            </article>
+        </div>
+    );
+};
+
+export default MuseumEvent;

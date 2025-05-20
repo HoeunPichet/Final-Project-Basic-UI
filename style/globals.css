@@ -170,6 +170,6 @@
     @import "./typography.css";
 
     .container {
-        @apply w-full max-w-[1440px] mx-auto;
+        @apply w-full max-w-[1640px] mx-auto;
     }
 }
