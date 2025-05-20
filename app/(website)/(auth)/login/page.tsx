@@ -1,7 +1,7 @@
 import React, { JSX } from "react";
 import { LoginForm } from "../components/Login";
 import Image from "next/image";
-import { AuthHeader } from "@/components/layout/AuthHeader";
+import { AuthHeader } from "@/components/layout/auth-header";
 
 export default function LoginPage(): JSX.Element {
     return (

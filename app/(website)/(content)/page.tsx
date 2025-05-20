@@ -1,4 +1,5 @@
 import ParticlesComponent from "@/components/feature/lib/Particles";
+import ViewArtifact from "@/components/feature/lib/view-artifact";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "iconsax-reactjs";
 import Link from "next/link";
@@ -21,6 +22,11 @@ export default function ExplorePage(): JSX.Element {
                             <ArrowRight size={24} className="stroke-primary-700" />
                         </Button>
                     </Link>
+                </div>
+                <div className="absolute top-1/2 right-1/10 -translate-y-1/2">
+                    <div className="w-96 h-[32rem]">
+                        <ViewArtifact src="/artifact/buddha-naga.glb" />
+                    </div>
                 </div>
             </section>
         </div>

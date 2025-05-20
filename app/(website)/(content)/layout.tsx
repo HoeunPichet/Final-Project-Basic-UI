@@ -1,5 +1,5 @@
 import { Footer } from "@/components/layout/Footer";
-import { VisitorHeader } from "@/components/layout/VisitorHeader";
+import { VisitorHeader } from "@/components/layout/visitor-header";
 
 export default function RootLayout({
     children,

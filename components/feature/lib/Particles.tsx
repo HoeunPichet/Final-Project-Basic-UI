@@ -1,5 +1,5 @@
 "use client"
-// components/Particles.tsx
+
 import React, { useEffect, useRef } from 'react';
 
 declare global {
