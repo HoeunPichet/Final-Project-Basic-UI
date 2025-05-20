@@ -1,7 +1,9 @@
 import { AuthHeader } from '@/components/layout/AuthHeader'
 import React, { JSX } from 'react'
-import { RoleComponent } from '../components/Role'
+
 import Image from 'next/image'
+import { RoleComponent } from '../_components/role'
+
 export default function RolePage(): JSX.Element {
     return (
         <>

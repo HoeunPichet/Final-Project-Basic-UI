@@ -1,13 +1,15 @@
 import React, { JSX } from "react";
-import { LoginForm } from "../components/Login";
+
 import Image from "next/image";
 import { AuthHeader } from "@/components/layout/AuthHeader";
+import { LoginForm } from "../_components/login";
+
 
 export default function LoginPage(): JSX.Element {
     return (
         <div className="relative w-full min-h-screen p-6 flex items-center justify-between">
             <AuthHeader />
-            <LoginForm />
+            <LoginForm/>
             <div className="absolute bottom-0 left-0">
                 <Image 
                     src="/auth/Apsara.svg"
@@ -26,7 +28,7 @@ export default function LoginPage(): JSX.Element {
                     alt="Angkor"
                 />      
             </div>
-            <div className="absolute top-1/6 -left-12 w-fit h-fit hidden lg:block">
+            <div className="absolute top-1/9 -left-12 w-fit h-fit hidden lg:block">
                 <Image
                     src="/auth/romdol.svg"
                     className="object-cover"
