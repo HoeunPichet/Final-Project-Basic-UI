@@ -10,14 +10,14 @@ export const LoginForm: FC = () => {
         "cursor-pointer absolute top-1/2 right-2 -translate-y-1/2 stroke-gray-400";
 
     return (
-        <form className="mx-auto w-[33.5rem] flex flex-col justify-start">
+        <form className="mx-auto w-[33.5rem] mt-20 lg:mt-0 flex flex-col justify-start">
             <div className="flex flex-col">
-                <h2 className="text-4xl text-red-700 font-bold">
+                <h2 className="text-2xl md:text-4xl text-red-700 font-bold">
                     Welcome to SeilaMunty !
                 </h2>
                 <h1 className="text-2xl font-bold pt-2">Login</h1>
             </div>
-            <fieldset className="flex flex-col gap-8 mt-5 relative z-10">
+            <fieldset className="flex flex-col gap-8 mt-5 relative z-10">   
                 <div className="flex flex-col w-full gap-2">
                     <label htmlFor="email" className="font-medium">
                         Email Address
@@ -32,7 +32,7 @@ export const LoginForm: FC = () => {
                             name="email"
                             id="email"
                             placeholder="Email Address"
-                            className="bg-white w-full px-9 py-2.5 outline-0 border rounded-md border-gray-400"
+                            className="bg-white w-full px-9 py-2.5 outline-0 border rounded-md border-gray-400  focus:border-focus focus:ring-1 focus:ring-focus"
                         />
                     </div>
                 </div>
@@ -63,15 +63,32 @@ export const LoginForm: FC = () => {
                             name="password"
                             id="password"
                             placeholder="Password"
-                            className="bg-white w-full px-9 py-2.5 outline-0 border rounded-md border-gray-400"
+                            className="bg-white w-full px-9 py-2.5 outline-0 border rounded-md border-gray-400  focus:border-focus focus:ring-1 focus:ring-focus"
                         />
                     </div>
-                    <Link
-                        href={"#"}
-                        className="self-end text-red-700 hover:underline"
-                    >
-                        Forgot password?
-                    </Link>
+                    <div className="flex justify-between items-center">
+                        <div className="flex items-center">
+                            <input
+                                type="checkbox"
+                                name="remember"
+                                id="remember"
+                                className="w-4 h-4 accent-red-700 cursor-pointer"
+                            />
+                            <label
+                                htmlFor="remember"
+                                className="text-gray-900 pl-2 cursor-pointer"
+                            >
+                                Remember me
+                            </label>
+                        </div>
+                        <Link
+                            href={"#"}
+                            className="self-end text-red-700 hover:underline"
+                        >
+                            Forgot password?
+                        </Link>
+                    </div>
+
                 </div>
                 <button
                     type="submit"
@@ -111,7 +128,10 @@ export const LoginForm: FC = () => {
                         </button>
                     </div>
                 </div>
+                
             </fieldset>
+           
         </form>
+        
     );
 };
