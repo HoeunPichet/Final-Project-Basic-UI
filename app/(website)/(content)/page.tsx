@@ -2,7 +2,7 @@ import { PopularMuseum } from "@/components/feature/card/popular-museum";
 import HeadingTitle from "@/components/feature/label/heading-title";
 import ParticlesComponent from "@/components/feature/lib/particles";
 import ViewArtifact from "@/components/feature/lib/view-artifact";
-import MuseumEvent from "@/components/feature/slider/museum-event";
+import MuseumEventCarousel from "@/components/feature/slider/museum-event";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "iconsax-reactjs";
 import Link from "next/link";
@@ -58,7 +58,7 @@ export default function ExplorePage(): JSX.Element {
                         <HeadingTitle title="Museum's" highlight="Event" />
                     </div>
                     <div className="grid">
-                        <MuseumEvent />
+                        <MuseumEventCarousel />
                     </div>
                 </section>
             </div>
