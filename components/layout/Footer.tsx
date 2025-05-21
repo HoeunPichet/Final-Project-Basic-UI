@@ -21,10 +21,10 @@ export const Footer: FC = () => {
                 <div className="lg:col-span-2 flex flex-col gap-3">
                     <h3 className="text-h5 text-grey-900">Explore</h3>
                     <nav className="flex flex-col gap-2 [&>*]:text-grey-900">
-                        <Link className="text-p1" href="/explore">Home</Link>
-                        <Link className="text-p1" href="/events">Events</Link>
-                        <Link className="text-p1" href="/museum">Museum</Link>
-                        <Link className="text-p1" href="/about-us">About Us</Link>
+                        <Link className="text-p1 w-fit hover:text-primary-700" href="/explore">Home</Link>
+                        <Link className="text-p1 w-fit hover:text-primary-700" href="/events">Events</Link>
+                        <Link className="text-p1 w-fit hover:text-primary-700" href="/museum">Museum</Link>
+                        <Link className="text-p1 w-fit hover:text-primary-700" href="/about-us">About Us</Link>
                     </nav>
                 </div>
 
