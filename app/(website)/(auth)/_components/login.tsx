@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Key, Sms } from "iconsax-reactjs";
@@ -33,13 +34,13 @@ export const LoginForm: FC = () => {
             <div className="flex flex-col">
                 <h2 className="text-2xl md:text-4xl text-red-700 font-bold">
                     Welcome to SeilaMunty!
-                </h2>
+                </h2>           
                 <h1 className="text-2xl font-bold pt-2">Login</h1>
             </div>
             <fieldset className="flex flex-col gap-8 mt-5 relative z-10">
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="email">
-                        Email Address
+                        Email Address <span className='text-primary-500'>*</span>
                     </Label>
                     <Input
                         id="email"
@@ -54,7 +55,7 @@ export const LoginForm: FC = () => {
                 </div>
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="password">
-                        Password
+                        Password <span className="text-primary-500"></span>
                     </Label>
                     <Input
                         id="password"
@@ -74,12 +75,11 @@ export const LoginForm: FC = () => {
                         Forgot password?
                     </Link>
                 </div>
-                <button
+                <Button
                     type="submit"
-                    className="py-2.5 px-4 text-white text-center rounded-md bg-red-700 hover:bg-red-800 transition-colors cursor-pointer"
                 >
                     Login
-                </button>
+                </Button>
                 <div className="flex flex-col w-full gap-5">
                     <div className="flex items-center justify-center gap-2">
                         <span className="text-gray-900">
@@ -93,7 +93,7 @@ export const LoginForm: FC = () => {
                         </Link>
                     </div>
                     <div className="flex flex-col gap-2">
-                        <p className="font-medium text-center">
+                        <p className="text-s2 text-grey-900">
                             Or continue with
                         </p>
                         <button
@@ -107,7 +107,7 @@ export const LoginForm: FC = () => {
                                 alt="Google"
                             />
                             <span className="font-medium text-gray-900">
-                                Login with Google
+                                    Sign up with Google
                             </span>
                         </button>
                     </div>
