@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { JSX } from "react";
 import { MuseumNearYou } from "./_components/museum-near-you";
+import { MuseumCollection } from "./_components/museum-collection";
 
 export default function MuseumPage(): JSX.Element {
     return (
@@ -18,6 +19,8 @@ export default function MuseumPage(): JSX.Element {
             <div className="container grid gap-12">
                 {/* Museum Near You */}
                 <MuseumNearYou />
+                {/* Museum Collections */}
+                <MuseumCollection />
             </div>
         </div>
     );
