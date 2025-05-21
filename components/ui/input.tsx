@@ -1,6 +1,6 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
-import { Eye, EyeOff } from "lucide-react"
+import { Eye, EyeClosed, EyeOff } from "lucide-react"
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   startIcon?: React.ReactNode
@@ -24,7 +24,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         className="text-grey-400 hover:text-grey-600 focus:outline-none"
         aria-label={showPassword ? "Hide password" : "Show password"}
       >
-        {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+        {showPassword ? <Eye size={20} /> : <EyeOff size={20} />}
       </button>
     )
     
@@ -46,7 +46,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           ref={ref}
           data-slot="input"
           className={cn(
-            "file:text-p1 placeholder:text-grey-400 selection:bg-primary selection:text-primary-foreground border-grey-400 flex h-12 w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-p1 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-p1",
+            "file:text-p1 placeholder:text-grey-400 selection:bg-primary-700 selection:text-primary-foreground border-grey-400 flex h-12 w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-p1 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-p1",
             "focus-visible:border-primary-700 focus-visible:ring-primary-700/50 focus-visible:ring-[3px]",
             "aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
             startIcon && "pl-10",
