@@ -121,7 +121,7 @@ export default function RootLayout({
                     }}
                 />
             </head>
-            <body className={satoshi.className}>{children}</body>
+            <body className={`text-p1 ${satoshi.className}`}>{children}</body>
         </html>
     );
 }

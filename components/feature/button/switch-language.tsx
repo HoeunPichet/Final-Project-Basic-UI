@@ -5,8 +5,11 @@ import React, { useState } from "react";
 
 type SupportedLanguage = "en" | "kh";
 type DisplayLanguage = "Khmer(KH)" | "English(UK)";
+type SwitchLanguageProps = {
+    color?: string | null;
+};
 
-export const SwitchLanguage = () => {
+export const SwitchLanguage: React.FC<SwitchLanguageProps> = ({ color }) => {
     const [language, setLanguage] = useState<DisplayLanguage>("English(UK)");
 
     const switchLang = (lang: SupportedLanguage): void => {
@@ -16,10 +19,15 @@ export const SwitchLanguage = () => {
 
     return (
         <form className="">
-            <div className="flex relative w-27 group">
+            <div className="flex relative w-27 group cursor-pointer">
                 <div className="flex w-full justify-between items-center gap-2">
-                    <p className="text-gray-400">{language}</p>
-                    <ArrowDown2 size={21} className="stroke-gray-400" />
+                    <p className={color ? color : "text-grey-400"}>
+                        {language}
+                    </p>
+                    <ArrowDown2
+                        size={21}
+                        className={color ? color : "text-grey-400"}
+                    />
                 </div>
                 <div className="bg-white shadow-2xl rounded h-0 overflow-hidden translate-y-3 group-hover:translate-y-0 transition-all group-hover:h-fit absolute top-full left-0 flex flex-col w-full">
                     <button

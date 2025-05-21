@@ -1,17 +1,18 @@
-import React from "react";
-import { LoginForm } from "../components/Login";
-import Image from "next/image";
-import { HeaderLayout } from "../components/Header";
+import React, { JSX } from "react";
 
-export default function LoginPage() {
+import Image from "next/image";
+import { AuthHeader } from "@/components/layout/auth-header";
+import { LoginForm } from "../_components/login";
+
+export default function LoginPage(): JSX.Element {
     return (
         <div className="relative w-full min-h-screen p-6 flex items-center justify-between">
-            <HeaderLayout />
+            <AuthHeader />
             <LoginForm />
             <div className="absolute bottom-0 left-0">
-                <Image
+                <Image 
                     src="/auth/Apsara.svg"
-                    className="object-cover w-[20rem]"
+                    className="object-cover w-[20rem] hidden md:block"
                     width={680}
                     height={680}
                     alt="Apsara"
@@ -24,9 +25,9 @@ export default function LoginPage() {
                     width={813}
                     height={462}
                     alt="Angkor"
-                />
+                />      
             </div>
-            <div className="absolute top-1/6 -left-12 w-fit h-fit">
+            <div className="absolute top-1/9 -left-12 w-fit h-fit hidden lg:block">
                 <Image
                     src="/auth/romdol.svg"
                     className="object-cover"
@@ -35,7 +36,7 @@ export default function LoginPage() {
                     alt="Romdom"
                 />
             </div>
-            <div className="absolute top-1/7 right-5 w-fit h-fit">
+            <div className="absolute top-1/7 right-10 lg:right-10 w-fit h-fit">
                 <Image
                     src="/auth/romdol.svg"
                     className="object-cover rotate-10"
@@ -44,7 +45,7 @@ export default function LoginPage() {
                     alt="Romdom"
                 />
             </div>
-            <div className="absolute top-4/7 right-1/7 w-fit h-fit">
+            <div className="absolute top-4/7 right-1/7 w-fit h-fit hidden lg:block">
                 <Image
                     src="/auth/romdol.svg"
                     className="object-cover rotate-10"
