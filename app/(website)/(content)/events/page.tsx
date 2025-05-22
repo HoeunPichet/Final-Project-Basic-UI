@@ -5,8 +5,12 @@ import HeroSlide from "./_components/slide-hero";
 export default function EventPage(): JSX.Element{
     return (
         <>
-            {/* <h1>Here is the event page</h1> */}
+         <main>
             <HeroSlide/>
+           <div className="py-10 flex justify-center">
+            <h1 className="font-bold text-2xl text-center "><span className="text-red-700"><u>Ongoing</u></span> Events</h1>
+           </div>
+            </main>
         </>
     );
 };
