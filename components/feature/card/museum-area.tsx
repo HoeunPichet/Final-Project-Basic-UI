@@ -26,7 +26,7 @@ const MuseumArea: React.FC<MuseumAreaComponentProps> = ({ items }) => {
     return (
         <div className="grid lg:grid-cols-2 w-full gap-7 xl:gap-10">
             {items && items.map(item => (
-                <div key={item.id} className="w-full flex items-center gap-8 overflow-hidden rounded-md bg-white drop-shadow-400">
+                <div key={item.id} className="w-full flex items-center gap-8 overflow-hidden rounded-md bg-white shadow-400">
                     <Image src={item.image} className="w-50 min-h-50 h-full" width={200} height={200} alt={item?.name} />
                     <div className="basis-full h-full flex flex-col gap-2 xl:gap-2.5 relative py-5 pr-5">
                         <div className="absolute right-5 top-3">
@@ -45,7 +45,7 @@ const MuseumArea: React.FC<MuseumAreaComponentProps> = ({ items }) => {
                         </div>
                         <div className="flex justify-between gap-3">
                             <div className="flex items-center gap-2.5">
-                                <Star1 size={20} color="#FFDE26" className="fill-[#FFDE26]" />
+                                <Star1 size={20} className="fill-yellow [&>*]:stroke-yellow" />
                                 <p className="text-s2 text-primary-700">{item.rating} <span className="text-p1 text-grey-800">({item.review})</span></p>
                             </div>
                             <Link href={`/museum/${item.id}`}>

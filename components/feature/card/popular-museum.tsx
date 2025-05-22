@@ -22,10 +22,10 @@ export const PopularMuseum: React.FunctionComponent<PopularMuseumProps> = ({ fir
                 <div className="flex flex-col gap-4 text-white pr-3">
                     <div className="flex items-center gap-2.5">
                         <div className="flex gap-1">
-                            <Star1 size={15} color="#FFDE26" className="fill-[#FFDE26]" />
-                            <Star1 size={15} color="#FFDE26" className="fill-[#FFDE26]" />
-                            <Star1 size={15} color="#FFDE26" className="fill-[#FFDE26]" />
-                            <Star1 size={15} color="#FFDE26" className="fill-[#FFDE26]" />
+                            <Star1 className="fill-yellow [&>*]:stroke-yellow" />
+                            <Star1 className="fill-yellow [&>*]:stroke-yellow" />
+                            <Star1 className="fill-yellow [&>*]:stroke-yellow" />
+                            <Star1 className="fill-yellow [&>*]:stroke-yellow" />
                             <Star1 size={15} color="#FFFFFF" />
                         </div>
                         <p className="text-p1">(3245 reviews)</p>
