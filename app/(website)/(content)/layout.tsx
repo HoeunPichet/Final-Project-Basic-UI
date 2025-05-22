@@ -1,4 +1,4 @@
-import { VisitorFooter } from "@/components/layout/visitor-footer";
+import { Footer } from "@/components/layout/Footer";
 import { VisitorHeader } from "@/components/layout/visitor-header";
 
 export default function RootLayout({
@@ -9,6 +9,6 @@ export default function RootLayout({
     return (<>
         <VisitorHeader />
         {children}
-        <VisitorFooter />
+        <Footer />
     </>)
 }
