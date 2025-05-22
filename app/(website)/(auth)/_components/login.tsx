@@ -40,7 +40,7 @@ export const LoginForm: FC = () => {
             <fieldset className="flex flex-col gap-8 mt-5 relative z-10">
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="email">
-                        Email Address <span className='text-primary-500'>*</span>
+                        Email Address 
                     </Label>
                     <Input
                         id="email"
@@ -55,7 +55,7 @@ export const LoginForm: FC = () => {
                 </div>
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="password">
-                        Password <span className="text-primary-500">*</span>
+                        Password 
                     </Label>
                     <Input
                         id="password"
