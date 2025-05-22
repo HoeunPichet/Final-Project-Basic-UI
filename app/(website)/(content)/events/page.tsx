@@ -11,7 +11,11 @@ export default function EventPage(): JSX.Element{
                 <h1 className="font-bold text-2xl text-center "><span className="text-red-700"><u>Ongoing</u></span> Events</h1>
            </div>
 
-
+           <div>
+            <div>
+            <h1>Filter Date</h1>
+            </div>
+           </div>
             </main>
         </>
     );
