@@ -31,7 +31,7 @@ export const PopularMuseum: React.FunctionComponent<PopularMuseumProps> = ({ fir
                         <p className="text-p1">(3245 reviews)</p>
                     </div>
                     <h4 className="text-p4 line-clamp-2">NATIONAL MUSEUM OF CAMBODIA</h4>
-                    <p className="text-p5 line-clamp-5">The museum houses one of the world's largest collections of Khmer art, including sculptural, Khmer ceramics, bronzes, and ethnographic objects.</p>
+                    <p className="text-p5 line-clamp-5">The museum houses one of the world&apos;s largest collections of Khmer art, including sculptural, Khmer ceramics, bronzes, and ethnographic objects.</p>
                     <nav className="flex gap-5">
                         <Link href={"#"}>
                             <Button variant={"outlineWhite"} size={"sm"}>
