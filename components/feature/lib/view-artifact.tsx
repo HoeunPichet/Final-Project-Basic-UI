@@ -1,147 +1,106 @@
 "use client";
 
-import { useEffect, useRef } from 'react';
-import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls';
+import { useRef, useEffect, Suspense } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { OrbitControls, useGLTF } from "@react-three/drei";
+import * as THREE from "three";
 
 type ViewArtifactProps = {
     src: string;
 };
 
 const ViewArtifact = ({ src }: ViewArtifactProps) => {
-    const mountRef = useRef<HTMLDivElement | null>(null);
+    return (
+        <div className="w-full h-full cursor-grab">
+            <Canvas
+                shadows
+                camera={{ fov: 75, near: 0.1, far: 1000, position: [0, 0, 10] }}
+            >
+                {/* Higher ambient light for overall illumination */}
+                <ambientLight intensity={2} />
+                {/* Multiple directional lights from different angles */}
+                <directionalLight
+                    position={[10, 10, 10]}
+                    intensity={2}
+                    castShadow
+                    shadow-mapSize-width={2048}
+                    shadow-mapSize-height={2048}
+                />
+                <directionalLight
+                    position={[-10, 10, -10]}
+                    intensity={2}
+                />
+                <directionalLight
+                    position={[0, -10, 0]}
+                    intensity={2}
+                />
 
-    useEffect(() => {
-        if (!mountRef.current) return;
-
-        const width = mountRef.current.clientWidth;
-        const height = mountRef.current.clientHeight;
-
-        // Scene Setup
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
-        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-
-        renderer.setSize(width, height);
-        mountRef.current.appendChild(renderer.domElement);
-
-        renderer.shadowMap.enabled = true;
-        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-        // Lighting
-        const ambientLight = new THREE.AmbientLight(0xffffff, 2);
-        scene.add(ambientLight);
-
-        const directionalLight = new THREE.DirectionalLight(0xffffff, 5);
-        directionalLight.position.set(10, 10, 10);
-        directionalLight.castShadow = true;
-
-        directionalLight.shadow.mapSize.set(width, height);
-        directionalLight.shadow.camera.near = 0.5;
-        directionalLight.shadow.camera.far = 50;
-        directionalLight.shadow.camera.left = -10;
-        directionalLight.shadow.camera.right = 10;
-        directionalLight.shadow.camera.top = 10;
-        directionalLight.shadow.camera.bottom = -10;
-
-        scene.add(directionalLight);
-
-        let model: THREE.Object3D | null = null;
-
-        const loader = new GLTFLoader();
-        loader.load(
-            src,
-            (gltf) => {
-                model = gltf.scene;
-                scene.add(model);
-
-                model.traverse((child) => {
-                    if ((child as THREE.Mesh).isMesh) {
-                        const mesh = child as THREE.Mesh;
-                        mesh.castShadow = true;
-                        mesh.receiveShadow = true;
-                    }
-                });
-
-                model.scale.set(0.5, 0.5, 0.5);
-                model.position.set(0, -1, 0);
-
-                centerCameraOnModel(model, camera, renderer, scene);
-            },
-            undefined,
-            (error) => {
-                console.error('An error occurred while loading the model:', error);
-            }
-        );
-
-        const controls = new OrbitControls(camera, renderer.domElement);
-        controls.enableDamping = true;
-        controls.dampingFactor = 0.05;
-        controls.minDistance = 1;
-        controls.maxDistance = 30;
-
-        const clock = new THREE.Clock();
-        const animate = () => {
-            requestAnimationFrame(animate);
-            if (model) {
-                const elapsedTime = clock.getElapsedTime();
-                model.rotation.y = elapsedTime * 0.1;
-            }
-            controls.update();
-            renderer.render(scene, camera);
-        };
-
-        animate();
-
-        const handleResize = () => {
-            const newWidth = mountRef.current?.clientWidth ?? width;
-            const newHeight = mountRef.current?.clientHeight ?? height;
-            camera.aspect = newWidth / newHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(newWidth, newHeight);
-        };
-
-        window.addEventListener('resize', handleResize);
-
-        return () => {
-            window.removeEventListener('resize', handleResize);
-            if (mountRef.current) {
-                mountRef.current.removeChild(renderer.domElement);
-            }
-        };
-    }, [src]);
-
-    return <div ref={mountRef} className='w-full h-full cursor-grab' />;
+                <Suspense fallback={null}>
+                    <Model src={src} />
+                </Suspense>
+                <OrbitControls
+                    enableDamping
+                    dampingFactor={0.05}
+                    minDistance={20}
+                    maxDistance={30}
+                    target={[0, 0, 0]}
+                />
+            </Canvas>
+        </div>
+    );
 };
 
-// Utility to center camera
-function centerCameraOnModel(
-    model: THREE.Object3D,
-    camera: THREE.PerspectiveCamera,
-    renderer: THREE.WebGLRenderer,
-    scene: THREE.Scene
-) {
-    const boundingBox = new THREE.Box3().setFromObject(model);
-    const center = new THREE.Vector3();
-    boundingBox.getCenter(center);
-    const size = new THREE.Vector3();
-    boundingBox.getSize(size);
+const Model = ({ src }: { src: string }) => {
+    const gltf = useGLTF(src);
+    const groupRef = useRef<THREE.Group>(null);
+    const { camera } = useThree();
 
-    model.position.sub(center);
+    useEffect(() => {
+        if (!groupRef.current || !gltf.scene) return;
 
-    const maxDim = Math.max(size.x, size.y, size.z);
-    const fov = camera.fov * (Math.PI / 180);
-    const cameraZ = Math.abs(maxDim / 2 / Math.tan(fov / 2));
+        // Clear any existing children
+        groupRef.current.clear();
 
-    camera.position.set(0, 0, cameraZ * 1.5);
-    camera.lookAt(new THREE.Vector3(0, 0, 0));
+        // Clone the scene to avoid modifying the original
+        const modelClone = gltf.scene.clone();
 
-    // Optional: Add bounding box helper
-    // const helper = new THREE.Box3Helper(boundingBox, 0xff0000);
-    // scene.add(helper);
+        // Calculate bounding box
+        const box = new THREE.Box3().setFromObject(modelClone);
+        const center = new THREE.Vector3();
+        const size = new THREE.Vector3();
 
-    renderer.render(scene, camera);
-}
+        box.getCenter(center);
+        box.getSize(size);
+
+        // Center the model by adjusting its position
+        modelClone.position.sub(center);
+
+        // Scale to fit in viewport
+        const maxDim = Math.max(size.x, size.y, size.z);
+        if (maxDim > 0) {
+            const targetSize = 35; // Desired size in world units
+            const scale = targetSize / maxDim;
+            modelClone.scale.setScalar(scale);
+        }
+
+        // Add the centered and scaled model to our group
+        groupRef.current.add(modelClone);
+
+        // Position camera appropriately
+        const distance = Math.max(size.x, size.y, size.z) * 1.5;
+        camera.position.set(distance, distance * 0.5, distance);
+        camera.lookAt(0, 0, 0);
+        camera.updateProjectionMatrix();
+
+    }, [gltf.scene, camera]);
+
+    useFrame(() => {
+        if (groupRef.current) {
+            groupRef.current.rotation.y += 0.005;
+        }
+    });
+
+    return <group ref={groupRef} position={[0, 0, 0]} />;
+};
 
 export default ViewArtifact;
