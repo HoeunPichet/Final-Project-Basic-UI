@@ -42,6 +42,10 @@
 
     /* Define optional color for project */
     --color-yellow: #f3ae00;
+    --color-green: #007d00;
+    --color-light-green: #d2ffd2;
+    --color-blue: #006fff;
+    --color-light-blue: #d3e6ff;
     /*focus color input*/
     --color-focus: #ffd63a;
 
@@ -202,5 +206,16 @@
 
     .pd-screen {
         @apply px-5 sm:px-10;
+    }
+
+    /* Hide scrollbar for Chrome, Safari and Opera */
+    .hidden-scroll::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Hide scrollbar for IE, Edge and Firefox */
+    .hidden-scroll {
+        -ms-overflow-style: none; /* IE and Edge */
+        scrollbar-width: none; /* Firefox */
     }
 }
