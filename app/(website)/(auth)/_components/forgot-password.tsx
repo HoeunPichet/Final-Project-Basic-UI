@@ -5,8 +5,6 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Sms } from "iconsax-reactjs";
 import Image from "next/image";
-
-
 export const ForgotPasswordForm: FC = () => {
     return (
         <form
