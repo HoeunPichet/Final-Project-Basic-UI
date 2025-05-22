@@ -1,6 +1,5 @@
 import Museum from "@/components/feature/card/museum";
 import HeadingTitle from "@/components/feature/label/heading-title"
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { FC } from "react"
 import {
@@ -10,6 +9,8 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select"
+import { Button } from "@/components/ui/button";
+import { SearchNormal } from "iconsax-reactjs";
 
 const museums = [
     {
@@ -62,12 +63,16 @@ export const MuseumCollection: FC = () => {
                             <Label htmlFor="title">
                                 Search for
                             </Label>
-                            <Input
-                                id="title"
-                                name="title"
-                                type="text"
-                                placeholder="Search by title"
-                            />
+                            <div className="bg-grey-50 relative rounded-sm h-12 flex items-center px-1">
+                                <input
+                                    type="text"
+                                    className="outline-none px-3 w-60 placeholder:text-grey-400"
+                                    placeholder="What are you looking for?"
+                                />
+                                <Button size={"icon"}>
+                                    <SearchNormal size={18} />
+                                </Button>
+                            </div>
                         </div>
                         <div className="w-2/5 flex flex-col gap-2">
                             <Label htmlFor="category">
