@@ -1,12 +1,11 @@
 import { AuthHeader } from "@/components/layout/auth-header";
 import Image from "next/image";
 import { JSX } from "react";
-import { ForgotPasswordForm } from "../_components/forgotpassword";
-import { ArrowLeft2, Back } from "iconsax-reactjs";
-import { ArrowLeft } from "lucide-react";
+import { ForgotPasswordForm } from "../_components/forgot-password";
+import { ArrowLeft2 } from "iconsax-reactjs";
 import Link from "next/link";
 
-export default function (): JSX.Element {
+export default function ForgetPasswordPage(): JSX.Element {
     return (
         <>
             <div className="relative w-full min-h-screen p-6 flex items-center justify-between">

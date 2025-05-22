@@ -6,7 +6,6 @@ import { Key, Sms } from "iconsax-reactjs";
 import Image from "next/image";
 import Link from "next/link";
 import React, { FC, useState } from "react";
-
 export const LoginForm: FC = () => {
     const [formData, setFormData] = useState({
         email: "",
@@ -22,8 +21,9 @@ export const LoginForm: FC = () => {
     };
     
     const handleSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
         // Handle login logic here
-        console.log("Login attempt with:", formData);
+        console.log("Form submitted", formData);
     };
 
     return (
@@ -55,7 +55,7 @@ export const LoginForm: FC = () => {
                 </div>
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="password">
-                        Password <span className="text-primary-500"></span>
+                        Password <span className="text-primary-500">*</span>
                     </Label>
                     <Input
                         id="password"
@@ -68,6 +68,7 @@ export const LoginForm: FC = () => {
                         togglePassword={true}
                         required
                     />
+
                     <Link
                         href="/forgot-password"
                         className="self-end text-red-700 hover:underline"

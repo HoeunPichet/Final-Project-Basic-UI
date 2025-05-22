@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
-import {  Key, Sms, User, UserTag } from 'iconsax-reactjs';
+import {  Key, Sms, User } from 'iconsax-reactjs';
 import Image from 'next/image';
 import Link from 'next/link';
 import React, { FC, useState } from 'react';

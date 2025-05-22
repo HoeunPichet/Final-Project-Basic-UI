@@ -1,7 +1,7 @@
 "use client"
 import * as React from "react"
 import { cn } from "@/lib/utils"
-import { Eye, EyeClosed, EyeOff } from "lucide-react"
+import { Eye, EyeSlash } from "iconsax-reactjs"
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
     startIcon?: React.ReactNode
@@ -25,7 +25,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                 className="text-grey-400 hover:text-grey-600 focus:outline-none"
                 aria-label={showPassword ? "Hide password" : "Show password"}
             >
-                {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                {showPassword ? <Eye size={20} /> : <EyeSlash size={20} />}
             </button>
         )
 
