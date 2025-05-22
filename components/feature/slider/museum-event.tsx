@@ -70,7 +70,7 @@ const MuseumEventCarousel: FC = () => {
             <div ref={sliderRef} className="keen-slider flex w-full overflow-hidden">
                 {renderedItems}
             </div>
-            <div className="my-10 flex justify-center gap-2">
+            <div className="mt-10 flex justify-center gap-2">
                 {loaded && instanceRef.current && (
                     <div className="flex gap-4">
                         {[...Array(instanceRef.current.track.details.slides.length).keys()].map((idx) => (
