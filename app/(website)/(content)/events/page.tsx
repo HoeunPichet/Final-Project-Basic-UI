@@ -8,8 +8,10 @@ export default function EventPage(): JSX.Element{
          <main>
             <HeroSlide/>
            <div className="py-10 flex justify-center">
-            <h1 className="font-bold text-2xl text-center "><span className="text-red-700"><u>Ongoing</u></span> Events</h1>
+                <h1 className="font-bold text-2xl text-center "><span className="text-red-700"><u>Ongoing</u></span> Events</h1>
            </div>
+
+
             </main>
         </>
     );
