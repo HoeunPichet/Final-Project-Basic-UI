@@ -3,9 +3,9 @@ import Image from "next/image"
 import Link from "next/link"
 import { FC } from "react"
 
-export const Footer: FC = () => {
+export const VisitorFooter: FC = () => {
     return (
-        <footer className="bg-white pt-10 w-full">
+        <footer className="bg-white pt-20 w-full">
             <section className="container pd-screen grid sm:grid-cols-2 lg:grid-cols-9 2xl:lg:grid-cols-8 gap-12 lg:gap-5">
                 {/* Logo */}
                 <div className="lg:col-span-2 flex flex-col gap-2">
