@@ -20,7 +20,7 @@ const HeroSlide: FC = () => {
 
     const renderedItems = [];
 
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 3; i++) {
         renderedItems.push(
             <div key={i} className="keen-slider__slide w-full">
                 <HeroSection />
@@ -37,15 +37,15 @@ const HeroSlide: FC = () => {
                 >
                     {renderedItems}
                 </div>
-                
+
                 {/* Left Arrow Button */}
                 {loaded && instanceRef.current && (
                     <button
                         onClick={() => instanceRef.current?.prev()}
-                        className="absolute left-4 top-1/2 transform -translate-y-1/2 z-20  bg-opacity-50 hover:bg-opacity-75 text-white p-3 rounded-full transition-all duration-300"
+                        className="absolute left-4 top-6/10 transform -translate-y-1/2 z-20 cursor-pointer text-white p-3 rounded-full transition-all duration-300"
                     >
                         <svg
-                            className="w-6 h-6"
+                            className="w-2xs h-12"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
@@ -64,10 +64,10 @@ const HeroSlide: FC = () => {
                 {loaded && instanceRef.current && (
                     <button
                         onClick={() => instanceRef.current?.next()}
-                        className="absolute right-4 top-1/2 transform -translate-y-1/2 z-20   hover:bg-opacity-75 text-white p-3 rounded-full transition-all duration-300"
+                        className="absolute right-4 top-6/10 transform -translate-y-1/2 z-20  text-white cursor-pointer p-3 rounded-full transition-all duration-300"
                     >
                         <svg
-                            className="w-6 h-6"
+                            className="w-2xs h-12"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
@@ -81,30 +81,32 @@ const HeroSlide: FC = () => {
                         </svg>
                     </button>
                 )}
-            </div>
-            
-            <div className="my-10 flex justify-center gap-2">
+
+                {/* Dot Indicators */}
                 {loaded && instanceRef.current && (
-                    <div className="flex gap-4">
-                        {[
-                            ...Array(
-                                instanceRef.current.track.details.slides.length
-                            ).keys(),
-                        ].map((idx) => {
-                            return (
-                                <button
-                                    key={idx}
-                                    onClick={() => {
-                                        instanceRef.current?.moveToIdx(idx);
-                                    }}
-                                    className={`w-3 h-3 rounded-full cursor-pointer ${
-                                        currentSlide === idx
-                                            ? "bg-primary-700 hover:bg-primary-800"
-                                            : "bg-slate-light-hover hover:bg-slate-dark"
-                                    }`}
-                                ></button>
-                            );
-                        })}
+                    <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-20">
+                        <div className="flex gap-4 items-center">
+                            {[
+                                ...Array(
+                                    instanceRef.current.track.details.slides
+                                        .length
+                                ).keys(),
+                            ].map((idx) => {
+                                return (
+                                    <button
+                                        key={idx}
+                                        onClick={() => {
+                                            instanceRef.current?.moveToIdx(idx);
+                                        }}
+                                        className={`w-3 h-3 rounded-full cursor-pointer transition-all duration-300 ${
+                                            currentSlide === idx
+                                                ? "bg-red-700 scale-110"
+                                                : "bg-white bg-opacity-50 hover:bg-opacity-75"
+                                        }`}
+                                    ></button>
+                                );
+                            })}
+                        </div>
                     </div>
                 )}
             </div>
