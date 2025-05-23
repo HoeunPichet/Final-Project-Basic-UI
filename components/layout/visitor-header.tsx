@@ -67,7 +67,7 @@ export const VisitorHeader: FC = () => {
                                 })}
                             </nav>
                             <div className="flex gap-5">
-                                <Link href={"/sign-up"}>
+                                <Link href={"/register"}>
                                     <Button
                                         size={"md"}
                                         className="w-26"
