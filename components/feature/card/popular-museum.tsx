@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Call, Location, Star1 } from "iconsax-reactjs";
 import Image from "next/image";
 import Link from "next/link";
+import { BookingPopup } from "../dialog/booking-popup";
 
 type PopularMuseumProps = {
     first?: boolean;
@@ -38,11 +39,8 @@ export const PopularMuseum: React.FunctionComponent<PopularMuseumProps> = ({ fir
                                 <span className="text-p3 px-3">Explore</span>
                             </Button>
                         </Link>
-                        <Link href={"#"}>
-                            <Button variant={"white"} size={"sm"}>
-                                <span className="text-p3">Book now</span>
-                            </Button>
-                        </Link>
+                    
+                        <BookingPopup/>
                     </nav>
                 </div>
             </div>

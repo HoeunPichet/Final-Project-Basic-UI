@@ -37,3 +37,14 @@ export function validateLogin(formData: FormData) {
   return loginSchema.safeParse(rawData);
 }
 
+
+export const otpSchema = z.object({
+  otp: z
+    .string()
+    .length(6, "OTP must be exactly 6 digits")
+    .regex(/^\d+$/, "OTP must be numeric"),
+})
+
+export type OtpInput = z.infer<typeof otpSchema>
+
+
