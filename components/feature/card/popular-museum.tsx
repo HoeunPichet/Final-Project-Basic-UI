@@ -82,14 +82,14 @@ export const PopularMuseum: FC = () => {
                                         <Star1 className="fill-yellow [&>*]:stroke-yellow" />
                                         <Star1 className="fill-yellow [&>*]:stroke-yellow" />
                                         <Star1 className="fill-yellow [&>*]:stroke-yellow" />
-                                        <Star1 size={15} color="#FFFFFF" />
+                                        <Star1 className="[&>*]:stroke-slate-light-active" />
                                     </div>
-                                    <p className="text-p1">(3245 reviews)</p>
+                                    <p className="text-p1">({museum.review} reviews)</p>
                                 </div>
-                                <h4 className="text-p4 line-clamp-2">NATIONAL MUSEUM OF CAMBODIA</h4>
-                                <p className="text-p5 line-clamp-5">The museum houses one of the world&apos;s largest collections of Khmer art, including sculptural, Khmer ceramics, bronzes, and ethnographic objects.</p>
+                                <h4 className="text-p4 line-clamp-2">{museum.name}</h4>
+                                <p className="text-p5 line-clamp-5">{museum.description}</p>
                                 <nav className="flex gap-5">
-                                    <Link href={"#"}>
+                                    <Link href={`/museum/${museum.id}`}>
                                         <Button variant={"outlineWhite"} size={"sm"}>
                                             <span className="text-p3 px-3">Explore</span>
                                         </Button>
@@ -107,11 +107,11 @@ export const PopularMuseum: FC = () => {
                             <div className="flex flex-col gap-1">
                                 <div className="flex items-center gap-2">
                                     <Location size={15} />
-                                    <p className="text-p5">Phnom Penh, Cambodia</p>
+                                    <p className="text-p5">{museum.address}</p>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <Call size={15} />
-                                    <p className="text-p5">+855 (0)23 211 753</p>
+                                    <p className="text-p5">{museum.phone}</p>
                                 </div>
                             </div>
                             {isLeft ? (
