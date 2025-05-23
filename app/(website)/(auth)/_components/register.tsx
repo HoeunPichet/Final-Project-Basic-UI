@@ -27,18 +27,20 @@ export const RegisterForm: FC = () => {
     return (
         <div className="relative w-full min-h-screen p-6 flex items-center justify-between">
             <form  className=" mx-auto w-[33.5rem] justify-content-center">
+                <div className="flex flex-col gap-1">
                 <h1 className="text-h4 lg:text-h4 text-primary-700">
-                    REGISTRATION
+                    Registetration
                 </h1>
                 <p className="text-p1 text-grey-900">
                     Enter your details to register
                 </p>
+                </div>
                 {/* Role Cards */}
 
                 <fieldset className="flex flex-col gap-8 mt-5 relative z-10 w-full">
                     <div className="flex flex-col w-full gap-2">
                         <Label htmlFor="fullname">
-                            Full Name<span className='text-primary-500'>*</span>
+                            Full Name
                         </Label>
                         <Input
                             id="fullname"
@@ -52,7 +54,7 @@ export const RegisterForm: FC = () => {
                     </div>
                     <div className="flex flex-col w-full gap-2">
                         <Label htmlFor="email">
-                            Email Adress<span className="text-primary-500">*</span>
+                            Email Adress
                         </Label>
                         <Input
                             id="email"
@@ -65,7 +67,7 @@ export const RegisterForm: FC = () => {
                     </div>
                     <div className="flex flex-col w-full gap-2">
                         <Label htmlFor="password">
-                            Password <span className="text-primary-500">*</span>
+                            Password 
                         </Label>
                         <Input
                             id="password"
