@@ -39,11 +39,11 @@ export const OtpForm: FC = () => {
                     The OTP has been expired in <span className="text-primary-700"> 2:30 </span> s
                 </p>
            
-            <Button className="w-36" type="submit"> 
+            <Button className="w-36 cursor-pointer" type="submit"> 
                 Verify
             </Button> 
               <button>
-                <span className="text-p1 text-grey-500 text-center pb-2 cursor-pointer underline underline-offset-3 underline-grey-500">
+                <span className="text-p1  text-grey-500 text-center pb-2 cursor-pointer underline underline-offset-3 underline-grey-500">
                     Resend OTP
                 </span>
               </button>
