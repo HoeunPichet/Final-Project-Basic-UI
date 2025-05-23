@@ -59,7 +59,7 @@ const ParticlesComponent = () => {
                 direction: "none" as MoveDirection,
                 enable: true,
                 outModes: {
-                    default: "bounce",
+                    default: "bounce-horizontal",
                 },
                 random: false,
                 speed: 1,
@@ -79,7 +79,7 @@ const ParticlesComponent = () => {
                 type: "circle",
             },
             size: {
-                value: { min: 1, max: 3 },
+                value: { min: 2, max: 5 },
             },
         },
         detectRetina: true,
