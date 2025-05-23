@@ -12,11 +12,11 @@ export default function NewPassword(): JSX.Element {
                     <NewPasswordForm />
                     <div className="absolute bottom-0 left-0">
                         <Image
-                         src="/auth/Angkor.svg"
+                         src="/auth/angkor.svg"
                             className="object-cover w-4/6 h-auto"
                             width={840}
                             height={462}
-                            alt="Angkor"
+                            alt="angkor"
                         />
                     </div>
                     <div className="absolute top-0 left-[80%] w-fit h-fit hidden lg:block">
@@ -25,7 +25,7 @@ export default function NewPassword(): JSX.Element {
                             className="object-cover"
                             width={140}
                             height={140}
-                            alt="Romdom"
+                            alt="aomdom"
                         />
                     </div>
                 </div>
@@ -45,7 +45,7 @@ export default function NewPassword(): JSX.Element {
                             className="object-cover w-[20rem] hidden md:block"
                             width={680}
                             height={680}
-                            alt="Apsara"
+                            alt="apsara"
                         />
                     </div>
                     <div className="absolute bottom-0 right-[80%] w-fit h-[70px] overflow-hidden hidden lg:block">
@@ -54,7 +54,7 @@ export default function NewPassword(): JSX.Element {
                             className="object-cover"
                             width={110}
                             height={110}
-                            alt="Romdom"
+                            alt="romdom"
                         />
                     </div>
                 </div>

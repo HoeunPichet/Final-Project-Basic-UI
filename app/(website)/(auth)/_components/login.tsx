@@ -33,7 +33,7 @@ export const LoginForm: FC = () => {
         >
             <div className="flex flex-col">
                 <h2 className="text-2xl md:text-4xl text-red-700 font-bold">
-                    Welcome to SeilaMunty!
+                    Welcome to SelaMonty!
                 </h2>           
                 <h1 className="text-2xl font-bold pt-2">Login</h1>
             </div>
