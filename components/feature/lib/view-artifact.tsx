@@ -96,7 +96,7 @@ const Model = ({ src }: { src: string }) => {
 
     useFrame(() => {
         if (groupRef.current) {
-            groupRef.current.rotation.y += 0.005;
+            groupRef.current.rotation.y += 0.003;
         }
     });
 
