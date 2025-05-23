@@ -16,7 +16,6 @@ const buttonVariants = cva(
                 white: "bg-white text-primary-700",
                 outlineWhite: "border-2 border-white bg-primary-700 text-white",
                 ghost: "bg-grey-50 hover:bg-grey-100 text-grey-900"
-
             },
             size: {
                 default: "h-12",

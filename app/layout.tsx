@@ -45,9 +45,9 @@ export const metadata: Metadata = {
 
     // Application icon
     icons: {
-        icon: "/logo.svg",
-        shortcut: "/logo.svg",
-        apple: "/logo.svg",
+        icon: "/favicon.ico",
+        shortcut: "/favicon.ico",
+        apple: "/logo.png",
     },
 
     // Robots metadata

@@ -46,9 +46,6 @@ export default function ExplorePage(): JSX.Element {
                     </div>
                     <div className="grid lg:grid-cols-2 gap-x-6 gap-y-10">
                         <PopularMuseum />
-                        <PopularMuseum first={false} />
-                        <PopularMuseum />
-                        <PopularMuseum first={false} />
                     </div>
                 </section>
 
