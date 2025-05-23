@@ -30,7 +30,7 @@ const HeroSlide: FC = () => {
 
     return (
         <>
-            <div className="relative">
+            <div className="grid w-full">
                 <div
                     ref={sliderRef}
                     className="keen-slider flex w-full overflow-hidden"
@@ -98,11 +98,10 @@ const HeroSlide: FC = () => {
                                         onClick={() => {
                                             instanceRef.current?.moveToIdx(idx);
                                         }}
-                                        className={`w-3 h-3 rounded-full cursor-pointer transition-all duration-300 ${
-                                            currentSlide === idx
-                                                ? "bg-red-700 scale-110"
-                                                : "bg-white bg-opacity-50 hover:bg-opacity-75"
-                                        }`}
+                                        className={`w-3 h-3 rounded-full cursor-pointer transition-all duration-300 ${currentSlide === idx
+                                            ? "bg-red-700 scale-110"
+                                            : "bg-white bg-opacity-50 hover:bg-opacity-75"
+                                            }`}
                                     ></button>
                                 );
                             })}
