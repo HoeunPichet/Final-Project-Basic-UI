@@ -21,7 +21,7 @@ type MuseumComponentProps = {
 const Museum: React.FC<MuseumComponentProps> = ({ items }) => {
 
     return (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 w-full gap-7 xl:gap-10">
+        <div className="grid grid-cols-3 w-full gap-7 xl:gap-10">
             {items && items.map(item => (
                 <div key={item.id} className="overflow-hidden rounded-md relative bg-white shadow-400">
                     <Image src={item.image} className="w-full h-52 object-cover" width={400} height={200} alt={item.name} />
