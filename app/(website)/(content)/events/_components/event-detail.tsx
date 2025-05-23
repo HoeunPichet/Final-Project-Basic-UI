@@ -25,7 +25,7 @@ export const EventDetail: FC = () => {
             </article>
 
             {/* Date and Location */}
-            <section className="py-6 px-10 bg-white shadow-600 border-l-8 border-primary-700">
+            <section className="py-6 px-10 rounded-md bg-white shadow-600 border-l-8 border-primary-700">
                 <div className="grid grid-cols-3 gap-5 pb-6 border-b border-grey-200">
                     <dl className="grid gap-1">
                         <dt className="flex items-center gap-2.5">
@@ -62,7 +62,7 @@ export const EventDetail: FC = () => {
                         <TickCircle size={16} className="[&>*]:stroke-green" />
                         <p className="text-p4 text-green">Registration Open</p>
                     </div>
-                    <Link href={"#"}>
+                    <Link href={"/museum/1"}>
                         <Button size={"md"}>
                             Visit us
                             <ArrowRight size={24} />

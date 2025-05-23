@@ -8,8 +8,8 @@ const siteUrl = new URL(process.env.SITE_URL || "http://localhost:3000");
 export const metadata: Metadata = {
     // Basic metadata
     title: {
-        template: "%s | SelaMonti",
-        default: "SelaMonti | Explore Art, Science & History Virtually",
+        template: "%s | SelaMonty",
+        default: "SelaMonty | Explore Art, Science & History Virtually",
     },
     description:
         "Experience art, science and artifacts from around the world in our interactive digital museum. Explore 3D artifacts, and curated collections.",
@@ -20,12 +20,12 @@ export const metadata: Metadata = {
 
     // Open Graph metadata for social sharing
     openGraph: {
-        title: "SelaMonti",
+        title: "SelaMonty",
         description:
             "Explore world-class art, science and historical artifacts in our immersive digital museum experience",
         // images: ['/og-image.jpg'],
         url: siteUrl,
-        siteName: "SelaMonti",
+        siteName: "SelaMonty",
         type: "website",
     },
 
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     generator: "Next.js",
     keywords: [
         "សិលាមន្ទីរ",
-        "selamonti",
+        "selamonty",
         "sela monti",
         "digital museum",
         "cambodia museum",
@@ -107,7 +107,7 @@ export default function RootLayout({
                         __html: JSON.stringify({
                             "@context": "https://schema.org ",
                             "@type": "Museum",
-                            name: "SelaMonti",
+                            name: "SelaMonty",
                             description:
                                 "Digital museum featuring art, science and historical artifacts",
                             // Add more structured data here as needed
