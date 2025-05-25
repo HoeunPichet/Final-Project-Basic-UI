@@ -1,7 +1,5 @@
-import React from 'react'
+import React from "react";
 
 export default function VisitorManagementPage() {
-    return (
-        <div>VisitorManagement Page</div>
-    )
+    return <div>VisitorManagement Page</div>;
 }

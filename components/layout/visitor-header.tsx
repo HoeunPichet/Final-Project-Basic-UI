@@ -29,7 +29,7 @@ export const VisitorHeader: FC = () => {
     return (
         <>
             <header className="bg-primary-700">
-                <article className="h-10 flex items-center w-full justify-between px-10">
+                <article className="container h-10 flex items-center w-full justify-between pd-screen">
                     <div className="flex items-center gap-3">
                         <Facebook color="#ffffff" size={24} />
                         <SmsTracking color="#ffffff" size={24} />
@@ -38,53 +38,53 @@ export const VisitorHeader: FC = () => {
                         <SwitchLanguage color={"text-white"} />
                     </div>
                 </article>
-                <div className="h-24 flex items-center justify-between bg-white px-10">
-                    <Image
-                        src={"/logo.svg"}
-                        width={57}
-                        height={68}
-                        alt="Logo"
-                    />
-                    <section className="flex items-center gap-20">
-                        <SearchInput />
-                        <nav className="flex gap-7">
-                            {navigationItems.map((item) => {
-                                const isActive: boolean =
-                                    item.href == "/" &&
-                                    pathname.startsWith(item.href);
+                <div className="bg-white w-full">
+                    <div className="container h-24 flex items-center justify-between pd-screen">
+                        <Image
+                            src={"/logo.svg"}
+                            width={57}
+                            height={68}
+                            alt="Logo"
+                        />
+                        <section className="flex items-center gap-20">
+                            <SearchInput />
+                            <nav className="flex gap-7">
+                                {navigationItems.map((item) => {
+                                    const isActive: boolean = item.href == pathname || (pathname.startsWith(item.href) && item.href != "/");
 
-                                return (
-                                    <Link
-                                        key={item.href}
-                                        href={item.href}
-                                        className={`transition-colors hover:text-primary-700 ${
-                                            isActive
+                                    return (
+                                        <Link
+                                            key={item.href}
+                                            href={item.href}
+                                            className={`transition-colors hover:text-primary-700 ${isActive
                                                 ? "text-s2 text-primary-700"
                                                 : "text-p1 text-black"
-                                        }`}
+                                                }`}
+                                        >
+                                            {item.name}
+                                        </Link>
+                                    );
+                                })}
+                            </nav>
+                            <div className="flex gap-5">
+                                <Link href={"/register"}>
+                                    <Button
+                                        
+                                        size={"md"}
+                                        className="w-26"
+                                        variant={"outline"}
                                     >
-                                        {item.name}
-                                    </Link>
-                                );
-                            })}
-                        </nav>
-                        <div className="flex gap-5">
-                            <Link href={"/sign-up"}>
-                                <Button
-                                    size={"md"}
-                                    className="w-26"
-                                    variant={"outline"}
-                                >
-                                    Sign up
-                                </Button>
-                            </Link>
-                            <Link href={"/login"}>
-                                <Button size={"md"} className="w-26">
-                                    Login
-                                </Button>
-                            </Link>
-                        </div>
-                    </section>
+                                        Sign up
+                                    </Button>
+                                </Link>
+                                <Link href={"/login"}>
+                                    <Button size={"md"} className="w-26">
+                                        Login
+                                    </Button>
+                                </Link>
+                            </div>
+                        </section>
+                    </div>
                 </div>
             </header>
         </>

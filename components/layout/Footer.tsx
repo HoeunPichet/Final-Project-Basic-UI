@@ -6,7 +6,7 @@ import { FC } from "react"
 export const Footer: FC = () => {
     return (
         <footer className="bg-white pt-10 w-full">
-            <section className="px-10 grid sm:grid-cols-2 lg:grid-cols-9 2xl:lg:grid-cols-8 gap-12 lg:gap-5">
+            <section className="container pd-screen grid sm:grid-cols-2 lg:grid-cols-9 2xl:lg:grid-cols-8 gap-12 lg:gap-5">
                 {/* Logo */}
                 <div className="lg:col-span-2 flex flex-col gap-2">
                     <Image src="/logo.svg" width={79} height={92} alt="Logo" />
@@ -21,10 +21,10 @@ export const Footer: FC = () => {
                 <div className="lg:col-span-2 flex flex-col gap-3">
                     <h3 className="text-h5 text-grey-900">Explore</h3>
                     <nav className="flex flex-col gap-2 [&>*]:text-grey-900">
-                        <Link className="text-p1" href="/explore">Homepage</Link>
-                        <Link className="text-p1" href="/events">Events</Link>
-                        <Link className="text-p1" href="/museum">Museum</Link>
-                        <Link className="text-p1" href="/about-us">About Us</Link>
+                        <Link className="text-p1 w-fit hover:text-primary-700" href="/explore">Home</Link>
+                        <Link className="text-p1 w-fit hover:text-primary-700" href="/events">Events</Link>
+                        <Link className="text-p1 w-fit hover:text-primary-700" href="/museum">Museum</Link>
+                        <Link className="text-p1 w-fit hover:text-primary-700" href="/about-us">About Us</Link>
                     </nav>
                 </div>
 
@@ -57,7 +57,7 @@ export const Footer: FC = () => {
             </section>
 
             {/* Footer Image */}
-            <div className="mt-10 md:mt-20 w-full max-w-full overflow-hidden flex justify-between">
+            <div className="container mt-10 md:mt-20 w-full max-w-full overflow-hidden flex justify-between">
                 <Image
                     src="/footer/footer.svg"
                     className="mx-auto w-full object-cover"
