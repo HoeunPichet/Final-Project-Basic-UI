@@ -62,7 +62,7 @@ export const EventDetail: FC = () => {
                         <TickCircle size={16} className="[&>*]:stroke-green" />
                         <p className="text-p4 text-green">Registration Open</p>
                     </div>
-                    <Link href={"#"}>
+                    <Link href={"/museum/1"}>
                         <Button size={"md"}>
                             Visit us
                             <ArrowRight size={24} />
