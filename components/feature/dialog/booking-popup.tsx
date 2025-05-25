@@ -7,22 +7,49 @@ import {
     DialogHeader,
     DialogTitle,
     DialogTrigger
-} from "@/components/ui/dialog"; // Import everything from your custom component
+} from "@/components/ui/dialog";
 import { Ticket2 } from "iconsax-reactjs";
-import { FC } from "react";
+import { FC, ReactNode } from "react";
 
-export const BookingPopup: FC = () => {
+type BookingPopupProps = {
+    buttonText?: string;
+    buttonIcon?: ReactNode;
+    buttonVariant?: "default"  | "outline" | "ghost" | "white";
+    buttonSize?: "default" | "sm" | "md" | "icon";
+    textClassName?: string;
+    showDialogIcon?: boolean;
+    dialogIconColor?: string;
+};
+
+export const BookingPopup: FC<BookingPopupProps> = ({
+    buttonText = "Book now",
+    buttonIcon,
+    buttonVariant = "white",
+    buttonSize = "sm",
+    textClassName = "text-p3",
+    showDialogIcon = true,  
+    dialogIconColor = "#b50000"
+}) => {
     return (
         <Dialog>
             <DialogTrigger asChild>
-                <Button variant="white" size={"sm"}>
-                    <span className="text-p3">Book now</span>
+                <Button variant={buttonVariant} size={buttonSize}>
+                    {buttonIcon && (
+                        <span className="mr-2">
+                            {buttonIcon}
+                        </span>
+                    )}
+                    <span className={textClassName}>
+                        {buttonText}
+                    </span>
                 </Button>
             </DialogTrigger>
-            <DialogContent className="max-w-[800px] ">
+            <DialogContent className="max-w-[800px]">
                 <DialogHeader>
                     <DialogTitle className="text-h5 flex items-center gap-2">
-                        <Ticket2 size={28} color="#b50000" />
+                        {showDialogIcon && (
+                            <Ticket2 size={28} color={dialogIconColor} />
+                        )}
                         Booking Ticket 
                     </DialogTitle>
                 </DialogHeader>
