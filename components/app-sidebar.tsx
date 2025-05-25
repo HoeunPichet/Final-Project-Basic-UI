@@ -1,0 +1,120 @@
+"use client";
+
+import {
+    Sidebar,
+    SidebarContent,
+    SidebarGroup,
+    SidebarGroupContent,
+    SidebarMenu,
+    SidebarMenuButton,
+    SidebarMenuItem,
+} from "@/components/ui/sidebar"
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import {Bank, Eye, UserSquare} from "iconsax-reactjs";
+
+import { clsx } from "clsx";
+
+// Menu items.
+const items = [
+    {
+        title: "Overview",
+        url: "/admin/dashboard",
+        icon: Eye,
+    },
+    {
+        title: "Museum",
+        url: "/admin/museum",
+        icon: Bank,
+    },
+    {
+        title: "Visitor",
+        url: "/admin/visitor",
+        icon: UserSquare,
+    },
+]
+
+export function AppSidebar() {
+    const pathname = usePathname();
+    return (
+        <Sidebar>
+            <div className="flex justify-center w-full">
+                <Image src="/logo.svg" width={79} height={92} alt="Logo" />
+            </div>
+            <SidebarContent className="px-5">
+                <SidebarGroup className="flex flex-col gap-3.5">
+                    <h6 className="text-s2">Dashboard</h6>
+                    <SidebarGroupContent>
+                        <SidebarMenu>
+                            {items
+                                .filter((item) => item.title === "Overview")
+                                .map((item) => {
+                                    const isActive = pathname === item.url
+                                    return (
+                                        <SidebarMenuItem
+                                            key={item.title}
+                                            className={clsx(
+                                                isActive &&
+                                                "bg-primary-50 rounded-sm"
+                                            )}
+                                        >
+                                            <SidebarMenuButton className={clsx("hover:bg-primary-50 hover:text-primary-700 px-5")}>
+                                                <a href={item.url} className="flex items-center gap-2">
+                                                    <item.icon color="var(--color-primary-700)" variant="Outline" size={24} />
+                                                    <span
+                                                        className={clsx(
+                                                            "text-p2",
+                                                            isActive && "text-primary-700"
+                                                        )}
+                                                    >
+                                                        {item.title}
+                                                    </span>
+                                                </a>
+                                            </SidebarMenuButton>
+                                        </SidebarMenuItem>
+                                    )
+                                })
+                            }
+                        </SidebarMenu>
+                    </SidebarGroupContent>
+                </SidebarGroup>
+                <SidebarGroup className="flex flex-col gap-3.5">
+                    <h6 className="text-s2">User Engagement</h6>
+                    <SidebarGroupContent>
+                        <SidebarMenu>
+                            {items
+                                .filter((item) => item.title !== "Overview")
+                                .map((item) => {
+                                    const isActive = pathname === item.url
+                                    return (
+                                        <SidebarMenuItem
+                                            key={item.title}
+                                            className={clsx(
+                                                isActive &&
+                                                "bg-primary-50 rounded-sm"
+                                            )}
+                                        >
+                                            <SidebarMenuButton className={clsx("hover:bg-primary-50 hover:text-primary-700 px-5")}>
+                                                <a href={item.url} className="flex items-center gap-2">
+                                                    <item.icon color="var(--color-primary-700)" variant="Outline" size={24} />
+                                                    <span
+                                                        className={clsx(
+                                                            "text-p2",
+                                                            isActive && "text-primary-700"
+                                                        )}
+                                                    >
+                                                        {item.title}
+                                                    </span>
+                                                </a>
+                                            </SidebarMenuButton>
+                                        </SidebarMenuItem>
+                                    )
+                                })
+                            }
+                        </SidebarMenu>
+                    </SidebarGroupContent>
+                </SidebarGroup>
+            </SidebarContent>
+        </Sidebar>
+    )
+}
