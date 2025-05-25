@@ -16,15 +16,21 @@ const HeadingTitle: React.FC<HeadingTitleProps> = ({
 
     return (
         <h1 className={`text-h4 ${className}`}>
-            {(highlight && first) && (
+            {first && (
                 <>
                     <span className="text-grey-900">{title} </span>{' '}
-                    <span className="text-primary-700 underline underline-offset-4">{highlight}</span>
+                    {highlight &&
+                        <span className="text-primary-700 underline underline-offset-4">{highlight}</span>
+                    }
                 </>
             )}
-            {(highlight && !first) && (
+            {!first && (
                 <>
-                    <span className="text-primary-700 underline underline-offset-4">{highlight}</span>{' '}
+                    {highlight &&
+                        <>
+                            <span className="text-primary-700 underline underline-offset-4">{highlight}</span>{' '}
+                        </>
+                    }
                     <span className="text-grey-900">{title}</span>
                 </>
             )}

@@ -103,7 +103,9 @@ export const EventsTab: FC = () => {
             </section>
 
             {/* Pagination */}
-            <Pagination />
+            <div className="grid justify-center">
+                <Pagination />
+            </div>
         </form>
     );
 }

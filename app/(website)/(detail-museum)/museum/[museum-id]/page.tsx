@@ -5,7 +5,7 @@ import { EventsTab } from "../tabs/events";
 import { ReviewTab } from "../tabs/review";
 
 export default function MusuemDetailPage({ searchParams }: { searchParams?: { [key: string]: string | string[] | undefined } }): JSX.Element {
-    const currentTab = searchParams?.tab || "overview";
+    const currentTab = (searchParams?.tab as string) || "overview";
 
     return (
         <>
