@@ -26,7 +26,7 @@ export const MuseumTabbar: FC = () => {
     return (
         <nav className="border-b border-grey-100 w-full flex gap-8">
             {tabbarItems.map((item) => {
-                const isActive: boolean = item.tab == currentTab;
+                const isActive: boolean = item.name == "Overview" ? item.tab == currentTab : item.tab.startsWith(currentTab);
 
                 return (
                     <Link

@@ -1,5 +1,8 @@
+"use client"
+
 import Image from "next/image";
 import Link from "next/link";
+import { useParams } from "next/navigation";
 import { FC } from "react"
 
 type ZoneListProps = {
@@ -12,24 +15,27 @@ type ZoneListProps = {
 
 const zones: ZoneListProps[] = [
     { id: 1, title: "Pre-Angkorian", image: "/card/zone-1.jpg", category: "Sculpture", totalArtifact: 10 },
-    { id: 2, title: "Pre-Angkorian", image: "/card/zone-2.jpg", category: "History", totalArtifact: 20 },
-    { id: 3, title: "Pre-Angkorian", image: "/card/zone-3.jpg", category: "Military", totalArtifact: 30 },
-    { id: 4, title: "Pre-Angkorian", image: "/card/zone-4.jpg", category: "Culture", totalArtifact: 40 },
-    { id: 5, title: "Pre-Angkorian", image: "/card/zone-3.jpg", category: "Sculpture", totalArtifact: 10 },
-    { id: 7, title: "Pre-Angkorian", image: "/card/zone-2.jpg", category: "Religion", totalArtifact: 10 },
-    { id: 6, title: "Pre-Angkorian", image: "/card/zone-4.jpg", category: "Royalty", totalArtifact: 20 },
-    { id: 9, title: "Pre-Angkorian", image: "/card/zone-3.jpg", category: "Archaeology", totalArtifact: 10 },
-    { id: 8, title: "Pre-Angkorian", image: "/card/zone-1.jpg", category: "Archaeology", totalArtifact: 10 },
+    { id: 2, title: "Ancient Relics Zone", image: "/card/zone-2.jpg", category: "History", totalArtifact: 20 },
+    { id: 3, title: "Natural History Wing", image: "/card/zone-3.jpg", category: "Military", totalArtifact: 30 },
+    { id: 4, title: "Sacred Religions Pavilion", image: "/card/zone-4.jpg", category: "Culture", totalArtifact: 40 },
+    { id: 5, title: "Cultural Traditions Hall", image: "/card/zone-3.jpg", category: "Sculpture", totalArtifact: 10 },
+    { id: 7, title: "Royal Regalia Exhibit", image: "/card/zone-2.jpg", category: "Religion", totalArtifact: 10 },
+    { id: 6, title: "Ancient Relics Zone", image: "/card/zone-4.jpg", category: "Royalty", totalArtifact: 20 },
+    { id: 9, title: "Maritime History Gallery", image: "/card/zone-3.jpg", category: "Archaeology", totalArtifact: 10 },
+    { id: 8, title: "Modern Innovations", image: "/card/zone-1.jpg", category: "Archaeology", totalArtifact: 10 },
 ]
 
 export const ZoneList: FC = () => {
+    const params = useParams();
+    const museumId = params['museum-id'];
+
     return (
         <div className="columns-1 sm:columns-2 md:columns-3 2xl:columns-4 gap-10">
             {zones && zones.map(item => (
-                <Link key={item.id} href={`/museum/1?tab=zone&zone-id=${item.id}`} className="mb-10 relative flex rounded-lg">
+                <Link key={item.id} href={`/museum/${museumId}?tab=zones&zone-id=${item.id}`} className="mb-10 relative flex rounded-lg">
                     <Image src={item.image} className="w-full h-auto rounded-lg aspect-auto object-cover" width={400} height={500} alt={item.title} />
                     <div className="absolute top-1/2 left-1/2 -translate-1/2 p-5 w-full grid justify-center gap-3">
-                        <h4 className="text-h4 text-white drop-shadow-500">{item.title}</h4>
+                        <h4 className="text-h4 text-center text-white drop-shadow-500">{item.title}</h4>
                         <div className="w-full h-px bg-gradient-to-r from-transparent via-yellow to-transparent"></div>
                         <div className="flex flex-wrap items-center justify-center gap-4">
                             <dl className="flex gap-2 text-white">

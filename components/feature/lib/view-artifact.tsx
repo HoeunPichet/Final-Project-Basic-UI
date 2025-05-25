@@ -7,9 +7,10 @@ import * as THREE from "three";
 
 type ViewArtifactProps = {
     src: string;
+    isMove?: boolean;
 };
 
-const ViewArtifact = ({ src }: ViewArtifactProps) => {
+const ViewArtifact = ({ src, isMove = true }: ViewArtifactProps) => {
     return (
         <div className="w-full h-full cursor-grab">
             <Canvas
@@ -36,7 +37,7 @@ const ViewArtifact = ({ src }: ViewArtifactProps) => {
                 />
 
                 <Suspense fallback={null}>
-                    <Model src={src} />
+                    <Model src={src} isMove={isMove} />
                 </Suspense>
                 <OrbitControls
                     enableDamping
@@ -50,7 +51,7 @@ const ViewArtifact = ({ src }: ViewArtifactProps) => {
     );
 };
 
-const Model = ({ src }: { src: string }) => {
+const Model = ({ src, isMove }: { src: string, isMove: boolean }) => {
     const gltf = useGLTF(src);
     const groupRef = useRef<THREE.Group>(null);
     const { camera } = useThree();
@@ -95,7 +96,7 @@ const Model = ({ src }: { src: string }) => {
     }, [gltf.scene, camera]);
 
     useFrame(() => {
-        if (groupRef.current) {
+        if (isMove && groupRef.current) {
             groupRef.current.rotation.y += 0.003;
         }
     });
