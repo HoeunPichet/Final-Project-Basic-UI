@@ -1,5 +1,5 @@
 import {SidebarProvider, SidebarTrigger} from "@/components/ui/sidebar";
-import {AppSidebar} from "@/components/app-sidebar";
+import {AppSidebar} from "@/components/ui/app-sidebar";
 import {ArrowRight2, NotificationBing} from "iconsax-reactjs";
 import {Avatar, AvatarFallback, AvatarImage} from "@/components/ui/avatar";
 

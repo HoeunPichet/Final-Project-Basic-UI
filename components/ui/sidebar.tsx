@@ -3,9 +3,6 @@
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { VariantProps, cva } from "class-variance-authority"
-// import { PanelLeftIcon } from "lucide-react"
-import { HamburgerMenu }  from "iconsax-reactjs";
-
 import { useIsMobile } from "@/hooks/use-mobile"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -25,6 +22,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import { HamburgerMenu } from "iconsax-reactjs"
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state"
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
@@ -265,7 +263,7 @@ function SidebarTrigger({
     <Button
       data-sidebar="trigger"
       data-slot="sidebar-trigger"
-      variant="white"
+      variant="ghost"
       size="icon"
       className={cn("size-7", className)}
       onClick={(event) => {
@@ -274,8 +272,7 @@ function SidebarTrigger({
       }}
       {...props}
     >
-      {/*<PanelLeftIcon />*/}
-        <HamburgerMenu size="24" color="var(--color-grey-900)" />
+      <HamburgerMenu />
       <span className="sr-only">Toggle Sidebar</span>
     </Button>
   )
@@ -376,7 +373,7 @@ function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="sidebar-content"
       data-sidebar="content"
       className={cn(
-        "flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden",
+        "flex min-h-0 flex-1 flex-col gap-2  overflow-auto group-data-[collapsible=icon]:overflow-hidden",
         className
       )}
       {...props}
@@ -469,7 +466,7 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
     <li
       data-slot="sidebar-menu-item"
       data-sidebar="menu-item"
-      className={cn("group/menu-item text-p2 relative", className)}
+      className={cn("group/menu-item relative", className)}
       {...props}
     />
   )
