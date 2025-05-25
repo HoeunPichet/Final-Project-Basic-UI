@@ -6,7 +6,7 @@ import { Button } from "../ui/button";
 export const MuseumHeader: FC = () => {
     return (
         <header className="grid w-full relative mb-20">
-            <Image src={"/banner/angkor-museum.jpg"} className="object-cover w-full h-105" width={1440} height={420} alt="Angkor Museum" />
+            <Image src={"/banner/national-museum.webp"} className="object-cover w-full h-105" width={1440} height={420} alt="Angkor Museum" />
             <section className="container pd-screen grid gap-16 absolute left-1/2 -translate-x-1/2 -bottom-13">
                 <h2 className="drop-shadow-300 text-h2 text-white">NATIONAL MUSEUM OF CAMBODIA</h2>
                 <div className="bg-white px-10 shadow-600 h-26 rounded-xl flex items-center justify-between">
