@@ -1,8 +1,8 @@
 import Events from "@/components/feature/card/event";
 import HeadingTitle from "@/components/feature/label/heading-title";
+import Pagination from "@/components/feature/pagination/pagination";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
 import { SearchNormal } from "iconsax-reactjs";
 import { FC } from "react"
 
@@ -80,7 +80,7 @@ export const EventsTab: FC = () => {
             startDate: "June 12, 2025",
             endDate: "June 13, 2025",
         },
-    ]
+    ];
 
     return (
         <form className="grid w-full mt-10 gap-12">
@@ -103,35 +103,7 @@ export const EventsTab: FC = () => {
             </section>
 
             {/* Pagination */}
-            <Pagination>
-                <PaginationContent>
-                    <PaginationItem>
-                        <PaginationPrevious href="#" />
-                    </PaginationItem>
-                    <PaginationItem>
-                        <PaginationLink href="#" isActive>1</PaginationLink>
-                    </PaginationItem>
-                    <PaginationItem>
-                        <PaginationLink href="#">
-                            2
-                        </PaginationLink>
-                    </PaginationItem>
-                    <PaginationItem>
-                        <PaginationLink href="#">3</PaginationLink>
-                    </PaginationItem>
-                    <PaginationItem>
-                        <PaginationEllipsis />
-                    </PaginationItem>
-                    <PaginationItem>
-                        <PaginationLink href="#">
-                            10
-                        </PaginationLink>
-                    </PaginationItem>
-                    <PaginationItem>
-                        <PaginationNext href="#" />
-                    </PaginationItem>
-                </PaginationContent>
-            </Pagination>
+            <Pagination />
         </form>
     );
 }

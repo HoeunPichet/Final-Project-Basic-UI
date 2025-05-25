@@ -23,16 +23,18 @@ const Events: React.FC<EventComponentProps> = ({ items }) => {
                 <Link key={item.id} href={`/events/${item.id}`} className="overflow-hidden shadow-300 rounded-md">
                     <div className="relative">
                         <Image src={item.image} className="w-full h-60 object-cover" width={400} height={280} alt={item.title} />
-                        <div className="absolute left-5 bottom-5 w-full pr-10 flex flex-col gap-2">
+                        <div className="absolute left-7 bottom-5 w-full pr-14 flex flex-col gap-2">
                             <h4 className="text-h4 drop-shadow-500 text-white line-clamp-1">
                                 {item.title}
                             </h4>
+                            <div className="w-2/5 h-px bg-gradient-to-r from-transparent via-yellow to-transparent"></div>
                             <p className="text-p5 drop-shadow-500 text-white line-clamp-1">
                                 {item.subtitle}
                             </p>
                         </div>
                     </div>
-                    <div className="grid w-full p-5 gap-5">
+                    <div className="grid w-full p-7 gap-5">
+                        <div className="w-full h-px bg-gradient-to-r from-transparent via-primary-700 to-transparent"></div>
                         <p className="text-grey-800 text-p1 line-clamp-3">{item.description}</p>
                         <div className="flex gap-2 items-center">
                             <Calendar className="[&>*]:stroke-primary-700" />
@@ -43,6 +45,7 @@ const Events: React.FC<EventComponentProps> = ({ items }) => {
                                 <dd className="text-s2 text-primary-700">{item.endDate}</dd>
                             </dl>
                         </div>
+                        <div className="w-full h-px bg-gradient-to-r from-transparent via-primary-700 to-transparent"></div>
                     </div>
 
                 </Link>
