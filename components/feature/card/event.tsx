@@ -23,6 +23,7 @@ const Events: React.FC<EventComponentProps> = ({ items }) => {
                 <Link key={item.id} href={`/events/${item.id}`} className="overflow-hidden shadow-300 rounded-md">
                     <div className="relative">
                         <Image src={item.image} className="w-full h-72 object-cover" width={400} height={280} alt={item.title} />
+                        <div className="absolute top-0 left-0 w-full h-full bg-black/40"></div>
                         <div className="absolute left-7 bottom-5 w-full pr-14 flex flex-col gap-2">
                             <h4 className="text-h4 drop-shadow-500 text-white line-clamp-1">
                                 {item.title}
