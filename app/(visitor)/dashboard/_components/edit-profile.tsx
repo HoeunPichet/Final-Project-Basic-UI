@@ -11,6 +11,7 @@ import { DatePicker } from "@/components/feature/date/date-picker";
 export const EditProfileForm: FC = () => {
     return (
         <>
+
             <form
                 className="bg-white rounded-[10px] p-6 mb-6"
             >
@@ -48,7 +49,7 @@ export const EditProfileForm: FC = () => {
                                 id="fullname"
                                 name="fullname"
                                 type="fullname"
-                                startIcon={<User className="h-5 w-5 text-gray-400" />}
+                                startIcon={<User className="h-4 w-4 text-grey-400" />}
                                 placeholder="Full Name"
                             />
                         </div>
@@ -60,7 +61,7 @@ export const EditProfileForm: FC = () => {
                                 id="phonenumber"
                                 name="phonenumber"
                                 type="phonenumber"
-                                startIcon={<Call className="h-5 w-5 text-gray-400" />}
+                                startIcon={<Call className="h-4 w-4 text-grey-400" />}
                                 placeholder="Phone Number"
                             />
                         </div>
@@ -74,7 +75,7 @@ export const EditProfileForm: FC = () => {
                                 id="gender"
                                 name="gender"
                                 type="gender"
-                                startIcon={<Woman className="h-5 w-5 text-gray-400" />}
+                                startIcon={<Woman className="h-5 w-5 text-grey-400" />}
                                 placeholder="Gender"
                             />
                         </div>
@@ -97,23 +98,56 @@ export const EditProfileForm: FC = () => {
             >
                 <h1 className="text-p2 text-primary-700 border-b-2 border-b-primary-700 w-fit mb-6">Security</h1>
                 <h2 className="text-s1 text-grey-900 mb-4">Change Password</h2>
-                <div className="flex justify-between items-start">
+                <div className="flex flex-col gap-4 justify-between items-start">
                     <div className="flex flex-col justify-center gap-5 w-full">
                         <div className="flex flex-col w-full gap-2">
-                            <Label htmlFor="password">
-                                Password
+                            <Label htmlFor="curentpassword">
+                                Curent Password
                             </Label>
                             <Input
-                                id="password"
-                                name="password"
+                                id="curentpassword"
+                                name="curentpasswordd"
                                 type="password"
-                                placeholder="Enter password"
-                                startIcon={<Key className="h-5 w-5 text-gray-400" />}
+                                placeholder="Curent Password"
+                                startIcon={<Key className="h-4 w-4 text-grey-400" />}
                                 togglePassword={true}
+                                required
                             />
                         </div>
-
                     </div>
+                    <div className="flex flex-col justify-center gap-6 w-full">
+                        <div className="flex flex-col w-full gap-2">
+                            <Label htmlFor="curentpassword">
+                                New Password
+                            </Label>
+                            <Input
+                                id="newpassword"
+                                name="newpassword"
+                                type="password"
+                                placeholder="New Password"
+                                startIcon={<Key className="h-4 w-4 text-grey-400" />}
+                                togglePassword={true}
+                                required
+                            />
+                        </div>
+                    </div>
+                    <div className="flex flex-col justify-center gap-6 w-full">
+                        <div className="flex flex-col w-full gap-2">
+                            <Label htmlFor="confirmpassword">
+                                Confirm New Password
+                            </Label>
+                            <Input
+                                id="confirmpassword"
+                                name="confirmpassword"
+                                type="password"
+                                placeholder="Confirm Password"
+                                startIcon={<Key className="h-4 w-4 text-grey-400" />}
+                                togglePassword={true}
+                                required
+                            />
+                        </div>
+                    </div>
+                    
                 </div>
                 <div className="flex justify-end mt-6">
                     <Button type="submit" variant={"outline"} size={"md"}>

@@ -9,7 +9,6 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Heart, Ticket2, User } from "iconsax-reactjs";
 
@@ -38,10 +37,7 @@ const items = [
 export function AppSidebarVisitor() {
     const pathname = usePathname();
     return (
-        <Sidebar>
-            <div className="flex justify-center w-full">
-                <Image src="/logo.svg" width={79} height={92} alt="Logo" />
-            </div>
+        <Sidebar className="mt-30 border-r border-gray-200">
             <SidebarContent>
                 <SidebarGroup className="flex flex-col gap-3.5">
                     <SidebarGroupContent>

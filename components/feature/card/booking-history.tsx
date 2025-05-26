@@ -18,15 +18,17 @@ type BookingHistoryComponentProps = {
 
 const BookingHistory: React.FC<BookingHistoryComponentProps> = ({ items }) => {
     return (
-        <div className="grid lg:grid-cols-2 w-full gap-7 xl:gap-10">
+        <>
+         <h1 className="text-s1 text-grey-900 border-b-1 border-b-grey-100 pb-5 mb-6">Booking History</h1>
+        <div className="grid lg:grid-cols-1 w-full gap-7 xl:gap-10">
             {items && items.map(item => (
-                <div key={item.id} className="mx-auto max-w-full flex bg-white rounded-[10px] shadow-md overflow-hidden">
+                <div key={item.id} className="mx-auto max-w-full flex items-center bg-white rounded-[10px] shadow-sm overflow-hidden">
                     {/* Image Section */}
                     <div className="relative">
                         <Image
                             src={item?.image}
                             alt={item?.museumName}
-                            className="max-w-64 h-52 object-cover"
+                            className="max-w-64 h-45 object-cover"
                             width={500}
                             height={300}
                         />
@@ -38,7 +40,7 @@ const BookingHistory: React.FC<BookingHistoryComponentProps> = ({ items }) => {
                         <div className="">
                             <h2 className="text-h5 text-grey-900 mb-2" >{item.museumName}</h2>
                             {/* Description */}
-                            <p className="text-p3 text-grey-700 mb-6 line-clamp-2">{item.description}</p>
+                            <p className="text-p3 text-grey-700 mb-6 line-clamp-2 w-1/2">{item.description}</p>
                         </div>
                         <div className="flex gap-4">
                             <Button size={"md"}>
@@ -47,18 +49,18 @@ const BookingHistory: React.FC<BookingHistoryComponentProps> = ({ items }) => {
                             <BookingPopup buttonSize="md" buttonVariant="outline" buttonText="Booking again" textClassName="text-btb-sm" />
                         </div>
                     </div>
-                    <div className="flex flex-col items-end p-5">
+                    <div className="flex flex-col items-end p-5 ">
                         {/* Ticket Price */}
                         <div className="text-h5 text-grey-900 mb-4">
                             ${item.ticketPrice.toFixed(2)}
                         </div>
                         <div className="flex flex-col gap-2">
                             {/* Ticket Status */}
-                            <div className={`text-c2 bg-primary-50 p-2 text-center  rounded-2xl ${item.ticketStatus === 'Confirmed' ? 'text-green-600' : 'text-primary-700'}`}>
+                            <div className={`text-c2 bg-primary-50 p-2 text-center  rounded-[10px] ${item.ticketStatus === 'Confirmed' ? 'text-green-600' : 'text-primary-700'}`}>
                                 {item.ticketStatus}
                             </div>
                             {/* Booking Type */}
-                            <div className="text-c2  text-grey-900  p-2 text-center  bg-grey-50 rounded-2xl">
+                            <div className="text-c2  text-grey-900  p-2 text-center  bg-grey-50 rounded-[10px]">
                                 {item.bookingType}
                             </div>
                         </div>
@@ -66,6 +68,7 @@ const BookingHistory: React.FC<BookingHistoryComponentProps> = ({ items }) => {
                 </div>
             ))}
         </div>
+        </>
     );
 }
 export default BookingHistory;

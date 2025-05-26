@@ -18,7 +18,9 @@ type FavoriteMuseumComponentProps = {
 
 const FavoriteMuseum: React.FC<FavoriteMuseumComponentProps> = ({ items }) => {
     return (
-        <div className="grid lg:grid-cols-2 w-full gap-7 xl:gap-10">
+        <>
+         <h1 className="text-s1 text-grey-900 border-b-1 border-b-grey-100 pb-5 mb-6">Favorite Museum</h1>
+        <div className="grid lg:grid-cols-4 w-full gap-7 xl:gap-8">
             {items && items.map(item => (
                 <div key={item.id} className="max-w-80 mx-auto bg-white rounded-[10px] shadow-md overflow-hidden">
                     {/* Image Section */}
@@ -41,7 +43,7 @@ const FavoriteMuseum: React.FC<FavoriteMuseumComponentProps> = ({ items }) => {
                     {/* Content Section */}
                     <div className="flex flex-col p-4">
                         {/* Dynamic Title */}
-                        <h2 className="text-s1 text-grey-900 mb-4">{item.name}</h2>
+                        <h2 className="text-s1 text-grey-900 mb-4 line-clamp-1">{item.name}</h2>
                         {/* Contact Information */}
                         <div className="space-y-3 mb-6">
                             {/* Email - Only show if available */}
@@ -53,10 +55,13 @@ const FavoriteMuseum: React.FC<FavoriteMuseumComponentProps> = ({ items }) => {
                             )}
 
                             {/* Address - Dynamic */}
-                            <div className="flex items-center text-grey-900 gap-3">
-                                <Location size={24} className="text-primary-700" />
+                            
+                             {item.email && (
+                                <div className="flex items-center text-grey-900 gap-3">
+                                <Location size={24} className="text-primary-700 shrink-0" />
                                 <span className="text-p3 line-clamp-1">{item.address}</span>
                             </div>
+                            )}
 
                             {/* Opening Hours - Dynamic */}
                             <div className="flex items-center text-grey-900 gap-3">
@@ -72,6 +77,7 @@ const FavoriteMuseum: React.FC<FavoriteMuseumComponentProps> = ({ items }) => {
                 </div>
             ))}
         </div>
+        </>
     );
 };
 export default FavoriteMuseum;
