@@ -28,7 +28,7 @@ export const DatePicker: React.FC = () => {
             !date && "text-muted-foreground"
           )}
         >
-          <Calendar />
+          <Calendar size={24} color="#a1a1a1"/>
           {date ? format(date, "PPP") : <span>mm/dd/yy</span>}
         </Button>
       </PopoverTrigger>

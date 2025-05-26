@@ -1,30 +1,32 @@
 "use client"
 
 import Link from "next/link";
-import { usePathname, useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { FC } from "react"
 
 type tabbarItem = {
     name: string;
     href: string;
+    tab: string;
 };
 
 export const MuseumTabbar: FC = () => {
-    const pathname = usePathname();
     const params = useParams();
+    const searchParams = useSearchParams();
     const museumId = params['museum-id'];
+    const currentTab = searchParams.get('tab') || "overview";
 
     const tabbarItems: tabbarItem[] = [
-        { name: "Overview", href: `/museum/${museumId}` },
-        { name: "Zones", href: `/museum/${museumId}/zones` },
-        { name: "Events", href: `/museum/${museumId}/events` },
-        { name: "Reviews", href: `/museum/${museumId}/reviews` },
+        { name: "Overview", href: `/museum/${museumId}`, tab: "overview" },
+        { name: "Zones", href: `/museum/${museumId}?tab=zones`, tab: "zones" },
+        { name: "Events", href: `/museum/${museumId}?tab=events`, tab: "events" },
+        { name: "Reviews", href: `/museum/${museumId}?tab=reviews`, tab: "reviews" },
     ];
 
     return (
         <nav className="border-b border-grey-100 w-full flex gap-8">
             {tabbarItems.map((item) => {
-                const isActive: boolean = item.href == pathname || (pathname.startsWith(item.href) && item.href != `/museum/${museumId}`);
+                const isActive: boolean = item.name == "Overview" ? item.tab == currentTab : item.tab.startsWith(currentTab);
 
                 return (
                     <Link

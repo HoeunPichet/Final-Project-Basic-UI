@@ -15,7 +15,7 @@ type MoreEventComponentProps = {
 
 export const MoreEventCard: React.FC<MoreEventComponentProps> = ({ items }) => {
     return (
-        <>
+        <div className="w-full grid gap-3">
             {items && items.map(item => (
                 <Link key={item.id} href={`/events/${item.id}`} className="flex w-full gap-6 overflow-hidden border border-grey-300 rounded-md relative p-2">
                     <div className="absolute right-0 top-0 w-2 h-full bg-primary-700"></div>
@@ -35,6 +35,6 @@ export const MoreEventCard: React.FC<MoreEventComponentProps> = ({ items }) => {
                     </div>
                 </Link>
             ))}
-        </>
+        </div>
     )
 }
