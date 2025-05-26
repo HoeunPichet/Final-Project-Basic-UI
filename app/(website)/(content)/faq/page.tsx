@@ -20,7 +20,7 @@ export default function FAQPage(): JSX.Element {
                 </div>
 
                 {/* Accordion */}
-                <div className="space-y-4">
+                <div className="space-y-8">
                     {digitalMuseumFAQ.map((faq, index) => (
                         <FAQItem key={index} question={faq.question} answer={faq.answer} />
                     ))}

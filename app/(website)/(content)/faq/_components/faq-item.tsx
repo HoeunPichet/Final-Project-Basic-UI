@@ -44,7 +44,7 @@ export const FAQItem: React.FC<FAQItemProps> = ({ question, answer }) => {
     }
 
     return (
-        <div className="bg-white shadow-200 rounded-lg overflow-hidden">
+        <div className="bg-white shadow-100 rounded-lg overflow-hidden">
             {/* Question (Heading) */}
             <button
                 type="button"

@@ -10,7 +10,7 @@ const Favorite: React.FC<FavoriteProps> = ({ id, isFavorite }) => {
     const uniqueId = useId(); // ensures a unique ID per component
 
     return (
-        <label htmlFor={`favorite-${uniqueId}`} className="cursor-pointer flex h-10 w-10 rounded-full items-center justify-center bg-white drop-shadow-200">
+        <label htmlFor={`favorite-${uniqueId}`} className="cursor-pointer flex h-10 w-10 rounded-full items-center justify-center bg-white hadow-100">
             <input
                 type="checkbox"
                 name="favorite"
