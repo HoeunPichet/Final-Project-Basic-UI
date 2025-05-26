@@ -38,8 +38,8 @@ export function AppSidebarVisitor() {
     const pathname = usePathname();
     // bg-[#F6F7FA]
     return (
-        <Sidebar className="border-r border-gray-200 shadow-600 rounded-md sticky top-0 left-0 translate-y-5">
-            <SidebarContent>
+        <Sidebar className="border-r border-gray-200 shadow-600 rounded-md sticky top-0 left-0">
+            <SidebarContent className="mt-5">
                 <SidebarGroup className="flex flex-col gap-3.5">
                     <SidebarGroupContent>
                         <SidebarMenu>
