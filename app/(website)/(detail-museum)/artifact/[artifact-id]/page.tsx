@@ -19,7 +19,7 @@ export default function ViewArtifactPage(): JSX.Element {
                     <span className="text-p1 text-white">Explore Details</span>
                 </button>
                 <div className="w-screen h-[60vh]">
-                    <ViewArtifact src="/artifact/buddha-naga.glb" isMove={false} minDistance={10} maxDistance={27} isZoom={true} />
+                    <ViewArtifact src="/artifact/buddha-naga.glb" isMove={false} minDistance={10} maxDistance={27} isZoom={true} showCircle={true} />
                 </div>
                 <Link href={"/"} className="transition-all px-4 py-2.5 bg-white/10 hover:bg-white/50 rounded-full">
                     <Home2 size={24} className="[&>*]:stroke-white" />
