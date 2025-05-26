@@ -36,8 +36,9 @@ const items = [
 
 export function AppSidebarVisitor() {
     const pathname = usePathname();
+    // bg-[#F6F7FA]
     return (
-        <Sidebar className="mt-30 border-r border-gray-200">
+        <Sidebar className="border-r border-gray-200 shadow-600 rounded-md sticky top-0 left-0 translate-y-5">
             <SidebarContent>
                 <SidebarGroup className="flex flex-col gap-3.5">
                     <SidebarGroupContent>
@@ -56,13 +57,13 @@ export function AppSidebarVisitor() {
                                                 "w-1.5 h-10 rounded-r-full transition-all",
                                                 isActive ? "bg-primary-700" : "bg-transparent"
                                             )}></div>
-                                    
+
                                             <SidebarMenuButton className={clsx(" hover:text-primary-700")}>
                                                 <Link href={item.url} className="flex items-center gap-4 p-2">
                                                     <item.icon className={clsx(
-                                                            "text-p2",
-                                                            isActive && "text-primary-700"
-                                                        )} variant="Outline" size={24} />
+                                                        "text-p2",
+                                                        isActive && "text-primary-700"
+                                                    )} variant="Outline" size={24} />
                                                     <span
                                                         className={clsx(
                                                             "text-p2",
