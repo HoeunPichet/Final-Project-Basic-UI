@@ -19,7 +19,6 @@ type BookingHistoryComponentProps = {
 const BookingHistory: React.FC<BookingHistoryComponentProps> = ({ items }) => {
     return (
         <>
-         <h1 className="text-s1 text-grey-900 border-b-1 border-b-grey-100 pb-5 mb-6">Booking History</h1>
         <div className="grid lg:grid-cols-1 w-full gap-7 xl:gap-10">
             {items && items.map(item => (
                 <div key={item.id} className="mx-auto max-w-full flex items-center bg-white rounded-[10px] shadow-sm overflow-hidden">

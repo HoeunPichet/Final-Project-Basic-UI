@@ -5,7 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Call, Camera, Key, User, Woman } from "iconsax-reactjs";
 import Image from "next/image";
-import { DatePicker } from "@/components/feature/date/date-picker";
+import { DatePicker } from "@/components/ui/date-picker";
 
 
 export const EditProfileForm: FC = () => {

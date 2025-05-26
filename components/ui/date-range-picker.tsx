@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import { addDays, format } from "date-fns"
-import { CalendarIcon } from "lucide-react"
 import { DateRange } from "react-day-picker"
 
 import { cn } from "@/lib/utils"
@@ -13,6 +12,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
+import { Calendar } from "iconsax-reactjs"
 
 export function DatePickerWithRange({
   className,
@@ -28,13 +28,13 @@ export function DatePickerWithRange({
         <PopoverTrigger asChild>
           <Button
             id="date"
-            variant={"outline"}
+            variant={"outlineDate"}
             className={cn(
-              "w-[300px] justify-start text-left font-normal",
-              !date && "text-muted-foreground"
+              "justify-start text-left  h-12 p-2  font-normal text-grey-900 border-grey-400",
+              !date && "text-muted-foreground "
             )}
           >
-            <CalendarIcon />
+            <Calendar size={19} color="#a1a1a1"/>
             {date?.from ? (
               date.to ? (
                 <>

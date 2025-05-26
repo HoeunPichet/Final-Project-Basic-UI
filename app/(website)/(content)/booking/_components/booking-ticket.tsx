@@ -4,7 +4,7 @@ import React, { useState, ChangeEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { Add, Minus, TickCircle } from 'iconsax-reactjs';
 import Image from 'next/image';
-import { DatePicker } from '@/components/feature/date/date-picker';
+import { DatePicker } from '@/components/ui/date-picker';
 
 // Type definitions
 type TicketType = 'Local' | 'Foreigner';
