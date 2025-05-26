@@ -59,7 +59,7 @@ const MuseumEvent: FC = () => {
                         </p>
                     </div>
                 </div>
-                <Link href={"#"} className="mt-3">
+                <Link href={"/events/1"} className="mt-3">
                     <Button size="md">
                         Read more
                         <ArrowRight size={24} className="stroke-white" />

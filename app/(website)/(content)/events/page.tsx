@@ -2,7 +2,7 @@
 import { JSX } from "react";
 import HeroSlide from "./_components/slide-hero";
 import Events from "@/components/feature/card/event";
-import Pagination from "@/components/feature/pagination/pagination";
+import Pagination from "@/components/feature/lib/pagination";
 import HeadingTitle from "@/components/feature/label/heading-title";
 import { DatePicker } from "@/components/feature/date/date-picker";
 export default function EventPage(): JSX.Element {
@@ -99,7 +99,7 @@ export default function EventPage(): JSX.Element {
                             <Events items={events} />
                         </section>
                         <div className="flex items-center justify-between">
-                            <p className="text-p1 text-primary-700">60 of 260 results</p>
+                            <p className="text-p1 text-grey-900">60 of 260 results</p>
                             <Pagination />
                         </div>
                     </section>
@@ -117,7 +117,7 @@ export default function EventPage(): JSX.Element {
                             <Events items={events} />
                         </section>
                         <div className="flex items-center justify-between">
-                            <p className="text-p1 text-primary-700">60 of 260 results</p>
+                            <p className="text-p1 text-grey-900">60 of 260 results</p>
                             <Pagination />
                         </div>
                     </section>

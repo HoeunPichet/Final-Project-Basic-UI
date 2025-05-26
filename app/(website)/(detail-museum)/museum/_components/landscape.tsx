@@ -21,9 +21,9 @@ export const Landscape: FC = () => {
             <div className="w-full relative">
                 <div className="absolute -top-12 left-1/2 -translate-x-1/2 bg-white w-[105%] h-24 rounded-[35%_35%_50%_50%]"></div>
                 <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 bg-white w-[105%] h-24 rounded-[50%_50%_35%_35%]"></div>
-                <div className="overflow-auto hidden-scroll flex w-full gap-8">
+                <div className="overflow-auto hidden-scroll snap-x touch-pan-x flex w-full gap-8">
                     {landscapes && landscapes.map((item, idx) => (
-                        <Image key={idx} src={item.image} className="basis-1/4 object-cover" width={340} height={350} alt="Landscape" />
+                        <Image key={idx} src={item.image} className="basis-1/4 snap-start object-cover" width={340} height={350} alt="Landscape" />
                     ))}
                 </div>
             </div>

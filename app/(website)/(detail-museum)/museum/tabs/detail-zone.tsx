@@ -1,5 +1,5 @@
 import HeadingTitle from "@/components/feature/label/heading-title";
-import Pagination from "@/components/feature/pagination/pagination";
+import Pagination from "@/components/feature/lib/pagination";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SearchNormal } from "iconsax-reactjs";
