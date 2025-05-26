@@ -59,7 +59,7 @@ export const EventPhoto: FC = () => {
                     <ArrowLeft2 size={20} className="[&>*]:stroke-grey-900 stroke-2" />
                 </button>
                 <div className="grid overflow-hidden w-full">
-                    <div className="hidden-scroll keen-slider thumbnail snap-x relative flex overflow-auto w-full gap-5">
+                    <div className="hidden-scroll keen-slider thumbnail snap-x touch-pan-x relative flex overflow-auto w-full gap-5">
                         {eventImages && eventImages.map((img, idx) => (
                             <Image
                                 key={img.id}
