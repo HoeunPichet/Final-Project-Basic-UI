@@ -1,13 +1,22 @@
 import React, { FC } from "react";
 import Image from "next/image";
-import { Heart, Star1 } from "iconsax-reactjs";
+import { ArrowLeft2, Heart, Star1 } from "iconsax-reactjs";
 import { Button } from "../ui/button";
+import Link from "next/link";
 
 export const MuseumHeader: FC = () => {
     return (
         <header className="grid w-full relative mb-20">
             <Image src={"/banner/national-museum.webp"} className="object-cover w-full h-105" width={1440} height={420} alt="Angkor Museum" />
             <div className="absolute top-0 left-0 w-full h-full bg-black/30"></div>
+            {/* Back button */}
+            <div className="absolute top-5 left-5">
+                <Link href={"/"} className="flex gap-1 bg-white rounded-full px-4 py-2">
+                    <ArrowLeft2 size={22} className="[&>*]:stroke-primary-700 [&>*]:stroke-2" />
+                    <span className="text-s2 text-primary-700">Back</span>
+                </Link>
+            </div>
+            {/* Header Content */}
             <section className="container pd-screen grid gap-16 absolute left-1/2 -translate-x-1/2 -bottom-13">
                 <h2 className="drop-shadow-300 text-h2 text-white">NATIONAL MUSEUM OF CAMBODIA</h2>
                 <div className="bg-white px-10 shadow-600 h-26 rounded-xl flex items-center justify-between">
