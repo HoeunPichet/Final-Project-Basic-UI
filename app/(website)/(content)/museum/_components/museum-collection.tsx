@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/select"
 import { Button } from "@/components/ui/button";
 import { SearchNormal } from "iconsax-reactjs";
-import Pagination from "@/components/feature/pagination/pagination";
+import Pagination from "@/components/feature/lib/pagination";
 
 const museums = [
     {

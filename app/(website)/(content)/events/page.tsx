@@ -2,7 +2,7 @@
 import { JSX } from "react";
 import HeroSlide from "./_components/slide-hero";
 import Events from "@/components/feature/card/event";
-import Pagination from "@/components/feature/pagination/pagination";
+import Pagination from "@/components/feature/lib/pagination";
 import HeadingTitle from "@/components/feature/label/heading-title";
 import { DatePicker } from "@/components/feature/date/date-picker";
 export default function EventPage(): JSX.Element {
