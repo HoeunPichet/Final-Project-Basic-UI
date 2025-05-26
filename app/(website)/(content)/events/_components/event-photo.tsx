@@ -1,6 +1,11 @@
+"use client"
+
 import { ArrowLeft2, ArrowRight2 } from "iconsax-reactjs";
 import Image from "next/image";
-import { FC } from "react";
+import React, { FC } from "react";
+import {
+    useKeenSlider
+} from "keen-slider/react"
 
 const eventImages = [
     { id: 1, image: "/card/event-1.jpg" },
@@ -13,21 +18,63 @@ const eventImages = [
     { id: 8, image: "/card/event-2.jpg" },
 ];
 
+
 export const EventPhoto: FC = () => {
+    const [currentSlide, setCurrentSlide] = React.useState(0)
+    // const [loaded, setLoaded] = useState(false)
+
+    const [sliderRef, instanceRef] = useKeenSlider<HTMLDivElement>(
+        {
+            initial: 0,
+            loop: false,
+            mode: "snap",
+            slideChanged(slider) {
+                setCurrentSlide(slider.track.details.rel)
+            },
+            // created() {
+            //     setLoaded(true)
+            // },
+        },
+    )
+
+    const previousSlide = (e: React.MouseEvent<HTMLButtonElement>) => {
+        e.stopPropagation();
+        instanceRef.current?.prev();
+    }
+
+    const nextSlide = (e: React.MouseEvent<HTMLButtonElement>) => {
+        e.stopPropagation();
+        instanceRef.current?.next();
+    }
+
     return (
         <section className="grid w-full gap-10">
-            <Image src={"/card/event-1.jpg"} className="rounded-md object-cover w-full h-[31rem]" width={900} height={540} alt="Event" />
+            <div ref={sliderRef} className="keen-slider flex w-full overflow-hidden">
+                {eventImages && eventImages.map((img) => (
+                    <Image key={img.id} src={img.image} className="keen-slider__slide rounded-md object-cover w-full h-[31rem]" width={900} height={540} alt="Event" />
+                ))}
+            </div>
             <div className="w-full relative">
-                <button type="button" className="absolute -left-3 top-1/2 z-10 -translate-y-1/2 bg-white shadow-600 w-6 h-6 rounded-full flex items-center justify-center">
-                    <ArrowLeft2 size={20} className="[&>*]:stroke-grey-900" />
+                <button type="button" onClick={previousSlide} disabled={currentSlide === 0} className="absolute -left-3 top-1/2 z-10 -translate-y-1/2 bg-white disabled:[&>svg>*]:stroke-grey-400 shadow-600 w-6 h-6 rounded-full flex items-center justify-center">
+                    <ArrowLeft2 size={20} className="[&>*]:stroke-grey-900 stroke-2" />
                 </button>
-                <div className="hidden-scroll relative flex overflow-auto w-full gap-5">
-                    {eventImages && eventImages.map((img, ind) => (
-                        <Image key={img.id} src={img.image} className={`rounded-md object-cover ${ind == 0 ? "border-2 border-primary-700" : ""}`} width={110} height={110} alt="Event" />
-                    ))}
+                <div className="grid overflow-hidden w-full">
+                    <div className="hidden-scroll keen-slider thumbnail relative flex overflow-auto w-full gap-5">
+                        {eventImages && eventImages.map((img, idx) => (
+                            <Image
+                                key={img.id}
+                                onClick={() => { instanceRef.current?.moveToIdx(idx) }}
+                                src={img.image}
+                                className={`keen-slider__slide w-[6.875rem] h-[6.875rem] rounded-md object-cover border-2 ${currentSlide === idx ? "border-primary-700" : ""}`}
+                                width={110}
+                                height={110}
+                                alt="Event"
+                            />
+                        ))}
+                    </div>
                 </div>
-                <button type="button" className="absolute -right-3 top-1/2 z-10 -translate-y-1/2 bg-white shadow-600 w-6 h-6 rounded-full flex items-center justify-center">
-                    <ArrowRight2 size={20} className="[&>*]:stroke-grey-900" />
+                <button type="button" onClick={nextSlide} disabled={currentSlide === eventImages.length - 1} className="absolute -right-3 top-1/2 z-10 -translate-y-1/2 bg-white disabled:[&>svg>*]:stroke-grey-400 shadow-600 w-6 h-6 rounded-full flex items-center justify-center">
+                    <ArrowRight2 size={20} className="[&>*]:stroke-grey-900 stroke-2" />
                 </button>
             </div>
         </section>
