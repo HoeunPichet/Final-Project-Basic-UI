@@ -1,9 +1,10 @@
-import Innercard from '@/components/feature/card/inner-card';
+// import Innercard from '@/components/feature/card/inner-card';
 import Maincard from '@/components/feature/card/main-card';
 import TrendCard from '@/components/feature/card/trend-card';
 import { Breadcrumb } from '@/components/layout/breadcrumb'
 import { Bank, Profile2User, Ticket } from 'iconsax-reactjs';
 import React, { JSX } from 'react'
+import { ChartOverview } from './_components/chart-overview';
 
 export default function OverviewPage(): JSX.Element {
     const breadcrumbs = ["Home", "Overview"];
@@ -17,9 +18,10 @@ export default function OverviewPage(): JSX.Element {
                     <TrendCard title="New Followers" amount={48} icon={<Bank />} percent={-10} />
                     <TrendCard title="New Bookings" amount={15} icon={<Ticket />} percent={23.5} />
                 </div>
-                <Innercard>
-
-                </Innercard>
+                <div className="grid grid-cols-2 gap-7">
+                    <ChartOverview />
+                    <ChartOverview />
+                </div>
             </Maincard>
         </>
     )
