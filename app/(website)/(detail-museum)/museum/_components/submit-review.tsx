@@ -14,7 +14,7 @@ export const SubmitReview: FC = () => {
     };
 
     return (
-        <form className="grid w-full shadow-600 rounded-md p-10 gap-7">
+        <div className="grid w-full shadow-600 rounded-md p-10 gap-7">
             <h5 className="text-left text-h5 text-grey-900">Write Your Review</h5>
             <div className="grid gap-2">
                 <Label>Your Rating</Label>
@@ -45,6 +45,6 @@ export const SubmitReview: FC = () => {
             <div className="w-fit">
                 <Button>Submit Review</Button>
             </div>
-        </form>
+        </div>
     );
 };

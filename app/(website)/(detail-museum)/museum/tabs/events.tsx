@@ -1,10 +1,8 @@
 import Events from "@/components/feature/card/event";
 import HeadingTitle from "@/components/feature/label/heading-title";
 import Pagination from "@/components/feature/lib/pagination";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { SearchNormal } from "iconsax-reactjs";
 import { FC } from "react"
+import { SearchData } from "../_components/search-data";
 
 export const EventsTab: FC = () => {
     const events = [
@@ -83,18 +81,11 @@ export const EventsTab: FC = () => {
     ];
 
     return (
-        <form className="grid w-full mt-10 gap-12">
+        <div className="grid w-full mt-10 gap-12">
             {/* Search Seaction */}
             <header className="flex w-full justify-between gap-5">
                 <HeadingTitle title="View Events" />
-                <div className="relative w-full max-w-80">
-                    <Input placeholder="Seach by title..." />
-                    <div className="absolute top-0 right-0">
-                        <Button type="submit">
-                            <SearchNormal size={21} />
-                        </Button>
-                    </div>
-                </div>
+                <SearchData />
             </header>
 
             {/* Events List */}
@@ -106,6 +97,6 @@ export const EventsTab: FC = () => {
             <div className="grid justify-center">
                 <Pagination />
             </div>
-        </form>
+        </div>
     );
 }

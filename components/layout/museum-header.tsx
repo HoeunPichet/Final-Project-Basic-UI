@@ -11,9 +11,9 @@ export const MuseumHeader: FC = () => {
             <div className="absolute top-0 left-0 w-full h-full bg-black/30"></div>
             {/* Back button */}
             <div className="absolute top-5 left-5">
-                <Link href={"/"} className="flex gap-1 bg-white rounded-full px-4 py-2">
-                    <ArrowLeft2 size={22} className="[&>*]:stroke-primary-700 [&>*]:stroke-2" />
-                    <span className="text-s2 text-primary-700">Back</span>
+                <Link href={"/"} className="flex items-center gap-1 bg-white rounded-full px-4 py-2">
+                    <ArrowLeft2 size={20} className="[&>*]:stroke-primary-700 [&>*]:stroke-2" />
+                    <span className="text-s2 text-primary-700">Back to explore</span>
                 </Link>
             </div>
             {/* Header Content */}
