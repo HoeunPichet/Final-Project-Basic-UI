@@ -1,5 +1,8 @@
+import Innercard from '@/components/feature/card/inner-card';
 import Maincard from '@/components/feature/card/main-card';
+import TrendCard from '@/components/feature/card/trend-card';
 import { Breadcrumb } from '@/components/layout/breadcrumb'
+import { Bank, Profile2User, Ticket } from 'iconsax-reactjs';
 import React, { JSX } from 'react'
 
 export default function OverviewPage(): JSX.Element {
@@ -9,7 +12,14 @@ export default function OverviewPage(): JSX.Element {
         <>
             <Breadcrumb main="Dashboard" items={breadcrumbs} />
             <Maincard>
-                <div>Overview Page</div>
+                <div className="grid w-full grid-cols-3 gap-7">
+                    <TrendCard title="Total Followers" amount={1563} icon={<Profile2User />} percent={15} />
+                    <TrendCard title="New Followers" amount={48} icon={<Bank />} percent={-10} />
+                    <TrendCard title="New Bookings" amount={15} icon={<Ticket />} percent={23.5} />
+                </div>
+                <Innercard>
+
+                </Innercard>
             </Maincard>
         </>
     )
