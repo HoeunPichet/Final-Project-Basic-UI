@@ -1,11 +1,8 @@
 "use client"
 
-import Pagination from "@/components/feature/lib/pagination";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import Link from "next/link";
-import { usePathname } from 'next/navigation';
 import { Comment } from "./comment";
+import { ReviewTab } from "./review-tab";
+import { FC } from "react";
 
 const comments = [
     {
@@ -45,38 +42,11 @@ const comments = [
     }
 ];
 
-type ReviewSort = {
-    sort: string;
-}
-export const ReviewComment: React.FC<ReviewSort> = ({ sort }) => {
-    const pathname = usePathname();
-
+export const ReviewComment: FC = () => {
     return (
-        <form className="grid w-full gap-12">
+        <div className="grid w-full">
             {/* Sort Section */}
-            <div className="flex gap-5 items-center pb-8 border-b border-grey-300">
-                <Label htmlFor="sortby">Sort by:</Label>
-
-                <Link href={`${pathname}?tab=reviews&sort=recent`}>
-                    <Button type="button" variant={(sort !== "high" && sort !== "low") ? "default" : "ghost"}>Most Recently</Button>
-                </Link>
-                <Link href={`${pathname}?tab=reviews&sort=high`}>
-                    <Button type="button" variant={sort == "high" ? "default" : "ghost"}>Highest Rated</Button>
-                </Link>
-                <Link href={`${pathname}?tab=reviews&sort=low`}>
-                    <Button type="button" variant={sort == "low" ? "default" : "ghost"}>Lowest Rated</Button>
-                </Link>
-            </div>
-
-            {/* Review List */}
-            <section className="grid">
-                <Comment items={comments} />
-            </section>
-
-            {/* Pagination */}
-            <div className="grid justify-center">
-                <Pagination />
-            </div>
-        </form>
+            <ReviewTab content={<Comment items={comments} />} />
+        </div>
     );
 }

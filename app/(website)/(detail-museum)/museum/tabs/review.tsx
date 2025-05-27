@@ -2,12 +2,9 @@ import HeadingTitle from "@/components/feature/label/heading-title";
 import { SubmitReview } from "../_components/submit-review";
 import { ReviewRating } from "../_components/review-rating";
 import { ReviewComment } from "../_components/review-comment";
+import { FC } from "react";
 
-type ReviewSort = {
-    sort: string;
-}
-
-export const ReviewTab: React.FC<ReviewSort> = ({ sort }) => {
+export const ReviewTab: FC = () => {
 
     return (
         <div className="grid w-full mt-10 gap-12">
@@ -20,7 +17,7 @@ export const ReviewTab: React.FC<ReviewSort> = ({ sort }) => {
                 {/* Review Detail */}
                 <ReviewRating />
                 {/* Review Comment */}
-                <ReviewComment sort={sort} />
+                <ReviewComment />
             </div>
         </div>
     );
