@@ -3,9 +3,11 @@ import { FC } from "react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import { Call, Camera, Key, User, Woman } from "iconsax-reactjs";
+import { Call, Camera, Key, User} from "iconsax-reactjs";
 import Image from "next/image";
 import { DatePicker } from "@/components/ui/date-picker";
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
+import { SelectValue } from "@radix-ui/react-select";
 
 
 export const EditProfileForm: FC = () => {
@@ -67,16 +69,18 @@ export const EditProfileForm: FC = () => {
                     </div>
                     <div className="justify-center flex-col gap-5 flex w-[40%]">
                         <div className="flex flex-col  gap-2">
-                            <Label htmlFor="gender">
+                            <Label htmlFor="phonenumber">
                                 Gender
                             </Label>
-                            <Input
-                                id="gender"
-                                name="gender"
-                                type="gender"
-                                startIcon={<Woman className="h-5 w-5 text-grey-400" />}
-                                placeholder="Gender"
-                            />
+                            <Select name="category">
+                                <SelectTrigger className="w-full">
+                                    <SelectValue placeholder="Gender" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="1">Male</SelectItem>
+                                    <SelectItem value="2">Famle</SelectItem>
+                                </SelectContent>
+                            </Select>
                         </div>
                         <div className="flex flex-col gap-2">
                             <Label htmlFor="date">
@@ -146,7 +150,7 @@ export const EditProfileForm: FC = () => {
                             />
                         </div>
                     </div>
-                    
+
                 </div>
                 <div className="flex justify-end mt-6">
                     <Button type="submit" variant={"outline"} size={"md"}>
