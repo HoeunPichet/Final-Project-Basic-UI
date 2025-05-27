@@ -1,8 +1,15 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { cn } from "@/lib/utils";
 import { FC, PropsWithChildren } from "react";
 
-const Innercard: FC<PropsWithChildren> = ({ children }) => {
+interface InnercardProps extends PropsWithChildren {
+    className?: string;
+    [key: string]: any; // for spreading additional props
+}
+
+const Innercard: FC<InnercardProps> = ({ children, className, ...props }) => {
     return (
-        <div className="grid w-full p-5 bg-white shadow-600 rounded-md">
+        <div className={cn("grid w-full p-5 bg-white shadow-600 rounded-md", className)} {...props}>
             {children}
         </div>
     );

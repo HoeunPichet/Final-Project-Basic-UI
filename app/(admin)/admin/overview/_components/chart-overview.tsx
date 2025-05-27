@@ -1,9 +1,13 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client"
 
 import Innercard from '@/components/feature/card/inner-card';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ChartArea } from 'lucide-react';
 import React from 'react';
-import { XAxis, YAxis, ResponsiveContainer, Area, AreaChart, Tooltip } from 'recharts';
+import { PieChart, Pie, Cell, XAxis, YAxis, ResponsiveContainer, Area, AreaChart, Tooltip } from 'recharts';
+import { ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
+import { ArrowRight2 } from 'iconsax-reactjs';
 
 // Sample data that matches the trend pattern from your image
 const followersData = [
@@ -21,9 +25,29 @@ const followersData = [
     { month: "Dec", followers: 150 }
 ];
 
+const chartData = [
+    { name: "Pending", value: 1500, fill: "#b50000" }, // Dark red
+    { name: "Approved", value: 500, fill: "#ffe6e6" }, // Light red/pink
+];
+
+const chartConfig = {
+    value: {
+        label: "Museums",
+    },
+    pending: {
+        label: "Pending",
+        color: "#b50000",
+    },
+    approved: {
+        label: "Approved",
+        color: "#ffe6e6",
+    },
+} satisfies ChartConfig;
+
+const totalMuseums = chartData.reduce((acc, curr) => acc + curr.value, 0);
+
 interface TooltipProps {
     active?: boolean;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     payload?: any[];
     label?: string;
 }
@@ -45,56 +69,140 @@ const CustomTooltip = ({ active, payload, label }: TooltipProps) => {
 
 export const ChartOverview = () => {
     return (
-        <Innercard>
-            <div className="mb-4">
-                <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                        <ChartArea size={24} className="stroke-grey-200 stroke-2" />
+        <div className="grid grid-cols-5 gap-7">
+            {/* Area Chart */}
+            <Innercard className="col-span-3">
+                <div className="mb-5 flex items-center justify-between">
+                    <div className="flex gap-2">
+                        <ChartArea size={20} className="stroke-grey-200 stroke-2" />
                         <h6 className="text-s2 text-grey-900">Followers Trend</h6>
                     </div>
-                    <div className="flex items-center gap-2">
-                        <span className="text-sm text-gray-600">This Year</span>
-                        <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                        </svg>
+                    <div className="">
+                        <Select name="follower">
+                            <SelectTrigger className="w-full !h-10">
+                                <SelectValue placeholder="This Year" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="1">This Year</SelectItem>
+                                <SelectItem value="2">Last Year</SelectItem>
+                            </SelectContent>
+                        </Select>
                     </div>
                 </div>
-            </div>
 
-            <div className="h-80 w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart data={followersData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
-                        <defs>
-                            <linearGradient id="followersGradient" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="5%" stopColor="#FFB0B0" stopOpacity={0.8} />
-                                <stop offset="95%" stopColor="#FFB0B0" stopOpacity={0} />
-                            </linearGradient>
-                        </defs>
-                        <XAxis
-                            dataKey="month"
-                            axisLine={false}
-                            tickLine={false}
-                            tick={{ fontSize: 12, fill: '#6b7280' }}
-                            dy={10}
-                        />
-                        <YAxis
-                            axisLine={false}
-                            tickLine={false}
-                            tick={{ fontSize: 12, fill: '#6b7280' }}
-                            domain={[0, 800]}
-                            ticks={[0, 200, 400, 600, 800]}
-                        />
-                        <Tooltip content={<CustomTooltip />} />
-                        <Area
-                            type="monotone"
-                            dataKey="followers"
-                            stroke="#B50000"
-                            strokeWidth={2}
-                            fill="url(#followersGradient)"
-                        />
-                    </AreaChart>
-                </ResponsiveContainer>
-            </div>
-        </Innercard>
+                <div className="h-80 w-full">
+                    <ResponsiveContainer width="100%" height="100%">
+                        <AreaChart data={followersData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
+                            <defs>
+                                <linearGradient id="followersGradient" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="5%" stopColor="#FFB0B0" stopOpacity={0.8} />
+                                    <stop offset="95%" stopColor="#FFB0B0" stopOpacity={0} />
+                                </linearGradient>
+                            </defs>
+                            <XAxis
+                                dataKey="month"
+                                axisLine={false}
+                                tickLine={false}
+                                tick={{ fontSize: 12, fill: '#6b7280' }}
+                                dy={10}
+                            />
+                            <YAxis
+                                axisLine={false}
+                                tickLine={false}
+                                tick={{ fontSize: 12, fill: '#6b7280' }}
+                            />
+                            <Tooltip content={<CustomTooltip />} />
+                            <Area
+                                type="monotone"
+                                dataKey="followers"
+                                stroke="#B50000"
+                                strokeWidth={2}
+                                fill="url(#followersGradient)"
+                            />
+                        </AreaChart>
+                    </ResponsiveContainer>
+                </div>
+            </Innercard>
+
+            {/* Donut Chart */}
+            <Innercard className="col-span-2">
+                <div className="flex items-center justify-between">
+                    <div className="flex gap-2">
+                        <ChartArea size={20} className="stroke-grey-200 stroke-2" />
+                        <h6 className="text-s2 text-grey-900">Museum Registration</h6>
+                    </div>
+                    <div className="">
+                        <Select name="follower">
+                            <SelectTrigger className="w-full !h-10">
+                                <SelectValue placeholder="This Year" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="1">This Year</SelectItem>
+                                <SelectItem value="2">Last Year</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
+                </div>
+                <div className="relative h-full flex flex-col items-center justify-start">
+                    <ChartContainer
+                        config={chartConfig}
+                        className="aspect-square max-h-60 w-full max-w-60"
+                    >
+                        <ResponsiveContainer width="100%" height="100%">
+                            <PieChart>
+                                <ChartTooltip
+                                    cursor={false}
+                                    content={<ChartTooltipContent hideLabel />}
+                                />
+                                <Pie
+                                    data={chartData}
+                                    cx="50%"
+                                    cy="50%"
+                                    innerRadius={80}
+                                    outerRadius={110}
+                                    paddingAngle={2}
+                                    dataKey="value"
+                                    nameKey="name"
+                                    startAngle={90}
+                                    endAngle={-270}
+                                >
+                                    {chartData.map((entry, index) => (
+                                        <Cell key={`cell-${index}`} fill={entry.fill} />
+                                    ))}
+                                </Pie>
+                            </PieChart>
+                        </ResponsiveContainer>
+
+                        {/* Center Text Overlay */}
+                        <div className="absolute top-1/2 left-1/2 -translate-1/2 flex flex-col items-center justify-center pointer-events-none">
+                            <div className="text-s1 text-grey-900">
+                                {totalMuseums.toLocaleString()}
+                            </div>
+                            <div className="text-p1 text-grey-200">
+                                Total museums
+                            </div>
+                        </div>
+                    </ChartContainer>
+                </div>
+                <div className="flex flex-col w-full gap-1 mt-5">
+                    <div className="py-2 pl-5 border-l-4 border-primary-50 flex w-full justify-between">
+                        <p className="text-p1 text-grey-900">Pending</p>
+                        <div className="flex items-center gap-2">
+                            <p className="text-p1 text-grey-900">500</p>
+                            <span className="text-p3 text-grey-400">(25%)</span>
+                            <ArrowRight2 size={18} className="[&>*]:stroke-grey-400" />
+                        </div>
+                    </div>
+                    <div className="py-2 pl-5 border-l-4 border-primary-700 flex w-full justify-between">
+                        <p className="text-p1 text-grey-900">Approved</p>
+                        <div className="flex items-center gap-2">
+                            <p className="text-p1 text-grey-900">1500</p>
+                            <span className="text-p3 text-grey-400">(75%)</span>
+                            <ArrowRight2 size={18} className="[&>*]:stroke-grey-400" />
+                        </div>
+                    </div>
+                </div>
+            </Innercard>
+        </div>
     );
 }
