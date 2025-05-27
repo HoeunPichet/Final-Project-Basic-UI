@@ -283,66 +283,75 @@ export default function AboutUsPage(): JSX.Element {
                 </h1>
                 <div className="pd-screen mt-10">
                     <div>
-                    <div className="flex items-center mt-10 gap-2">
-                        <span className="font-bold text-2xl text-white bg-red-700 rounded-full w-10 h-10 flex items-center justify-center">
-                            1
-                        </span>
-                        <div>
-
+                        <div className="flex items-center mt-10 gap-2">
+                            <span className="font-bold text-2xl text-white bg-red-700 rounded-full w-10 h-10 flex items-center justify-center">
+                                1
+                            </span>
+                            <div></div>
+                            <h1 className="text-red-700 font-bold">
+                                {" "}
+                                Comprehensive Coverage
+                            </h1>
                         </div>
-                        <h1 className="text-red-700 font-bold"> Comprehensive Coverage</h1>
-                        
-                    </div>
-                    <h1 className="pd-screen ml-4">We're methodically documenting every museum worldwide, from major institutions to niche collections, ensuring no cultural gem goes undiscovered.</h1>
-                    </div>
-<div>
-                    <div className="flex items-center mt-10 gap-2">
-                        <span className="font-bold text-2xl text-white bg-red-700 rounded-full w-10 h-10 flex items-center justify-center">
-                            2
-                        </span>
-                        <div>
-
-                        </div>
-                        <h1 className="text-red-700 font-bold"> Comprehensive Coverage</h1>
-                        
-                    </div>
-                    <h1 className="pd-screen ml-4">We work directly with museums to ensure information is accurate and presentations reflect each institution's unique character and mission.</h1>
+                        <h1 className="pd-screen ml-4">
+                            We're methodically documenting every museum
+                            worldwide, from major institutions to niche
+                            collections, ensuring no cultural gem goes
+                            undiscovered.
+                        </h1>
                     </div>
                     <div>
-                    <div className="flex items-center mt-10 gap-2">
-                        <span className="font-bold text-2xl text-white bg-red-700 rounded-full w-10 h-10 flex items-center justify-center">
-                            3
-                        </span>
-                        <div>
-
+                        <div className="flex items-center mt-10 gap-2">
+                            <span className="font-bold text-2xl text-white bg-red-700 rounded-full w-10 h-10 flex items-center justify-center">
+                                2
+                            </span>
+                            <div></div>
+                            <h1 className="text-red-700 font-bold">
+                                {" "}
+                                Comprehensive Coverage
+                            </h1>
                         </div>
-                        <h1 className="text-red-700 font-bold"> Comprehensive Coverage</h1>
-                        
+                        <h1 className="pd-screen ml-4">
+                            We work directly with museums to ensure information
+                            is accurate and presentations reflect each
+                            institution's unique character and mission.
+                        </h1>
                     </div>
-                    <h1 className="pd-screen ml-4">Every feature is developed based on extensive visitor research, making cultural trip planning effortless and enjoyable.</h1>
+                    <div>
+                        <div className="flex items-center mt-10 gap-2">
+                            <span className="font-bold text-2xl text-white bg-red-700 rounded-full w-10 h-10 flex items-center justify-center">
+                                3
+                            </span>
+                            <div></div>
+                            <h1 className="text-red-700 font-bold">
+                                {" "}
+                                Comprehensive Coverage
+                            </h1>
+                        </div>
+                        <h1 className="pd-screen ml-4">
+                            Every feature is developed based on extensive
+                            visitor research, making cultural trip planning
+                            effortless and enjoyable.
+                        </h1>
                     </div>
                 </div>
             </div>
-             <div className="pd-screen mt-20 text-center">
+            <div className="pd-screen mt-20 text-center">
                 <HeadingTitle title="OUR" highlight="MENTORS" />
             </div>
-          <section className="pd-screen mt-20 grid grid-cols-2 gap-10 bg-red-300">
-<div className="col-span-1 bg-green-300">
-    <MentorCard/>
-    </div>
-    <div className="col-span-1 bg-blue-300">
-    <MentorCard/>
-        
-        </div>
-        
-          </section>
-          <div className="pd-screen mt-10 flex justify-center items-center">
-             <div className="col-span-1 bg-yellow-300 justify-center items-center">
-    <MentorCard/>
-        
-        </div>
-          </div>
-          
+            <section className="pd-screen mt-20 grid grid-cols-2 gap-10 ">
+                <div className="col-span-1 ">
+                    <MentorCard />
+                </div>
+                <div className="col-span-1 ">
+                    <MentorCard />
+                </div>
+            </section>
+            <div className="pd-screen mt-10 flex justify-center items-center">
+                <div className="col-span-1  justify-center items-center">
+                    <MentorCard />
+                </div>
+            </div>
         </>
     );
 }
