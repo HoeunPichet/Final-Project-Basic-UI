@@ -19,7 +19,6 @@ type FavoriteMuseumComponentProps = {
 const FavoriteMuseum: React.FC<FavoriteMuseumComponentProps> = ({ items }) => {
     return (
         <>
-         <h1 className="text-s1 text-grey-900 border-b-1 border-b-grey-100 pb-5 mb-6">Favorite Museum</h1>
         <div className="grid lg:grid-cols-4 w-full gap-7 xl:gap-8">
             {items && items.map(item => (
                 <div key={item.id} className="max-w-80 mx-auto bg-white rounded-[10px] shadow-md overflow-hidden">

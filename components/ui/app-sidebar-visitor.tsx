@@ -36,7 +36,17 @@ const items = [
 
 export function AppSidebarVisitor() {
     const pathname = usePathname();
-    // bg-[#F6F7FA]
+    
+    // Function to check if a menu item is active
+    const isActiveRoute = (itemUrl: string) => {
+        // Exact match for dashboard root
+        if (itemUrl === "/dashboard") {
+            return pathname === "/dashboard";
+        }
+        // For other routes, check if pathname starts with the item URL
+        return pathname.startsWith(itemUrl);
+    };
+
     return (
         <Sidebar className="border-r border-gray-200 shadow-600 rounded-md sticky top-0 left-0">
             <SidebarContent className="mt-5">
@@ -46,7 +56,7 @@ export function AppSidebarVisitor() {
                             {items
                                 .filter((item) => item.title !== "Overview")
                                 .map((item) => {
-                                    const isActive = pathname === item.url
+                                    const isActive = isActiveRoute(item.url);
                                     return (
                                         <SidebarMenuItem
                                             key={item.title}
@@ -57,7 +67,7 @@ export function AppSidebarVisitor() {
                                                 "w-1.5 h-10 rounded-r-full transition-all",
                                                 isActive ? "bg-primary-700" : "bg-transparent"
                                             )}></div>
-
+                                            
                                             <SidebarMenuButton className={clsx(" hover:text-primary-700")}>
                                                 <Link href={item.url} className="flex items-center gap-4 p-2">
                                                     <item.icon className={clsx(

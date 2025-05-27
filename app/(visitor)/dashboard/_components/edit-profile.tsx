@@ -13,7 +13,6 @@ export const EditProfileForm: FC = () => {
         <>
 
             <form
-                className="bg-white rounded-[10px] p-6 mb-6"
             >
                 <h1 className="text-p2 text-primary-700 border-b-2 border-b-primary-700 w-fit mb-6">Edit Profile</h1>
                 <div className="flex justify-between items-start">
@@ -94,7 +93,7 @@ export const EditProfileForm: FC = () => {
                 </div>
             </form>
             <form
-                className="bg-white rounded-[10px] p-6"
+                className="bg-white rounded-[10px] mt-6"
             >
                 <h1 className="text-p2 text-primary-700 border-b-2 border-b-primary-700 w-fit mb-6">Security</h1>
                 <h2 className="text-s1 text-grey-900 mb-4">Change Password</h2>
