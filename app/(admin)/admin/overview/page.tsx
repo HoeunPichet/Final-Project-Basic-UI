@@ -49,76 +49,28 @@ export default function OverviewPage(): JSX.Element {
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td className="inline-flex h-full items-center gap-2">
-                                    <Image src={"/profile/man.webp"} className="w-8 h-8 rounded-full object-cover border-2 border-grey-100" width={25} height={25} alt="Picture" />
-                                    <span className="text-p1">Bunath</span>
-                                </td>
-                                <td>bunnath@gmail.com</td>
-                                <td className="text-center">5</td>
-                                <td className="text-center">234</td>
-                                <td className="text-center">
-                                    <Link href={"/admin/visitor/1"} className="mx-auto flex w-fit">
-                                        <InfoCircle size={24} className="[&>*]:stroke-primary-700" />
-                                    </Link>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td className="inline-flex h-full items-center gap-2">
-                                    <Image src={"/profile/man.webp"} className="w-8 h-8 rounded-full object-cover border-2 border-grey-100" width={25} height={25} alt="Picture" />
-                                    <span className="text-p1">Bunath</span>
-                                </td>
-                                <td>bunnath@gmail.com</td>
-                                <td className="text-center">5</td>
-                                <td className="text-center">234</td>
-                                <td className="text-center">
-                                    <Link href={"/admin/visitor/1"} className="mx-auto flex w-fit">
-                                        <InfoCircle size={24} className="[&>*]:stroke-primary-700" />
-                                    </Link>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td className="inline-flex h-full items-center gap-2">
-                                    <Image src={"/profile/man.webp"} className="w-8 h-8 rounded-full object-cover border-2 border-grey-100" width={25} height={25} alt="Picture" />
-                                    <span className="text-p1">Bunath</span>
-                                </td>
-                                <td>bunnath@gmail.com</td>
-                                <td className="text-center">5</td>
-                                <td className="text-center">234</td>
-                                <td className="text-center">
-                                    <Link href={"/admin/visitor/1"} className="mx-auto flex w-fit">
-                                        <InfoCircle size={24} className="[&>*]:stroke-primary-700" />
-                                    </Link>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td className="inline-flex h-full items-center gap-2">
-                                    <Image src={"/profile/man.webp"} className="w-8 h-8 rounded-full object-cover border-2 border-grey-100" width={25} height={25} alt="Picture" />
-                                    <span className="text-p1">Bunath</span>
-                                </td>
-                                <td>bunnath@gmail.com</td>
-                                <td className="text-center">5</td>
-                                <td className="text-center">234</td>
-                                <td className="text-center">
-                                    <Link href={"/admin/visitor/1"} className="mx-auto flex w-fit">
-                                        <InfoCircle size={24} className="[&>*]:stroke-primary-700" />
-                                    </Link>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td className="inline-flex h-full items-center gap-2">
-                                    <Image src={"/profile/man.webp"} className="w-8 h-8 rounded-full object-cover border-2 border-grey-100" width={25} height={25} alt="Picture" />
-                                    <span className="text-p1">Bunath</span>
-                                </td>
-                                <td>bunnath@gmail.com</td>
-                                <td className="text-center">5</td>
-                                <td className="text-center">234</td>
-                                <td className="text-center">
-                                    <Link href={"/admin/visitor/1"} className="mx-auto flex w-fit">
-                                        <InfoCircle size={24} className="[&>*]:stroke-primary-700" />
-                                    </Link>
-                                </td>
-                            </tr>
+                            {Array.from({ length: 5 }, (_, index) => (
+                                <tr key={index}>
+                                    <td className="inline-flex h-full items-center gap-2">
+                                        <Image
+                                            src={"/profile/man.webp"}
+                                            className="w-8 h-8 rounded-full object-cover border-2 border-grey-100"
+                                            width={25}
+                                            height={25}
+                                            alt="Picture"
+                                        />
+                                        <span className="text-p1">Bunath</span>
+                                    </td>
+                                    <td>bunnath{index + 1}@gmail.com</td>
+                                    <td className="text-center">{Math.floor(Math.random() * 10) + 1}</td>
+                                    <td className="text-center">{Math.floor(Math.random() * 100) + 1}</td>
+                                    <td className="text-center">
+                                        <Link href={`/admin/visitor/${index + 1}`} className="mx-auto flex w-fit">
+                                            <InfoCircle size={24} className="[&>*]:stroke-primary-700" />
+                                        </Link>
+                                    </td>
+                                </tr>
+                            ))}
                         </tbody>
                     </table>
                 </Innercard>
