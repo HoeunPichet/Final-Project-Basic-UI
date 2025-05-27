@@ -11,15 +11,16 @@ import {
 } from "@/components/ui/sidebar"
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import {Bank, Eye, UserSquare} from "iconsax-reactjs";
+import { Bank, Eye, UserSquare } from "iconsax-reactjs";
 
 import { clsx } from "clsx";
+import Link from "next/link";
 
 // Menu items.
 const items = [
     {
         title: "Overview",
-        url: "/admin/dashboard",
+        url: "/admin/overview",
         icon: Eye,
     },
     {
@@ -37,11 +38,11 @@ const items = [
 export function AppSidebar() {
     const pathname = usePathname();
     return (
-        <Sidebar>
+        <Sidebar className="[&>*]:bg-white">
             <div className="flex justify-center w-full">
                 <Image src="/logo.svg" width={79} height={92} alt="Logo" />
             </div>
-            <SidebarContent className="px-5">
+            <SidebarContent className="px-5 mt-5">
                 <SidebarGroup className="flex flex-col gap-3.5">
                     <h6 className="text-s2">Dashboard</h6>
                     <SidebarGroupContent>
@@ -58,8 +59,8 @@ export function AppSidebar() {
                                                 "bg-primary-50 rounded-sm"
                                             )}
                                         >
-                                            <SidebarMenuButton className={clsx("hover:bg-primary-50 hover:text-primary-700 px-5")}>
-                                                <a href={item.url} className="flex items-center gap-2">
+                                            <SidebarMenuButton className={clsx("hover:bg-primary-50 hover:text-primary-700 p-0 h-10")}>
+                                                <Link href={item.url} className="flex items-center gap-2 w-full h-full px-5 rounded-sm">
                                                     <item.icon color="var(--color-primary-700)" variant="Outline" size={24} />
                                                     <span
                                                         className={clsx(
@@ -69,7 +70,7 @@ export function AppSidebar() {
                                                     >
                                                         {item.title}
                                                     </span>
-                                                </a>
+                                                </Link>
                                             </SidebarMenuButton>
                                         </SidebarMenuItem>
                                     )
@@ -94,8 +95,8 @@ export function AppSidebar() {
                                                 "bg-primary-50 rounded-sm"
                                             )}
                                         >
-                                            <SidebarMenuButton className={clsx("hover:bg-primary-50 hover:text-primary-700 px-5")}>
-                                                <a href={item.url} className="flex items-center gap-2">
+                                            <SidebarMenuButton className={clsx("hover:bg-primary-50 hover:text-primary-700 p-0 h-10")}>
+                                                <Link href={item.url} className="flex items-center gap-2 w-full h-full px-5 rounded-sm">
                                                     <item.icon color="var(--color-primary-700)" variant="Outline" size={24} />
                                                     <span
                                                         className={clsx(
@@ -105,7 +106,7 @@ export function AppSidebar() {
                                                     >
                                                         {item.title}
                                                     </span>
-                                                </a>
+                                                </Link>
                                             </SidebarMenuButton>
                                         </SidebarMenuItem>
                                     )
