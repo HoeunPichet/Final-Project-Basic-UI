@@ -9,7 +9,7 @@ import {
     DialogTrigger
 } from "@/components/ui/dialog";
 import { Ticket2 } from "iconsax-reactjs";
-import { FC, ReactNode } from "react";
+import { FC, ReactNode, useState } from "react";
 
 type BookingPopupProps = {
     buttonText?: string;
@@ -30,8 +30,14 @@ export const BookingPopup: FC<BookingPopupProps> = ({
     showDialogIcon = true,  
     dialogIconColor = "#b50000"
 }) => {
+    const [open, setOpen] = useState(false);
+
+    const handleCloseDialog = () => {
+        setOpen(false);
+    };
+
     return (
-        <Dialog>
+        <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
                 <Button variant={buttonVariant} size={buttonSize}>
                     {buttonIcon && (
@@ -53,7 +59,7 @@ export const BookingPopup: FC<BookingPopupProps> = ({
                         Booking Ticket 
                     </DialogTitle>
                 </DialogHeader>
-                <BookingTicket/>
+                <BookingTicket onClose={handleCloseDialog} />
             </DialogContent>
         </Dialog>
     );
