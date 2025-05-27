@@ -29,7 +29,7 @@ export const RegisterForm: FC = () => {
             <form  className=" mx-auto w-[33.5rem] justify-content-center">
                 <div className="flex flex-col gap-1">
                 <h1 className="text-h4 lg:text-h4 text-primary-700">
-                    Registetration
+                    Registration
                 </h1>
                 <p className="text-p1 text-grey-900">
                     Enter your details to register
@@ -94,7 +94,7 @@ export const RegisterForm: FC = () => {
                                 Already have an account?
                             </span>
                             <Link
-                                href="/register"
+                                href="/login"
                                 className="text-red-700 hover:underline"
                             >
                                 Login

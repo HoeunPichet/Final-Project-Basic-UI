@@ -38,7 +38,6 @@ export const ForgotPasswordForm: FC = () => {
                             type="email"
                             startIcon={<Sms className="h-5 w-5 text-gray-400" />}
                             placeholder="Email..."
-                            required
                         />
                     </div>
                 </div>
