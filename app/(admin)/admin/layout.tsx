@@ -1,13 +1,13 @@
-import {SidebarProvider, SidebarTrigger} from "@/components/ui/sidebar";
-import {AppSidebar} from "@/components/ui/app-sidebar";
-import {ArrowRight2, NotificationBing} from "iconsax-reactjs";
-import {Avatar, AvatarFallback, AvatarImage} from "@/components/ui/avatar";
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { AppSidebar } from "@/components/ui/app-sidebar";
+import { NotificationBing } from "iconsax-reactjs";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export default function DashboardLayout({
     children,
 }: Readonly<{
     children: React.ReactNode;
-}>){
+}>) {
     return (
         <SidebarProvider>
             <AppSidebar />
@@ -26,15 +26,6 @@ export default function DashboardLayout({
                             </Avatar>
                             <h6 className="text-btn-sm">Super Admin</h6>
                         </div>
-                    </div>
-                </div>
-                <div className="py-5 border-t border-gray-100 px-7 flex gap-3.5 items-center shadow-sm">
-                    <h6 className="text-s1">Dashboard</h6>
-                    <span className="text-grey-100 text-xl">|</span>
-                    <div className="inline-flex items-center gap-2">
-                        <h6 className="text-s2">Home</h6>
-                        <ArrowRight2 color="var(--color-grey-400)" variant="Outline" size={16} />
-                        <h6 className="text-s1 text-grey-400">Overview</h6>
                     </div>
                 </div>
                 {children}

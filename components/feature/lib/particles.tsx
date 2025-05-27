@@ -64,7 +64,7 @@ const ParticlesComponent: React.FC<ParticlesComponentProps> = ({ id = "tsparticl
                 direction: "none" as MoveDirection,
                 enable: true,
                 outModes: {
-                    default: "bounce-horizontal",
+                    default: "bounce",
                 },
                 random: false,
                 speed: 1,
