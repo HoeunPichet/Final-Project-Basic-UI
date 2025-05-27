@@ -3,6 +3,7 @@
 import {
     Sidebar,
     SidebarContent,
+    SidebarFooter,
     SidebarGroup,
     SidebarGroupContent,
     SidebarMenu,
@@ -10,7 +11,7 @@ import {
     SidebarMenuItem,
 } from "@/components/ui/sidebar"
 import { usePathname } from "next/navigation";
-import { Heart, Ticket2, User } from "iconsax-reactjs";
+import { Heart, LogoutCurve, Ticket2, User } from "iconsax-reactjs";
 
 import { clsx } from "clsx";
 import Link from "next/link";
@@ -36,7 +37,7 @@ const items = [
 
 export function AppSidebarVisitor() {
     const pathname = usePathname();
-    
+
     // Function to check if a menu item is active
     const isActiveRoute = (itemUrl: string) => {
         // Exact match for dashboard root
@@ -50,7 +51,7 @@ export function AppSidebarVisitor() {
     return (
         <Sidebar className="border-r border-gray-200 shadow-600 rounded-md sticky top-0 left-0">
             <SidebarContent className="mt-5">
-                <SidebarGroup className="flex flex-col gap-3.5">
+                <SidebarGroup className="flex flex-col justify-between h-full gap-3.5">
                     <SidebarGroupContent>
                         <SidebarMenu>
                             {items
@@ -67,7 +68,7 @@ export function AppSidebarVisitor() {
                                                 "w-1.5 h-10 rounded-r-full transition-all",
                                                 isActive ? "bg-primary-700" : "bg-transparent"
                                             )}></div>
-                                            
+
                                             <SidebarMenuButton className={clsx(" hover:text-primary-700")}>
                                                 <Link href={item.url} className="flex items-center gap-4 p-2">
                                                     <item.icon className={clsx(
@@ -90,6 +91,12 @@ export function AppSidebarVisitor() {
                             }
                         </SidebarMenu>
                     </SidebarGroupContent>
+                    <SidebarFooter>       
+                            <Link href="/logout" className="flex items-center gap-2 px-6"> 
+                            <LogoutCurve size={24} color="#B50000" />
+                                <span className="text-p2 text-primary-700">Logout</span>
+                            </Link>
+                    </SidebarFooter>
                 </SidebarGroup>
             </SidebarContent>
         </Sidebar>

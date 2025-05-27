@@ -44,7 +44,7 @@ export const BookingPopup: FC<BookingPopupProps> = ({
                     </span>
                 </Button>
             </DialogTrigger>
-            <DialogContent className="max-w-[800px]">
+            <DialogContent className="max-w-[800px] bg-white">
                 <DialogHeader>
                     <DialogTitle className="text-h5 flex items-center gap-2">
                         {showDialogIcon && (

@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/sidebar"
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Bank, Eye, UserSquare } from "iconsax-reactjs";
+import { Bank, Eye , UserSquare } from "iconsax-reactjs";
 
 import { clsx } from "clsx";
 import Link from "next/link";
