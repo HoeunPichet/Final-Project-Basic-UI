@@ -1,6 +1,7 @@
 import HeadingTitle from "@/components/feature/label/heading-title";
 import { Button } from "@/components/ui/button";
 import { JSX } from "react";
+import MentorCard from "./_components/mentor-card";
 export default function AboutUsPage(): JSX.Element {
     return (
         <>
@@ -84,8 +85,8 @@ export default function AboutUsPage(): JSX.Element {
             <div className="pd-screen mt-20 text-center">
                 <HeadingTitle title="OUR" highlight="MISSION" />
             </div>
-            <section className="pd-screen mt-20 grid grid-cols-5 gap-5 bg-amber-400 ">
-                <div className=" bg-pink-400 border-l-10 border-red-700 px-15 py-20 col-span-3">
+            <section className="pd-screen mt-20 grid grid-cols-5 gap-5  ">
+                <div className=" border-l-10 border-red-700 px-15 py-20 col-span-3">
                     <div className="flex gap-x-5 items-center">
                         <div
                             className="bg-black h-[55px]  w-[56px]"
@@ -133,8 +134,215 @@ export default function AboutUsPage(): JSX.Element {
                     </div>
                 </div>
 
-                <div className="col-span-2  bg-blue-400  "></div>
+                <div
+                    className="col-span-2   bg-no-repeat bg-right "
+                    style={{
+                        backgroundImage: "url('./images/mission.jpg')",
+                        backgroundSize: "contain",
+                    }}
+                ></div>
             </section>
+            <div className="pd-screen mt-20 text-center">
+                <HeadingTitle title="OUR" highlight="VISION" />
+            </div>
+            <section className="pd-screen mt-20 grid grid-cols-5   ">
+                <div
+                    className="col-span-2   bg-no-repeat  "
+                    style={{
+                        backgroundImage: "url('./images/vision2.jpg')",
+                        backgroundSize: "contain",
+                    }}
+                ></div>
+                <div className=" border-r-10 border-red-700 px-15 py-20 col-span-3">
+                    <div className="flex gap-x-5 items-center">
+                        <div
+                            className="bg-black h-[55px]  w-[56px]"
+                            style={{
+                                backgroundImage: "url('./images/vision1.jpg')",
+                            }}
+                        ></div>
+                        <h1>
+                            <span className="text-red-700 font-bold">
+                                Global Reach{" "}
+                            </span>
+                            : Showcasing museums from every corner of the world{" "}
+                        </h1>
+                    </div>
+                    <div className="flex gap-x-5 mt-10 items-center">
+                        <div
+                            className="bg-black h-[55px]  w-[56px]"
+                            style={{
+                                backgroundImage: "url('./images/vision1.jpg')",
+                            }}
+                        ></div>
+                        <h1>
+                            <span className="text-red-700 font-bold">
+                                Knowledge{" "}
+                            </span>
+                            : Verified information you can trust.{" "}
+                        </h1>
+                    </div>
+                    <div className="flex gap-x-5 mt-10 items-center">
+                        <div
+                            className="bg-black h-[55px]  w-[56px]"
+                            style={{
+                                backgroundImage: "url('./images/vision1.jpg')",
+                            }}
+                        ></div>
+                        <h1>
+                            <span className="text-red-700 font-bold">
+                                Stewardship{" "}
+                            </span>
+                            : Supporting museums through visibility{" "}
+                        </h1>
+                    </div>
+                </div>
+            </section>
+            <div className="pd-screen mt-20 flex gap-5 ">
+                <div className=" border-l-10 border-red-700  py-12" />
+                <div className="flex flex-col justify-center items-center gap-y-8">
+                    <h1 className="font-bold text-lg">
+                        KSHRD <br />
+                        <br />
+                        ACTIVITY
+                    </h1>
+                </div>
+            </div>
+
+            <section className="pd-screen mt-10 grid grid-cols-12 gap-4">
+                {/* Row 1 */}
+                <div
+                    className="col-span-5  h-[400px] rounded-lg  flex items-center justify-center text-white font-bold text-lg bg-no-repeat bg-cover bg-center"
+                    style={{
+                        backgroundImage: "url('./images/korea.jpg')",
+                    }}
+                ></div>
+                <div
+                    className="col-span-4  h-[400px] rounded-lg  flex items-center justify-center text-white font-bold text-lg bg-no-repeat bg-contain bg-center"
+                    style={{
+                        backgroundImage: "url('./images/sem.jpg')",
+                    }}
+                ></div>
+                <div
+                    className="col-span-3  h-[400px] rounded-lg flex items-center justify-center text-white font-bold text-lg bg-no-repeat bg-contain bg-center"
+                    style={{
+                        backgroundImage: "url('./images/football.jpg')",
+                    }}
+                ></div>
+
+                {/* Row 2 */}
+                <div
+                    className="col-span-5  h-[400px] rounded-lg flex items-center justify-center text-white font-bold text-lg bg-no-repeat bg-contain bg-center"
+                    style={{
+                        backgroundImage: "url('./images/cher.jpg')",
+                    }}
+                ></div>
+                <div
+                    className="col-span-4 h-[680px] rounded-lg flex items-center justify-center text-white font-bold text-lg bg-no-repeat bg-contain bg-center"
+                    style={{
+                        backgroundImage: "url('./images/madam.jpg')",
+                    }}
+                ></div>
+                <div
+                    className="col-span-3  h-[680px] rounded-lg  flex items-center justify-center text-white font-bold text-lg bg-no-repeat bg-contain bg-center"
+                    style={{
+                        backgroundImage: "url('./images/kru.jpg')",
+                    }}
+                ></div>
+
+                {/* Row 3 */}
+                <div
+                    className="col-span-5 mt-[-280px]  h-[400px] rounded-lg  flex items-center justify-center text-black font-bold text-lg bg-no-repeat bg-contain bg-center"
+                    style={{
+                        backgroundImage: "url('./images/kshrd.jpg')",
+                    }}
+                ></div>
+                <div
+                    className="col-span-7 h-[600px] rounded-lg  flex items-center justify-center text-white font-bold text-lg bg-no-repeat bg-contain bg-center"
+                    style={{
+                        backgroundImage: "url('./images/group.jpg')",
+                    }}
+                ></div>
+
+                {/* Row 4 */}
+                <div
+                    className="col-span-5 mt-[-480px]  h-[460px] rounded-lg  flex items-center justify-center text-white font-bold text-lg bg-no-repeat  bg-contain bg-center"
+                    style={{
+                        backgroundImage: "url('./images/member.jpg')",
+                    }}
+                ></div>
+            </section>
+            <div className="pd-screen mt-20 text-center">
+                <HeadingTitle title="OUR" highlight="STRATEGY" />
+            </div>
+            <div className="mt-10">
+                <h1 className="text-center ">
+                    Our approach combines rigorous research, technological
+                    innovation, and museum partnerships to create the definitive
+                    museum resource:
+                </h1>
+                <div className="pd-screen mt-10">
+                    <div>
+                    <div className="flex items-center mt-10 gap-2">
+                        <span className="font-bold text-2xl text-white bg-red-700 rounded-full w-10 h-10 flex items-center justify-center">
+                            1
+                        </span>
+                        <div>
+
+                        </div>
+                        <h1 className="text-red-700 font-bold"> Comprehensive Coverage</h1>
+                        
+                    </div>
+                    <h1 className="pd-screen ml-4">We're methodically documenting every museum worldwide, from major institutions to niche collections, ensuring no cultural gem goes undiscovered.</h1>
+                    </div>
+<div>
+                    <div className="flex items-center mt-10 gap-2">
+                        <span className="font-bold text-2xl text-white bg-red-700 rounded-full w-10 h-10 flex items-center justify-center">
+                            2
+                        </span>
+                        <div>
+
+                        </div>
+                        <h1 className="text-red-700 font-bold"> Comprehensive Coverage</h1>
+                        
+                    </div>
+                    <h1 className="pd-screen ml-4">We work directly with museums to ensure information is accurate and presentations reflect each institution's unique character and mission.</h1>
+                    </div>
+                    <div>
+                    <div className="flex items-center mt-10 gap-2">
+                        <span className="font-bold text-2xl text-white bg-red-700 rounded-full w-10 h-10 flex items-center justify-center">
+                            3
+                        </span>
+                        <div>
+
+                        </div>
+                        <h1 className="text-red-700 font-bold"> Comprehensive Coverage</h1>
+                        
+                    </div>
+                    <h1 className="pd-screen ml-4">Every feature is developed based on extensive visitor research, making cultural trip planning effortless and enjoyable.</h1>
+                    </div>
+                </div>
+            </div>
+             <div className="pd-screen mt-20 text-center">
+                <HeadingTitle title="OUR" highlight="MENTORS" />
+            </div>
+          <section className="pd-screen mt-20 grid grid-cols-2 gap-10 bg-red-300">
+<div className="col-span-1 bg-green-300">
+    <MentorCard/>
+    </div>
+    <div className="col-span-1 bg-blue-300">
+    <MentorCard/>
+        
+        </div>
+        
+          </section>
+          <div className="pd-screen mt-10 flex justify-center items-center">
+             <div className="col-span-1 bg-yellow-300 justify-center items-center">
+    <MentorCard/>
+        
+        </div>
+          </div>
+          
         </>
     );
 }
