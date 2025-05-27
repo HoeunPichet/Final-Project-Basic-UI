@@ -30,7 +30,7 @@ export const ForgotPasswordForm: FC = () => {
                 <div className="justify-center flex w-full">
                     <div className="flex flex-col w-full gap-2">
                         <Label htmlFor="email">
-                            Email Address <span className='text-primary-500'>*</span>
+                            Email Address
                         </Label>
                         <Input
                             id="email"
@@ -38,7 +38,6 @@ export const ForgotPasswordForm: FC = () => {
                             type="email"
                             startIcon={<Sms className="h-5 w-5 text-gray-400" />}
                             placeholder="Email..."
-                            required
                         />
                     </div>
                 </div>

@@ -27,7 +27,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             >
                 {showPassword ? <Eye size={20} /> : <EyeSlash size={20} />}
             </button>
-        )
+        )   
 
         // Determine which icon to show at the end
         const displayEndIcon = togglePassword ? passwordEndIcon : endIcon

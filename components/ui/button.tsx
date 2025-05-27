@@ -12,7 +12,7 @@ const buttonVariants = cva(
                 default: "bg-primary-700 text-white hover:bg-primary-800",
                 outline: "border-2 border-primary-700 bg-white text-primary-700 hover:text-white hover:bg-primary-700",
                 outlineDate:
-          "border border-input bg-background shadow-1 hover:bg-accent hover:text-accent-foreground",
+          "border  border-input bg-background shadow-1 hover:bg-accent hover:text-accent-foreground",
                 white: "bg-white text-primary-700",
                 outlineWhite: "border-2 border-white bg-primary-700 text-white",
                 ghost: "bg-grey-50 hover:bg-grey-100 text-grey-900"

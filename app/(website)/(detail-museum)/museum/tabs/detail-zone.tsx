@@ -1,10 +1,8 @@
 import HeadingTitle from "@/components/feature/label/heading-title";
-import Pagination from "@/components/feature/pagination/pagination";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { SearchNormal } from "iconsax-reactjs";
+import Pagination from "@/components/feature/lib/pagination";
 import { Artifacts } from "../_components/artifacts";
 import { FC } from "react";
+import { SearchData } from "../_components/search-data";
 
 export const DetailZone: FC = () => {
     const artifacts = [
@@ -41,18 +39,11 @@ export const DetailZone: FC = () => {
     ];
 
     return (
-        <form className="grid w-full mt-10 gap-12">
+        <div className="grid w-full mt-10 gap-12">
             {/* Search Seaction */}
             <header className="flex w-full justify-between gap-5">
                 <HeadingTitle title="Pre-Angkorian" />
-                <div className="relative w-full max-w-80">
-                    <Input placeholder="Seach by title..." />
-                    <div className="absolute top-0 right-0">
-                        <Button type="submit">
-                            <SearchNormal size={21} />
-                        </Button>
-                    </div>
-                </div>
+                <SearchData />
             </header>
 
             {/* Zone Info */}
@@ -81,6 +72,6 @@ export const DetailZone: FC = () => {
             <div className="grid justify-center">
                 <Pagination />
             </div>
-        </form>
+        </div>
     );
 }

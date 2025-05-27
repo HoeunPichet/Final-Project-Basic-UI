@@ -24,12 +24,12 @@ export const DatePicker: React.FC = () => {
         <Button
           variant={"outlineDate"}
           className={cn(
-            "w-[200px] p-2 justify-start text-left font-normal",
+            " p-2 justify-start text-left font-normal border-grey-400",
             !date && "text-muted-foreground"
           )}
         >
-          <Calendar />
-          {date ? format(date, "PPP") : <span>Pick a date</span>}
+          <Calendar size={19} color="#a1a1a1"/>
+          {date ? format(date, "PPP") : <span>mm/dd/yy</span>}
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0" align="start">

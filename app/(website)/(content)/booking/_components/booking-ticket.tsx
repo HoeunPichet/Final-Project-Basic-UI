@@ -4,7 +4,7 @@ import React, { useState, ChangeEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { Add, Minus, TickCircle } from 'iconsax-reactjs';
 import Image from 'next/image';
-import { DatePicker } from '@/components/feature/date/date-picker';
+import { DatePicker } from '@/components/ui/date-picker';
 
 // Type definitions
 type TicketType = 'Local' | 'Foreigner';
@@ -22,7 +22,12 @@ interface BookingState {
     activeTab: TabType;
 }
 
-const BookingTicket: React.FC = () => {
+// Props type definition
+type BookingTicketProps = {
+    onClose?: () => void;
+};
+
+const BookingTicket: React.FC<BookingTicketProps> = ({ onClose }) => {
     // State with proper typing
     const [ticketType, setTicketType] = useState<TicketType>('Local');
     const [quantity, setQuantity] = useState<number>(10);
@@ -52,11 +57,6 @@ const BookingTicket: React.FC = () => {
         setQuantity(Math.max(1, value));
     };
 
-    // Handle date change
-    //   const handleDateChange = (e: ChangeEvent<HTMLInputElement>): void => {
-    //     setBookingDate(e.target.value);
-    //   };
-
     // Handle tab change
     const handleTabChange = (tab: TabType): void => {
         setActiveTab(tab);
@@ -67,8 +67,7 @@ const BookingTicket: React.FC = () => {
         setTicketType(type);
     };
 
-
-    // Handle booking submission
+    // Handle booking submission with close functionality
     const handleBookNow = (): void => {
         const bookingData: BookingState & { totalPrice: number } = {
             ticketType,
@@ -78,7 +77,13 @@ const BookingTicket: React.FC = () => {
         };
 
         console.log('Booking data:', bookingData);
+        
         // Add your booking logic here
+        
+        // Close the dialog after booking
+        if (onClose) {
+            onClose();
+        }
     };
 
     return (
@@ -197,16 +202,6 @@ const BookingTicket: React.FC = () => {
                                     Booking Date
                                 </label>
                                 <div className="relative">
-                                    {/* <input
-              id="booking-date"
-              type="date"
-              value={bookingDate}
-              onChange={handleDateChange}
-              className="w-full h-10 px-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
-              placeholder="mm/dd/yyyy"
-            /> */}
-
-                                    {/* <Calendar className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" /> */}
                                     <DatePicker />
                                 </div>
                             </div>
@@ -277,7 +272,6 @@ const BookingTicket: React.FC = () => {
                                     Booking Date
                                 </label>
                                 <div className="w-full">
-                                    {/* <Calendar className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" /> */}
                                     <DatePicker />
                                 </div>
                             </div>
@@ -300,8 +294,6 @@ const BookingTicket: React.FC = () => {
                         </>
                     )
                 }
-
-
             </div>
         </div>
     );

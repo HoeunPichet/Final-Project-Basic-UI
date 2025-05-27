@@ -1,26 +1,17 @@
 import HeadingTitle from "@/components/feature/label/heading-title";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { SearchNormal } from "iconsax-reactjs";
 import Image from "next/image";
 import { FC } from "react"
 import { ZoneList } from "../_components/zone-list";
+import { SearchData } from "../_components/search-data";
 
 export const ZoneTab: FC = () => {
 
     return (
-        <form className="grid w-full mt-10 gap-12">
+        <div className="grid w-full mt-10 gap-12">
             {/* Search Seaction */}
             <header className="flex w-full justify-between gap-5">
                 <HeadingTitle title="VIEW ARTIFACTS BY ZONE" />
-                <div className="relative w-full max-w-80">
-                    <Input placeholder="Seach by title..." />
-                    <div className="absolute top-0 right-0">
-                        <Button type="submit">
-                            <SearchNormal size={21} />
-                        </Button>
-                    </div>
-                </div>
+                <SearchData />
             </header>
 
             {/* Zone Image */}
@@ -31,6 +22,6 @@ export const ZoneTab: FC = () => {
                 <HeadingTitle title="Museum" highlight="Zone" className="text-center" />
                 <ZoneList />
             </section>
-        </form>
+        </div>
     );
 }

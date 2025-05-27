@@ -40,12 +40,14 @@ export const VisitorHeader: FC = () => {
                 </article>
                 <div className="bg-white w-full">
                     <div className="container h-24 flex items-center justify-between pd-screen">
+                        <Link href={"/"} className="custor-pointer">
                         <Image
                             src={"/logo.svg"}
                             width={57}
                             height={68}
                             alt="Logo"
                         />
+                        </Link>
                         <section className="flex items-center gap-20">
                             <SearchInput />
                             <nav className="flex gap-7">
