@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { BookingPopup } from "../dialog/booking-popup";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 
 export type BookingHistoryProps = {
@@ -19,7 +20,7 @@ type BookingHistoryComponentProps = {
 const BookingHistory: React.FC<BookingHistoryComponentProps> = ({ items }) => {
     return (
         <>
-        <div className="grid lg:grid-cols-1 w-full gap-7 xl:gap-10">
+        <div className="grid lg:grid-cols-1 w-full gap-4 xl:gap-10">
             {items && items.map(item => (
                 <div key={item.id} className="mx-auto max-w-full flex items-center bg-white rounded-[10px] shadow-sm overflow-hidden">
                     {/* Image Section */}
@@ -42,9 +43,11 @@ const BookingHistory: React.FC<BookingHistoryComponentProps> = ({ items }) => {
                             <p className="text-p3 text-grey-700 mb-6 line-clamp-2 w-1/2">{item.description}</p>
                         </div>
                         <div className="flex gap-4">
+                            <Link href={`/dashboard/booking-history/${item.id}`} className="text-primary-700 hover:text-primary-800 transition-colors">
                             <Button size={"md"}>
                                 Booking Details
                             </Button>
+                            </Link>
                             <BookingPopup buttonSize="md" buttonVariant="outline" buttonText="Booking again" textClassName="text-btb-sm" />
                         </div>
                     </div>

@@ -3,9 +3,11 @@ import { FC } from "react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import { Call, Camera, Key, User, Woman } from "iconsax-reactjs";
+import { Call, Camera, Key, User} from "iconsax-reactjs";
 import Image from "next/image";
 import { DatePicker } from "@/components/ui/date-picker";
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
+import { SelectValue } from "@radix-ui/react-select";
 
 
 export const EditProfileForm: FC = () => {
@@ -13,7 +15,6 @@ export const EditProfileForm: FC = () => {
         <>
 
             <form
-                className="bg-white rounded-[10px] p-6 mb-6"
             >
                 <h1 className="text-p2 text-primary-700 border-b-2 border-b-primary-700 w-fit mb-6">Edit Profile</h1>
                 <div className="flex justify-between items-start">
@@ -68,16 +69,18 @@ export const EditProfileForm: FC = () => {
                     </div>
                     <div className="justify-center flex-col gap-5 flex w-[40%]">
                         <div className="flex flex-col  gap-2">
-                            <Label htmlFor="gender">
+                            <Label htmlFor="phonenumber">
                                 Gender
                             </Label>
-                            <Input
-                                id="gender"
-                                name="gender"
-                                type="gender"
-                                startIcon={<Woman className="h-5 w-5 text-grey-400" />}
-                                placeholder="Gender"
-                            />
+                            <Select name="category">
+                                <SelectTrigger className="w-full">
+                                    <SelectValue placeholder="Gender" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="1">Male</SelectItem>
+                                    <SelectItem value="2">Famle</SelectItem>
+                                </SelectContent>
+                            </Select>
                         </div>
                         <div className="flex flex-col gap-2">
                             <Label htmlFor="date">
@@ -94,7 +97,7 @@ export const EditProfileForm: FC = () => {
                 </div>
             </form>
             <form
-                className="bg-white rounded-[10px] p-6"
+                className="bg-white rounded-[10px] mt-6"
             >
                 <h1 className="text-p2 text-primary-700 border-b-2 border-b-primary-700 w-fit mb-6">Security</h1>
                 <h2 className="text-s1 text-grey-900 mb-4">Change Password</h2>
@@ -147,7 +150,7 @@ export const EditProfileForm: FC = () => {
                             />
                         </div>
                     </div>
-                    
+
                 </div>
                 <div className="flex justify-end mt-6">
                     <Button type="submit" variant={"outline"} size={"md"}>

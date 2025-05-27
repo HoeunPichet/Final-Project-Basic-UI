@@ -57,8 +57,7 @@ export default function DashboardPage() {
     ];
     return (
         <>
-            <section className='bg-white p-6 rounded-[10px]'>
-                <h1 className="text-s1 text-grey-900 border-b-1 border-b-grey-100 pb-5 mb-6">Booking History</h1>
+            <h1 className="text-s1 text-grey-900 border-b-1 border-b-grey-100 pb-5 mb-6">Booking History</h1>
                 {/* Section date range picker */}
                 <div className="flex justify-end mb-6">
                     <DatePickerWithRange className='max-w-90 w-full '/>
@@ -79,7 +78,7 @@ export default function DashboardPage() {
                                 <SelectValue placeholder="All catetories" />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="-1">Not Yet Visisted</SelectItem>
+                                <SelectItem value="-1">Not Yet Visited</SelectItem>
                                 <SelectItem value="1">Visited</SelectItem>
                                 <SelectItem value="2">Tour</SelectItem>
                                 <SelectItem value="3">Individual</SelectItem>
@@ -89,7 +88,6 @@ export default function DashboardPage() {
                 </div>
                 {/* Booking History */}
                 <BookingHistory items={mockBookingHistory} />
-            </section>
-        </>
+            </>
     )
 }

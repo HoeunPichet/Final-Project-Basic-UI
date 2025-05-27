@@ -2,7 +2,7 @@ import { SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebarVisitor } from "@/components/ui/app-sidebar-visitor";
 import { VisitorHeaderLogin } from "@/components/layout/visitor-header-login";
 
-export default function DashboardLayout({
+export default function DashboardVisitorLayout({
     children,
 }: Readonly<{
     children: React.ReactNode;
@@ -12,7 +12,7 @@ export default function DashboardLayout({
             {/* Header - Fixed at top */}
             <div className="flex-shrink-0 z-50">
                 <VisitorHeaderLogin />
-            </div>  
+            </div>
             {/* Sidebar and Main Content - Below header */}
             <div className="flex-1 flex">
                 <SidebarProvider>
@@ -20,7 +20,9 @@ export default function DashboardLayout({
                     <main className="flex-1 min-h-0">
                         {/* Main content area with responsive padding */}
                         <div className="container h-full p-3 sm:p-4 md:p-6 lg:p-5 bg-[#F6F7FA]">
-                            {children}
+                            <section className='bg-white p-6 rounded-[10px]'>
+                                {children}
+                            </section>
                         </div>
                     </main>
                 </SidebarProvider>
