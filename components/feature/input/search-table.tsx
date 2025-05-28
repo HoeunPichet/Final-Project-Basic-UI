@@ -4,7 +4,7 @@ import React, { FC } from "react";
 export const SearchTable: FC = () => {
     return (
         <form>
-            <div className="relative border border-grey-400 rounded-sm h-10 flex items-center px-3">
+            <div className="relative border border-grey-400 rounded-sm h-12 flex items-center px-3">
                 <SearchNormal size={18} className="[&>*]:stroke-grey-400" />
                 <input
                     type="text"

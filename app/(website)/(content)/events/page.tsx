@@ -89,35 +89,53 @@ export default function EventPage(): JSX.Element {
                 <div className="pd-screen container grid mt-12 gap-12">
                     {/* Ongoing Events */}
                     <section className="grid gap-7 w-full">
-                        <HeadingTitle title="Events" highlight="Ongoing" className="text-center" first={false} />
+                        <HeadingTitle
+                            title="Events"
+                            highlight="Ongoing"
+                            className="text-center"
+                            first={false}
+                        />
 
                         <div className="flex items-center justify-between">
-                            <h6 className="text-s2 text-grey-900">Filter Date</h6>
-                            <DatePicker />
+                            <h6 className="text-s2 text-grey-900">
+                                Filter Date
+                            </h6>
+                            <DatePicker className="w-sm" />
                         </div>
                         <section className="grid sm:grid-cols-2 lg:grid-cols-3 w-full gap-7 xl:gap-10">
                             <Events items={events} />
                         </section>
                         <div className="flex items-center justify-between">
-                            <p className="text-p1 text-grey-900">60 of 260 results</p>
+                            <p className="text-p1 text-grey-900">
+                                60 of 260 results
+                            </p>
                             <Pagination />
                         </div>
                     </section>
 
                     {/* Coming soon */}
                     <section className="grid gap-7 w-full">
-                        <HeadingTitle title="Events" highlight="Coming soon" className="text-center" first={false} />
+                        <HeadingTitle
+                            title="Events"
+                            highlight="Coming soon"
+                            className="text-center"
+                            first={false}
+                        />
 
                         <div className="flex items-center justify-between">
-                            <h6 className="text-s2 text-grey-900">Filter Date</h6>
-                            <DatePicker />
+                            <h6 className="text-s2 text-grey-900">
+                                Filter Date
+                            </h6>
+                            <DatePicker className="w-sm" />
                         </div>
 
                         <section className="grid sm:grid-cols-2 lg:grid-cols-3 w-full gap-7 xl:gap-10">
                             <Events items={events} />
                         </section>
                         <div className="flex items-center justify-between">
-                            <p className="text-p1 text-grey-900">60 of 260 results</p>
+                            <p className="text-p1 text-grey-900">
+                                60 of 260 results
+                            </p>
                             <Pagination />
                         </div>
                     </section>
