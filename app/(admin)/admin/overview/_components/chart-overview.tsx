@@ -5,7 +5,7 @@ import Innercard from '@/components/feature/card/inner-card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ChartArea } from 'lucide-react';
 import React from 'react';
-import { PieChart, Pie, Cell, XAxis, YAxis, ResponsiveContainer, Area, AreaChart, Tooltip } from 'recharts';
+import { PieChart, Pie, Cell, XAxis, YAxis, ResponsiveContainer, Area, AreaChart, Tooltip, CartesianGrid } from 'recharts';
 import { ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 import { ArrowRight2 } from 'iconsax-reactjs';
 
@@ -92,13 +92,14 @@ export const ChartOverview = () => {
 
                 <div className="h-80 w-full">
                     <ResponsiveContainer width="100%" height="100%">
-                        <AreaChart data={followersData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
+                        <AreaChart data={followersData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                             <defs>
                                 <linearGradient id="followersGradient" x1="0" y1="0" x2="0" y2="1">
                                     <stop offset="5%" stopColor="#FFB0B0" stopOpacity={0.8} />
                                     <stop offset="95%" stopColor="#FFB0B0" stopOpacity={0} />
                                 </linearGradient>
                             </defs>
+                            <CartesianGrid vertical={false} stroke='#dadada' />
                             <XAxis
                                 dataKey="month"
                                 axisLine={false}
@@ -110,10 +111,11 @@ export const ChartOverview = () => {
                                 axisLine={false}
                                 tickLine={false}
                                 tick={{ fontSize: 12, fill: '#6b7280' }}
+                                dx={-15}
                             />
                             <Tooltip content={<CustomTooltip />} />
                             <Area
-                                type="monotone"
+                                type="linear"
                                 dataKey="followers"
                                 stroke="#B50000"
                                 strokeWidth={2}
@@ -204,6 +206,6 @@ export const ChartOverview = () => {
                     </div>
                 </div>
             </Innercard>
-        </div>
+        </div >
     );
 }

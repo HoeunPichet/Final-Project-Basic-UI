@@ -49,9 +49,9 @@ export function AppSidebarVisitor() {
     };
 
     return (
-        <Sidebar className="border-r border-gray-200 shadow-600 rounded-md sticky top-0 left-0">
+        <Sidebar className="border-none rounded-md sticky top-0 left-0">
             <SidebarContent className="mt-5">
-                <SidebarGroup className="flex flex-col justify-between h-full gap-3.5">
+                <SidebarGroup className="flex flex-col   justify-between h-full gap-3.5">
                     <SidebarGroupContent>
                         <SidebarMenu>
                             {items

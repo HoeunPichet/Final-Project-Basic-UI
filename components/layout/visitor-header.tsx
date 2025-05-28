@@ -80,7 +80,7 @@ export const VisitorHeader: FC = () => {
                         <Link href={"/"} className="cursor-pointer">
                             <Image
                                 src={"/logo.svg"}
-                                width={57}
+                                width={70}
                                 height={68}
                                 alt="Logo"
                             />
