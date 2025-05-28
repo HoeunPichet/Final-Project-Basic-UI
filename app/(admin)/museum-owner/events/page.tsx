@@ -100,7 +100,7 @@ export default function EventsPage(): JSX.Element {
             <Breadcrumb main="Musuem Management" items={breadcrumbs} />
             <Maincard>
                 <Innercard>
-                    <div className="flex items-center justify-between w-full gap-5 px-2">
+                    <div className="flex items-center justify-between w-full gap-5">
                         <div className="flex gap-2 items-center">
                             <Calendar
                                 size={24}
@@ -111,11 +111,7 @@ export default function EventsPage(): JSX.Element {
                         <div className="flex gap-6 items-center">
                             <SearchTable />
                             <Link href="/museum-owner/events/create">
-<<<<<<< HEAD
-                                <Button size={"md"} className="font-bold">
-=======
                                 <Button>
->>>>>>> 014bbe359551b301ebba5f2dd909c22ee1d33b60
                                     <Plus size={24} />
                                     New Event
                                 </Button>
