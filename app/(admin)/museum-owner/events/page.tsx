@@ -111,11 +111,7 @@ export default function EventsPage(): JSX.Element {
                         <div className="flex gap-6 items-center">
                             <SearchTable />
                             <Link href="/museum-owner/events/create">
-<<<<<<< HEAD
                                 <Button size={"md"} className="font-bold">
-=======
-                                <Button>
->>>>>>> 014bbe359551b301ebba5f2dd909c22ee1d33b60
                                     <Plus size={24} />
                                     New Event
                                 </Button>
