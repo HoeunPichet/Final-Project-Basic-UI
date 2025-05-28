@@ -61,7 +61,7 @@ export function AppSidebar() {
                                         >
                                             <SidebarMenuButton className={clsx("hover:bg-primary-50 hover:text-primary-700 p-0 h-10")}>
                                                 <Link href={item.url} className="flex items-center gap-2 w-full h-full px-5 rounded-sm">
-                                                    <item.icon color="var(--color-primary-700)" variant="Outline" size={24} />
+                                                    <item.icon color="var(--color-primary-700)" variant="Outline" size={20} />
                                                     <span
                                                         className={clsx(
                                                             "text-p2",
@@ -97,7 +97,7 @@ export function AppSidebar() {
                                         >
                                             <SidebarMenuButton className={clsx("hover:bg-primary-50 hover:text-primary-700 p-0 h-10")}>
                                                 <Link href={item.url} className="flex items-center gap-2 w-full h-full px-5 rounded-sm">
-                                                    <item.icon color="var(--color-primary-700)" variant="Outline" size={24} />
+                                                    <item.icon color="var(--color-primary-700)" variant="Outline" size={20} />
                                                     <span
                                                         className={clsx(
                                                             "text-p2",
