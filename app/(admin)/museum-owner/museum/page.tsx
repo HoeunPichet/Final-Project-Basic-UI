@@ -1,9 +1,8 @@
 import Innercard from '@/components/feature/card/inner-card';
 import Maincard from '@/components/feature/card/main-card';
 import { Breadcrumb } from '@/components/layout/breadcrumb'
-import { Button } from '@/components/ui/button';
 import FileUpload from '@/components/ui/upload-file';
-import { Call, Category2, Edit, I3Dcube, Layer, Location, Message } from 'iconsax-reactjs';
+import { Call, Category2, I3Dcube, Layer, Location, Message } from 'iconsax-reactjs';
 import Image from 'next/image';
 import React, { JSX } from 'react'
 import { UploadBanner } from './_components/upload-banner';
@@ -11,6 +10,7 @@ import { EditMuseum } from './_components/edit-museum';
 import { EditTicket } from './_components/edit-ticket';
 import { EditContact } from './_components/edit-contact';
 import { EditLocation } from './_components/edit-location';
+import { EditSchedule } from './_components/edit-schedule';
 
 export default function MusuemPage(): JSX.Element {
     const breadcrumbs = ["Home", "Musuem"];
@@ -94,12 +94,7 @@ export default function MusuemPage(): JSX.Element {
                                     <p className="text-p1 text-primary-700">Closed</p>
                                 </div>
                             </div>
-                            <div className="flex w-full justify-end">
-                                <Button size={'sm'} className="px-3 font-normal">
-                                    <Edit size={16} color="#fff" className="[&>*]:stroke-2 text-p4" />
-                                    Edit
-                                </Button>
-                            </div>
+                            <EditSchedule />
                         </Innercard>
                         {/* Ticket Prices */}
                         <Innercard className="gap-5">
