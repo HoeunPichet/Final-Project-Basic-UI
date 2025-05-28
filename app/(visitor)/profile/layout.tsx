@@ -1,6 +1,6 @@
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebarVisitor } from "@/components/ui/app-sidebar-visitor";
-import { VisitorHeaderLogin } from "@/components/layout/visitor-header-login";
+import { VisitorHeader } from "@/components/layout/visitor-header";
 
 export default function DashboardVisitorLayout({
     children,
@@ -11,7 +11,7 @@ export default function DashboardVisitorLayout({
         <div className="min-h-screen flex flex-col">
             {/* Header - Fixed at top */}
             <div className="flex-shrink-0 z-50">
-                <VisitorHeaderLogin />
+                <VisitorHeader />
             </div>
             {/* Sidebar and Main Content - Below header */}
             <div className="flex-1 flex">

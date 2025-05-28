@@ -1,12 +1,5 @@
 import { z } from "zod";
 
-// Password regex patterns
-const passwordRegex = {
-  // At least 6 characters, 1 letter, 1 number
-  medium: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*?&]{6,}$/,
-  // At least 8 characters, 1 uppercase, 1 lowercase, 1 number, 1 special character
-  strong: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
-};
 
 // Login Schema
 export const loginSchema = z.object({
@@ -19,10 +12,6 @@ export const loginSchema = z.object({
     .string()
     .min(1, "Password is required")
     .min(6, "Password must be at least 6 characters")
-    .regex(
-      passwordRegex.medium,
-      "Password must contain at least one letter and one number"
-    ),
 });
 
 export type LoginInput = z.infer<typeof loginSchema>;
