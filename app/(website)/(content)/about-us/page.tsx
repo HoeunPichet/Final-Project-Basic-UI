@@ -3,6 +3,33 @@ import { Button } from "@/components/ui/button";
 import { JSX } from "react";
 import MentorCard from "./_components/mentor-card";
 export default function AboutUsPage(): JSX.Element {
+    const mentors = [
+        {
+            id: 1,
+            name: "Vong Yuoyi",
+            position: "Full-Stack Developer",
+            image: "images/cher_yi.jpg",
+            description:
+                "First version might not be good but at least we have started.",
+        },
+
+        {
+            id: 2,
+            name: "Meng Chantha",
+            position: "UX/UI Designer, Android Developer",
+            image: "images/cher_chantha.jpg",
+            description:
+                "People can talk about your life but they can't design your life.",
+        },
+        {
+            id: 3,
+            name: "Sovann Lyna",
+            position: "Web Developer",
+            image: "images/cher_lyna.jpg",
+            description:
+                "Everyone is different. I love NextJS but you might not.",
+        },
+    ];
     return (
         <>
             <main>
@@ -339,18 +366,28 @@ export default function AboutUsPage(): JSX.Element {
             <div className="pd-screen mt-20 text-center">
                 <HeadingTitle title="OUR" highlight="MENTORS" />
             </div>
-            <section className="pd-screen mt-20 grid grid-cols-2 gap-10 ">
-                <div className="col-span-1 ">
-                    <MentorCard />
-                </div>
-                <div className="col-span-1 ">
-                    <MentorCard />
-                </div>
+
+            <section className="pd-screen mt-20 grid grid-cols-2 gap-y-10">
+                {mentors.map((data, index) => (
+                    <div
+                        key={data.id}
+                        className={
+                            index === 2 ? "col-span-2 flex justify-center" : ""
+                        }
+                    >
+                        <MentorCard
+                            id={data.id}
+                            name={data.name}
+                            position={data.position}
+                            image={data.image}
+                            description={data.description || ""}
+                        />
+                    </div>
+                ))}
             </section>
-            <div className="pd-screen mt-10 flex justify-center items-center">
-                <div className="col-span-1  justify-center items-center">
-                    <MentorCard />
-                </div>
+
+            <div className="pd-screen mt-20 text-center">
+                <HeadingTitle title="OUR" highlight="TEAM MEMBER" />
             </div>
         </>
     );

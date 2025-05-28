@@ -1,4 +1,11 @@
-const MentorCard = () => {
+interface MentorCardProps{
+    id: number;
+    name: string;
+    position: string;
+    image: string;
+    description: string;
+}
+const MentorCard = ({name,position,image,description}:MentorCardProps) => {
     return (
         <>
             <div>
@@ -16,7 +23,7 @@ const MentorCard = () => {
                                     className="flex items-center justify-center w-40 h-40 bg-blue-100 rounded-md bg-no-repeat bg-center bg-contain"
                                     style={{
                                         backgroundImage:
-                                            "url('./images/cher_yi.jpg')",
+                                            `url('${image}')`,
                                     }}
                                 >
                                     {/* <span className="text-2xl font-bold text-blue-600">MD</span> */}
@@ -25,15 +32,13 @@ const MentorCard = () => {
                             {/* Name and Title */}
                             <div className="ml-4 mt-2">
                                 <h2 className="text-xl font-bold text-gray-800">
-                                    Vong Yuoyi
+                                   {name}
                                 </h2>
                                 <p className="text-red-700 font-bold mt-2">
-                                    Full-Stack Developer
+                                    {position}
                                 </p>
                                 <p className="mt-5">
-                                    First version might not be good but at least
-                                    we have <br />
-                                    started.
+                                    {description}
                                 </p>
                                 <div>
                                     <div className="flex space-x-4 mt-5">
