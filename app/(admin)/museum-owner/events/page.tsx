@@ -100,7 +100,7 @@ export default function EventsPage(): JSX.Element {
             <Breadcrumb main="Musuem Management" items={breadcrumbs} />
             <Maincard>
                 <Innercard>
-                    <div className="flex items-center justify-between w-full gap-5 px-2">
+                    <div className="flex items-center justify-between w-full gap-5 ">
                         <div className="flex gap-2 items-center">
                             <Calendar
                                 size={24}
