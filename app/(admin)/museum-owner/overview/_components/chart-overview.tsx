@@ -5,9 +5,7 @@ import Innercard from '@/components/feature/card/inner-card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ChartArea } from 'lucide-react';
 import React from 'react';
-import { XAxis, YAxis, ResponsiveContainer, Area, AreaChart, Tooltip, BarChart, CartesianGrid, Bar } from 'recharts';
-import { ChartConfig, ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
-import { CardContent } from '@/components/ui/card';
+import { XAxis, YAxis, ResponsiveContainer, Area, AreaChart, Tooltip, BarChart, Bar, CartesianGrid } from 'recharts';
 
 // Sample data that matches the trend pattern from your image
 const followersData = [
@@ -27,34 +25,20 @@ const followersData = [
 
 
 
-const chartDataBar = [
-  { month: "January", desktop: 186, mobile: 80 },
-  { month: "February", desktop: 305, mobile: 200 },
-  { month: "March", desktop: 237, mobile: 120 },
-  { month: "April", desktop: 73, mobile: 190 },
-  { month: "May", desktop: 209, mobile: 130 },
-  { month: "June", desktop: 214, mobile: 140 },
-  { month: "July", desktop: 320, mobile: 160 },
-  { month: "August", desktop: 280, mobile: 180 },
-  { month: "September", desktop: 350, mobile: 220 },
-  { month: "October", desktop: 290, mobile: 150 },
-  { month: "November", desktop: 240, mobile: 170 },
-  { month: "December", desktop: 195, mobile: 90 },
-]
-
-const chartConfig = {
-    value: {
-        label: "Museums",
-    },
-    pending: {
-        label: "Pending",
-        color: "#b50000",
-    },
-    approved: {
-        label: "Approved",
-        color: "#ffe6e6",
-    },
-} satisfies ChartConfig;
+const bookingData = [
+    { month: 'Jan', tour: 320, individual: 180 },
+    { month: 'Feb', tour: 240, individual: 330 },
+    { month: 'Mar', tour: 160, individual: 80 },
+    { month: 'Apr', tour: 320, individual: 410 },
+    { month: 'May', tour: 80, individual: 400 },
+    { month: 'Jun', tour: 320, individual: 330 },
+    { month: 'Jul', tour: 320, individual: 180 },
+    { month: 'Aug', tour: 240, individual: 330 },
+    { month: 'Sep', tour: 160, individual: 80 },
+    { month: 'Oct', tour: 320, individual: 410 },
+    { month: 'Nov', tour: 80, individual: 400 },
+    { month: 'Dec', tour: 320, individual: 330 }
+];
 
 
 interface TooltipProps {
@@ -103,13 +87,14 @@ export const ChartOverview = () => {
 
                 <div className="h-80 w-full">
                     <ResponsiveContainer width="100%" height="100%">
-                        <AreaChart data={followersData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
+                        <AreaChart data={followersData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                             <defs>
                                 <linearGradient id="followersGradient" x1="0" y1="0" x2="0" y2="1">
                                     <stop offset="5%" stopColor="#FFB0B0" stopOpacity={0.8} />
                                     <stop offset="95%" stopColor="#FFB0B0" stopOpacity={0} />
                                 </linearGradient>
                             </defs>
+                            <CartesianGrid vertical={false} stroke='#dadada' />
                             <XAxis
                                 dataKey="month"
                                 axisLine={false}
@@ -121,10 +106,11 @@ export const ChartOverview = () => {
                                 axisLine={false}
                                 tickLine={false}
                                 tick={{ fontSize: 12, fill: '#6b7280' }}
+                                dx={-15}
                             />
                             <Tooltip content={<CustomTooltip />} />
                             <Area
-                                type="monotone"
+                                type="linear"
                                 dataKey="followers"
                                 stroke="#B50000"
                                 strokeWidth={2}
@@ -136,14 +122,14 @@ export const ChartOverview = () => {
             </Innercard>
 
             {/* Bar Chart */}
-            <Innercard className="">
-                <div className="flex items-center justify-between">
+            <Innercard>
+                <div className="mb-5 flex items-center justify-between">
                     <div className="flex gap-2">
                         <ChartArea size={20} className="stroke-grey-200 stroke-2" />
-                        <h6 className="text-s2 text-grey-900">Museum Registration</h6>
+                        <h6 className="text-s2 text-grey-900">Booking Analytics</h6>
                     </div>
                     <div className="">
-                        <Select name="follower">
+                        <Select name="booking">
                             <SelectTrigger className="w-full !h-10">
                                 <SelectValue placeholder="This Year" />
                             </SelectTrigger>
@@ -154,38 +140,70 @@ export const ChartOverview = () => {
                         </Select>
                     </div>
                 </div>
+
                 <div className="h-80 w-full">
-                    
-                    <CardContent>
-                        <ChartContainer config={chartConfig}>
-                            <BarChart accessibilityLayer data={chartDataBar}>
-                                <CartesianGrid vertical={false} />
-                                <XAxis
-                                    dataKey="month"
-                                    tickLine={false}
-                                    tickMargin={10}
-                                    axisLine={false}
-                                    tickFormatter={(value) => value.slice(0, 3)}
-                                />
-                                <ChartTooltip content={<ChartTooltipContent hideLabel />} />
-                                <ChartLegend content={<ChartLegendContent />} />
-                                <Bar
-                                    dataKey="desktop"
-                                    stackId="a"
-                                    fill="#B50000"
-                                    radius={[0, 0, 2, 2]}
-                                />
-                                <Bar
-                                    dataKey="mobile"
-                                    stackId="a"
-                                    fill="#FFB0B0"
-                                    radius={[2, 2, 0, 0]}
-                                />
-                            </BarChart>
-                        </ChartContainer>
-                    </CardContent>
-                </div>
-            </Innercard>
+                    <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={bookingData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+                            <CartesianGrid vertical={false} stroke='#dadada' />
+                            <XAxis
+                                dataKey="month"
+                                axisLine={false}
+                                tickLine={false}
+                                tick={{ fontSize: 12, fill: '#6b7280' }}
+                                dy={10}
+                            />
+                            <YAxis
+                                axisLine={false}
+                                tickLine={false}
+                                tick={{ fontSize: 12, fill: '#6b7280' }}
+                                dx={-15}
+                            />
+                            <Tooltip
+                                content={({ active, payload, label }) => {
+                                    if (active && payload && payload.length) {
+                                        const total = payload
+                                            .filter(entry => entry.value !== undefined)
+                                            .reduce((sum, entry) => sum + parseFloat(entry.value as string), 0);
+                                        return (
+                                            <div className="bg-white p-3 border border-gray-200 rounded-lg shadow-lg">
+                                                <p className="font-semibold text-gray-800 mb-2">{label}</p>
+                                                {payload.map((entry, index) => (
+                                                    <div key={index} className="flex items-center gap-2 mb-1">
+                                                        <div
+                                                            className="w-3 h-3 rounded-sm"
+                                                            style={{ backgroundColor: entry.color }}
+                                                        />
+                                                        <span className="text-sm text-gray-600">
+                                                            {entry.dataKey === 'tour' ? 'Tour' : 'Individual'}:
+                                                            <span className="font-medium ml-1">{(entry.value || 0).toLocaleString()}</span>
+                                                        </span>
+                                                    </div>
+                                                ))}
+                                                <div className="border-t pt-2 mt-2">
+                                                    <span className="text-sm font-semibold text-gray-800">
+                                                        Total: {total.toLocaleString()}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        );
+                                    }
+                                    return null;
+                                }}
+                            />
+                            <Bar
+                                dataKey="tour"
+                                stackId="a"
+                                fill="#B50000"
+                            />
+                            <Bar
+                                dataKey="individual"
+                                stackId="a"
+                                fill="#FFE6E6"
+                            />
+                        </BarChart>
+                    </ResponsiveContainer >
+                </div >
+            </Innercard >
         </div>
     );
 }

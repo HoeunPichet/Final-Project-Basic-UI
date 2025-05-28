@@ -4,18 +4,9 @@ import { Breadcrumb } from "@/components/layout/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import FileUpload from "@/components/ui/upload-file";
-import { Link1 } from "iconsax-reactjs";
 import Link from "next/link";
-import { Plus } from "lucide-react";
 import { JSX } from "react";
 import { DatePicker } from "@/components/ui/date-picker";
 
@@ -28,17 +19,17 @@ export default function CreateEventPage(): JSX.Element {
             <Maincard>
                 <Innercard>
                     <div className="px-3">
-                        <h2 className="text-lg font-bold text-red-700 border-b-[2px] pb-3 mb-7">
+                        <h2 className="text-s1 font-bold text-red-700 border-b-[2px] pb-3 mb-7">
                             Create Event
                         </h2>
-                        <div className="grid grid-cols-2 gap-x-15 gap-y-7 mb-7">
+                        <div className="grid grid-cols-2 gap-x-15 gap-y-7 mb-7 text-s2">
                             <div>
                                 <Label className="mb-3 ">Title</Label>
                                 <Input placeholder="Name" />
                             </div>
                             <div>
-                                <Label className="mb-3">Subtiel</Label>
-                                <Input placeholder="Name" />
+                                <Label className="mb-3">Subtitle</Label>
+                                <Input placeholder="Subtitle" />
                             </div>
                             <div className="flex flex-col">
                                 <Label className="mb-3">Start Date</Label>
@@ -52,7 +43,7 @@ export default function CreateEventPage(): JSX.Element {
                                 <Label className="mb-3 ">Content</Label>
                                 <Textarea
                                     placeholder="Write your Content"
-                                    className="h-27 border-grey-400"
+                                    className="h-27 border-grey-400 text-p1"
                                 />
                             </div>
                             <div>
@@ -61,12 +52,12 @@ export default function CreateEventPage(): JSX.Element {
                                 </Label>
                                 <Textarea
                                     placeholder="Write your Accessibility Note"
-                                    className="h-27 border-grey-400"
+                                    className="h-27 border-grey-400 text-p1"
                                 />
                             </div>
                         </div>
                         <div className="mb-7">
-                            <FileUpload />
+                            <FileUpload multiple={true} maxFiles={10} />
                         </div>
                         <div className="mb-3 border-t-[2px] pt-3">
                             <div className="flex gap-5 justify-end">
