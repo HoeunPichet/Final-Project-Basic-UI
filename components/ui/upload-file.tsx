@@ -133,14 +133,14 @@ export default function FileUpload({
         <div className={className}>
             {/* Label */}
             <label className="block text-s2 font-medium text-gray-700 mb-3">
-                {title} <span className="text-red-500">*</span>
-                {multiple && (
+                {title} <span className="text-red-500"></span>
+                {/* {multiple && (
                     <span className="text-gray-500 font-normal">
                         {" "}
                         (Max {maxFiles} files,{" "}
                         {formatFileSize(maxFileSizeBytes)} each)
                     </span>
-                )}
+                )} */}
             </label>
 
             {/* Upload Area */}
@@ -150,7 +150,7 @@ export default function FileUpload({
                     className="flex flex-col items-center justify-center w-full h-64 border-2 border-dashed border-gray-300 rounded-md cursor-pointer bg-gray-50 hover:bg-gray-100 transition-colors"
                 >
                     <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                        <UploadIcon className="w-12 h-12 text-gray-400 mb-4" />
+                        <UploadIcon className="w-8 h-8 text-gray-400 mb-4" />
                         <p className="mb-2 text-lg text-gray-600">
                             <span className="font-semibold">
                                 Click to upload
@@ -200,7 +200,7 @@ export default function FileUpload({
                                 size="sm"
                                 onClick={handleRemoveAllFiles}
                                 disabled={isUploading}
-                                className="text-red-500 border-red-300 hover:bg-red-50"
+                                className="text-red-700 border-red-700 hover:bg-red-700"
                             >
                                 Remove All
                             </Button>

@@ -19,11 +19,13 @@ type EventProps = {
 type EventComponentProps = {
     items: EventProps[];
     isMuseumOwner?: boolean;
+    onDeleteEvent?: (id: number) => void;
 };
 
 const Events: React.FC<EventComponentProps> = ({
     items,
     isMuseumOwner = false,
+    onDeleteEvent,
 }) => {
     const [openMenuId, setOpenMenuId] = useState<number | null>(null);
     const menuRefs = useRef<{ [key: number]: HTMLDivElement | null }>({});
@@ -210,14 +212,11 @@ const Events: React.FC<EventComponentProps> = ({
                         {isMuseumOwner && openMenuId === item.id && (
                             <div className="absolute top-16 right-4 bg-white rounded-lg shadow-lg border z-20 min-w-[140px]">
                                 <div className="py-1">
-                                    <button
-                                        onClick={(e) =>
-                                            handleMenuAction("edit", item.id, e)
-                                        }
-                                        className="block w-full text-left px-4 py-2 text-sm text-grey-700 hover:bg-grey-50 transition-colors"
-                                    >
-                                        Edit Event
-                                    </button>
+                                    <Link href={"/museum-owner/events/update"}>
+                                        <button className="block w-full text-left px-4 py-2 text-sm text-grey-700 hover:bg-grey-50 transition-colors">
+                                            Edit Event
+                                        </button>
+                                    </Link>
                                     <button
                                         onClick={(e) =>
                                             handleMenuAction(
