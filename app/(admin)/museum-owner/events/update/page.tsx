@@ -42,7 +42,7 @@ export default function UpdateEventPage(): JSX.Element {
             <Maincard>
                 <Innercard>
                     <div className="px-3">
-                        <h2 className="text-s1 font-bold text-red-700 border-b-[2px] pb-3 mb-7">
+                        <h2 className="text-s1 font-bold text-primary-700 border-b-[2px] pb-3 mb-7">
                             Update Event
                         </h2>
                         <div className="grid grid-cols-2 gap-x-15 gap-y-7 mb-7">

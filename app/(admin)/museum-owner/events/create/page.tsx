@@ -19,7 +19,7 @@ export default function CreateEventPage(): JSX.Element {
             <Maincard>
                 <Innercard>
                     <div className="px-3">
-                        <h2 className="text-s1 font-bold text-red-700 border-b-[2px] pb-3 mb-7">
+                        <h2 className="text-s1 font-bold text-primary-700 border-b-[2px] pb-3 mb-7">
                             Create Event
                         </h2>
                         <div className="grid grid-cols-2 gap-x-15 gap-y-7 mb-7 ">
@@ -65,7 +65,7 @@ export default function CreateEventPage(): JSX.Element {
                                     <Button
                                         size={"md"}
                                         variant="outline"
-                                        className="border-red-700 text-red-700"
+                                        className="border-primary-700 text-primary-700"
                                     >
                                         Cancel
                                     </Button>
