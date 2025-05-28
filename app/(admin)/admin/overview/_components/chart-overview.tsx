@@ -143,36 +143,37 @@ export const ChartOverview = () => {
                         </Select>
                     </div>
                 </div>
-                <div className="relative h-full flex flex-col items-center justify-start">
-                    <ChartContainer
-                        config={chartConfig}
-                        className="aspect-square max-h-60 w-full max-w-60"
-                    >
-                        <ResponsiveContainer width="100%" height="100%">
-                            <PieChart>
-                                <ChartTooltip
-                                    cursor={false}
-                                    content={<ChartTooltipContent hideLabel />}
-                                />
-                                <Pie
-                                    data={chartData}
-                                    cx="50%"
-                                    cy="50%"
-                                    innerRadius={80}
-                                    outerRadius={110}
-                                    paddingAngle={2}
-                                    dataKey="value"
-                                    nameKey="name"
-                                    startAngle={90}
-                                    endAngle={-270}
-                                >
-                                    {chartData.map((entry, index) => (
-                                        <Cell key={`cell-${index}`} fill={entry.fill} />
-                                    ))}
-                                </Pie>
-                            </PieChart>
-                        </ResponsiveContainer>
-
+                <div className="mt-5 h-full flex flex-col items-center justify-start">
+                    <div className="relative w-full h-full flex items-center justify-start">
+                        <ChartContainer
+                            config={chartConfig}
+                            className="aspect-square max-h-60 w-full max-w-60 mx-auto"
+                        >
+                            <ResponsiveContainer width="100%" height="100%">
+                                <PieChart>
+                                    <ChartTooltip
+                                        cursor={false}
+                                        content={<ChartTooltipContent hideLabel />}
+                                    />
+                                    <Pie
+                                        data={chartData}
+                                        cx="50%"
+                                        cy="50%"
+                                        innerRadius={80}
+                                        outerRadius={110}
+                                        paddingAngle={2}
+                                        dataKey="value"
+                                        nameKey="name"
+                                        startAngle={90}
+                                        endAngle={-270}
+                                    >
+                                        {chartData.map((entry, index) => (
+                                            <Cell key={`cell-${index}`} fill={entry.fill} />
+                                        ))}
+                                    </Pie>
+                                </PieChart>
+                            </ResponsiveContainer>
+                        </ChartContainer>
                         {/* Center Text Overlay */}
                         <div className="absolute top-1/2 left-1/2 -translate-1/2 flex flex-col items-center justify-center pointer-events-none">
                             <div className="text-s1 text-grey-900">
@@ -182,7 +183,7 @@ export const ChartOverview = () => {
                                 Total museums
                             </div>
                         </div>
-                    </ChartContainer>
+                    </div>
                 </div>
                 <div className="flex flex-col w-full gap-1 mt-5">
                     <div className="py-2 pl-5 border-l-4 border-primary-50 flex w-full justify-between">
