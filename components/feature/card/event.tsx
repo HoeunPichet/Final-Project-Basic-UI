@@ -91,7 +91,7 @@ const Events: React.FC<EventComponentProps> = ({
     return (
         <>
             {items &&
-                items.map((item, index) => (
+                items.map((item) => (
                     <div key={item.id} className="relative">
                         {isMuseumOwner ? (
                             // Museum owner: unclickable card, only 3 dots are clickable
