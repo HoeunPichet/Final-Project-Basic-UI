@@ -67,13 +67,6 @@ const CustomTooltip = ({ active, payload, label }: TooltipProps) => {
     return null;
 };
 
-// const followersDatas = [
-//     { month: 'Jan', newFollowers: 100, existingFollowers: 400 },
-//     { month: 'Feb', newFollowers: 150, existingFollowers: 550 },
-//     { month: 'Mar', newFollowers: 200, existingFollowers: 750 },
-//     // ... more data
-// ];
-
 export const ChartOverview = () => {
     return (
         <div className="grid grid-cols-5 gap-7">
@@ -132,86 +125,6 @@ export const ChartOverview = () => {
                     </ResponsiveContainer>
                 </div>
             </Innercard>
-            {/* <Innercard className="col-span-3">
-                <div className="mb-5 flex items-center justify-between">
-                    <div className="flex gap-2">
-                        <ChartArea size={20} className="stroke-grey-200 stroke-2" />
-                        <h6 className="text-s2 text-grey-900">Followers Trend</h6>
-                    </div>
-                    <div className="">
-                        <Select name="follower">
-                            <SelectTrigger className="w-full !h-10">
-                                <SelectValue placeholder="This Year" />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="1">This Year</SelectItem>
-                                <SelectItem value="2">Last Year</SelectItem>
-                            </SelectContent>
-                        </Select>
-                    </div>
-                </div>
-
-                <div className="h-80 w-full">
-                    <ResponsiveContainer width="100%" height="100%">
-                        <BarChart data={followersDatas} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-                            <XAxis
-                                dataKey="month"
-                                axisLine={false}
-                                tickLine={false}
-                                tick={{ fontSize: 12, fill: '#6b7280' }}
-                                dy={10}
-                            />
-                            <YAxis
-                                axisLine={false}
-                                tickLine={false}
-                                tick={{ fontSize: 12, fill: '#6b7280' }}
-                                dx={-15}
-                            />
-                            {/* <Tooltip content={<CustomTooltip />} /> */}
-            {/* <Tooltip
-                content={({ active, payload, label }) => {
-                    if (active && payload && payload.length) {
-                        const total = payload.reduce((sum, entry) => sum + entry.value, 0);
-                        return (
-                            <div className="bg-white p-3 border border-gray-200 rounded-lg shadow-lg">
-                                <p className="font-semibold text-gray-800 mb-2">{label}</p>
-                                {payload.map((entry, index) => (
-                                    <div key={index} className="flex items-center gap-2 mb-1">
-                                        <div
-                                            className="w-3 h-3 rounded-sm"
-                                            style={{ backgroundColor: entry.color }}
-                                        />
-                                        <span className="text-sm text-gray-600">
-                                            {entry.dataKey === 'newFollowers' ? 'New Followers' : 'Existing Followers'}:
-                                            <span className="font-medium ml-1">{entry.value.toLocaleString()}</span>
-                                        </span>
-                                    </div>
-                                ))}
-                                <div className="border-t pt-2 mt-2">
-                                    <span className="text-sm font-semibold text-gray-800">
-                                        Total: {total.toLocaleString()}
-                                    </span>
-                                </div>
-                            </div>
-                        );
-                    }
-                    return null;
-                }}
-            />
-            <Bar
-                dataKey="newFollowers"
-                stackId="a"
-                fill="#B50000"
-            />
-            <Bar
-                dataKey="existingFollowers"
-                stackId="a"
-                fill="#FFE6E6"
-            />
-        </BarChart>
-                    </ResponsiveContainer >
-                </div >
-            </Innercard > */}
 
             {/* Donut Chart */}
             <Innercard className="col-span-2">
