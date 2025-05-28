@@ -24,7 +24,7 @@ export const DatePicker: React.FC = () => {
         <Button
           variant={"outlineDate"}
           className={cn(
-            " p-2 justify-start text-left font-normal border-grey-400",
+            "w-full p-2 justify-start text-left font-normal border-grey-400",
             !date && "text-muted-foreground"
           )}
         >
