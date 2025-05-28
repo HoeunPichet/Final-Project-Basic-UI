@@ -93,13 +93,15 @@ export default function EventPage(): JSX.Element {
 
                         <div className="flex items-center justify-between">
                             <h6 className="text-s2 text-grey-900">Filter Date</h6>
-                            <DatePicker />
+                            <div className="w-96">
+                                <DatePicker />
+                            </div>
                         </div>
                         <section className="grid sm:grid-cols-2 lg:grid-cols-3 w-full gap-7 xl:gap-10">
                             <Events items={events} />
                         </section>
                         <div className="flex items-center justify-between">
-                            <p className="text-p1 text-grey-900">60 of 260 results</p>
+                            <p className="text-p1 text-grey-900"><span className="text-primary-700">60</span> of 260 results</p>
                             <Pagination />
                         </div>
                     </section>
@@ -110,14 +112,16 @@ export default function EventPage(): JSX.Element {
 
                         <div className="flex items-center justify-between">
                             <h6 className="text-s2 text-grey-900">Filter Date</h6>
-                            <DatePicker />
+                            <div className="w-96">
+                                <DatePicker />
+                            </div>
                         </div>
 
                         <section className="grid sm:grid-cols-2 lg:grid-cols-3 w-full gap-7 xl:gap-10">
                             <Events items={events} />
                         </section>
                         <div className="flex items-center justify-between">
-                            <p className="text-p1 text-grey-900">60 of 260 results</p>
+                            <p className="text-p1 text-grey-900"><span className="text-primary-700">60</span> of 260 results</p>
                             <Pagination />
                         </div>
                     </section>

@@ -5,9 +5,9 @@ import Innercard from '@/components/feature/card/inner-card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ChartArea } from 'lucide-react';
 import React from 'react';
-import { PieChart, Pie, Cell, XAxis, YAxis, ResponsiveContainer, Area, AreaChart, Tooltip } from 'recharts';
-import { ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
-import { ArrowRight2 } from 'iconsax-reactjs';
+import { XAxis, YAxis, ResponsiveContainer, Area, AreaChart, Tooltip, BarChart, CartesianGrid, Bar } from 'recharts';
+import { ChartConfig, ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
+import { CardContent } from '@/components/ui/card';
 
 // Sample data that matches the trend pattern from your image
 const followersData = [
@@ -25,10 +25,22 @@ const followersData = [
     { month: "Dec", followers: 150 }
 ];
 
-const chartData = [
-    { name: "Pending", value: 1500, fill: "#b50000" }, // Dark red
-    { name: "Approved", value: 500, fill: "#ffe6e6" }, // Light red/pink
-];
+
+
+const chartDataBar = [
+  { month: "January", desktop: 186, mobile: 80 },
+  { month: "February", desktop: 305, mobile: 200 },
+  { month: "March", desktop: 237, mobile: 120 },
+  { month: "April", desktop: 73, mobile: 190 },
+  { month: "May", desktop: 209, mobile: 130 },
+  { month: "June", desktop: 214, mobile: 140 },
+  { month: "July", desktop: 320, mobile: 160 },
+  { month: "August", desktop: 280, mobile: 180 },
+  { month: "September", desktop: 350, mobile: 220 },
+  { month: "October", desktop: 290, mobile: 150 },
+  { month: "November", desktop: 240, mobile: 170 },
+  { month: "December", desktop: 195, mobile: 90 },
+]
 
 const chartConfig = {
     value: {
@@ -44,7 +56,6 @@ const chartConfig = {
     },
 } satisfies ChartConfig;
 
-const totalMuseums = chartData.reduce((acc, curr) => acc + curr.value, 0);
 
 interface TooltipProps {
     active?: boolean;
@@ -69,9 +80,9 @@ const CustomTooltip = ({ active, payload, label }: TooltipProps) => {
 
 export const ChartOverview = () => {
     return (
-        <div className="grid grid-cols-5 gap-7">
+        <div className="grid grid-cols-2 gap-7">
             {/* Area Chart */}
-            <Innercard className="col-span-3">
+            <Innercard className="">
                 <div className="mb-5 flex items-center justify-between">
                     <div className="flex gap-2">
                         <ChartArea size={20} className="stroke-grey-200 stroke-2" />
@@ -124,8 +135,8 @@ export const ChartOverview = () => {
                 </div>
             </Innercard>
 
-            {/* Donut Chart */}
-            <Innercard className="col-span-2">
+            {/* Bar Chart */}
+            <Innercard className="">
                 <div className="flex items-center justify-between">
                     <div className="flex gap-2">
                         <ChartArea size={20} className="stroke-grey-200 stroke-2" />
@@ -143,64 +154,36 @@ export const ChartOverview = () => {
                         </Select>
                     </div>
                 </div>
-                <div className="relative h-full flex flex-col items-center justify-start">
-                    <ChartContainer
-                        config={chartConfig}
-                        className="aspect-square max-h-60 w-full max-w-60"
-                    >
-                        <ResponsiveContainer width="100%" height="100%">
-                            <PieChart>
-                                <ChartTooltip
-                                    cursor={false}
-                                    content={<ChartTooltipContent hideLabel />}
+                <div className="h-80 w-full">
+                    
+                    <CardContent>
+                        <ChartContainer config={chartConfig}>
+                            <BarChart accessibilityLayer data={chartDataBar}>
+                                <CartesianGrid vertical={false} />
+                                <XAxis
+                                    dataKey="month"
+                                    tickLine={false}
+                                    tickMargin={10}
+                                    axisLine={false}
+                                    tickFormatter={(value) => value.slice(0, 3)}
                                 />
-                                <Pie
-                                    data={chartData}
-                                    cx="50%"
-                                    cy="50%"
-                                    innerRadius={80}
-                                    outerRadius={110}
-                                    paddingAngle={2}
-                                    dataKey="value"
-                                    nameKey="name"
-                                    startAngle={90}
-                                    endAngle={-270}
-                                >
-                                    {chartData.map((entry, index) => (
-                                        <Cell key={`cell-${index}`} fill={entry.fill} />
-                                    ))}
-                                </Pie>
-                            </PieChart>
-                        </ResponsiveContainer>
-
-                        {/* Center Text Overlay */}
-                        <div className="absolute top-1/2 left-1/2 -translate-1/2 flex flex-col items-center justify-center pointer-events-none">
-                            <div className="text-s1 text-grey-900">
-                                {totalMuseums.toLocaleString()}
-                            </div>
-                            <div className="text-p1 text-grey-200">
-                                Total museums
-                            </div>
-                        </div>
-                    </ChartContainer>
-                </div>
-                <div className="flex flex-col w-full gap-1 mt-5">
-                    <div className="py-2 pl-5 border-l-4 border-primary-50 flex w-full justify-between">
-                        <p className="text-p1 text-grey-900">Pending</p>
-                        <div className="flex items-center gap-2">
-                            <p className="text-p1 text-grey-900">500</p>
-                            <span className="text-p3 text-grey-400">(25%)</span>
-                            <ArrowRight2 size={18} className="[&>*]:stroke-grey-400" />
-                        </div>
-                    </div>
-                    <div className="py-2 pl-5 border-l-4 border-primary-700 flex w-full justify-between">
-                        <p className="text-p1 text-grey-900">Approved</p>
-                        <div className="flex items-center gap-2">
-                            <p className="text-p1 text-grey-900">1500</p>
-                            <span className="text-p3 text-grey-400">(75%)</span>
-                            <ArrowRight2 size={18} className="[&>*]:stroke-grey-400" />
-                        </div>
-                    </div>
+                                <ChartTooltip content={<ChartTooltipContent hideLabel />} />
+                                <ChartLegend content={<ChartLegendContent />} />
+                                <Bar
+                                    dataKey="desktop"
+                                    stackId="a"
+                                    fill="#B50000"
+                                    radius={[0, 0, 2, 2]}
+                                />
+                                <Bar
+                                    dataKey="mobile"
+                                    stackId="a"
+                                    fill="#FFB0B0"
+                                    radius={[2, 2, 0, 0]}
+                                />
+                            </BarChart>
+                        </ChartContainer>
+                    </CardContent>
                 </div>
             </Innercard>
         </div>

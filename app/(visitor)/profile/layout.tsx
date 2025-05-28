@@ -10,7 +10,7 @@ export default function DashboardVisitorLayout({
     return (
         <div className="min-h-screen flex flex-col">
             {/* Header - Fixed at top */}
-            <div className="flex-shrink-0 z-50">
+            <div className="flex-shrink-0 z-50 sticky top-0">
                 <VisitorHeader />
             </div>
             {/* Sidebar and Main Content - Below header */}
