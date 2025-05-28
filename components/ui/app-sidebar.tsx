@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/sidebar"
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Bank, Eye , UserSquare } from "iconsax-reactjs";
+import { Bank, Eye, UserSquare } from "iconsax-reactjs";
 
 import { clsx } from "clsx";
 import Link from "next/link";
@@ -50,7 +50,7 @@ export function AppSidebar() {
                             {items
                                 .filter((item) => item.title === "Overview")
                                 .map((item) => {
-                                    const isActive = pathname === item.url
+                                    const isActive = pathname.startsWith(item.url)
                                     return (
                                         <SidebarMenuItem
                                             key={item.title}
@@ -86,7 +86,7 @@ export function AppSidebar() {
                             {items
                                 .filter((item) => item.title !== "Overview")
                                 .map((item) => {
-                                    const isActive = pathname === item.url
+                                    const isActive = pathname.startsWith(item.url)
                                     return (
                                         <SidebarMenuItem
                                             key={item.title}
