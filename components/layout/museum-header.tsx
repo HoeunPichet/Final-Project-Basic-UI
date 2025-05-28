@@ -1,8 +1,8 @@
 import React, { FC } from "react";
 import Image from "next/image";
 import { ArrowLeft2, Heart, Star1 } from "iconsax-reactjs";
-import { Button } from "../ui/button";
 import Link from "next/link";
+import { BookingPopup } from "../feature/dialog/booking-popup";
 
 export const MuseumHeader: FC = () => {
     return (
@@ -42,7 +42,7 @@ export const MuseumHeader: FC = () => {
                                 Favorite
                             </div>
                         </label>
-                        <Button>Book Tickets</Button>
+                       <BookingPopup buttonSize="default" buttonVariant="default" buttonText="Booking Tickets" textClassName="text-btn-md"/>
                     </div>
                 </div>
             </section>
