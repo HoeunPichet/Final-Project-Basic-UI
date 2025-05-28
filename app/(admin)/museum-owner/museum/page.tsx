@@ -1,9 +1,16 @@
 import Innercard from '@/components/feature/card/inner-card';
 import Maincard from '@/components/feature/card/main-card';
 import { Breadcrumb } from '@/components/layout/breadcrumb'
-import { Call, Location, Message } from 'iconsax-reactjs';
+import { Button } from '@/components/ui/button';
+import FileUpload from '@/components/ui/upload-file';
+import { Call, Category2, Edit, I3Dcube, Layer, Location, Message } from 'iconsax-reactjs';
 import Image from 'next/image';
 import React, { JSX } from 'react'
+import { UploadBanner } from './_components/upload-banner';
+import { EditMuseum } from './_components/edit-museum';
+import { EditTicket } from './_components/edit-ticket';
+import { EditContact } from './_components/edit-contact';
+import { EditLocation } from './_components/edit-location';
 
 export default function MusuemPage(): JSX.Element {
     const breadcrumbs = ["Home", "Musuem"];
@@ -16,6 +23,9 @@ export default function MusuemPage(): JSX.Element {
                 <div className="grid w-full bg-white shadow-600 relative overflow-hidden rounded-md">
                     <div className="absolute top-0 left-0 w-full h-full bg-black/30 flex items-center justify-center drop-shadow-600">
                         <h3 className="text-h3 text-white">National Museum of Cambodia</h3>
+                    </div>
+                    <div className="absolute right-5 bottom-5">
+                        <UploadBanner />
                     </div>
                     <Image src={"/banner/national-museum.webp"} className="w-full rounded-md h-62 object-center object-cover" width={1440} height={400} alt="Museum Banner" />
                 </div>
@@ -36,6 +46,36 @@ export default function MusuemPage(): JSX.Element {
                                     <dd className="text-p2 text-primary-700">June 14, 2025</dd>
                                 </dl>
                             </div>
+                            <EditMuseum />
+                        </Innercard>
+
+                        <div className="grid grid-cols-3 gap-7">
+                            <Innercard className="gap-3">
+                                <div className="flex items-center justify-center gap-2">
+                                    <Category2 size={20} className="[&>*]:stroke-primary-700" />
+                                    <p className="text-s1 text-grey-600">Category</p>
+                                </div>
+                                <p className="text-s1 text-grey-900 text-center">History</p>
+                            </Innercard>
+                            <Innercard className="gap-3">
+                                <div className="flex items-center justify-center gap-2">
+                                    <Layer size={20} className="[&>*]:stroke-primary-700" />
+                                    <p className="text-s1 text-grey-600">Total Artifacts</p>
+                                </div>
+                                <p className="text-s1 text-grey-900 text-center">12,454</p>
+                            </Innercard>
+                            <Innercard className="gap-3">
+                                <div className="flex items-center justify-center gap-2">
+                                    <I3Dcube size={20} className="[&>*]:stroke-primary-700" />
+                                    <p className="text-s1 text-grey-600">Total Zones</p>
+                                </div>
+                                <p className="text-s1 text-grey-900 text-center">12</p>
+                            </Innercard>
+                        </div>
+
+                        {/* Upload Landscape */}
+                        <Innercard>
+                            <FileUpload className="upload-landscape" multiple={true} maxFiles={10} />
                         </Innercard>
                     </div>
                     <div className="col-span-2 grid gap-7 content-start">
@@ -54,6 +94,12 @@ export default function MusuemPage(): JSX.Element {
                                     <p className="text-p1 text-primary-700">Closed</p>
                                 </div>
                             </div>
+                            <div className="flex w-full justify-end">
+                                <Button size={'sm'} className="px-3 font-normal">
+                                    <Edit size={16} color="#fff" className="[&>*]:stroke-2 text-p4" />
+                                    Edit
+                                </Button>
+                            </div>
                         </Innercard>
                         {/* Ticket Prices */}
                         <Innercard className="gap-5">
@@ -67,6 +113,9 @@ export default function MusuemPage(): JSX.Element {
                                     <p className="text-p1 text-grey-900">$ 0.25</p>
                                     <p className="text-p1 text-grey-900">Local</p>
                                 </div>
+                            </div>
+                            <div className="flex w-full justify-end">
+                                <EditTicket />
                             </div>
                         </Innercard>
 
@@ -85,6 +134,7 @@ export default function MusuemPage(): JSX.Element {
                                 <Location size={16} className="[&>*]:stroke-primary-700" />
                                 <p className="text-p1 text-grey-900">STREET 123, PHNOM PENH</p>
                             </div>
+                            <EditContact />
                         </Innercard>
                     </div>
                 </div>
@@ -95,6 +145,7 @@ export default function MusuemPage(): JSX.Element {
                     <div className="w-full h-[26rem] rounded-sm border border-grey-400 overflow-hidden">
                         <iframe className="w-full h-full" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3908.8046230935715!2d104.92657147452695!3d11.565859544137748!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109514824227a9d%3A0xb8be437d2b4aa725!2sNational%20Museum%20of%20Cambodia!5e0!3m2!1sen!2skh!4v1747831834460!5m2!1sen!2skh" loading="lazy"></iframe>
                     </div>
+                    <EditLocation />
                 </Innercard>
             </Maincard>
         </>

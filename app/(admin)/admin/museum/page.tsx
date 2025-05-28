@@ -27,7 +27,7 @@ export default function MusuemPage(): JSX.Element {
                     <MuseumTabbar />
                     <div className="flex w-full justify-between gap-5 mt-7">
                         <Select name="category">
-                            <SelectTrigger className="w-60 !h-10">
+                            <SelectTrigger className="w-60">
                                 <SelectValue placeholder="All catetories" />
                             </SelectTrigger>
                             <SelectContent>
