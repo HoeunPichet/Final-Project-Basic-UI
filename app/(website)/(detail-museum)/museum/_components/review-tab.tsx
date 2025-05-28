@@ -25,7 +25,7 @@ export const ReviewTab: FC<ReviewTabProps> = ({ content }) => {
         setActiveTab(tabId);
 
         const params = new URLSearchParams(searchParams.toString());
-        params.set('sort', tabId);
+        params.set('type', tabId);
 
         // Update URL without scrolling
         router.replace(`${pathname}?${params.toString()}`, { scroll: false });

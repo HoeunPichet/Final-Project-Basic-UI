@@ -1,6 +1,8 @@
 import Pagination from "@/components/feature/lib/pagination";
 import StarRating from "@/components/feature/lib/star-rating";
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
+import { useState, useEffect } from "react";
 
 type CommentProps = {
     id: number;
@@ -15,12 +17,26 @@ type CommentComponentProps = {
 }
 
 export const Comment: React.FC<CommentComponentProps> = ({ items }) => {
+    const searchParams = useSearchParams();
+    const [data, setData] = useState<CommentProps[]>(items);
+    const type = (searchParams.get("type") as string) || "";
+
+    useEffect(() => {
+        if (type === "high") {
+            const sortData = items.toSorted((a, b) => b.rating - a.rating);
+            setData(sortData);
+        } else if (type === "low") {
+            const sortData = items.toSorted((a, b) => a.rating - b.rating);
+            setData(sortData);
+        } else {
+            setData(items);
+        }
+    }, [type, items]);
 
     return (
         <>
             <section className="grid mb-12">
-                {items && items.map(item => {
-
+                {data.map(item => {
                     return (
                         <div key={item.id} className="flex flex-col w-full gap-7 py-8 border-b border-grey-300">
                             <div className="flex w-full justify-between items-center gap-5">
