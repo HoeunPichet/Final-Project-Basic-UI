@@ -1,23 +1,20 @@
-
 import { JSX } from "react";
 import { VisitorChart } from "./visitor-chart";
-import { Profile2User } from "iconsax-reactjs";
+import { User } from "iconsax-reactjs";
 import { SearchTable } from "@/components/feature/input/search-table";
 import Pagination from "@/components/feature/lib/pagination";
 import { Showing } from "@/components/feature/lib/showing";
 import Image from "next/image";
 
-
-
 export default function TotalVisitor(): JSX.Element {
     return (
         <>
             <VisitorChart />
-            <div className="mb-5 flex items-center justify-between">
+            <div className="mb-5 flex items-center justify-between mt-7">
                 <div className="flex gap-2">
-                    <Profile2User
+                    <User
                         size={20}
-                        className="stroke-grey-200 stroke-2"
+                        className="[&>*]:stroke-primary-700"
                     />
                     <h6 className="text-s2 text-grey-900">Visitors</h6>
                 </div>
@@ -39,11 +36,11 @@ export default function TotalVisitor(): JSX.Element {
                             <td>{index + 1}</td>
                             <td className="inline-flex h-full items-center gap-2">
                                 <Image
-                                        src={"/profile/man.webp"}
-                                        className="w-8 h-8 rounded-full object-cover border-2 border-grey-100"
-                                        width={25}
-                                        height={25}
-                                        alt="Picture"
+                                    src={"/profile/man.webp"}
+                                    className="w-8 h-8 rounded-full object-cover border-2 border-grey-100"
+                                    width={25}
+                                    height={25}
+                                    alt="Picture"
                                 />
                                 <span className="text-p1">Pichet Jikoch</span>
                             </td>

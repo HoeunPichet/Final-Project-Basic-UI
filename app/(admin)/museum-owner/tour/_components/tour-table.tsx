@@ -1,6 +1,7 @@
-import { ArchiveAdd, InfoCircle, TickCircle, Timer1, Verify } from "iconsax-reactjs";
+import { ArchiveAdd, InfoCircle, TickCircle, Timer1 } from "iconsax-reactjs";
 import Image from "next/image";
 import Link from "next/link";
+import { ConfirmTour } from "./confirm-tour";
 
 /* eslint-disable @typescript-eslint/no-unused-expressions */
 type TourProps = {
@@ -147,9 +148,7 @@ export const TourTable: React.FC<{ tab: string; }> = ({ tab }) => {
                             <td className="text-center">
                                 <div className="flex h-full gap-1 items-center justify-center">
                                     {item.status == "request" &&
-                                        <Link href={`/museum-owner/tour/confirm/${item.id}`} className="flex w-fit">
-                                            <Verify size={24} className="[&>*]:stroke-primary-700" />
-                                        </Link>
+                                        <ConfirmTour />
                                     }
                                     <Link href={`/museum-owner/tour/${item.id}?status=${item.status}`} className="flex w-fit">
                                         <InfoCircle size={24} className="[&>*]:stroke-primary-700" />

@@ -21,7 +21,7 @@ import {
     CartesianGrid,
 } from "recharts";
 
-import { Bank, Profile2User } from "iconsax-reactjs";
+import { Profile2User } from "iconsax-reactjs";
 import TrendCard from "@/components/feature/card/trend-card";
 
 // Sample data that matches the trend pattern from your image
@@ -63,9 +63,9 @@ const CustomTooltip = ({ active, payload, label }: TooltipProps) => {
 
 export const VisitorChart = () => {
     return (
-        <div className="grid grid-cols-10 gap-7">
+        <div className="grid grid-cols-3 gap-7">
             {/* Area Chart */}
-            <Innercard className="col-span-8">
+            <Innercard className="col-span-2">
                 <div className="mb-5 flex items-center justify-between">
                     <div className="flex gap-2">
                         <ChartArea
@@ -141,7 +141,7 @@ export const VisitorChart = () => {
             </Innercard>
 
             {/* Donut Chart */}
-            <div className="col-span-2 flex flex-col gap-y-7">
+            <div className="flex flex-col gap-y-7">
                 <TrendCard
                     title="Total Visitors"
                     amount={1563}
@@ -151,7 +151,7 @@ export const VisitorChart = () => {
                 <TrendCard
                     title="New Visitors"
                     amount={48}
-                    icon={<Bank />}
+                    icon={<Profile2User />}
                     percent={-10}
                 />
             </div>
