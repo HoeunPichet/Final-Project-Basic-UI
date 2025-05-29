@@ -2,6 +2,7 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { NotificationBing } from "iconsax-reactjs";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { AppSidebarOwer } from "@/components/ui/app-sidebar-owner";
+import { Suspense } from "react";
 
 export default function DashboardLayout({
     children,
@@ -28,7 +29,9 @@ export default function DashboardLayout({
                         </div>
                     </div>
                 </div>
-                {children}
+                <Suspense fallback={<div>Loading...</div>}>
+                    {children}
+                </Suspense>
             </main>
         </SidebarProvider>
     )
