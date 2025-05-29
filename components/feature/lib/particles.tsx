@@ -1,124 +1,101 @@
-"use client"
+"use client";
 
-import React, { useEffect, useRef } from 'react';
+import React, { useCallback } from "react";
+import Particles from "react-tsparticles";
+import { loadSlim } from "tsparticles-slim";
+import type { Engine, IOptions, MoveDirection, RecursivePartial } from "tsparticles-engine";
 
-declare global {
-    interface Window {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        particlesJS: any;
-    }
+type ParticlesComponentProps = {
+    id?: string;
+    number?: number
 }
 
-const ParticlesComponent: React.FC = () => {
-    const particlesContainer = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        // Only run on client-side
-        if (typeof window !== 'undefined') {
-            // Import particles.js dynamically
-            const loadParticles = async () => {
-                try {
-                    // Load particles.js script
-                    await import('particles.js');
-
-                    // Configure particles
-                    window.particlesJS('particles-js', {
-                        "particles": {
-                            "number": {
-                                "value": 40, // Fewer nodes for a cleaner look
-                                "density": {
-                                    "enable": true,
-                                    "value_area": 300
-                                }
-                            },
-                            "color": {
-                                "value": "#B50000" // Light red/pink color like in the image
-                            },
-                            "shape": {
-                                "type": "circle",
-                                "stroke": {
-                                    "width": 0,
-                                    "color": "#000000"
-                                },
-                            },
-                            "opacity": {
-                                "value": 0.9,
-                                "random": false,
-                            },
-                            "size": {
-                                "value": 5, // Slightly larger nodes
-                                "random": true,
-                                "anim": {
-                                    "enable": false,
-                                }
-                            },
-                            "line_linked": {
-                                "enable": true,
-                                "distance": 100, // Allow longer connections
-                                "color": "#B50000", // Very light gray connections
-                                "opacity": 0.8, // Subtle connections
-                                "width": 1
-                            },
-                            "move": {
-                                "enable": true,
-                                "speed": 1, // Very slow movement for subtlety
-                                "direction": "none",
-                                "random": true,
-                                "straight": false,
-                                "out_mode": "out",
-                                "bounce": false,
-                            }
-                        },
-                        "interactivity": {
-                            "detect_on": "canvas",
-                            "events": {
-                                "onhover": {
-                                    "enable": true,
-                                    "mode": "grab" // Show connections on hover
-                                },
-                                "onclick": {
-                                    "enable": true,
-                                    "mode": "push" // Add a new node on click
-                                },
-                                "resize": true
-                            },
-                            "modes": {
-                                "grab": {
-                                    "distance": 200,
-                                    "line_linked": {
-                                        "opacity": 0.7
-                                    }
-                                },
-                                "push": {
-                                    "particles_nb": 1
-                                }
-                            }
-                        },
-                        "retina_detect": true
-                    });
-                } catch (error) {
-                    console.error("Failed to load particles.js:", error);
-                }
-            };
-
-            loadParticles();
-        }
-
-        // Cleanup function
-        return () => {
-            // particles.js doesn't have a built-in cleanup method
-            if (particlesContainer.current) {
-                // Just clear the HTML content if needed
-                // particlesContainer.current.innerHTML = '';
-            }
-        };
+const ParticlesComponent: React.FC<ParticlesComponentProps> = ({ id = "tsparticles", number = 50 }) => {
+    const particlesInit = useCallback(async (engine: Engine) => {
+        await loadSlim(engine);
     }, []);
 
+    const options: RecursivePartial<IOptions> = {
+        background: {
+            color: {
+                value: "transparent",
+            },
+        },
+        fullScreen: {
+            enable: false, // ✅ disables fullscreen canvas behavior
+        },
+        fpsLimit: 120,
+        interactivity: {
+            events: {
+                onClick: {
+                    enable: true,
+                    mode: "push",
+                },
+                onHover: {
+                    enable: true,
+                    mode: "grab",
+                },
+                resize: true,
+            },
+            modes: {
+                push: {
+                    quantity: 1,
+                },
+                grab: {
+                    distance: 200,
+                    links: {
+                        opacity: 0.8,
+                    },
+                },
+            },
+        },
+        particles: {
+            color: {
+                value: "#B50000",
+            },
+            links: {
+                color: "#B50000",
+                distance: 150,
+                enable: true,
+                opacity: 0.8,
+                width: 1,
+            },
+            move: {
+                direction: "none" as MoveDirection,
+                enable: true,
+                outModes: {
+                    default: "bounce",
+                },
+                random: false,
+                speed: 1,
+                straight: false,
+            },
+            number: {
+                density: {
+                    enable: true,
+                    area: 800,
+                },
+                value: number,
+            },
+            opacity: {
+                value: 0.8,
+            },
+            shape: {
+                type: "circle",
+            },
+            size: {
+                value: { min: 2, max: 5 },
+            },
+        },
+        detectRetina: true,
+    };
+
     return (
-        <div
-            id="particles-js"
-            ref={particlesContainer}
-            className="absolute w-full h-full z-0"
+        <Particles
+            id={id}
+            init={particlesInit}
+            options={options}
+            className="absolute w-full h-full left-0 top-0 z-0"
         />
     );
 };

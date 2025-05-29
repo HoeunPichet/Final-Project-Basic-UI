@@ -12,12 +12,12 @@ export default function ExplorePage(): JSX.Element {
     return (
         <div className="grid w-full gap-12">
             {/* Banner Section */}
-            <section className="bg-white relative h-[32rem]">
+            <section className="bg-white relative h-[32rem] overflow-hidden">
                 <ParticlesComponent />
                 <div className="absolute z-10 top-1/2 left-10 lg:left-1/10 -translate-y-1/2 flex flex-col gap-5">
                     <h2 className="flex flex-col gap-2 text-grey-900 text-h1">
                         <p>Step into the museum</p>
-                        <span>with <span className="text-primary-700">SelaMonti</span></span>
+                        <span>with <span className="text-primary-700">SelaMonty</span></span>
                     </h2>
                     <p className="text-p1">Where art meets emotion and time slows down.</p>
                     <Link href="/museum" className="w-fit">
@@ -46,9 +46,6 @@ export default function ExplorePage(): JSX.Element {
                     </div>
                     <div className="grid lg:grid-cols-2 gap-x-6 gap-y-10">
                         <PopularMuseum />
-                        <PopularMuseum first={false} />
-                        <PopularMuseum />
-                        <PopularMuseum first={false} />
                     </div>
                 </section>
 

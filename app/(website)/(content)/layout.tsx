@@ -1,14 +1,16 @@
-import { Footer } from "@/components/layout/Footer";
+import { VisitorFooter } from "@/components/layout/visitor-footer";
 import { VisitorHeader } from "@/components/layout/visitor-header";
 
-export default function RootLayout({
+export default function ContentLayout({
     children,
 }: Readonly<{
     children: React.ReactNode;
 }>) {
     return (<>
         <VisitorHeader />
-        {children}
-        <Footer />
+        <main className="grid w-full">
+            {children}
+        </main>
+        <VisitorFooter />
     </>)
 }
