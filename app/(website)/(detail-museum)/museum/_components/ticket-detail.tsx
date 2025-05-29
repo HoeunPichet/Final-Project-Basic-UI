@@ -27,7 +27,7 @@ export const TicketDetail: FC = () => {
                     <div className="overflow-hidden w-full h-fit flex items-center p-px bg-yellow relative">
                         <div className="absolute -left-3 -bottom-3 w-6 h-6 rounded-full bg-yellow"></div>
                         <div className="w-full h-full flex justify-end bg-primary-700 px-2 py-1">
-                            <p className="text-p1 text-white">1,000 riels</p>
+                            <p className="text-p1 text-white">4,000 riels / $1.00</p>
                         </div>
                     </div>
                 </div>
@@ -47,7 +47,7 @@ export const TicketDetail: FC = () => {
                     <div className="overflow-hidden w-full h-fit flex items-center p-px bg-yellow relative">
                         <div className="absolute -left-3 -bottom-3 w-6 h-6 rounded-full bg-yellow"></div>
                         <div className="w-full h-full flex justify-end bg-primary-700 px-2 py-1">
-                            <p className="text-p1 text-white">20,000 riels</p>
+                            <p className="text-p1 text-white">20,000 riels / $5.00</p>
                         </div>
                     </div>
                 </div>

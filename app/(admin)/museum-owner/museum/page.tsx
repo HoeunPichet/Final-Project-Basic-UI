@@ -102,11 +102,11 @@ export default function MusuemPage(): JSX.Element {
                             <h5 className="text-h5 text-grey-900">Ticket Prices</h5>
                             <div className="px-5 py-3 rounded-md border border-grey-400 grid gap-2">
                                 <div className="flex w-full items-center justify-between">
-                                    <p className="text-p1 text-grey-900">$ 10.00</p>
+                                    <p className="text-p1 text-grey-900">20,000 riels / $5.00</p>
                                     <p className="text-p1 text-grey-900">Foreigner</p>
                                 </div>
                                 <div className="flex w-full items-center justify-between">
-                                    <p className="text-p1 text-grey-900">$ 0.25</p>
+                                    <p className="text-p1 text-grey-900">4,000 riels / $1.00</p>
                                     <p className="text-p1 text-grey-900">Local</p>
                                 </div>
                             </div>
