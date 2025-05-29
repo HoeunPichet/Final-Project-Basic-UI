@@ -197,6 +197,19 @@ async function setAuthenticationCookies(userData: UserData): Promise<void> {
   });
 }
 
+// Helper function to get redirect URL based on user role
+function getRedirectUrlByRole(role: string): string {
+  switch (role) {
+    case "admin":
+      return "/admin/overview";
+    case "museum-owner":
+      return "/museum-owner/overview";
+    case "visitor":
+    default:
+      return "/";
+  }
+}
+
 export async function loginAction(
   prevState: LoginState | null,
   formData: FormData
@@ -235,8 +248,12 @@ export async function loginAction(
     console.log(`🕐 Login time: ${new Date().toISOString()}`);
     console.log(`👤 User ID: ${userData.id}`);
 
-    // Redirect to home page
-    redirect("/");
+    // Get redirect URL based on user role
+    const redirectUrl = getRedirectUrlByRole(userData.role || "visitor");
+    console.log(`🔀 Redirecting to: ${redirectUrl}`);
+
+    // Redirect based on user role
+    redirect(redirectUrl);
 
   } catch (error) {
     console.error("❌ Login error:", error);
