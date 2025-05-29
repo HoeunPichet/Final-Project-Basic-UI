@@ -131,12 +131,16 @@ export function AddAccount() {
     return (
         <Dialog open={open} onOpenChange={handleOpenChange}>
             <DialogTrigger asChild>
-                <Button size={'md'} className="bg-slate-normal">
+                <Button size={'md'} className="bg-grey-300">
                     <Link size={20} />
                     Connect WeBill365
                 </Button>
             </DialogTrigger>
-            <DialogContent className="max-h-[90vh] overflow-auto sm:max-w-lg bg-white [&>button]:hidden">
+            <DialogContent
+                className="max-h-[90vh] overflow-auto sm:max-w-lg bg-white"
+                onPointerDownOutside={(e) => e.preventDefault()}
+                onEscapeKeyDown={(e) => e.preventDefault()}
+            >
                 <DialogHeader>
                     <DialogTitle className="text-center text-grey-900">
                         <Image src={"/banner/webill365_logo.svg"} width={20} height={40} alt="webill" className="w-28" />

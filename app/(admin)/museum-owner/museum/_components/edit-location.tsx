@@ -1,3 +1,5 @@
+"use client"
+
 import { Button } from "@/components/ui/button"
 import {
     Dialog,
@@ -22,7 +24,11 @@ export function EditLocation() {
                     </Button>
                 </div>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-2xl bg-white [&>button]:hidden">
+            <DialogContent
+                className="sm:max-w-2xl bg-white [&>button]:hidden"
+                onPointerDownOutside={(e) => e.preventDefault()}
+                onEscapeKeyDown={(e) => e.preventDefault()}
+            >
                 <DialogHeader>
                     <DialogTitle className="text-grey-900 pb-3">Edit Location</DialogTitle>
                 </DialogHeader>

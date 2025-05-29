@@ -7,7 +7,6 @@ import { ChartArea } from 'lucide-react';
 import React from 'react';
 import { PieChart, Pie, Cell, XAxis, YAxis, ResponsiveContainer, Area, AreaChart, Tooltip, CartesianGrid } from 'recharts';
 import { ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
-import { ArrowRight2 } from 'iconsax-reactjs';
 
 // Sample data that matches the trend pattern from your image
 const followersData = [
@@ -193,7 +192,6 @@ export const ChartOverview = () => {
                         <div className="flex items-center gap-2">
                             <p className="text-p1 text-grey-900">500</p>
                             <span className="text-p3 text-grey-400">(25%)</span>
-                            <ArrowRight2 size={18} className="[&>*]:stroke-grey-400" />
                         </div>
                     </div>
                     <div className="py-2 pl-5 border-l-4 border-primary-700 flex w-full justify-between">
@@ -201,7 +199,6 @@ export const ChartOverview = () => {
                         <div className="flex items-center gap-2">
                             <p className="text-p1 text-grey-900">1500</p>
                             <span className="text-p3 text-grey-400">(75%)</span>
-                            <ArrowRight2 size={18} className="[&>*]:stroke-grey-400" />
                         </div>
                     </div>
                 </div>

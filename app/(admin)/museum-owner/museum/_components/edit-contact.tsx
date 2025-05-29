@@ -1,3 +1,5 @@
+"use client"
+
 import { Button } from "@/components/ui/button"
 import {
     Dialog,
@@ -23,7 +25,11 @@ export function EditContact() {
                     </Button>
                 </div>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-sm bg-white [&>button]:hidden">
+            <DialogContent
+                className="sm:max-w-sm bg-white [&>button]:hidden"
+                onPointerDownOutside={(e) => e.preventDefault()}
+                onEscapeKeyDown={(e) => e.preventDefault()}
+            >
                 <DialogHeader>
                     <DialogTitle className="text-center text-grey-900 pb-3">Edit Contact Information</DialogTitle>
                 </DialogHeader>

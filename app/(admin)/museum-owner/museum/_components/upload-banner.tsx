@@ -1,3 +1,5 @@
+"use client"
+
 import { Button } from "@/components/ui/button"
 import {
     Dialog,
@@ -16,7 +18,11 @@ export function UploadBanner() {
             <DialogTrigger asChild>
                 <Camera size={24} color="#fff" className="cursor-pointer" />
             </DialogTrigger>
-            <DialogContent className="sm:max-w-2xl bg-white">
+            <DialogContent
+                className="sm:max-w-2xl bg-white [&>button]:hidden"
+                onPointerDownOutside={(e) => e.preventDefault()}
+                onEscapeKeyDown={(e) => e.preventDefault()}
+            >
                 <DialogTitle></DialogTitle>
                 <div className="grid w-full">
                     <FileUpload className="upload-banner" required />

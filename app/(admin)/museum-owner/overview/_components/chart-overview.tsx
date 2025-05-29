@@ -159,6 +159,7 @@ export const ChartOverview = () => {
                                 dx={-15}
                             />
                             <Tooltip
+                                cursor={{ fill: 'transparent' }}
                                 content={({ active, payload, label }) => {
                                     if (active && payload && payload.length) {
                                         const total = payload
