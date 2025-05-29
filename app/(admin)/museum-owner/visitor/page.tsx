@@ -10,7 +10,6 @@ export default async function VisitorsPage({
 }: {
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-
     const params = await searchParams;
     const currentStatus = (params.tab as string) || "total";
 
@@ -22,10 +21,8 @@ export default async function VisitorsPage({
             <Maincard>
                 <Innercard>
                     <VisitorTabbar />
-                    <Maincard>
-                        {currentStatus == "total" && <TotalVisitor />}
-                        {currentStatus == "engagement" && <VisitorEngagement />}
-                    </Maincard>
+                    {currentStatus == "total" && <TotalVisitor />}
+                    {currentStatus == "engagement" && <VisitorEngagement />}
                 </Innercard>
             </Maincard>
         </>

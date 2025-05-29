@@ -20,7 +20,7 @@ export const VisitorTabbar: FC = () => {
     ];
 
     return (
-        <nav className="border-b border-grey-100 w-full flex gap-8">
+        <nav className="border-b border-grey-100 w-full flex gap-8 mb-7">
             {tabbarItems.map((item) => {
                 const isActive: boolean = item.name == "Total Visitor" ? item.tab == currentTab : item.tab.startsWith(currentTab);
 
