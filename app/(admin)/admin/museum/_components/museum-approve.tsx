@@ -172,11 +172,11 @@ export const MuseumApprove: FC = () => {
                         <h6 className="text-p2 text-grey-600">Ticket Prices</h6>
                         <div className="px-5 py-3 rounded-md border border-grey-400 grid gap-2">
                             <div className="flex w-full items-center justify-between">
-                                <p className="text-p1 text-grey-900">20,000 riels</p>
+                                <p className="text-p1 text-grey-900">20,000 riels / $5.00</p>
                                 <p className="text-p1 text-grey-900">Foreigner</p>
                             </div>
                             <div className="flex w-full items-center justify-between">
-                                <p className="text-p1 text-grey-900">2,000 riels</p>
+                                <p className="text-p1 text-grey-900">4,000 riels / $1.00</p>
                                 <p className="text-p1 text-grey-900">Local</p>
                             </div>
                         </div>

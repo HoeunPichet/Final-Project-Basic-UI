@@ -2,7 +2,7 @@
 import Maincard from '@/components/feature/card/main-card';
 import TrendCard from '@/components/feature/card/trend-card';
 import { Breadcrumb } from '@/components/layout/breadcrumb'
-import { Bank, InfoCircle, Profile2User, Ticket } from 'iconsax-reactjs';
+import { Bank, Profile2User, Ticket } from 'iconsax-reactjs';
 import React, { JSX } from 'react'
 import { ChartOverview } from './_components/chart-overview';
 import { ChartArea } from 'lucide-react';
@@ -34,23 +34,24 @@ export default function OverviewPage(): JSX.Element {
                             <ChartArea size={20} className="stroke-grey-200 stroke-2" />
                             <h6 className="text-s2 text-grey-900">Top Visitors</h6>
                         </div>
-                        <Link href={"/admin/visitor"}>
+                        <Link href={"/museum-owner/visitor"}>
                             <Button size={'sm'}>View all</Button>
                         </Link>
                     </div>
                     <table>
                         <thead>
                             <tr>
-                                <th className="text-left">NAME</th>
+                                <th>NO</th>
+                                <th className="text-left">VISITOR NAME</th>
                                 <th className="text-left">EMAIL</th>
-                                <th>TOTAL BOOKINGS</th>
-                                <th>TOTAL TICKETS</th>
-                                <th>ACTIONS</th>
+                                <th>GENDER</th>
+                                <th>CONTACT NUMBER</th>
                             </tr>
                         </thead>
                         <tbody>
                             {Array.from({ length: 5 }, (_, index) => (
                                 <tr key={index}>
+                                    <td>{index + 1}</td>
                                     <td className="inline-flex h-full items-center gap-2">
                                         <Image
                                             src={"/profile/man.webp"}
@@ -62,13 +63,8 @@ export default function OverviewPage(): JSX.Element {
                                         <span className="text-p1">Bunath</span>
                                     </td>
                                     <td>bunnath{index + 1}@gmail.com</td>
-                                    <td className="text-center">{Math.floor(Math.random() * 10) + 1}</td>
-                                    <td className="text-center">{Math.floor(Math.random() * 100) + 1}</td>
-                                    <td className="text-center">
-                                        <Link href={`/admin/visitor/${index + 1}`} className="mx-auto flex w-fit">
-                                            <InfoCircle size={24} className="[&>*]:stroke-primary-700" />
-                                        </Link>
-                                    </td>
+                                    <td className="text-center">Male</td>
+                                    <td className="text-center">097 435 2334</td>
                                 </tr>
                             ))}
                         </tbody>

@@ -8,11 +8,12 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
     endIcon?: React.ReactNode
     className?: string
     togglePassword?: boolean
+    isOpen?: boolean
 }
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
-    ({ className, type, startIcon, endIcon, togglePassword = false, ...props }, ref) => {
-        const [showPassword, setShowPassword] = React.useState(false)
+    ({ className, type, startIcon, endIcon, togglePassword = false, isOpen = false, ...props }, ref) => {
+        const [showPassword, setShowPassword] = React.useState(isOpen)
 
         const handleTogglePassword = () => {
             setShowPassword((prev) => !prev)
@@ -27,7 +28,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             >
                 {showPassword ? <Eye size={20} /> : <EyeSlash size={20} />}
             </button>
-        )   
+        )
 
         // Determine which icon to show at the end
         const displayEndIcon = togglePassword ? passwordEndIcon : endIcon

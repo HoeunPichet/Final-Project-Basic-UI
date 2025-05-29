@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import { Calendar } from "iconsax-reactjs";
 import { MoreHorizontal } from "lucide-react";
 import Image from "next/image";
@@ -28,6 +29,8 @@ const Events: React.FC<EventComponentProps> = ({
     onDeleteEvent,
 }) => {
     const [openMenuId, setOpenMenuId] = useState<number | null>(null);
+    const [deleteConfirmId, setDeleteConfirmId] = useState<number | null>(null);
+    const [isDeleting, setIsDeleting] = useState<number | null>(null);
     const menuRefs = useRef<{ [key: number]: HTMLDivElement | null }>({});
 
     // Close menu when clicking outside
@@ -61,31 +64,39 @@ const Events: React.FC<EventComponentProps> = ({
     }, [openMenuId]);
 
     const handleMenuToggle = (id: number, e: React.MouseEvent) => {
-        e.preventDefault(); // Prevent link navigation
+        e.preventDefault();
         e.stopPropagation();
         setOpenMenuId(openMenuId === id ? null : id);
     };
 
-    const handleMenuAction = (
-        action: string,
-        id: number,
-        e: React.MouseEvent
-    ) => {
+    const handleDeleteClick = (id: number, e: React.MouseEvent) => {
         e.preventDefault();
         e.stopPropagation();
         setOpenMenuId(null);
+        setDeleteConfirmId(id);
+    };
 
-        // Handle menu actions
-        switch (action) {
-            case "edit":
-                console.log("Edit event:", id);
-                // Add your edit logic here
-                break;
-            case "delete":
-                console.log("Delete event:", id);
-                // Add your delete logic here
-                break;
+    const handleConfirmDelete = async (id: number) => {
+        setIsDeleting(id);
+        setDeleteConfirmId(null);
+
+        try {
+            // Simulate API call delay
+            await new Promise((resolve) => setTimeout(resolve, 1000));
+
+            if (onDeleteEvent) {
+                onDeleteEvent(id);
+            }
+        } catch (error) {
+            console.error("Error deleting event:", error);
+            alert("Failed to delete event. Please try again.");
+        } finally {
+            setIsDeleting(null);
         }
+    };
+
+    const handleCancelDelete = () => {
+        setDeleteConfirmId(null);
     };
 
     return (
@@ -93,9 +104,25 @@ const Events: React.FC<EventComponentProps> = ({
             {items &&
                 items.map((item) => (
                     <div key={item.id} className="relative">
+                        {/* Deleting overlay */}
+                        {isDeleting === item.id && (
+                            <div className="absolute inset-0 bg-black/50 rounded-md flex items-center justify-center z-50">
+                                <div className="bg-white rounded-lg p-4 flex items-center gap-3">
+                                    <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary-700"></div>
+                                    <span className="text-sm font-medium">
+                                        Deleting event...
+                                    </span>
+                                </div>
+                            </div>
+                        )}
+
                         {isMuseumOwner ? (
                             // Museum owner: unclickable card, only 3 dots are clickable
-                            <div className="block overflow-hidden shadow-300 rounded-md cursor-default">
+                            <div
+                                className={`block overflow-hidden shadow-300 rounded-md cursor-default ${
+                                    isDeleting === item.id ? "opacity-50" : ""
+                                }`}
+                            >
                                 <div className="relative">
                                     <Image
                                         src={item.image}
@@ -112,7 +139,8 @@ const Events: React.FC<EventComponentProps> = ({
                                         onClick={(e) =>
                                             handleMenuToggle(item.id, e)
                                         }
-                                        className="absolute top-4 right-4 p-2 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-colors z-10 cursor-pointer hover:cursor-pointer"
+                                        disabled={isDeleting === item.id}
+                                        className="absolute top-4 right-4 p-2 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-colors z-10 cursor-pointer hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
                                         <MoreHorizontal
                                             size={20}
@@ -210,7 +238,12 @@ const Events: React.FC<EventComponentProps> = ({
 
                         {/* Dropdown menu - show only for museum owners */}
                         {isMuseumOwner && openMenuId === item.id && (
-                            <div className="absolute top-16 right-4 bg-white rounded-lg shadow-lg border z-20 min-w-[140px]">
+                            <div
+                                ref={(el) => {
+                                    menuRefs.current[item.id] = el;
+                                }}
+                                className="absolute top-16 right-4 bg-white rounded-lg shadow-lg border z-20 min-w-[140px]"
+                            >
                                 <div className="py-1">
                                     <Link href={"/museum-owner/events/update"}>
                                         <button className="block w-full text-left px-4 py-2 text-sm text-grey-700 hover:bg-grey-50 transition-colors">
@@ -219,16 +252,45 @@ const Events: React.FC<EventComponentProps> = ({
                                     </Link>
                                     <button
                                         onClick={(e) =>
-                                            handleMenuAction(
-                                                "delete",
-                                                item.id,
-                                                e
-                                            )
+                                            handleDeleteClick(item.id, e)
                                         }
-                                        className="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors"
+                                        className="block w-full text-left px-4 py-2 text-sm text-primary-700 hover:bg-red-50 transition-colors"
                                     >
                                         Delete Event
                                     </button>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Delete Confirmation Modal */}
+                        {deleteConfirmId === item.id && (
+                            <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+                                <div className="bg-white rounded-lg p-6 max-w-md w-full mx-4">
+                                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                                        Delete Event
+                                    </h3>
+                                    <p className="text-gray-600 mb-6">
+                                        Are you sure you want to delete "
+                                        {item.title}"? This action cannot be
+                                        undone.
+                                    </p>
+                                    <div className="flex gap-3 justify-end">
+                                        <Button
+                                            variant="outline"
+                                            onClick={handleCancelDelete}
+                                            className="border-gray-300"
+                                        >
+                                            Cancel
+                                        </Button>
+                                        <Button
+                                            onClick={() =>
+                                                handleConfirmDelete(item.id)
+                                            }
+                                            className="bg-primary-700 hover:bg-primary-700 text-white"
+                                        >
+                                            Delete Event
+                                        </Button>
+                                    </div>
                                 </div>
                             </div>
                         )}
