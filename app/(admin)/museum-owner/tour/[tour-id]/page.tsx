@@ -7,7 +7,7 @@ import { VisitorInfo } from '../_components/visitor-info';
 import { BookingInfo } from '../_components/booking-info';
 import { GuideTable } from '../_components/guide-table';
 
-export default async function TourPage({
+export default async function TourDetailPage({
     searchParams,
 }: {
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
