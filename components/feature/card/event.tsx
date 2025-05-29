@@ -1,7 +1,9 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Calendar } from "iconsax-reactjs";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Calendar, Edit, Trash } from "iconsax-reactjs";
 import { MoreHorizontal } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -20,16 +22,13 @@ type EventProps = {
 type EventComponentProps = {
     items: EventProps[];
     isMuseumOwner?: boolean;
-    onDeleteEvent?: (id: number) => void;
 };
 
 const Events: React.FC<EventComponentProps> = ({
     items,
     isMuseumOwner = false,
-    onDeleteEvent,
 }) => {
     const [openMenuId, setOpenMenuId] = useState<number | null>(null);
-    const [deleteConfirmId, setDeleteConfirmId] = useState<number | null>(null);
     const [isDeleting, setIsDeleting] = useState<number | null>(null);
     const menuRefs = useRef<{ [key: number]: HTMLDivElement | null }>({});
 
@@ -67,36 +66,6 @@ const Events: React.FC<EventComponentProps> = ({
         e.preventDefault();
         e.stopPropagation();
         setOpenMenuId(openMenuId === id ? null : id);
-    };
-
-    const handleDeleteClick = (id: number, e: React.MouseEvent) => {
-        e.preventDefault();
-        e.stopPropagation();
-        setOpenMenuId(null);
-        setDeleteConfirmId(id);
-    };
-
-    const handleConfirmDelete = async (id: number) => {
-        setIsDeleting(id);
-        setDeleteConfirmId(null);
-
-        try {
-            // Simulate API call delay
-            await new Promise((resolve) => setTimeout(resolve, 1000));
-
-            if (onDeleteEvent) {
-                onDeleteEvent(id);
-            }
-        } catch (error) {
-            console.error("Error deleting event:", error);
-            alert("Failed to delete event. Please try again.");
-        } finally {
-            setIsDeleting(null);
-        }
-    };
-
-    const handleCancelDelete = () => {
-        setDeleteConfirmId(null);
     };
 
     return (
@@ -244,56 +213,69 @@ const Events: React.FC<EventComponentProps> = ({
                                 }}
                                 className="absolute top-16 right-4 bg-white rounded-lg shadow-lg border z-20 min-w-[140px]"
                             >
-                                <div className="py-1">
+                                <div className="">
                                     <Link href={"/museum-owner/events/update"}>
-                                        <button className="block w-full text-left px-4 py-2 text-sm text-grey-700 hover:bg-grey-50 transition-colors">
+                                        <button className="w-full text-left px-4 py-2 text-s2 text-grey-700 hover:bg- transition-colors hover:cursor-pointer rounded-tl-md rounded-tr-md flex gap-x-2 hover:text-primary-700">
+                                            <Edit />
                                             Edit Event
                                         </button>
                                     </Link>
-                                    <button
-                                        onClick={(e) =>
-                                            handleDeleteClick(item.id, e)
-                                        }
-                                        className="block w-full text-left px-4 py-2 text-sm text-primary-700 hover:bg-red-50 transition-colors"
-                                    >
-                                        Delete Event
-                                    </button>
+                                    <Dialog>
+                                        <DialogTrigger asChild>
+                                            <button className="w-full text-left px-4 py-2 text-s2 text-grey-700 hover:bg-grey-50 transition-colors hover:cursor-pointer rounded-bl-md rounded-br-md flex gap-x-2 hover:text-primary-700">
+                                                <Trash size={24} />
+                                                Delete Event
+                                            </button>
+                                        </DialogTrigger>
+                                        <DialogContent
+                                            className="sm:max-w-xs bg-white [&>button]:hidden"
+                                            onPointerDownOutside={(e) =>
+                                                e.preventDefault()
+                                            }
+                                            onEscapeKeyDown={(e) =>
+                                                e.preventDefault()
+                                            }
+                                        >
+                                            <DialogHeader>
+                                                <div className="flex items-center justify-center">
+                                                    <Trash
+                                                        size={64}
+                                                        className="[&>*]:stroke-primary-700"
+                                                    />
+                                                </div>
+                                                <DialogTitle className="text-s1 text-center text-grey-900 pb-3">
+                                                    Delete Event
+                                                </DialogTitle>
+                                                <DialogDescription className="text-p1 text-center text-grey-800">
+                                                    Are you sure you want to
+                                                    delete this event?
+                                                </DialogDescription>
+                                            </DialogHeader>
+                                            <DialogFooter className="grid grid-cols-2 gap-5 w-full mt-3">
+                                                <DialogClose asChild>
+                                                    <Button
+                                                        size={"md"}
+                                                        variant={"outline"}
+                                                        className="w-full"
+                                                    >
+                                                        No
+                                                    </Button>
+                                                </DialogClose>
+                                                <DialogClose asChild>
+                                                    <Button
+                                                        size={"md"}
+                                                        className="px-6 w-full"
+                                                    >
+                                                        Yes
+                                                    </Button>
+                                                </DialogClose>
+                                            </DialogFooter>
+                                        </DialogContent>
+                                    </Dialog>
                                 </div>
                             </div>
                         )}
 
-                        {/* Delete Confirmation Modal */}
-                        {deleteConfirmId === item.id && (
-                            <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-                                <div className="bg-white rounded-lg p-6 max-w-md w-full mx-4">
-                                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                                        Delete Event
-                                    </h3>
-                                    <p className="text-gray-600 mb-6">
-                                        Are you sure you want to delete "
-                                        {item.title}"? This action cannot be
-                                        undone.
-                                    </p>
-                                    <div className="flex gap-3 justify-end">
-                                        <Button
-                                            variant="outline"
-                                            onClick={handleCancelDelete}
-                                            className="border-gray-300"
-                                        >
-                                            Cancel
-                                        </Button>
-                                        <Button
-                                            onClick={() =>
-                                                handleConfirmDelete(item.id)
-                                            }
-                                            className="bg-primary-700 hover:bg-primary-700 text-white"
-                                        >
-                                            Delete Event
-                                        </Button>
-                                    </div>
-                                </div>
-                            </div>
-                        )}
                     </div>
                 ))}
         </>

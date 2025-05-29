@@ -12,9 +12,6 @@ import {
 import { ChartArea } from "lucide-react";
 import React from "react";
 import {
-    PieChart,
-    Pie,
-    Cell,
     XAxis,
     YAxis,
     ResponsiveContainer,
@@ -23,13 +20,8 @@ import {
     Tooltip,
     CartesianGrid,
 } from "recharts";
-import {
-    ChartConfig,
-    ChartContainer,
-    ChartTooltip,
-    ChartTooltipContent,
-} from "@/components/ui/chart";
-import { ArrowRight2, Bank, Profile2User } from "iconsax-reactjs";
+
+import { Bank, Profile2User } from "iconsax-reactjs";
 import TrendCard from "@/components/feature/card/trend-card";
 
 // Sample data that matches the trend pattern from your image
@@ -46,28 +38,7 @@ const followersData = [
     { month: "Oct", followers: 520 },
     { month: "Nov", followers: 320 },
     { month: "Dec", followers: 150 },
-];
-
-const chartData = [
-    { name: "Pending", value: 1500, fill: "#b50000" }, // Dark red
-    { name: "Approved", value: 500, fill: "#ffe6e6" }, // Light red/pink
-];
-
-const chartConfig = {
-    value: {
-        label: "Museums",
-    },
-    pending: {
-        label: "Pending",
-        color: "#b50000",
-    },
-    approved: {
-        label: "Approved",
-        color: "#ffe6e6",
-    },
-} satisfies ChartConfig;
-
-const totalMuseums = chartData.reduce((acc, curr) => acc + curr.value, 0);
+]
 
 interface TooltipProps {
     active?: boolean;
