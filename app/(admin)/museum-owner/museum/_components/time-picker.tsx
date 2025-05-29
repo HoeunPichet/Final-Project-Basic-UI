@@ -22,13 +22,13 @@ export function TimePicker() {
                     <div className="bg-slate-light rounded-md w-full grid p-3 gap-3">
                         <dl className="flex w-full gap-2 justify-between items-center">
                             <dt className="text-p1 text-grey-900">Opening Hour</dt>
-                            <dd className="bg-white rounded-md">
+                            <dd className="bg-white rounded-md p-1">
                                 <input type="time" name="" id="" className="outline-0" />
                             </dd>
                         </dl>
                         <dl className="flex w-full gap-2 justify-between items-center">
                             <dt className="text-p1 text-grey-900">Closing Hour</dt>
-                            <dd className="bg-white rounded-md">
+                            <dd className="bg-white rounded-md p-1">
                                 <input type="time" name="" id="" className="outline-0" />
                             </dd>
                         </dl>
