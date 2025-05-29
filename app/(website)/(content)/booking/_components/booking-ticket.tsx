@@ -77,9 +77,9 @@ const BookingTicket: React.FC<BookingTicketProps> = ({ onClose }) => {
         };
 
         console.log('Booking data:', bookingData);
-        
+
         // Add your booking logic here
-        
+
         // Close the dialog after booking
         if (onClose) {
             onClose();
@@ -211,7 +211,7 @@ const BookingTicket: React.FC<BookingTicketProps> = ({ onClose }) => {
                                 <label className="text-p2 text-grey-900">
                                     Payment support
                                 </label>
-                                <Image src={"/banner/webill365_logo 1.svg"} width={20} height={40} alt="webill" className="w-28" />
+                                <Image src={"/banner/webill365_logo.svg"} width={20} height={40} alt="webill" className="w-28" />
                             </div>
 
                             {/* Total Price */}
