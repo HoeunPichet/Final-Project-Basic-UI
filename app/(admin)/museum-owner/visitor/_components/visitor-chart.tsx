@@ -20,9 +20,7 @@ import {
     Tooltip,
     CartesianGrid,
 } from "recharts";
-import {
-    ChartConfig,
-} from "@/components/ui/chart";
+
 import { Profile2User } from "iconsax-reactjs";
 import TrendCard from "@/components/feature/card/trend-card";
 
@@ -40,14 +38,7 @@ const followersData = [
     { month: "Oct", followers: 520 },
     { month: "Nov", followers: 320 },
     { month: "Dec", followers: 150 },
-];
-
-const chartData = [
-    { name: "Pending", value: 1500, fill: "#b50000" }, // Dark red
-    { name: "Approved", value: 500, fill: "#ffe6e6" }, // Light red/pink
-];
-
-const totalMuseums = chartData.reduce((acc, curr) => acc + curr.value, 0);
+]
 
 interface TooltipProps {
     active?: boolean;
