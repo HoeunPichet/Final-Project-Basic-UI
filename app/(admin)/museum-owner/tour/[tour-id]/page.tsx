@@ -5,6 +5,7 @@ import React from 'react'
 import { TourInfo } from '../_components/tour-info';
 import { VisitorInfo } from '../_components/visitor-info';
 import { BookingInfo } from '../_components/booking-info';
+import { GuideTable } from '../_components/guide-table';
 
 export default async function TourPage({
     searchParams,
@@ -26,6 +27,11 @@ export default async function TourPage({
                     <VisitorInfo status={currentStatus} />
                     <BookingInfo status={currentStatus} />
                 </Innercard>
+                {currentStatus != "request" &&
+                    <Innercard>
+                        <GuideTable />
+                    </Innercard>
+                }
             </Maincard>
         </>
     )
