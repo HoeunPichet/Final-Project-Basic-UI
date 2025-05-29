@@ -1,11 +1,10 @@
 import { JSX } from "react";
 import { VisitorChart } from "./visitor-chart";
-import { Profile2User, User } from "iconsax-reactjs";
+import { User } from "iconsax-reactjs";
 import { SearchTable } from "@/components/feature/input/search-table";
 import Pagination from "@/components/feature/lib/pagination";
 import { Showing } from "@/components/feature/lib/showing";
 import Image from "next/image";
-import Innercard from "@/components/feature/card/inner-card";
 
 export default function TotalVisitor(): JSX.Element {
     return (
@@ -43,10 +42,10 @@ export default function TotalVisitor(): JSX.Element {
                                     height={25}
                                     alt="Picture"
                                 />
-                                <span className="text-p1">Pichet Jikoch</span>
+                                <span className="text-p1">Pheng Bunath</span>
                             </td>
                             <td className="text-center">
-                                jikoch{index + 1}@gmail.com
+                                pheng.bunath{index + 1}@gmail.com
                             </td>
                             <td className="text-center">Female</td>
                             <td className="text-center">088 711 5088</td>

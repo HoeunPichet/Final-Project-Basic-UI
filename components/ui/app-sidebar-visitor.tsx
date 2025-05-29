@@ -49,9 +49,9 @@ export function AppSidebarVisitor() {
     };
 
     return (
-        <Sidebar className="border-none rounded-md sticky top-0 left-0">
-            <SidebarContent className="mt-5">
-                <SidebarGroup className="flex flex-col   justify-between h-full gap-3.5">
+        <Sidebar className="border-none rounded-md fixed top-0 left-0">
+            <SidebarContent className="mt-40">
+                <SidebarGroup className="flex flex-col justify-between h-full gap-3.5">
                     <SidebarGroupContent>
                         <SidebarMenu>
                             {items
@@ -91,11 +91,11 @@ export function AppSidebarVisitor() {
                             }
                         </SidebarMenu>
                     </SidebarGroupContent>
-                    <SidebarFooter>       
-                            <Link href="/logout" className="flex items-center gap-2 px-6"> 
+                    <SidebarFooter>
+                        <Link href="/login" className="flex items-center gap-2 px-6">
                             <LogoutCurve size={24} color="#B50000" />
-                                <span className="text-p2 text-primary-700">Logout</span>
-                            </Link>
+                            <span className="text-p2 text-primary-700">Logout</span>
+                        </Link>
                     </SidebarFooter>
                 </SidebarGroup>
             </SidebarContent>
