@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-expressions */
 "use client"
 
-import { Call, Clock, TickCircle } from "iconsax-reactjs";
+import { Call, Clock, TickCircle, Timer1 } from "iconsax-reactjs";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -130,7 +130,7 @@ export const MuseumCard: FC = () => {
                 <Link key={item.id} href={`/admin/museum/${item.id}?status=${item.status}`} className="w-full rounded-md border border-grey-100 flex gap-5 p-5 items-start">
                     <Image src={item.image} className="rounded-md w-45 h-52 object-cover" width={180} height={200} alt={item.title} />
                     <div className="grow-1 grid gap-3">
-                        <h6 className="text-h6 text-grey-900">{item.title}</h6>
+                        <h6 className="text-h6 text-grey-900 line-clamp-1">{item.title}</h6>
                         <p className="text-p1 text-grey-800 line-clamp-2">{item.description}</p>
                         <div className="h-px w-full bg-gradient-to-r from-transparent via-primary-700 to-transparent"></div>
                         <div className="flex gap-2 w-full">
@@ -152,14 +152,14 @@ export const MuseumCard: FC = () => {
                         </div>
                         <div className="flex w-full justify-end">
                             {item.status == "approve" && (
-                                <div className="flex items-center gap-2 rounded-full px-2 py-1.5 bg-light-green">
-                                    <TickCircle size={20} className="fill-green [&>*:first-child]:stroke-green [&>*:last-child]:stroke-white" />
+                                <div className="flex items-center gap-2 rounded-full px-3 py-1.5 bg-light-green">
+                                    <TickCircle size={20} className="[&>*]:stroke-green" />
                                     <span className="text-p3 text-grey-900">Approved</span>
                                 </div>
                             )}
                             {item.status == "request" && (
-                                <div className="flex items-center gap-2 rounded-full px-2 py-1.5 bg-yellow/30">
-                                    <TickCircle size={20} className="fill-yellow [&>*:first-child]:stroke-yellow [&>*:last-child]:stroke-white" />
+                                <div className="flex items-center gap-2 rounded-full px-3 py-1.5 bg-yellow/30">
+                                    <Timer1 size={20} className="[&>*]:stroke-yellow" />
                                     <span className="text-p3 text-grey-900">Pending</span>
                                 </div>
                             )}

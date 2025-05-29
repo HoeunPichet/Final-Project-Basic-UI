@@ -5,9 +5,8 @@ import Innercard from '@/components/feature/card/inner-card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ChartArea } from 'lucide-react';
 import React from 'react';
-import { PieChart, Pie, Cell, XAxis, YAxis, ResponsiveContainer, Area, AreaChart, Tooltip } from 'recharts';
+import { PieChart, Pie, Cell, XAxis, YAxis, ResponsiveContainer, Area, AreaChart, Tooltip, CartesianGrid } from 'recharts';
 import { ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
-import { ArrowRight2 } from 'iconsax-reactjs';
 
 // Sample data that matches the trend pattern from your image
 const followersData = [
@@ -92,13 +91,14 @@ export const ChartOverview = () => {
 
                 <div className="h-80 w-full">
                     <ResponsiveContainer width="100%" height="100%">
-                        <AreaChart data={followersData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
+                        <AreaChart data={followersData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                             <defs>
                                 <linearGradient id="followersGradient" x1="0" y1="0" x2="0" y2="1">
                                     <stop offset="5%" stopColor="#FFB0B0" stopOpacity={0.8} />
                                     <stop offset="95%" stopColor="#FFB0B0" stopOpacity={0} />
                                 </linearGradient>
                             </defs>
+                            <CartesianGrid vertical={false} stroke='#dadada' />
                             <XAxis
                                 dataKey="month"
                                 axisLine={false}
@@ -110,10 +110,11 @@ export const ChartOverview = () => {
                                 axisLine={false}
                                 tickLine={false}
                                 tick={{ fontSize: 12, fill: '#6b7280' }}
+                                dx={-15}
                             />
                             <Tooltip content={<CustomTooltip />} />
                             <Area
-                                type="monotone"
+                                type="linear"
                                 dataKey="followers"
                                 stroke="#B50000"
                                 strokeWidth={2}
@@ -191,7 +192,6 @@ export const ChartOverview = () => {
                         <div className="flex items-center gap-2">
                             <p className="text-p1 text-grey-900">500</p>
                             <span className="text-p3 text-grey-400">(25%)</span>
-                            <ArrowRight2 size={18} className="[&>*]:stroke-grey-400" />
                         </div>
                     </div>
                     <div className="py-2 pl-5 border-l-4 border-primary-700 flex w-full justify-between">
@@ -199,11 +199,10 @@ export const ChartOverview = () => {
                         <div className="flex items-center gap-2">
                             <p className="text-p1 text-grey-900">1500</p>
                             <span className="text-p3 text-grey-400">(75%)</span>
-                            <ArrowRight2 size={18} className="[&>*]:stroke-grey-400" />
                         </div>
                     </div>
                 </div>
             </Innercard>
-        </div>
+        </div >
     );
 }

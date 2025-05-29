@@ -14,7 +14,7 @@ import { FC, ReactNode, useState } from "react";
 type BookingPopupProps = {
     buttonText?: string;
     buttonIcon?: ReactNode;
-    buttonVariant?: "default"  | "outline" | "ghost" | "white";
+    buttonVariant?: "default" | "outline" | "ghost" | "white";
     buttonSize?: "default" | "sm" | "md" | "icon";
     textClassName?: string;
     showDialogIcon?: boolean;
@@ -27,7 +27,7 @@ export const BookingPopup: FC<BookingPopupProps> = ({
     buttonVariant = "white",
     buttonSize = "sm",
     textClassName = "text-p3",
-    showDialogIcon = true,  
+    showDialogIcon = true,
     dialogIconColor = "#b50000"
 }) => {
     const [open, setOpen] = useState(false);
@@ -50,13 +50,17 @@ export const BookingPopup: FC<BookingPopupProps> = ({
                     </span>
                 </Button>
             </DialogTrigger>
-            <DialogContent className="max-w-[800px] bg-white">
+            <DialogContent
+                className="max-w-[800px] sm:max-h-[95vh] overflow-auto bg-white"
+                onPointerDownOutside={(e) => e.preventDefault()}
+                onEscapeKeyDown={(e) => e.preventDefault()}
+            >
                 <DialogHeader>
                     <DialogTitle className="text-h5 flex items-center gap-2">
                         {showDialogIcon && (
                             <Ticket2 size={28} color={dialogIconColor} />
                         )}
-                        Booking Ticket 
+                        Booking Ticket
                     </DialogTitle>
                 </DialogHeader>
                 <BookingTicket onClose={handleCloseDialog} />

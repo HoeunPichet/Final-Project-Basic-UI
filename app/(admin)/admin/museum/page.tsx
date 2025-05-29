@@ -16,7 +16,7 @@ export default function MusuemPage(): JSX.Element {
 
     return (
         <>
-            <Breadcrumb main="User Engagement" items={breadcrumbs} />
+            <Breadcrumb main="User Management" items={breadcrumbs} />
             <Maincard>
                 <div className="grid grid-cols-3 w-full gap-7">
                     <TrendCard title="Total Museums" amount={1534} icon={<Bank />} percent={5.5} />
@@ -27,7 +27,7 @@ export default function MusuemPage(): JSX.Element {
                     <MuseumTabbar />
                     <div className="flex w-full justify-between gap-5 mt-7">
                         <Select name="category">
-                            <SelectTrigger className="w-60 !h-10">
+                            <SelectTrigger className="w-60">
                                 <SelectValue placeholder="All catetories" />
                             </SelectTrigger>
                             <SelectContent>
