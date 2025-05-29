@@ -35,7 +35,7 @@ export const MuseumRequest: FC = () => {
                         </div>
                         <div className="flex items-center gap-2 rounded-full w-fit px-3 py-1.5 bg-yellow/30">
                             <Timer1 size={20} className="[&>*]:stroke-yellow" />
-                            <span className="text-p3 text-grey-900">Pending</span>
+                            <span className="text-p3 text-yellow">Pending</span>
                         </div>
                     </Innercard>
                     {/* Message to Museum */}
