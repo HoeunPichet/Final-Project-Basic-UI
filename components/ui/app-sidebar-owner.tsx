@@ -57,7 +57,7 @@ const items = [
     {
         group: 3,
         title: "Guide",
-        url: "/museum-owner/guide",
+        url: "/museum-owner/guides",
         icon: User,
     },
     {
