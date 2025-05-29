@@ -1,9 +1,11 @@
 import Innercard from "@/components/feature/card/inner-card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Call, CloseCircle, Location, Message, TickCircle, Timer1 } from "iconsax-reactjs";
+import { Call, Location, Message, Timer1 } from "iconsax-reactjs";
 import Image from "next/image";
 import { FC } from "react";
+import { ConfirmApproval } from "./confirm-approval";
+import { ConfirmRequest } from "./confirm-request";
 
 export const MuseumRequest: FC = () => {
     return (
@@ -69,14 +71,8 @@ export const MuseumRequest: FC = () => {
                     <Innercard className="gap-5">
                         <h6 className="text-s1 text-grey-900">Museum Approval</h6>
                         <div className="flex items-center gap-5">
-                            <Button size={"md"} className="bg-green hover:bg-dark-green">
-                                <TickCircle size={24} />
-                                Approve
-                            </Button>
-                            <Button size={"md"}>
-                                <CloseCircle size={24} />
-                                Reject
-                            </Button>
+                            <ConfirmApproval />
+                            <ConfirmRequest />
                         </div>
                     </Innercard>
                 </div>
