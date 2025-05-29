@@ -123,7 +123,6 @@ export default function VisitorEngagement(): JSX.Element {
                         <div className="flex justify-between gap-7">
                             <Input placeholder="Reply to the message" />
                             <Button
-                                size={"md"}
                                 variant="outline"
                                 className="border-primary-700 text-primary-700"
                             >

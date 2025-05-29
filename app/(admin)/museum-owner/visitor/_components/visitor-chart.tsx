@@ -12,9 +12,6 @@ import {
 import { ChartArea } from "lucide-react";
 import React from "react";
 import {
-    PieChart,
-    Pie,
-    Cell,
     XAxis,
     YAxis,
     ResponsiveContainer,
@@ -25,11 +22,8 @@ import {
 } from "recharts";
 import {
     ChartConfig,
-    ChartContainer,
-    ChartTooltip,
-    ChartTooltipContent,
 } from "@/components/ui/chart";
-import { ArrowRight2, Bank, Profile2User } from "iconsax-reactjs";
+import { Profile2User } from "iconsax-reactjs";
 import TrendCard from "@/components/feature/card/trend-card";
 
 // Sample data that matches the trend pattern from your image
@@ -52,20 +46,6 @@ const chartData = [
     { name: "Pending", value: 1500, fill: "#b50000" }, // Dark red
     { name: "Approved", value: 500, fill: "#ffe6e6" }, // Light red/pink
 ];
-
-const chartConfig = {
-    value: {
-        label: "Museums",
-    },
-    pending: {
-        label: "Pending",
-        color: "#b50000",
-    },
-    approved: {
-        label: "Approved",
-        color: "#ffe6e6",
-    },
-} satisfies ChartConfig;
 
 const totalMuseums = chartData.reduce((acc, curr) => acc + curr.value, 0);
 
@@ -92,9 +72,9 @@ const CustomTooltip = ({ active, payload, label }: TooltipProps) => {
 
 export const VisitorChart = () => {
     return (
-        <div className="grid grid-cols-10 gap-7">
+        <div className="grid grid-cols-3 gap-7">
             {/* Area Chart */}
-            <Innercard className="col-span-8">
+            <Innercard className="col-span-2">
                 <div className="mb-5 flex items-center justify-between">
                     <div className="flex gap-2">
                         <ChartArea
@@ -170,7 +150,7 @@ export const VisitorChart = () => {
             </Innercard>
 
             {/* Donut Chart */}
-            <div className="col-span-2 flex flex-col gap-y-7">
+            <div className="flex flex-col gap-y-7">
                 <TrendCard
                     title="Total Visitors"
                     amount={1563}
@@ -180,7 +160,7 @@ export const VisitorChart = () => {
                 <TrendCard
                     title="New Visitors"
                     amount={48}
-                    icon={<Bank />}
+                    icon={<Profile2User />}
                     percent={-10}
                 />
             </div>
