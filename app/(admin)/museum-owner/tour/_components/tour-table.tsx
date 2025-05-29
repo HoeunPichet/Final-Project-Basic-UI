@@ -151,7 +151,7 @@ export const TourTable: React.FC<{ tab: string; }> = ({ tab }) => {
                                             <Verify size={24} className="[&>*]:stroke-primary-700" />
                                         </Link>
                                     }
-                                    <Link href={`/museum-owner/tour/${item.id}`} className="flex w-fit">
+                                    <Link href={`/museum-owner/tour/${item.id}?status=${item.status}`} className="flex w-fit">
                                         <InfoCircle size={24} className="[&>*]:stroke-primary-700" />
                                     </Link>
                                 </div>
