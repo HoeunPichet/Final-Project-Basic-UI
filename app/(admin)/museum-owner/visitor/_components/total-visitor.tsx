@@ -42,10 +42,10 @@ export default function TotalVisitor(): JSX.Element {
                                     height={25}
                                     alt="Picture"
                                 />
-                                <span className="text-p1">Pichet Jikoch</span>
+                                <span className="text-p1">Pheng Bunath</span>
                             </td>
                             <td className="text-center">
-                                jikoch{index + 1}@gmail.com
+                                pheng.bunath{index + 1}@gmail.com
                             </td>
                             <td className="text-center">Female</td>
                             <td className="text-center">088 711 5088</td>

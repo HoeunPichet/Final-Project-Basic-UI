@@ -21,42 +21,42 @@ export default function VisitorEngagement(): JSX.Element {
     const review = [
         {
             id: 1,
-            name: "Pichet Jikoch",
+            name: "Thun Mengse",
             date: "July 12, 2025",
             comment:
                 "The National Museum of Cambodia houses an incredible collection of Khmer art and artifacts. The building itself is a beautiful example of traditional architecture. The sculptures from Angkor period are particularly impressive. Well worth a visit when in Phnom Penh!",
         },
         {
             id: 2,
-            name: "Pichet Jikoch",
+            name: "Thun Mengse",
             date: "July 12, 2025",
             comment:
                 "The National Museum of Cambodia houses an incredible collection of Khmer art and artifacts. The building itself is a beautiful example of traditional architecture. The sculptures from Angkor period are particularly impressive. Well worth a visit when in Phnom Penh!",
         },
         {
             id: 3,
-            name: "Pichet Jikoch",
+            name: "Thun Mengse",
             date: "July 12, 2025",
             comment:
                 "The National Museum of Cambodia houses an incredible collection of Khmer art and artifacts. The building itself is a beautiful example of traditional architecture. The sculptures from Angkor period are particularly impressive. Well worth a visit when in Phnom Penh!",
         },
         {
             id: 4,
-            name: "Pichet Jikoch",
+            name: "Thun Mengse",
             date: "July 12, 2025",
             comment:
                 "The National Museum of Cambodia houses an incredible collection of Khmer art and artifacts. The building itself is a beautiful example of traditional architecture. The sculptures from Angkor period are particularly impressive. Well worth a visit when in Phnom Penh!",
         },
         {
             id: 5,
-            name: "Pichet Jikoch",
+            name: "Thun Mengse",
             date: "July 12, 2025",
             comment:
                 "The National Museum of Cambodia houses an incredible collection of Khmer art and artifacts. The building itself is a beautiful example of traditional architecture. The sculptures from Angkor period are particularly impressive. Well worth a visit when in Phnom Penh!",
         },
         {
             id: 6,
-            name: "Pichet Jikoch",
+            name: "Thun Mengse",
             date: "July 12, 2025",
             comment:
                 "The National Museum of Cambodia houses an incredible collection of Khmer art and artifacts. The building itself is a beautiful example of traditional architecture. The sculptures from Angkor period are particularly impressive. Well worth a visit when in Phnom Penh!",

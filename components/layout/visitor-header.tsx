@@ -65,16 +65,16 @@ export const VisitorHeader: FC = () => {
 
     return (
         <>
-            <header className="bg-primary-700">
-                  <article className="container h-10 flex items-center w-full justify-between pd-screen">
-                                    <div className="flex items-center gap-3">
-                                        <Facebook color="#ffffff" size={24} />
-                                        <SmsTracking color="#ffffff" size={24} />
-                                    </div>
-                                    <div className="flex items-center">
-                                        <SwitchLanguage color={"text-white"} />
-                                    </div>
-                                </article>
+            <header className="bg-primary-700 sticky top-0 z-50">
+                <article className="container h-10 flex items-center w-full justify-between pd-screen">
+                    <div className="flex items-center gap-3">
+                        <Facebook color="#ffffff" size={24} />
+                        <SmsTracking color="#ffffff" size={24} />
+                    </div>
+                    <div className="flex items-center">
+                        <SwitchLanguage color={"text-white"} />
+                    </div>
+                </article>
                 <div className="bg-white w-full">
                     <div className="container h-24 flex items-center justify-between pd-screen">
                         <Link href={"/"} className="cursor-pointer">
@@ -114,7 +114,7 @@ export const VisitorHeader: FC = () => {
                                         <span className="absolute -top-0.5 -right-4 text-xs rounded-full px-1 text-white bg-primary-700">
                                             99+
                                         </span>
-                                    </div>  
+                                    </div>
                                     <Link href={"/profile"}>
                                         <div className="flex items-center gap-2 rounded-full pr-3 py-1 bg-[#F3F3F3]">
 

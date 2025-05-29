@@ -19,7 +19,7 @@ export const SwitchLanguage: React.FC<SwitchLanguageProps> = ({ color }) => {
 
     return (
         <form className="">
-            <div className="flex relative w-27 group cursor-pointer">
+            <div className="flex relative w-27 group cursor-pointer z-50">
                 <div className="flex w-full justify-between items-center gap-2">
                     <p className={color ? color : "text-grey-400"}>
                         {language}

@@ -51,7 +51,7 @@ export const BookingPopup: FC<BookingPopupProps> = ({
                 </Button>
             </DialogTrigger>
             <DialogContent
-                className="max-w-[800px] sm:max-h-[95vh] overflow-auto bg-white"
+                className="max-w-[800px] sm:max-h-[100vh] overflow-auto hidden-scroll bg-white"
                 onPointerDownOutside={(e) => e.preventDefault()}
                 onEscapeKeyDown={(e) => e.preventDefault()}
             >
