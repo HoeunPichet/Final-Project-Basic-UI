@@ -9,6 +9,7 @@ import { MEMBERS } from "@/constants/members-data";
 export default function AboutUsPage(): JSX.Element {
     return (
         <>
+
             <main>
                 <div
                     className="w-full h-[534px]  bg-center bg-cover bg-no-repeat flex justify-center items-center"
@@ -18,7 +19,7 @@ export default function AboutUsPage(): JSX.Element {
                 >
                     <div className="bg-black/40 w-full h-[534px] flex justify-center items-center  ">
                         <div className="text-center ">
-                            <h1 className="text-white font-bold text-3xl mb-5">
+                            <h1 className="text-white font-bold text-h2 mb-5">
                                 BTB CLASS MEMBER
                             </h1>
                             <div className="w-28 h-1 bg-yellow-600 rounded-full mx-auto mb-5"></div>
@@ -37,7 +38,7 @@ export default function AboutUsPage(): JSX.Element {
                     </div>
                 </div>
             </main>
-            <section className="pd-screen mt-20 gap-8 grid grid-cols-12 ">
+            <section className="pd-screen container mt-20 gap-8 grid grid-cols-12 ">
                 <div
                     className="col-span-4 h-[500px] rounded-md bg-green-400 bg-cover bg-no-repeat bg-center"
                     style={{
@@ -46,11 +47,11 @@ export default function AboutUsPage(): JSX.Element {
                 ></div>
                 <div className="col-span-8 ">
                     <div className="text-justify">
-                        <h1 className="font-bold text-3xl">
+                        <h1 className="font-bold text-h2">
                             A Few Worlds About Us
                         </h1>
                         <div className="w-47.5 h-1 bg-red-700 rounded-full mb-5"></div>
-                        <p>
+                        <p className="text-p1">
                             Selamoniy is an innovative digital platform created
                             to bring together museums and cultural experiences
                             from around the <br></br> world in one accessible
@@ -58,7 +59,7 @@ export default function AboutUsPage(): JSX.Element {
                             appreciate the richness of global history, art,
                             <br></br> and heritage, no matter where they are.
                         </p>
-                        <p>
+                        <p className="text-p1">
                             The project is developed by a dedicated team of
                             seven, passionate members, supported and mentored by
                             three <br></br> experienced instructors from the
@@ -91,7 +92,7 @@ export default function AboutUsPage(): JSX.Element {
             <div className="pd-screen mt-20 text-center">
                 <HeadingTitle title="OUR" highlight="MISSION" />
             </div>
-            <section className="pd-screen mt-20 grid grid-cols-5 gap-5  ">
+            <section className="pd-screen container mt-20 grid grid-cols-5 gap-5  ">
                 <div className=" border-l-10 border-red-700 px-15 py-20 col-span-3">
                     <div className="flex gap-x-5 items-center">
                         <div
@@ -102,10 +103,13 @@ export default function AboutUsPage(): JSX.Element {
                             }}
                         ></div>
                         <h1>
-                            <span className="text-red-700 font-bold">
+                            <span className="text-red-700 text-h4">
                                 Global Reach{" "}
                             </span>
-                            : Showcasing museums from every corner of the world{" "}
+                            <span className="text-h6">
+                                : Showcasing museums from every corner of the
+                                world{" "}
+                            </span>
                         </h1>
                     </div>
                     <div className="flex gap-x-5 mt-10 items-center">
@@ -117,10 +121,12 @@ export default function AboutUsPage(): JSX.Element {
                             }}
                         ></div>
                         <h1>
-                            <span className="text-red-700 font-bold">
+                            <span className="text-red-700 text-h4">
                                 Knowledge{" "}
                             </span>
-                            : Verified information you can trust.{" "}
+                            <span className="text-h6">
+                                : Verified information you can trust
+                            </span>
                         </h1>
                     </div>
                     <div className="flex gap-x-5 mt-10 items-center">
@@ -132,10 +138,12 @@ export default function AboutUsPage(): JSX.Element {
                             }}
                         ></div>
                         <h1>
-                            <span className="text-red-700 font-bold">
-                                Stewardship{" "}
+                            <span className="text-red-700 text-h4">
+                                Stewardship
                             </span>
-                            : Supporting museums through visibility{" "}
+                            <span className="text-h6">
+                                : Supporting museums through visibility
+                            </span>
                         </h1>
                     </div>
                 </div>
@@ -148,10 +156,10 @@ export default function AboutUsPage(): JSX.Element {
                     }}
                 ></div>
             </section>
-            <div className="pd-screen mt-20 text-center">
+            <div className="pd-screen container mt-20 text-center">
                 <HeadingTitle title="OUR" highlight="VISION" />
             </div>
-            <section className="pd-screen mt-20 grid grid-cols-5   ">
+            <section className="pd-screen container mt-20 grid grid-cols-5   ">
                 <div
                     className="col-span-2   bg-no-repeat  "
                     style={{
@@ -168,10 +176,13 @@ export default function AboutUsPage(): JSX.Element {
                             }}
                         ></div>
                         <h1>
-                            <span className="text-red-700 font-bold">
-                                Global Reach{" "}
+                            <span className="text-red-700 text-h4">
+                                Seamless Tech
                             </span>
-                            : Showcasing museums from every corner of the world{" "}
+                            <span className="text-h6">
+                                : Showcasing museums from every corner of the
+                                world
+                            </span>
                         </h1>
                     </div>
                     <div className="flex gap-x-5 mt-10 items-center">
@@ -182,10 +193,12 @@ export default function AboutUsPage(): JSX.Element {
                             }}
                         ></div>
                         <h1>
-                            <span className="text-red-700 font-bold">
-                                Knowledge{" "}
+                            <span className="text-red-700 text-h4">
+                                Knowledge
                             </span>
-                            : Verified information you can trust.{" "}
+                            <span className="text-h6">
+                                : Innovate for universal accessibility
+                            </span>
                         </h1>
                     </div>
                     <div className="flex gap-x-5 mt-10 items-center">
@@ -196,18 +209,20 @@ export default function AboutUsPage(): JSX.Element {
                             }}
                         ></div>
                         <h1>
-                            <span className="text-red-700 font-bold">
-                                Stewardship{" "}
+                            <span className="text-red-700 text-h4">
+                                Stewardship
                             </span>
-                            : Supporting museums through visibility{" "}
+                            <span className="text-h6">
+                                : Technology that uplifts, not overwhelms
+                            </span>
                         </h1>
                     </div>
                 </div>
             </section>
-            <div className="pd-screen mt-20 flex gap-5 ">
+            <div className="pd-screen container mt-20 flex gap-5 ">
                 <div className=" border-l-10 border-red-700  py-12" />
                 <div className="flex flex-col justify-center items-center gap-y-8">
-                    <h1 className="font-bold text-lg">
+                    <h1 className="font-bold text-h4">
                         KSHRD <br />
                         <br />
                         ACTIVITY
@@ -215,7 +230,7 @@ export default function AboutUsPage(): JSX.Element {
                 </div>
             </div>
 
-            <section className="pd-screen mt-10 grid grid-cols-12 gap-4">
+            <section className="pd-screen container mt-10 grid grid-cols-12 gap-4">
                 {/* Row 1 */}
                 <div
                     className="col-span-5  h-[400px] rounded-lg  flex items-center justify-center text-white font-bold text-lg bg-no-repeat bg-cover bg-center"
@@ -278,28 +293,27 @@ export default function AboutUsPage(): JSX.Element {
                     }}
                 ></div>
             </section>
-            <div className="pd-screen mt-20 text-center">
+            <div className="pd-screen  mt-20 text-center">
                 <HeadingTitle title="OUR" highlight="STRATEGY" />
             </div>
             <div className="mt-10">
-                <h1 className="text-center ">
+                <h1 className="text-center text-p1">
                     Our approach combines rigorous research, technological
                     innovation, and museum partnerships to create the definitive
                     museum resource:
                 </h1>
-                <div className="pd-screen mt-10">
+                <div className="pd-screen container mt-10">
                     <div>
                         <div className="flex items-center mt-10 gap-2">
-                            <span className="font-bold text-2xl text-white bg-red-700 rounded-full w-10 h-10 flex items-center justify-center">
+                            <span className="text-s1 text-white bg-red-700 rounded-full w-10 h-10 flex items-center justify-center">
                                 1
                             </span>
                             <div></div>
-                            <h1 className="text-red-700 font-bold">
-                                {" "}
+                            <h1 className="text-red-700 text-s2">
                                 Comprehensive Coverage
                             </h1>
                         </div>
-                        <h1 className="pd-screen ml-4">
+                        <h1 className="pd-screen ml-4 text-p1">
                             We're methodically documenting every museum
                             worldwide, from major institutions to niche
                             collections, ensuring no cultural gem goes
@@ -308,16 +322,15 @@ export default function AboutUsPage(): JSX.Element {
                     </div>
                     <div>
                         <div className="flex items-center mt-10 gap-2">
-                            <span className="font-bold text-2xl text-white bg-red-700 rounded-full w-10 h-10 flex items-center justify-center">
+                            <span className="text-s1 text-white bg-red-700 rounded-full w-10 h-10 flex items-center justify-center">
                                 2
                             </span>
                             <div></div>
-                            <h1 className="text-red-700 font-bold">
-                                {" "}
-                                Comprehensive Coverage
+                            <h1 className="text-red-700 text-s2">
+                                Authentic Representation
                             </h1>
                         </div>
-                        <h1 className="pd-screen ml-4">
+                        <h1 className="pd-screen ml-4 text-p1">
                             We work directly with museums to ensure information
                             is accurate and presentations reflect each
                             institution's unique character and mission.
@@ -325,16 +338,15 @@ export default function AboutUsPage(): JSX.Element {
                     </div>
                     <div>
                         <div className="flex items-center mt-10 gap-2">
-                            <span className="font-bold text-2xl text-white bg-red-700 rounded-full w-10 h-10 flex items-center justify-center">
+                            <span className="text-s1 text-white bg-red-700 rounded-full w-10 h-10 flex items-center justify-center">
                                 3
                             </span>
                             <div></div>
-                            <h1 className="text-red-700 font-bold">
-                                {" "}
-                                Comprehensive Coverage
+                            <h1 className="text-red-700 text-s2">
+                                Visitor-Centric Design
                             </h1>
                         </div>
-                        <h1 className="pd-screen ml-4">
+                        <h1 className="pd-screen ml-4 text-p1">
                             Every feature is developed based on extensive
                             visitor research, making cultural trip planning
                             effortless and enjoyable.
@@ -342,11 +354,11 @@ export default function AboutUsPage(): JSX.Element {
                     </div>
                 </div>
             </div>
-            <div className="pd-screen mt-20 text-center">
+            <div className="pd-screen  mt-20 text-center">
                 <HeadingTitle title="OUR" highlight="MENTORS" />
             </div>
 
-            <section className="pd-screen mt-20 w-full  grid grid-cols-2 gap-8">
+            <section className="pd-screen container mt-20 w-full  grid grid-cols-2 gap-8">
                 {MENTORS.map((data, index) => (
                     <div
                         key={data.id}
@@ -371,14 +383,14 @@ export default function AboutUsPage(): JSX.Element {
             <div className="pd-screen mt-20 text-center">
                 <HeadingTitle title="OUR" highlight="TEAM MEMBER" />
             </div>
-            <section className="mt-20 grid grid-cols-3 pd-screen gap-8">
+            <section className="mt-20 grid grid-cols-3 w-full pd-screen container gap-8">
                 {MEMBERS.map((data, index) => (
                     <div
                         key={data.id}
                         className={
                             MEMBERS.length % 3 !== 0 &&
                             index === MEMBERS.length - 1
-                                ? "col-span-3 flex justify-center items-center"
+                                ? "col-span-3 flex justify-center items-center px-8 [&>*]:w-1/3"
                                 // ? "col-span-3 flex justify-center items-center"
                                 : ""
                         }
@@ -390,7 +402,6 @@ export default function AboutUsPage(): JSX.Element {
                             description={data.description || ""}
                             id={data.id}
                         />
-                           
                     </div>
                 ))}
             </section>
