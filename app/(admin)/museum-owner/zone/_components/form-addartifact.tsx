@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label";
 import FileUpload from "@/components/ui/upload-file";
 import { Textarea } from "@/components/ui/textarea";
 import { ArrowDown2, Trash } from "iconsax-reactjs";
+import { Button } from "@/components/ui/button";
 
 
 interface FormAddArtifactProps {
@@ -49,7 +50,7 @@ export default function FormAddArtifact({ onDelete, artifactNumber }: FormAddArt
                     <ArrowDown2
                         className={`transition-transform duration-200 ${isExpanded ? 'rotate-0' : 'rotate-180'
                             }`}
-                        size={20}
+                        size={  20}
                         color="#dc2626"
                     />
                 </div>
@@ -77,12 +78,14 @@ export default function FormAddArtifact({ onDelete, artifactNumber }: FormAddArt
                             </div>
                         </div>
                         {/* Delete Button */}
-                        <button
+                        <Button
                             onClick={handleDelete}
-                            className="p-2 w-fit h-fit rounded-md bg-primary-700 hover:bg-primary-800 transition-colors cursor-pointer"
+                            size={"sm"}
+                            className="cursor-pointer px-2"
                         >
                             <Trash size={18} color="#FFFFFF" />
-                        </button>
+                        </Button>
+                        
                     </div>
                 )}
             </section>
