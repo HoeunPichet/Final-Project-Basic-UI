@@ -4,7 +4,7 @@ import Innercard from "@/components/feature/card/inner-card";
 import { Button } from "@/components/ui/button";
 import { Camera, CloseCircle, Scan } from "iconsax-reactjs";
 import Image from "next/image";
-import { FC, useState, useRef} from "react";
+import { FC, useState, useRef } from "react";
 import { SearchCode } from "./search-code";
 import {
     Dialog,
@@ -107,7 +107,7 @@ export const QRCode: FC = () => {
                             <DialogHeader>
                                 <div className="flex justify-end">
                                     <DialogClose asChild>
-                                        <CloseCircle className="hover:cursor-pointer [&>*]:stroke-primary-700" />
+                                        <CloseCircle className="hover:cursor-pointer" />
                                     </DialogClose>
                                 </div>
                                 <DialogTitle className="text-s1 text-center text-grey-900 pb-3">
@@ -150,9 +150,8 @@ export const QRCode: FC = () => {
 
                                         {/* QR Code scanning frame overlay */}
                                         <div className="absolute inset-0 flex items-center justify-center">
-                                            <div className="w-48 h-48 border-2 border-white rounded-lg relative">
-                                                <div className="absolute inset-0 border-2 border-yellow-400 rounded-lg"></div>
-                                                {/* Corner indicators */}
+                                            <div className="w-48 h-48 relative">
+                                                {/* Corner indicators - separated from each other */}
                                                 <div className="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-yellow-400"></div>
                                                 <div className="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-yellow-400"></div>
                                                 <div className="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-yellow-400"></div>
