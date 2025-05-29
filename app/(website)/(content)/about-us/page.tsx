@@ -371,26 +371,26 @@ export default function AboutUsPage(): JSX.Element {
             <div className="pd-screen mt-20 text-center">
                 <HeadingTitle title="OUR" highlight="TEAM MEMBER" />
             </div>
-            <section className="mt-20 pd-screen grid grid-cols-3 gap-y-25 justify-items-center gap-4 px-4">
+            <section className="mt-20 grid grid-cols-3 pd-screen gap-8">
                 {MEMBERS.map((data, index) => (
                     <div
                         key={data.id}
                         className={
                             MEMBERS.length % 3 !== 0 &&
                             index === MEMBERS.length - 1
-                                ? "col-span-3 flex justify-center"
+                                ? "col-span-3 flex justify-center items-center"
+                                // ? "col-span-3 flex justify-center items-center"
                                 : ""
                         }
                     >
                         <MemberCard
                             name={data.name}
-                            role1={data.role1}
-                            role2={data.role2}
-                            role3={data.role3}
+                            roles={data.roles}
                             image={data.image}
                             description={data.description || ""}
                             id={data.id}
                         />
+                           
                     </div>
                 ))}
             </section>

@@ -1,24 +1,16 @@
 import React from "react";
 import Image from "next/image";
+import { REPL_MODE_SLOPPY } from "repl";
 export interface MemberCardProps {
     id: number;
     name: string;
-    role1: string;
-    role2: string;
-    role3: string;
+    roles: string[];
     image: string;
     description: string;
 }
-const MemberCard = ({
-    name,
-    role1,
-    role2,
-    role3,
-    image,
-    description,
-}: MemberCardProps) => {
+const MemberCard = ({ name, roles, image, description }: MemberCardProps) => {
     return (
-        <div className="bg-gray-50 shadow-md h-[435px] w-[380px] rounded-2xl flex flex-col items-center justify-center relative">
+        <div className="bg-gray-50 shadow-md min-h-[435px] rounded-2xl flex flex-col items-center justify-center relative">
             <div>
                 <Image
                     src={`/images/${image}`}
@@ -33,18 +25,29 @@ const MemberCard = ({
             <h1 className="text-grey-900 text-xl mt-5 font-semibold">{name}</h1>
 
             <div className="flex gap-2 mt-5">
-                <h1 className="text-red-700 bg-red-200 p-1 rounded-lg">
-                    {role1}
-                </h1>
-                <h1 className="text-blue-700 bg-blue-200 p-1 rounded-lg">
-                    {role2}
-                </h1>
-                <h1 className="text-green-700 bg-green-200 p-1 rounded-lg">
-                    {role3}
-                </h1>
+          
+                {roles.map((role, index) => {
+                    return (
+                        <h1
+                            className={`${
+                                role === "Project Leader" ||
+                                role === "Leader-Fronted" ||
+                                role === "Frontend"
+                                    ? "text-red-700 text-p4 bg-primary-50"
+                                    : role.includes("Backend")
+                                        ? "text-blue-700 text-p4 bg-blue-200"
+                                        : "text-green-700 text-p4 bg-green-200"
+                            }  p-1 rounded-lg`}
+                            key={index}
+                            // className={`text-${role.includes("Frontend") ? "blue" : role.includes("Backend") ? "green" : "red"}-700 bg-${role.includes("Frontend") ? "blue" : role.includes("Backend") ? "green" : "red"}-200 p-1 rounded-lg`}
+                        >
+                            {role}
+                        </h1>
+                    );
+                })}
             </div>
 
-            <h1 className="text-grey-800 justify-center px-12 mt-5 text-center">
+            <h1 className="text-grey-800 justify-center px-25 mt-5 text-center">
                 {description}
             </h1>
 
