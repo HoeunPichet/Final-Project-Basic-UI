@@ -1,16 +1,25 @@
-interface MentorCardProps{
+export interface MentorCardProps {
     id: number;
     name: string;
     position: string;
     image: string;
     description: string;
 }
-const MentorCard = ({name,position,image,description}:MentorCardProps) => {
+const MentorCard = ({
+    name,
+    position,
+    image,
+    description,
+}: MentorCardProps) => {
     return (
         <>
-            <div>
+            <div >
                 {/* Card Container */}
-                <div className="w-full max-w-md mx-4 bg-white rounded-xl shadow-lg overflow-hidden md:max-w-2xl">
+                <div className=" bg-white rounded-xl overflow-hidden shadow-sm"
+                //  style={{
+                //     boxShadow: "rgba(149, 157, 165, 0.2) 0px 8px 24px"
+                // }}
+                >
                     {/* Card Header with Gradient Background */}
                     <div className="h-2 bg-gradient-to-r from-red-700 to-red-500" />
                     {/* Card Content */}
@@ -22,8 +31,7 @@ const MentorCard = ({name,position,image,description}:MentorCardProps) => {
                                 <div
                                     className="flex items-center justify-center w-40 h-40 bg-blue-100 rounded-md bg-no-repeat bg-center bg-contain"
                                     style={{
-                                        backgroundImage:
-                                            `url('${image}')`,
+                                        backgroundImage: `url('${image}')`,
                                     }}
                                 >
                                     {/* <span className="text-2xl font-bold text-blue-600">MD</span> */}
@@ -32,14 +40,12 @@ const MentorCard = ({name,position,image,description}:MentorCardProps) => {
                             {/* Name and Title */}
                             <div className="ml-4 mt-2">
                                 <h2 className="text-xl font-bold text-gray-800">
-                                   {name}
+                                    {name}
                                 </h2>
                                 <p className="text-red-700 font-bold mt-2">
                                     {position}
                                 </p>
-                                <p className="mt-5">
-                                    {description}
-                                </p>
+                                <p className="mt-5">{description}</p>
                                 <div>
                                     <div className="flex space-x-4 mt-5">
                                         <a

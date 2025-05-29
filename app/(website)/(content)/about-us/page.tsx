@@ -2,34 +2,9 @@ import HeadingTitle from "@/components/feature/label/heading-title";
 import { Button } from "@/components/ui/button";
 import { JSX } from "react";
 import MentorCard from "./_components/mentor-card";
+import Image from "next/image";
+import { MENTORS } from "@/constants/mentors-data";
 export default function AboutUsPage(): JSX.Element {
-    const mentors = [
-        {
-            id: 1,
-            name: "Vong Yuoyi",
-            position: "Full-Stack Developer",
-            image: "images/cher_yi.jpg",
-            description:
-                "First version might not be good but at least we have started.",
-        },
-
-        {
-            id: 2,
-            name: "Meng Chantha",
-            position: "UX/UI Designer, Android Developer",
-            image: "images/cher_chantha.jpg",
-            description:
-                "People can talk about your life but they can't design your life.",
-        },
-        {
-            id: 3,
-            name: "Sovann Lyna",
-            position: "Web Developer",
-            image: "images/cher_lyna.jpg",
-            description:
-                "Everyone is different. I love NextJS but you might not.",
-        },
-    ];
     return (
         <>
             <main>
@@ -45,11 +20,13 @@ export default function AboutUsPage(): JSX.Element {
                                 BTB CLASS MEMBER
                             </h1>
                             <div className="w-28 h-1 bg-yellow-600 rounded-full mx-auto mb-5"></div>
-                            <p className="text-white mb-5 text-2xl   ">
-                                "Coming Together is a beginning. Keeping
-                                together is <br></br>
-                                progress. Working together is success"
-                            </p>
+                            <i>
+                                <p className="text-white mb-5 text-2xl   ">
+                                    "Coming Together is a beginning. Keeping
+                                    together is <br></br>
+                                    progress. Working together is success"
+                                </p>
+                            </i>
 
                             <Button className="bg-gray-100/30  border rounded-2xl border-white text-white font-medium">
                                 Class of 2025
@@ -367,20 +344,23 @@ export default function AboutUsPage(): JSX.Element {
                 <HeadingTitle title="OUR" highlight="MENTORS" />
             </div>
 
-            <section className="pd-screen mt-20 grid grid-cols-2 gap-y-10">
-                {mentors.map((data, index) => (
+            <section className="pd-screen mt-20 w-full  grid grid-cols-2 gap-8">
+                {MENTORS.map((data, index) => (
                     <div
                         key={data.id}
                         className={
-                            index === 2 ? "col-span-2 flex justify-center" : ""
+                            MENTORS.length % 2 !== 0 &&
+                            index === MENTORS.length - 1
+                                ? "col-span-2 flex justify-center"
+                                : ""
                         }
                     >
                         <MentorCard
-                            id={data.id}
                             name={data.name}
                             position={data.position}
                             image={data.image}
                             description={data.description || ""}
+                            id={data.id}
                         />
                     </div>
                 ))}
@@ -389,6 +369,66 @@ export default function AboutUsPage(): JSX.Element {
             <div className="pd-screen mt-20 text-center">
                 <HeadingTitle title="OUR" highlight="TEAM MEMBER" />
             </div>
+            <section className="pd-screen mt-20 bg-red-300 p-2 ">
+<div className="bg-gray-50 shadow-md h-[435px] w-[380px] rounded-2xl flex flex-col items-center justify-center relative">
+  
+        {/* <div className=" bg-blue-300 rounded-full"> */}
+            <div>
+                <Image
+                    src="/images/smey1.png"
+                    alt="profile"
+                    width={100}
+                    height={100}
+                    className="rounded-full object-contain p-2"
+                    style={{ width: "200px", height: "150px" }}
+                />
+            </div>
+        {/* </div> */}
+ 
+
+    <h1 className="text-grey-900 text-xl mt-5 font-semibold">Deap ReakSmey</h1>
+
+    <div className="flex gap-2 mt-5">
+        <h1 className="text-primary-700 text-p4 bg-red-200 p-1 rounded-lg">Project Leader</h1>
+        <h1 className="text-blue text-p4 bg-light-blue p-1 rounded-lg">Backend</h1>
+        <h1 className="text-green text-p4 bg-light-green p-1 rounded-lg">UX/UI</h1>
+    </div>
+
+    <h1 className="text-grey-800 justify-center mt-5 text-center">
+        Why do Java developers wear glasses?
+        <br /> Because they can't C#{" "}
+    </h1>
+
+    <div className="flex gap-2 mt-5">
+        <a
+            href="#"
+            className="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full hover:bg-blue-100 transition-colors bg-cover bg-center"
+            style={{
+                backgroundImage:
+                    "url('https://i.pinimg.com/736x/5b/b0/f7/5bb0f73a7b3e0f976acad614a42e5040.jpg')",
+            }}
+        ></a>
+        <a
+            href="#"
+            className="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full hover:bg-blue-100 transition-colors bg-cover bg-center"
+            style={{
+                backgroundImage:
+                    "url('https://i.pinimg.com/736x/ec/3a/60/ec3a60c8c6539a07eb70b52f6737ea6e.jpg')",
+            }}
+        ></a>
+        <a
+            href="#"
+            className="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full hover:bg-blue-100 transition-colors bg-cover bg-center"
+            style={{
+                backgroundImage:
+                    "url('https://i.pinimg.com/736x/91/aa/f5/91aaf51ae3b6b52f73b2407383620bff.jpg')",
+            }}
+        ></a>
+    </div>
+</div>
+
+            </section>
+          
         </>
     );
 }
