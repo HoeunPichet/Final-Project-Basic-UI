@@ -4,6 +4,8 @@ import React, {useState} from "react";
 import {Button} from "@/components/ui/button";
 import {Switch} from "@/components/ui/switch";
 import Image from "next/image";
+import {Label} from "@/components/ui/label";
+import {Input} from "@/components/ui/input";
 
 type GuideData = {
     name: string;
@@ -37,19 +39,18 @@ const ModifyingGuide: React.FC<ModifyingGuideProps> = ({ onClose, content = "add
     return (
         <div className="space-y-7 border-t-[1px]">
             <div className="pt-5 flex flex-col gap-2">
-                <label className="text-s2">Name</label>
-                <input
-                    type="text"
+                <Label>Name</Label>
+                <Input
+                    placeholder="Guide Name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full h-10 px-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
                 />
             </div>
 
             <div className="flex flex-col gap-2">
-                <label className="text-s2">Contact Number</label>
-                <input
-                    type="text"
+                <Label className="text-s2">Contact Number</Label>
+                <Input
+                    placeholder="Contact Number"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     className="w-full h-10 px-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
@@ -57,7 +58,7 @@ const ModifyingGuide: React.FC<ModifyingGuideProps> = ({ onClose, content = "add
             </div>
 
             <div className={"w-full h-11 flex justify-between border-b-[1px]"}>
-                <label className="text-s2" htmlFor="status-mode">Status (Available) </label>
+                <Label className="text-s2" htmlFor="status-mode">Status (Available) </Label>
                 <Switch
                     checked={status}
                     onCheckedChange={setStatus}
@@ -65,7 +66,7 @@ const ModifyingGuide: React.FC<ModifyingGuideProps> = ({ onClose, content = "add
             </div>
 
             <div className={"w-full flex flex-col justify-center gap-2.5"}>
-                <label className="text-s2">Guide QR Code</label>
+                <Label className="text-s2">Guide QR Code</Label>
                 <Image src="/qr/guide-qr.png" className="object-cover mx-auto" width={150} height={153} alt="Guide QR Code" />
                 <a
                     href="/qr/guide-qr.png"
