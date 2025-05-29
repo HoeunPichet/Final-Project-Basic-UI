@@ -19,10 +19,10 @@ export default function CreateEventPage(): JSX.Element {
             <Maincard>
                 <Innercard>
                     <div className="px-3">
-                        <h2 className="text-s1 font-bold text-red-700 border-b-[2px] pb-3 mb-7">
+                        <h2 className="text-s1 font-bold text-primary-700 border-b-[2px] pb-3 mb-7">
                             Create Event
                         </h2>
-                        <div className="grid grid-cols-2 gap-x-15 gap-y-7 mb-7 text-s2">
+                        <div className="grid grid-cols-2 gap-x-15 gap-y-7 mb-7 ">
                             <div>
                                 <Label className="mb-3 ">Title</Label>
                                 <Input placeholder="Name" />
@@ -43,7 +43,7 @@ export default function CreateEventPage(): JSX.Element {
                                 <Label className="mb-3 ">Content</Label>
                                 <Textarea
                                     placeholder="Write your Content"
-                                    className="h-27 border-grey-400 text-p1"
+                                    className="h-27 border-grey-400 "
                                 />
                             </div>
                             <div>
@@ -52,7 +52,7 @@ export default function CreateEventPage(): JSX.Element {
                                 </Label>
                                 <Textarea
                                     placeholder="Write your Accessibility Note"
-                                    className="h-27 border-grey-400 text-p1"
+                                    className="h-27 border-grey-400 "
                                 />
                             </div>
                         </div>
@@ -65,7 +65,7 @@ export default function CreateEventPage(): JSX.Element {
                                     <Button
                                         size={"md"}
                                         variant="outline"
-                                        className="border-red-700 text-red-700"
+                                        className="border-primary-700 text-primary-700"
                                     >
                                         Cancel
                                     </Button>

@@ -1,3 +1,5 @@
+"use client";
+
 import Events from "@/components/feature/card/event";
 import Innercard from "@/components/feature/card/inner-card";
 import Maincard from "@/components/feature/card/main-card";
@@ -7,12 +9,23 @@ import { Button } from "@/components/ui/button";
 import Pagination from "@/components/feature/lib/pagination";
 import { Calendar } from "iconsax-reactjs";
 import { Plus } from "lucide-react";
-import React, { JSX } from "react";
+import React, { JSX, useState } from "react";
 import Link from "next/link";
+
+type EventProps = {
+    id: number;
+    title: string;
+    subtitle: string;
+    image: string;
+    description?: string;
+    startDate: string;
+    endDate: string;
+};
 
 export default function EventsPage(): JSX.Element {
     const breadcrumbs = ["Home", "Events"];
-    const events = [
+
+    const [events, setEvents] = useState<EventProps[]>([
         {
             id: 1,
             title: "International Museum Day",
@@ -93,7 +106,13 @@ export default function EventsPage(): JSX.Element {
             startDate: "June 12, 2025",
             endDate: "June 13, 2025",
         },
-    ];
+    ]);
+
+    const handleDeleteEvent = (id: number) => {
+        setEvents((prevEvents) =>
+            prevEvents.filter((event) => event.id !== id)
+        );
+    };
 
     return (
         <>
@@ -122,11 +141,15 @@ export default function EventsPage(): JSX.Element {
                     <div className=" container grid mt-12 gap-12">
                         <section className="grid gap-7 w-full">
                             <section className="grid sm:grid-cols-2 lg:grid-cols-3 w-full gap-7 xl:gap-10">
-                                <Events items={events} isMuseumOwner={true} />
+                                <Events
+                                    items={events}
+                                    isMuseumOwner={true}
+                                    onDeleteEvent={handleDeleteEvent}
+                                />
                             </section>
                             <div className="flex items-center justify-between">
                                 <p className="text-p1 text-grey-900">
-                                    60 of 260 results
+                                    {events.length} of {events.length} results
                                 </p>
                                 <Pagination />
                             </div>
