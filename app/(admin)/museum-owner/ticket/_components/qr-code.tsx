@@ -1,8 +1,9 @@
 import Innercard from "@/components/feature/card/inner-card";
 import { Button } from "@/components/ui/button";
-import { Camera, Code, Scan } from "iconsax-reactjs";
+import { Camera, Scan } from "iconsax-reactjs";
 import Image from "next/image";
 import { FC } from "react"
+import { SearchCode } from "./search-code";
 
 export const QRCode: FC = () => {
     return (
@@ -15,10 +16,7 @@ export const QRCode: FC = () => {
             <Image src={"/qr/scan-qr.jpg"} className="object-cover w-36 h-auto mx-auto py-8" width={145} height={185} alt="Scan QR" />
             <div className="flex w-full justify-end">
                 <div className="flex gap-5">
-                    <Button size={'sm'} className="px-3 font-normal">
-                        <Code size={16} color="#fff" className="[&>*]:stroke-2 text-p4" />
-                        Enter Code
-                    </Button>
+                    <SearchCode />
                     <Button size={'sm'} className="px-3 font-normal">
                         <Scan size={16} color="#fff" className="[&>*]:stroke-2 text-p4" />
                         Scan QR

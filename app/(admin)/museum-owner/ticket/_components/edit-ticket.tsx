@@ -26,7 +26,7 @@ export function EditTicket() {
                 </div>
             </DialogTrigger>
             <DialogContent
-                className="sm:max-w-sm bg-white [&>button]:hidden"
+                className="sm:max-w-sm bg-white"
                 onPointerDownOutside={(e) => e.preventDefault()}
                 onEscapeKeyDown={(e) => e.preventDefault()}
             >
@@ -45,10 +45,7 @@ export function EditTicket() {
                 </div>
                 <DialogFooter className="space-x-3 mt-3">
                     <DialogClose asChild>
-                        <Button size={"md"} variant={"outline"}>Cancel</Button>
-                    </DialogClose>
-                    <DialogClose asChild>
-                        <Button size={"md"} className="px-6">Save</Button>
+                        <Button className="px-6 w-full">Save Changes</Button>
                     </DialogClose>
                 </DialogFooter>
             </DialogContent>
