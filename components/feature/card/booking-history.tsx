@@ -43,7 +43,7 @@ const BookingHistory: React.FC<BookingHistoryComponentProps> = ({ items }) => {
                             <p className="text-p3 text-grey-700 mb-6 line-clamp-2 w-1/2">{item.description}</p>
                         </div>
                         <div className="flex gap-4">
-                            <Link href={`/dashboard/booking-history/${item.id}`} className="text-primary-700 hover:text-primary-800 transition-colors">
+                            <Link href={`/profile/booking-history/${item.id}`} className="text-primary-700 hover:text-primary-800 transition-colors">
                             <Button size={"md"}>
                                 Booking Details
                             </Button>

@@ -5,9 +5,8 @@ import Innercard from '@/components/feature/card/inner-card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ChartArea } from 'lucide-react';
 import React from 'react';
-import { PieChart, Pie, Cell, XAxis, YAxis, ResponsiveContainer, Area, AreaChart, Tooltip } from 'recharts';
+import { PieChart, Pie, Cell, XAxis, YAxis, ResponsiveContainer, Area, AreaChart, Tooltip, CartesianGrid } from 'recharts';
 import { ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
-import { ArrowRight2 } from 'iconsax-reactjs';
 
 // Sample data that matches the trend pattern from your image
 const followersData = [
@@ -92,13 +91,14 @@ export const ChartOverview = () => {
 
                 <div className="h-80 w-full">
                     <ResponsiveContainer width="100%" height="100%">
-                        <AreaChart data={followersData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
+                        <AreaChart data={followersData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                             <defs>
                                 <linearGradient id="followersGradient" x1="0" y1="0" x2="0" y2="1">
                                     <stop offset="5%" stopColor="#FFB0B0" stopOpacity={0.8} />
                                     <stop offset="95%" stopColor="#FFB0B0" stopOpacity={0} />
                                 </linearGradient>
                             </defs>
+                            <CartesianGrid vertical={false} stroke='#dadada' />
                             <XAxis
                                 dataKey="month"
                                 axisLine={false}
@@ -110,10 +110,11 @@ export const ChartOverview = () => {
                                 axisLine={false}
                                 tickLine={false}
                                 tick={{ fontSize: 12, fill: '#6b7280' }}
+                                dx={-15}
                             />
                             <Tooltip content={<CustomTooltip />} />
                             <Area
-                                type="monotone"
+                                type="linear"
                                 dataKey="followers"
                                 stroke="#B50000"
                                 strokeWidth={2}
@@ -143,36 +144,37 @@ export const ChartOverview = () => {
                         </Select>
                     </div>
                 </div>
-                <div className="relative h-full flex flex-col items-center justify-start">
-                    <ChartContainer
-                        config={chartConfig}
-                        className="aspect-square max-h-60 w-full max-w-60"
-                    >
-                        <ResponsiveContainer width="100%" height="100%">
-                            <PieChart>
-                                <ChartTooltip
-                                    cursor={false}
-                                    content={<ChartTooltipContent hideLabel />}
-                                />
-                                <Pie
-                                    data={chartData}
-                                    cx="50%"
-                                    cy="50%"
-                                    innerRadius={80}
-                                    outerRadius={110}
-                                    paddingAngle={2}
-                                    dataKey="value"
-                                    nameKey="name"
-                                    startAngle={90}
-                                    endAngle={-270}
-                                >
-                                    {chartData.map((entry, index) => (
-                                        <Cell key={`cell-${index}`} fill={entry.fill} />
-                                    ))}
-                                </Pie>
-                            </PieChart>
-                        </ResponsiveContainer>
-
+                <div className="mt-5 h-full flex flex-col items-center justify-start">
+                    <div className="relative w-full h-full flex items-center justify-start">
+                        <ChartContainer
+                            config={chartConfig}
+                            className="aspect-square max-h-60 w-full max-w-60 mx-auto"
+                        >
+                            <ResponsiveContainer width="100%" height="100%">
+                                <PieChart>
+                                    <ChartTooltip
+                                        cursor={false}
+                                        content={<ChartTooltipContent hideLabel />}
+                                    />
+                                    <Pie
+                                        data={chartData}
+                                        cx="50%"
+                                        cy="50%"
+                                        innerRadius={80}
+                                        outerRadius={110}
+                                        paddingAngle={2}
+                                        dataKey="value"
+                                        nameKey="name"
+                                        startAngle={90}
+                                        endAngle={-270}
+                                    >
+                                        {chartData.map((entry, index) => (
+                                            <Cell key={`cell-${index}`} fill={entry.fill} />
+                                        ))}
+                                    </Pie>
+                                </PieChart>
+                            </ResponsiveContainer>
+                        </ChartContainer>
                         {/* Center Text Overlay */}
                         <div className="absolute top-1/2 left-1/2 -translate-1/2 flex flex-col items-center justify-center pointer-events-none">
                             <div className="text-s1 text-grey-900">
@@ -182,7 +184,7 @@ export const ChartOverview = () => {
                                 Total museums
                             </div>
                         </div>
-                    </ChartContainer>
+                    </div>
                 </div>
                 <div className="flex flex-col w-full gap-1 mt-5">
                     <div className="py-2 pl-5 border-l-4 border-primary-50 flex w-full justify-between">
@@ -190,7 +192,6 @@ export const ChartOverview = () => {
                         <div className="flex items-center gap-2">
                             <p className="text-p1 text-grey-900">500</p>
                             <span className="text-p3 text-grey-400">(25%)</span>
-                            <ArrowRight2 size={18} className="[&>*]:stroke-grey-400" />
                         </div>
                     </div>
                     <div className="py-2 pl-5 border-l-4 border-primary-700 flex w-full justify-between">
@@ -198,11 +199,10 @@ export const ChartOverview = () => {
                         <div className="flex items-center gap-2">
                             <p className="text-p1 text-grey-900">1500</p>
                             <span className="text-p3 text-grey-400">(75%)</span>
-                            <ArrowRight2 size={18} className="[&>*]:stroke-grey-400" />
                         </div>
                     </div>
                 </div>
             </Innercard>
-        </div>
+        </div >
     );
 }

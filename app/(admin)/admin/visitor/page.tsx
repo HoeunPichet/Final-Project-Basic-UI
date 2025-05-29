@@ -15,7 +15,7 @@ export default function VisitorPage(): JSX.Element {
 
     return (
         <>
-            <Breadcrumb main="User Engagement" items={breadcrumbs} />
+            <Breadcrumb main="User Management" items={breadcrumbs} />
             <Maincard>
                 <div className="grid w-full grid-cols-3 gap-7">
                     <TrendCard title="New Visitors" amount={166} icon={<Profile2User />} percent={-5} />

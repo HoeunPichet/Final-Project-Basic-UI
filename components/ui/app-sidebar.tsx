@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/sidebar"
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Bank, Eye , UserSquare } from "iconsax-reactjs";
+import { Bank, Eye, Logout, UserSquare } from "iconsax-reactjs";
 
 import { clsx } from "clsx";
 import Link from "next/link";
@@ -38,7 +38,7 @@ const items = [
 export function AppSidebar() {
     const pathname = usePathname();
     return (
-        <Sidebar className="[&>*]:bg-white">
+        <Sidebar className="[&>*]:bg-white pt-5">
             <div className="flex justify-center w-full">
                 <Image src="/logo.svg" width={79} height={92} alt="Logo" />
             </div>
@@ -50,7 +50,7 @@ export function AppSidebar() {
                             {items
                                 .filter((item) => item.title === "Overview")
                                 .map((item) => {
-                                    const isActive = pathname === item.url
+                                    const isActive = pathname.startsWith(item.url)
                                     return (
                                         <SidebarMenuItem
                                             key={item.title}
@@ -61,7 +61,7 @@ export function AppSidebar() {
                                         >
                                             <SidebarMenuButton className={clsx("hover:bg-primary-50 hover:text-primary-700 p-0 h-10")}>
                                                 <Link href={item.url} className="flex items-center gap-2 w-full h-full px-5 rounded-sm">
-                                                    <item.icon color="var(--color-primary-700)" variant="Outline" size={24} />
+                                                    <item.icon color="var(--color-primary-700)" variant="Outline" size={20} />
                                                     <span
                                                         className={clsx(
                                                             "text-p2",
@@ -80,13 +80,13 @@ export function AppSidebar() {
                     </SidebarGroupContent>
                 </SidebarGroup>
                 <SidebarGroup className="flex flex-col gap-3.5">
-                    <h6 className="text-s2">User Engagement</h6>
+                    <h6 className="text-s2">User Management</h6>
                     <SidebarGroupContent>
                         <SidebarMenu>
                             {items
                                 .filter((item) => item.title !== "Overview")
                                 .map((item) => {
-                                    const isActive = pathname === item.url
+                                    const isActive = pathname.startsWith(item.url)
                                     return (
                                         <SidebarMenuItem
                                             key={item.title}
@@ -97,7 +97,7 @@ export function AppSidebar() {
                                         >
                                             <SidebarMenuButton className={clsx("hover:bg-primary-50 hover:text-primary-700 p-0 h-10")}>
                                                 <Link href={item.url} className="flex items-center gap-2 w-full h-full px-5 rounded-sm">
-                                                    <item.icon color="var(--color-primary-700)" variant="Outline" size={24} />
+                                                    <item.icon color="var(--color-primary-700)" variant="Outline" size={20} />
                                                     <span
                                                         className={clsx(
                                                             "text-p2",
@@ -116,6 +116,12 @@ export function AppSidebar() {
                     </SidebarGroupContent>
                 </SidebarGroup>
             </SidebarContent>
+            <div className="px-7 pb-5">
+                <Link href={"/login"} className="rounded-sm px-5 h-10 flex items-center gap-2 hover:bg-primary-50 group/logout">
+                    <Logout size={20} className="[&>*]:stroke-primary-700" />
+                    <span className="text-p2 text-black group-hover/logout:text-primary-700">Logout</span>
+                </Link>
+            </div>
         </Sidebar>
     )
 }

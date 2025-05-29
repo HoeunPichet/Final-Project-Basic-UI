@@ -20,17 +20,17 @@ import Link from "next/link";
 const items = [
     {
         title: "My Profile",
-        url: "/dashboard",
+        url: "/profile",
         icon: User,
     },
     {
         title: "Favorite Museums",
-        url: "/dashboard/favorite-museum",
+        url: "/profile/favorite-museum",
         icon: Heart,
     },
     {
         title: "Booking History",
-        url: "/dashboard/booking-history",
+        url: "/profile/booking-history",
         icon: Ticket2,
     },
 ]
@@ -41,17 +41,17 @@ export function AppSidebarVisitor() {
     // Function to check if a menu item is active
     const isActiveRoute = (itemUrl: string) => {
         // Exact match for dashboard root
-        if (itemUrl === "/dashboard") {
-            return pathname === "/dashboard";
+        if (itemUrl === "/profile") {
+            return pathname === "/profile";
         }
         // For other routes, check if pathname starts with the item URL
         return pathname.startsWith(itemUrl);
     };
 
     return (
-        <Sidebar className="border-r border-gray-200 shadow-600 rounded-md sticky top-0 left-0">
+        <Sidebar className="border-none rounded-md sticky top-0 left-0">
             <SidebarContent className="mt-5">
-                <SidebarGroup className="flex flex-col justify-between h-full gap-3.5">
+                <SidebarGroup className="flex flex-col   justify-between h-full gap-3.5">
                     <SidebarGroupContent>
                         <SidebarMenu>
                             {items

@@ -14,7 +14,6 @@ export const LoginForm: FC = () => {
     loginAction,
     null
   );
-
   return (
     <form 
       action={formAction}
