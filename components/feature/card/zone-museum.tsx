@@ -66,7 +66,7 @@ const Zones: React.FC<ZoneComponentProps> = ({ items }) => {
                                 </p>
                             )}
                             <div className="flex justify-end">
-                                <Button size={"sm"} className='text-p4 text-white'>
+                                <Button size={"sm"} className='text-p4 text-white font-normal'>
                                     <InfoCircle size={20} />
                                     Details 
                                 </Button>
