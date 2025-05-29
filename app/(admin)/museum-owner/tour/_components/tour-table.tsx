@@ -99,7 +99,7 @@ export const TourTable: React.FC<{ tab: string; }> = ({ tab }) => {
 
     return (
         <>
-            <table>
+            <table className="my-5">
                 <thead>
                     <tr>
                         <th>NO</th>
@@ -145,9 +145,9 @@ export const TourTable: React.FC<{ tab: string; }> = ({ tab }) => {
                                 )}
                             </td>
                             <td className="text-center">
-                                <div className="flex h-full gap-1 items-center justify-center align-middle">
+                                <div className="flex h-full gap-1 items-center justify-center">
                                     {item.status == "request" &&
-                                        <Link href={`/museum-owner/tour/${item.id}`} className="flex w-fit">
+                                        <Link href={`/museum-owner/tour/confirm/${item.id}`} className="flex w-fit">
                                             <Verify size={24} className="[&>*]:stroke-primary-700" />
                                         </Link>
                                     }

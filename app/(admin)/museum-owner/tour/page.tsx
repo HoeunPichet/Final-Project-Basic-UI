@@ -34,7 +34,7 @@ export default async function TourPage({
                     </div>
                     {/* Tour Lists */}
                     <TourTable tab={currentTab} />
-                    <div className="flex w-full justify-between items-center gap-5 pt-7">
+                    <div className="flex w-full justify-between items-center gap-5 border-t border-grey-100 pt-5">
                         <Pagination />
                         <Showing />
                     </div>

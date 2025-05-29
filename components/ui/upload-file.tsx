@@ -237,8 +237,8 @@ export default function FileUpload({
 
             {/* Error Message */}
             {error && (
-                <div className="mt-2 p-3 bg-red-50 border border-red-200 rounded-md">
-                    <p className="text-sm text-red-600">{error}</p>
+                <div className="mt-2 p-3 bg-primary-50 border border-primary-100 rounded-md">
+                    <p className="text-sm text-primary-700">{error}</p>
                 </div>
             )}
 
@@ -264,61 +264,63 @@ export default function FileUpload({
                         )}
                     </div>
 
-                    {files.map((file, index) => {
-                        const fileKey = generateFileKey(file, componentId);
-                        const previewUrl = previews[fileKey];
+                    <div className="max-h-[20rem] overflow-auto space-y-2">
+                        {files.map((file, index) => {
+                            const fileKey = generateFileKey(file, componentId);
+                            const previewUrl = previews[fileKey];
 
-                        return (
-                            <div
-                                key={fileKey}
-                                className="p-3 bg-grey-50 rounded-md border border-grey-200"
-                            >
-                                <div className="flex items-center justify-between">
-                                    <div className="flex items-center gap-3 flex-1 min-w-0">
-                                        {/* Image Preview */}
-                                        <div className="w-12 h-12 rounded-md overflow-hidden bg-grey-200 flex-shrink-0">
-                                            {previewUrl ? (
-                                                <Image
-                                                    src={previewUrl}
-                                                    width={48}
-                                                    height={48}
-                                                    alt={file.name}
-                                                    className="w-full h-full object-cover"
-                                                />
-                                            ) : (
-                                                <div className="w-full h-full flex items-center justify-center">
-                                                    <UploadIcon className="w-6 h-6 text-grey-400" />
-                                                </div>
-                                            )}
+                            return (
+                                <div
+                                    key={fileKey}
+                                    className="p-3 bg-grey-50 rounded-md border border-grey-200"
+                                >
+                                    <div className="flex items-center justify-between">
+                                        <div className="flex items-center gap-3 flex-1 min-w-0">
+                                            {/* Image Preview */}
+                                            <div className="w-12 h-12 rounded-md overflow-hidden bg-grey-200 flex-shrink-0">
+                                                {previewUrl ? (
+                                                    <Image
+                                                        src={previewUrl}
+                                                        width={48}
+                                                        height={48}
+                                                        alt={file.name}
+                                                        className="w-full h-full object-cover"
+                                                    />
+                                                ) : (
+                                                    <div className="w-full h-full flex items-center justify-center">
+                                                        <UploadIcon className="w-6 h-6 text-grey-400" />
+                                                    </div>
+                                                )}
+                                            </div>
+
+                                            {/* File Info */}
+                                            <div className="flex-1 min-w-0">
+                                                <p className="font-medium text-grey-900 truncate">
+                                                    {file.name}
+                                                </p>
+                                                <p className="text-sm text-grey-500">
+                                                    {formatFileSize(file.size)}
+                                                </p>
+                                            </div>
                                         </div>
 
-                                        {/* File Info */}
-                                        <div className="flex-1 min-w-0">
-                                            <p className="font-medium text-grey-900 truncate">
-                                                {file.name}
-                                            </p>
-                                            <p className="text-sm text-grey-500">
-                                                {formatFileSize(file.size)}
-                                            </p>
+                                        {/* Remove Button */}
+                                        <div className="ml-4">
+                                            <Button
+                                                type="button"
+                                                variant="outline"
+                                                size="sm"
+                                                onClick={() => handleRemoveFile(index)}
+                                                disabled={isUploading}
+                                            >
+                                                Remove
+                                            </Button>
                                         </div>
-                                    </div>
-
-                                    {/* Remove Button */}
-                                    <div className="ml-4">
-                                        <Button
-                                            type="button"
-                                            variant="outline"
-                                            size="sm"
-                                            onClick={() => handleRemoveFile(index)}
-                                            disabled={isUploading}
-                                        >
-                                            Remove
-                                        </Button>
                                     </div>
                                 </div>
-                            </div>
-                        );
-                    })}
+                            );
+                        })}
+                    </div>
                 </div>
             )}
         </div>

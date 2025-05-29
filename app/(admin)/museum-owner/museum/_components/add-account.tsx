@@ -170,7 +170,6 @@ export function AddAccount() {
                             placeholder="Enter Account No"
                             startIcon={<MoneyForbidden className="h-5 w-5 text-gray-400" />}
                             togglePassword={true}
-                            isOpen={true}
                             value={formData.accountNo}
                             onChange={(e) => handleInputChange('accountNo', e.target.value)}
                             className={errors.accountNo ? 'border-red-500 focus:border-red-500' : ''}
