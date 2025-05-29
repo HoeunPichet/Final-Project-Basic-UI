@@ -1,0 +1,68 @@
+import { MemberCardProps } from "@/app/(website)/(content)/about-us/_components/member-card";
+
+export const MEMBERS: MemberCardProps[] = [
+    {
+    id: 1,
+    role1: "Project Leader",
+    role2: "Backend",
+    role3: "UX/UI",
+    name: "Deap ReakSmey",
+    image: "smey1.png",
+    description:"Why do Java developers wear glasses? Because they can't C#.",
+    },
+        {
+    id: 2,
+    role1: "Leader-Frontend",
+    role2: "Backend",
+    role3: "UX/UI",
+    name: "Houen Pichet",
+    image: "pichet.png",
+    description:"Why do Java developers wear glasses? Because they can't C#.",
+    },
+        {
+    id: 3,
+    role1: "Project Leader",
+    role2: "Backend",
+    role3: "UX/UI",
+    name: "Pheng Bunath",
+    image: "bunath.png",
+    description:"Why do Java developers wear glasses? Because they can't C#.",
+    },
+        {
+    id: 4,
+    role1: "Project Leader",
+    role2: "Backend",
+    role3: "UX/UI",
+    name: "Thun Mengse",
+    image: "mengse.png",
+    description:"Why do Java developers wear glasses? Because they can't C#.",
+    },
+        {
+    id: 5,
+    role1: "Project Leader",
+    role2: "Backend",
+    role3: "UX/UI",
+    name: "Lo Thireach",
+    image: "thireach.png",
+    description:"Why do Java developers wear glasses? Because they can't C#.",
+    },
+        {
+    id: 6,
+    role1: "Project Leader",
+    role2: "Backend",
+    role3: "UX/UI",
+    name: "San Neasa",
+    image: "neasa.png",
+    description:"Why do Java developers wear glasses? Because they can't C#.",
+    },
+        {
+    id: 7,
+    role1: "Project Leader",
+    role2: "Backend",
+    role3: "UX/UI",
+    name: "Ouch Tikea",
+    image: "tikea.png",
+    description:"Why do Java developers wear glasses? Because they can't C#.",
+    },
+    
+]

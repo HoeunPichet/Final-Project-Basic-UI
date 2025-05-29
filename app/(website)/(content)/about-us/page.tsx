@@ -4,6 +4,8 @@ import { JSX } from "react";
 import MentorCard from "./_components/mentor-card";
 import Image from "next/image";
 import { MENTORS } from "@/constants/mentors-data";
+import MemberCard from "./_components/member-card";
+import { MEMBERS } from "@/constants/members-data";
 export default function AboutUsPage(): JSX.Element {
     return (
         <>
@@ -369,66 +371,29 @@ export default function AboutUsPage(): JSX.Element {
             <div className="pd-screen mt-20 text-center">
                 <HeadingTitle title="OUR" highlight="TEAM MEMBER" />
             </div>
-            <section className="pd-screen mt-20 bg-red-300 p-2 ">
-<div className="bg-gray-50 shadow-md h-[435px] w-[380px] rounded-2xl flex flex-col items-center justify-center relative">
-  
-        {/* <div className=" bg-blue-300 rounded-full"> */}
-            <div>
-                <Image
-                    src="/images/smey1.png"
-                    alt="profile"
-                    width={100}
-                    height={100}
-                    className="rounded-full object-contain p-2"
-                    style={{ width: "200px", height: "150px" }}
-                />
-            </div>
-        {/* </div> */}
- 
-
-    <h1 className="text-grey-900 text-xl mt-5 font-semibold">Deap ReakSmey</h1>
-
-    <div className="flex gap-2 mt-5">
-        <h1 className="text-primary-700 text-p4 bg-red-200 p-1 rounded-lg">Project Leader</h1>
-        <h1 className="text-blue text-p4 bg-light-blue p-1 rounded-lg">Backend</h1>
-        <h1 className="text-green text-p4 bg-light-green p-1 rounded-lg">UX/UI</h1>
-    </div>
-
-    <h1 className="text-grey-800 justify-center mt-5 text-center">
-        Why do Java developers wear glasses?
-        <br /> Because they can't C#{" "}
-    </h1>
-
-    <div className="flex gap-2 mt-5">
-        <a
-            href="#"
-            className="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full hover:bg-blue-100 transition-colors bg-cover bg-center"
-            style={{
-                backgroundImage:
-                    "url('https://i.pinimg.com/736x/5b/b0/f7/5bb0f73a7b3e0f976acad614a42e5040.jpg')",
-            }}
-        ></a>
-        <a
-            href="#"
-            className="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full hover:bg-blue-100 transition-colors bg-cover bg-center"
-            style={{
-                backgroundImage:
-                    "url('https://i.pinimg.com/736x/ec/3a/60/ec3a60c8c6539a07eb70b52f6737ea6e.jpg')",
-            }}
-        ></a>
-        <a
-            href="#"
-            className="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full hover:bg-blue-100 transition-colors bg-cover bg-center"
-            style={{
-                backgroundImage:
-                    "url('https://i.pinimg.com/736x/91/aa/f5/91aaf51ae3b6b52f73b2407383620bff.jpg')",
-            }}
-        ></a>
-    </div>
-</div>
-
+            <section className="mt-20 pd-screen grid grid-cols-3 gap-y-25 justify-items-center gap-4 px-4">
+                {MEMBERS.map((data, index) => (
+                    <div
+                        key={data.id}
+                        className={
+                            MEMBERS.length % 3 !== 0 &&
+                            index === MEMBERS.length - 1
+                                ? "col-span-3 flex justify-center"
+                                : ""
+                        }
+                    >
+                        <MemberCard
+                            name={data.name}
+                            role1={data.role1}
+                            role2={data.role2}
+                            role3={data.role3}
+                            image={data.image}
+                            description={data.description || ""}
+                            id={data.id}
+                        />
+                    </div>
+                ))}
             </section>
-          
         </>
     );
 }
