@@ -15,7 +15,7 @@ export default async function MusuemDetailPage({
 
     return (
         <>
-            <Breadcrumb main="User Engagement" items={breadcrumbs} />
+            <Breadcrumb main="User Management" items={breadcrumbs} />
             <Maincard>
                 {currentStatus == "request" && <MuseumRequest />}
                 {currentStatus == "approve" && <MuseumApprove />}

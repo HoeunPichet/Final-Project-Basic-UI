@@ -80,7 +80,7 @@ export function AppSidebar() {
                     </SidebarGroupContent>
                 </SidebarGroup>
                 <SidebarGroup className="flex flex-col gap-3.5">
-                    <h6 className="text-s2">User Engagement</h6>
+                    <h6 className="text-s2">User Management</h6>
                     <SidebarGroupContent>
                         <SidebarMenu>
                             {items

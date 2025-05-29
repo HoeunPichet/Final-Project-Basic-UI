@@ -16,7 +16,7 @@ export default function MusuemPage(): JSX.Element {
 
     return (
         <>
-            <Breadcrumb main="User Engagement" items={breadcrumbs} />
+            <Breadcrumb main="User Management" items={breadcrumbs} />
             <Maincard>
                 <div className="grid grid-cols-3 w-full gap-7">
                     <TrendCard title="Total Museums" amount={1534} icon={<Bank />} percent={5.5} />
