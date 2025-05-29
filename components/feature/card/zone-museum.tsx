@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { InfoCircle } from 'iconsax-reactjs';
 import Image from 'next/image';
+import Link from 'next/link';
 import React from 'react';
 
 type ZoneProps = {
@@ -15,7 +16,7 @@ type ZoneComponentProps = {
     items: ZoneProps[];
 };
 
-const Zones: React.FC<ZoneComponentProps> = ({ items }) => {
+const Zones: React.FC<ZoneComponentProps> = ({ items  }) => {
 
     const displayItems = items.length > 0 ? items : items;
 
@@ -66,10 +67,12 @@ const Zones: React.FC<ZoneComponentProps> = ({ items }) => {
                                 </p>
                             )}
                             <div className="flex justify-end">
+                                <Link href={`/museum-owner/zone/${item.id}`}>
                                 <Button size={"sm"} className='text-p4 text-white font-normal'>
                                     <InfoCircle size={20} />
                                     Details 
                                 </Button>
+                                </Link>
                             </div>
                         </div>
                     </div>

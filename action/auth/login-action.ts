@@ -85,19 +85,10 @@ function verifySignedToken(signedToken: string): UserData | null {
   }
 }
 
-// Mock user authentication - replace with your database logic
+// Updated user authentication with role-based restrictions
 async function authenticateUser(email: string, password: string): Promise<UserData | null> {
-  // Mock users database
-  const users: Record<string, { password: string; userData: UserData }> = {
-    "visitor@gmail.com": {
-      password: "password123",
-      userData: {
-        id: crypto.randomUUID(),
-        email: "visitor@gmail.com",
-        name: "Bunath",
-        role: "user"
-      }
-    },
+  // Restricted users for admin and museum-owner roles
+  const restrictedUsers: Record<string, { password: string; userData: UserData }> = {
     "admin@example.com": {
       password: "admin123",
       userData: {
@@ -106,16 +97,53 @@ async function authenticateUser(email: string, password: string): Promise<UserDa
         name: "Admin User",
         role: "admin"
       }
+    },
+    "museum-owner@example.com": {
+      password: "museum123",
+      userData: {
+        id: crypto.randomUUID(),
+        email: "museum-owner@example.com",
+        name: "Museum Owner",
+        role: "museum-owner"
+      }
     }
   };
 
-  const user = users[email];
-  
-  if (!user || user.password !== password) {
-    return null;
+  // Check if this is a restricted user (admin or museum-owner)
+  const restrictedUser = restrictedUsers[email];
+  if (restrictedUser) {
+    // For restricted roles, password must match exactly
+    if (restrictedUser.password !== password) {
+      return null;
+    }
+    return restrictedUser.userData;
   }
 
-  return user.userData;
+  // For all other emails, allow login as visitor with any password
+  // You can add password validation here if needed, or keep it simple
+  if (password && password.length > 0) {
+    // Generate visitor user data
+    const visitorUserData: UserData = {
+      id: crypto.randomUUID(),
+      email: email,
+      name: extractNameFromEmail(email), // Extract name from email
+      role: "visitor"
+    };
+    
+    return visitorUserData;
+  }
+
+  // If no password provided, return null
+  return null;
+}
+
+// Helper function to extract name from email
+function extractNameFromEmail(email: string): string {
+  const localPart = email.split('@')[0];
+  // Convert dots and underscores to spaces and capitalize
+  return localPart
+    .replace(/[._]/g, ' ')
+    .replace(/\b\w/g, l => l.toUpperCase());
 }
 
 // Set authentication cookies
@@ -186,7 +214,7 @@ export async function loginAction(
 
     const { email, password } = validation.data;
 
-    // Authenticate user with real validation
+    // Authenticate user with updated logic
     const userData = await authenticateUser(email, password);
     
     if (!userData) {
@@ -195,15 +223,15 @@ export async function loginAction(
       
       return {
         success: false,
-        errors: { general: "Invalid email or password" },
+        errors: { general: "Invalid credentials" },
       };
     }
 
-    // Set real authentication cookies
+    // Set authentication cookies
     await setAuthenticationCookies(userData);
 
     // Log successful login
-    console.log(`✅ User ${userData.email} logged in successfully`);
+    console.log(`✅ User ${userData.email} logged in successfully as ${userData.role}`);
     console.log(`🕐 Login time: ${new Date().toISOString()}`);
     console.log(`👤 User ID: ${userData.id}`);
 
@@ -248,6 +276,27 @@ export async function getCurrentAuthenticatedUser(): Promise<UserData | null> {
 export async function isUserAuthenticated(): Promise<boolean> {
   const user = await getCurrentAuthenticatedUser();
   return user !== null;
+}
+
+// Check if user has specific role
+export async function hasRole(role: string): Promise<boolean> {
+  const user = await getCurrentAuthenticatedUser();
+  return user?.role === role;
+}
+
+// Check if user is admin
+export async function isAdmin(): Promise<boolean> {
+  return await hasRole("admin");
+}
+
+// Check if user is museum owner
+export async function isMuseumOwner(): Promise<boolean> {
+  return await hasRole("museum-owner");
+}
+
+// Check if user is visitor
+export async function isVisitor(): Promise<boolean> {
+  return await hasRole("visitor");
 }
 
 // Logout action
