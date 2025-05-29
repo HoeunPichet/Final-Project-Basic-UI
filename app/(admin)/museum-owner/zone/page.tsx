@@ -64,7 +64,7 @@ export default function ZonePage(): JSX.Element {
             <Breadcrumb main="Musuem Management" items={breadcrumbs} />
             <Maincard>
                 <Innercard>
-                    <div className="flex items-center justify-between w-full gap-5 px-2">
+                    <div className="flex items-center justify-between w-full gap-5 px-2 pb-3">
                         <div className="flex gap-2 items-center">
                             <LocationTick
                                 size={24}
@@ -79,14 +79,14 @@ export default function ZonePage(): JSX.Element {
                             </Button>
                         </Link>
                     </div>
-                    <div className="flex items-center justify-between w-full gap-5 px-2 mt-10">
+                    <div className="flex items-center justify-between w-full gap-5 mt-10">
                         <div className="w-64">
                         <SelectCategories/>
                         </div>
                         <SearchTable />
                     </div>
                     <div className="mt-12">
-                        <Zones items={sampleData} />
+                        <Zones items={sampleData}  />
                     </div>
                 </Innercard>
             </Maincard>

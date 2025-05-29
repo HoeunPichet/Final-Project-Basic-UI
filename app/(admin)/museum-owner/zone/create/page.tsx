@@ -37,8 +37,8 @@ export default function CreateZonePage(): JSX.Element {
             <Breadcrumb main="Museum Management" items={breadcrumbs} />
             <Maincard>
                 <Innercard>
-                    <div className="px-3">
-                        <h2 className="text-s1 font-bold text-primary-700 border-b-[2px] pb-3 mb-7">
+                    <div >
+                        <h2 className="text-s1 font-bold text-primary-700  pb-3 border-b-1 border-grey-100 mb-7">
                             Create Zone
                         </h2>
                         <h2 className="text-s1 text-grey-900 pb-6">
@@ -89,14 +89,14 @@ export default function CreateZonePage(): JSX.Element {
                                     size={"md"} 
                                     className='font-bold'
                                 >
-                                    <Plus size={24} />
-                                    Add Artifact
+                                    <Plus size={24}/>
+                                    Add New Zone
                                 </Button>
                             </div>
                         </div>
                         
                         {/* Form Actions */}
-                        <div className="mb-3 border-t-[2px] pt-3">
+                        <div className=" border-t-[2px] pt-3">
                             <div className="flex gap-5 justify-end">
                                 <Link href="/museum-owner/events">
                                     <Button size={"md"}>Save</Button>
