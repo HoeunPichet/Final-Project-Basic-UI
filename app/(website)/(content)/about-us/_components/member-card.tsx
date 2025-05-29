@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import { REPL_MODE_SLOPPY } from "repl";
+import Link from "next/link";
 export interface MemberCardProps {
     id: number;
     name: string;
@@ -22,7 +22,7 @@ const MemberCard = ({ name, roles, image, description }: MemberCardProps) => {
                 />
             </div>
 
-            <h1 className="text-grey-900 text-xl mt-5 font-semibold">{name}</h1>
+            <h1 className="text-grey-900 text-h5 mt-5 ">{name}</h1>
 
             <div className="flex gap-2 mt-5">
           
@@ -35,8 +35,8 @@ const MemberCard = ({ name, roles, image, description }: MemberCardProps) => {
                                 role === "Frontend"
                                     ? "text-red-700 text-p4 bg-primary-50"
                                     : role.includes("Backend")
-                                        ? "text-blue-700 text-p4 bg-blue-200"
-                                        : "text-green-700 text-p4 bg-green-200"
+                                        ? "text-blue-700 text-p4 bg-light-blue"
+                                        : "text-green-700 text-p4 bg-light-green"
                             }  p-1 rounded-lg`}
                             key={index}
                             // className={`text-${role.includes("Frontend") ? "blue" : role.includes("Backend") ? "green" : "red"}-700 bg-${role.includes("Frontend") ? "blue" : role.includes("Backend") ? "green" : "red"}-200 p-1 rounded-lg`}
@@ -47,35 +47,35 @@ const MemberCard = ({ name, roles, image, description }: MemberCardProps) => {
                 })}
             </div>
 
-            <h1 className="text-grey-800 justify-center px-25 mt-5 text-center">
+            <h1 className="text-grey-800 justify-center px-25 mt-5 text-p1 text-center">
                 {description}
             </h1>
 
-            <div className="flex gap-3 mt-5">
-                <a
+            <div className="flex gap-5 mt-5">
+                <Link
                     href="#"
                     className="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full hover:bg-blue-100 transition-colors bg-cover bg-center"
                     style={{
                         backgroundImage:
                             "url('https://i.pinimg.com/736x/5b/b0/f7/5bb0f73a7b3e0f976acad614a42e5040.jpg')",
                     }}
-                ></a>
-                <a
+                ></Link>
+                <Link
                     href="#"
                     className="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full hover:bg-blue-100 transition-colors bg-cover bg-center"
                     style={{
                         backgroundImage:
                             "url('https://i.pinimg.com/736x/ec/3a/60/ec3a60c8c6539a07eb70b52f6737ea6e.jpg')",
                     }}
-                ></a>
-                <a
+                ></Link>
+                <Link
                     href="#"
                     className="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full hover:bg-blue-100 transition-colors bg-cover bg-center"
                     style={{
                         backgroundImage:
                             "url('https://i.pinimg.com/736x/91/aa/f5/91aaf51ae3b6b52f73b2407383620bff.jpg')",
                     }}
-                ></a>
+                ></Link>
             </div>
         </div>
     );
