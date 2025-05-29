@@ -1,5 +1,4 @@
 import React, { JSX } from 'react'
-
 import Image from 'next/image'
 import { RoleComponent } from '../_components/role'
 import { AuthHeader } from '@/components/layout/auth-header'

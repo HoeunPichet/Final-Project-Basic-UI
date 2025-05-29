@@ -26,6 +26,7 @@ export function DeleteArtifact() {
                 onPointerDownOutside={(e) => e.preventDefault()}
                 onEscapeKeyDown={(e) => e.preventDefault()}
             >
+                
                 <DialogHeader>
                     <DialogTitle className="text-grey-900 text-center">Delete Artifact</DialogTitle>
                 </DialogHeader>
