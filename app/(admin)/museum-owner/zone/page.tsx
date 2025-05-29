@@ -72,7 +72,7 @@ export default function ZonePage(): JSX.Element {
                             />
                             <h4 className="text-s1 text-grey-900">Zones</h4>
                         </div>
-                        <Link href="/museum-owner/events/create">
+                        <Link href="/museum-owner/zone/create">
                             <Button size={"md"} className='font-bold'>
                                 <Plus size={24} />
                                 New Zone
