@@ -193,7 +193,7 @@ export function AddAccount({ onConnect }: AddAccountProps) {
                         <Label>Client ID <span className="text-red-500">*</span></Label>
                         <Input
                             placeholder="Enter Client ID"
-                            validationMode="number"
+                          
                             startIcon={<User className="h-5 w-5 text-gray-400" />}
                             value={formData.clientId}
                             onChange={(e) => handleInputChange('clientId', e.target.value)}
