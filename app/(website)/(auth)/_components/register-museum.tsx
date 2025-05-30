@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import FileUpload from "@/components/ui/upload-file";
-import { Key, Sms, Building } from "iconsax-reactjs";
+import { Key, Sms, Building, ArrowLeft2 } from "iconsax-reactjs";
 import Image from "next/image";
 import Link from "next/link";
 import { FC, useState } from "react";
@@ -69,16 +69,17 @@ export const RegisterMuseumOwnerForm: FC = () => {
                         id="Museum Name"
                         name="Museum Name"
                         type="text"
-                        value={formData.fullname}
-                        onChange={handleChange}
+                        // value={formData.fullname}
+                        // onChange={handleChange}
                         startIcon={<Building className="h-5 w-5 text-grey-400" />}
                         placeholder="Museum Name"
-                     
+                        required
+
                     />
                 </div>
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="email">
-                        Museum Address 
+                        Email Address
                     </Label>
                     <Input
                         id="email"
@@ -86,9 +87,10 @@ export const RegisterMuseumOwnerForm: FC = () => {
                         type="email"
                         value={formData.email}
                         onChange={handleChange}
-                        placeholder="Museum Address"
+                        placeholder="Email Address"
+                        required
                         startIcon={<Sms className="h-5 w-5 text-gray-400" />}
-                        
+
                     />
                 </div>
                 <div className="flex flex-col w-full gap-2">
@@ -104,7 +106,8 @@ export const RegisterMuseumOwnerForm: FC = () => {
                         placeholder="Enter password"
                         startIcon={<Key className="h-5 w-5 text-gray-400" />}
                         togglePassword={true}
-                        
+                        required
+
                     />
                 </div>
 
@@ -151,7 +154,11 @@ export const RegisterMuseumOwnerForm: FC = () => {
     // Step 2 - Museum Details Form
     const renderStep2 = () => (
         <form className="mx-auto w-[33.5rem] justify-content-center" onSubmit={handleNext}>
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-2">
+                <button onClick={handleBack} className="text-grey-700 cursor-pointer -translate-x-1  hover:text-grey-900 flex items-center gap-2  ">
+                    <ArrowLeft2 className="text-start" />
+                    Back login
+                </button>
                 <h1 className="text-h4 lg:text-h4 text-primary-700">
                     Extra Museum Details
                 </h1>
@@ -162,40 +169,32 @@ export const RegisterMuseumOwnerForm: FC = () => {
 
             <fieldset className="flex flex-col gap-8 mt-5 relative z-10 w-full">
                 <div className="flex flex-col w-full gap-2">
-                    <FileUpload acceptedFileTypes="SVG, PNG, JPG or GIF (MAX. 800x400px)"/>
+                    <FileUpload acceptedFileTypes="SVG, PNG, JPG or GIF (MAX. 800x400px)" />
                 </div>
-                <InputLocation/>
+                <InputLocation />
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="description">
                         Museum Description
                     </Label>
-                    <Textarea   
+                    <Textarea
                         id="description"
                         name="description"
                         value={formData.description}
                         onChange={handleChange}
                         placeholder="Description..."
                         className="border-1 border-grey-400"
-                        />
-                        
-                </div>
+                    />
 
-                <div className="flex gap-4">
-                    <Button
-                        type="button"
-                        variant="outline"
-                        onClick={handleBack}
-                        className="flex-1"
-                    >
-                        <span>Back</span>
-                    </Button>
+                </div>
+                <Link href={"/login"}>
                     <Button
                         type="submit"
-                        className="flex-1"
+                        className="w-full"
+
                     >
                         <span>Register</span>
                     </Button>
-                </div>
+                </Link>
             </fieldset>
         </form>
     );

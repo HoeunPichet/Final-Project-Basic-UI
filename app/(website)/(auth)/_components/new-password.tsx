@@ -60,7 +60,7 @@ export const NewPasswordForm: FC = () => {
                         id="confirm-password"
                         name="confirm-password"
                         type="password"
-
+                        
                         placeholder="Confirm password"
                         startIcon={<Key className="h-5 w-5 text-gray-400" />}
                         togglePassword={true}
