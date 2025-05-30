@@ -1,10 +1,22 @@
 "use client"
 
 import Innercard from "@/components/feature/card/inner-card";
-import { CloseCircle, EmptyWallet } from "iconsax-reactjs";
+import { CloseCircle, EmptyWallet, TickCircle } from "iconsax-reactjs";
 import { AddAccount } from "./add-account";
+import { useEffect, useState } from "react";
+import { Disconnect } from "./disconnect";
 
 export function WebillForm() {
+    const [isConnect, setIsConnect] = useState<string | null>(null);
+
+    useEffect(() => {
+        const webill: string | null = localStorage.getItem("connect-webill") || null;
+        setIsConnect(webill);
+    }, [])
+
+    console.log(isConnect);
+
+
     return (
         <>
             <Innercard>
@@ -17,15 +29,30 @@ export function WebillForm() {
                             </div>
                             <p className="text-p1 text-grey-600">Manage Webill Information for room payment</p>
                         </div>
-                        <AddAccount />
+
+                        {!isConnect && <AddAccount />}
+                        {isConnect && <Disconnect />}
                     </div>
-                    <div className="border border-grey-400 bg-grey-50 rounded-md p-5 flex items-center gap-5">
-                        <CloseCircle size={45} className="[&>*]:stroke-primary-700" />
-                        <div className="grid gap-1">
-                            <h6 className="text-s1 text-grey-900">Not connected</h6>
-                            <p className="text-p1 text-grey-600">Your account is not connected for payment yet. Please connect your account now with WeBill365.</p>
+
+                    {!isConnect && (
+                        <div className="border border-grey-400 bg-grey-50 rounded-md p-5 flex items-center gap-5">
+                            <CloseCircle size={45} className="[&>*]:stroke-primary-700" />
+                            <div className="grid gap-1">
+                                <h6 className="text-s1 text-grey-900">Not connected</h6>
+                                <p className="text-p1 text-grey-600">Please connect your WeBill365 account in order to receive monthly payments from renters.</p>
+                            </div>
                         </div>
-                    </div>
+                    )}
+
+                    {isConnect && (
+                        <div className="border border-grey-400 bg-grey-50 rounded-md p-5 flex items-center gap-5">
+                            <TickCircle size={45} className="[&>*]:stroke-green" />
+                            <div className="grid gap-1">
+                                <h6 className="text-s1 text-grey-900">Account Connected</h6>
+                                <p className="text-p1 text-grey-600">Your account is successfully connected for payment. You can now receive monthly payments from renters.</p>
+                            </div>
+                        </div>
+                    )}
                 </div>
             </Innercard>
         </>

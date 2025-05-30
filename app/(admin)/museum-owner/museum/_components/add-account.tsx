@@ -86,6 +86,8 @@ export function AddAccount() {
             // Here you would make your actual API call
             console.log('Form submitted:', formData)
 
+            localStorage.setItem("connect-webill", "true");
+
             // Reset form and close dialog on success
             setFormData({
                 accountName: '',
@@ -137,7 +139,7 @@ export function AddAccount() {
                 </Button>
             </DialogTrigger>
             <DialogContent
-                className="max-h-[90vh] overflow-auto sm:max-w-lg bg-white"
+                className="max-h-screen overflow-auto sm:max-w-lg bg-white"
                 onPointerDownOutside={(e) => e.preventDefault()}
                 onEscapeKeyDown={(e) => e.preventDefault()}
             >
