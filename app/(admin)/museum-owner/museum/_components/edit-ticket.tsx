@@ -34,11 +34,11 @@ export function EditTicket() {
                 <div className="grid w-full gap-5">
                     <div className="grid gap-3">
                         <Label>Foreigner Price ($)</Label>
-                        <Input placeholder="Enter Price" />
+                        <Input placeholder="Enter Price" validationMode="float"/>
                     </div>
                     <div className="grid gap-3">
                         <Label>Local Price ($)</Label>
-                        <Input placeholder="Enter Price" />
+                        <Input placeholder="Enter Price" validationMode="float"/>
                     </div>
                 </div>
                 <DialogFooter className="space-x-3 mt-3">

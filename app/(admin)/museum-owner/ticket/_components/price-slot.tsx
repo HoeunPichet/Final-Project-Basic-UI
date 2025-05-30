@@ -26,11 +26,11 @@ export const PriceSlot: FC = () => {
             <div className="grid grid-cols-2 gap-5">
                 <dl className="rounded-md bg-grey-50 p-3 flex flex-col gap-2">
                     <dt className="text-p2 text-grey-900">Local</dt>
-                    <dd className="text-p1 text-grey-900">4,000 riels</dd>
+                    <dd className="text-p1 text-grey-900">4,000 riels/1$</dd>
                 </dl>
                 <dl className="rounded-md bg-grey-50 p-3 flex flex-col gap-2">
                     <dt className="text-p2 text-grey-900">Foreigner</dt>
-                    <dd className="text-p1 text-grey-900">20,000 riels</dd>
+                    <dd className="text-p1 text-grey-900">20,000 riels/5$</dd>
                 </dl>
             </div>
             <div className="flex w-full justify-end">

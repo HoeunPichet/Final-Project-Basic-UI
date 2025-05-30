@@ -171,6 +171,7 @@ export function AddAccount() {
                             startIcon={<MoneyForbidden className="h-5 w-5 text-gray-400" />}
                             togglePassword={true}
                             value={formData.accountNo}
+                            validationMode="number"
                             onChange={(e) => handleInputChange('accountNo', e.target.value)}
                             className={errors.accountNo ? 'border-red-500 focus:border-red-500' : ''}
                         />
@@ -182,6 +183,7 @@ export function AddAccount() {
                         <Label>Client ID <span className="text-red-500">*</span></Label>
                         <Input
                             placeholder="Enter Client ID"
+                            validationMode="number"
                             startIcon={<User className="h-5 w-5 text-gray-400" />}
                             value={formData.clientId}
                             onChange={(e) => handleInputChange('clientId', e.target.value)}
