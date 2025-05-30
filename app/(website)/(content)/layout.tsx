@@ -1,3 +1,4 @@
+import ScrollToTop from "@/components/feature/button/scroll-top";
 import { VisitorFooter } from "@/components/layout/visitor-footer";
 import { VisitorHeader } from "@/components/layout/visitor-header";
 
@@ -8,6 +9,7 @@ export default function ContentLayout({
 }>) {
     return (<>
         <VisitorHeader />
+        <ScrollToTop />
         <main className="grid w-full">
             {children}
         </main>
