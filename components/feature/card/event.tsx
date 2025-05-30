@@ -22,11 +22,13 @@ type EventProps = {
 type EventComponentProps = {
     items: EventProps[];
     isMuseumOwner?: boolean;
+    onDelete: (id: number) => void;
 };
 
 const Events: React.FC<EventComponentProps> = ({
     items,
     isMuseumOwner = false,
+    onDelete,
 }) => {
     const [openMenuId, setOpenMenuId] = useState<number | null>(null);
     const [isDeleting, setIsDeleting] = useState<number | null>(null);
@@ -264,6 +266,7 @@ const Events: React.FC<EventComponentProps> = ({
                                                     <Button
                                                         size={"md"}
                                                         className="px-6 w-full"
+                                                        onClick={() => onDelete(item.id)}
                                                     >
                                                         Yes
                                                     </Button>
