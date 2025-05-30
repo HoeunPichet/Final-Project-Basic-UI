@@ -6,7 +6,7 @@ export const VisitorInfo: React.FC<{ status: string; }> = ({ status }) => {
 
     return (
         <div className="grid gap-5 w-full">
-            <h6 className="text-p2 text-grey-600">Booking Information</h6>
+            <h6 className="text-p2 text-grey-600">Visitor Information</h6>
             <div className="grid gap-5 w-full">
                 <div className="flex items-center justify-center p-5">
                     <Image src={"/profile/man.webp"} className="w-36 h-36 rounded-full border-2 border-grey-100 object-cover" width={140} height={140} alt="Profile" />
