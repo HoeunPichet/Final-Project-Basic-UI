@@ -21,7 +21,7 @@ export const RightDrawer: React.FC<{ isAdmin?: boolean }> = ({ isAdmin = true })
                     <span className="absolute -top-0.5 -right-4 text-xs rounded-full px-1 text-white bg-primary-700">99+</span>
                 </div>
             </SheetTrigger>
-            <SheetContent className="p-5 sm:max-w-xs w-full [&>button]:hidden">
+            <SheetContent className="p-5 sm:max-w-sm w-full [&>button]:hidden">
                 <SheetHeader className="p-0">
                     <div className="flex justify-between w-full items-center">
                         <SheetTitle className="text-btn-lg text-grey-900">Notifications</SheetTitle>
