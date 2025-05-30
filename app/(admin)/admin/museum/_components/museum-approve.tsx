@@ -102,25 +102,25 @@ export const MuseumApprove: FC = () => {
                             <div className="flex items-center justify-between w-full gap-5 rounded-md p-5 bg-slate-light">
                                 <div className="grid gap-2">
                                     <p className="text-p1 text-grey-900">Local Visitors</p>
-                                    <span className="text-p5 text-grey-600">May 25, 2025</span>
+                                    <span className="text-p3 text-grey-600">May 25, 2025</span>
                                 </div>
-                                <p className="text-p4 text-grey-900"><span className="text-primary-700">12</span> visitors</p>
+                                <p className="text-p2 text-grey-900"><span className="text-primary-700">12</span> visitors</p>
                             </div>
                             {/* Foreign */}
                             <div className="flex items-center justify-between w-full gap-5 rounded-md p-5 bg-slate-light">
                                 <div className="grid gap-2">
                                     <p className="text-p1 text-grey-900">Foreigner Visitors</p>
-                                    <span className="text-p5 text-grey-600">May 24, 2025</span>
+                                    <span className="text-p3 text-grey-600">May 24, 2025</span>
                                 </div>
-                                <p className="text-p4 text-grey-900"><span className="text-primary-700">12</span> visitors</p>
+                                <p className="text-p2 text-grey-900"><span className="text-primary-700">12</span> visitors</p>
                             </div>
                             {/* Tour */}
                             <div className="flex items-center justify-between w-full gap-5 rounded-md p-5 bg-slate-light">
                                 <div className="grid gap-2">
                                     <p className="text-p1 text-grey-900">Tour Visitors</p>
-                                    <span className="text-p5 text-grey-600">May 22, 2025</span>
+                                    <span className="text-p3 text-grey-600">May 22, 2025</span>
                                 </div>
-                                <p className="text-p4 text-grey-900"><span className="text-primary-700">12</span> visitors</p>
+                                <p className="text-p2 text-grey-900"><span className="text-primary-700">12</span> visitors</p>
                             </div>
                         </div>
 
@@ -129,11 +129,11 @@ export const MuseumApprove: FC = () => {
                         <div className="grid grid-cols-2 gap-5 w-full">
                             <div className="bg-slate-light rounded-md px-5 py-3 flex flex-col items-center justify-center gap-2">
                                 <p className="text-p2 text-grey-600">Local</p>
-                                <span className="text-s2 text-primary-700">1245</span>
+                                <span className="text-h6 text-primary-700">1245</span>
                             </div>
                             <div className="bg-slate-light rounded-md px-5 py-3 flex flex-col items-center justify-center gap-2">
                                 <p className="text-p2 text-grey-600">Foreigner</p>
-                                <span className="text-s2 text-primary-700">325</span>
+                                <span className="text-h6 text-primary-700">325</span>
                             </div>
                         </div>
 
@@ -142,11 +142,11 @@ export const MuseumApprove: FC = () => {
                         <div className="grid grid-cols-2 gap-5 w-full">
                             <div className="bg-slate-light rounded-md px-5 py-3 flex flex-col items-center justify-center gap-2">
                                 <p className="text-p2 text-grey-600">Tour</p>
-                                <span className="text-s2 text-primary-700">15</span>
+                                <span className="text-h6 text-primary-700">15</span>
                             </div>
                             <div className="bg-slate-light rounded-md px-5 py-3 flex flex-col items-center justify-center gap-2">
                                 <p className="text-p2 text-grey-600">Individual</p>
-                                <span className="text-s2 text-primary-700">225</span>
+                                <span className="text-h6 text-primary-700">225</span>
                             </div>
                         </div>
                     </Innercard>

@@ -39,7 +39,7 @@ export function EditZoneInformation() {
                         <Input placeholder="Title" defaultValue={"Production Zone"} className="text-grey-900" />
                     </div>
                     <div className="grid gap-3">
-                        <Label>Categories</Label>
+                        <Label>Category</Label>
                         <SelectZoneEdit />
                     </div>
                     <div className="grid gap-3 col-span-2">
@@ -51,7 +51,7 @@ export function EditZoneInformation() {
                         <Textarea placeholder="Write description" defaultValue={"Main production area with high-priority equipment monitoring"} className="border-1 border-grey-400" />
                     </div>
                     <div className="grid gap-3 col-span-2 mb-3">
-                        <FileUpload title="Update 3D Artifacts" acceptedFileTypes="STL, OBJ, FBX, and GBL" />
+                        <FileUpload title="Update 3D Artifact" acceptedFileTypes="STL, OBJ, FBX, and GBL" />
                     </div>
                 </div>
                 <DialogFooter className="space-x-3 mt-3">

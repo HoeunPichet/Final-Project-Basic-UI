@@ -16,7 +16,7 @@ export default function DashboardLayout({
                 <div className="w-full flex justify-between py-5 items-center px-7">
                     <SidebarTrigger />
                     <div className="flex gap-8">
-                        <RightDrawer />
+                        <RightDrawer isAdmin={false} />
                         <div className="inline-flex items-center gap-2">
                             <Avatar>
                                 <AvatarImage src="https://github.com/shadcn.png" />

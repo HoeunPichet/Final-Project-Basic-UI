@@ -1,6 +1,6 @@
 "use client";
 
-import { Facebook, SmsTracking, NotificationBing } from "iconsax-reactjs";
+import { Facebook, SmsTracking } from "iconsax-reactjs";
 import React, { FC, useEffect, useState } from "react";
 import { SwitchLanguage } from "@/components/feature/button/switch-language";
 import Image from "next/image";
@@ -10,6 +10,7 @@ import { Button } from "../ui/button";
 import { SearchInput } from "../feature/input/search-input";
 import { Avatar, AvatarImage } from "@/components/ui/avatar";
 import { SessionManager } from "@/app/(website)/(auth)/_components/login";
+import { VisitorDrawer } from "./visitor-drawer";
 
 // Define the navigation item type
 type NavItem = {
@@ -129,10 +130,7 @@ export const VisitorHeader: FC<VisitorHeaderProps> = ({ sticky = false }) => {
                             {isLoggedIn && userRole === 'visitor' ? (
                                 <div className="flex gap-8 items-center">
                                     <div className="relative w-fit pt-1">
-                                        <NotificationBing variant="Outline" size={26} />
-                                        <span className="absolute -top-0.5 -right-4 text-xs rounded-full px-1 text-white bg-primary-700">
-                                            99+
-                                        </span>
+                                        <VisitorDrawer />
                                     </div>
                                     
                                     {/* User Profile Dropdown */}

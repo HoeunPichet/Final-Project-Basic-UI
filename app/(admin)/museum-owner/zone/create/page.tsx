@@ -62,7 +62,7 @@ export default function CreateZonePage(): JSX.Element {
                                 <Textarea placeholder="Write your description" />
                             </div>
                             <div className="col-span-2">
-                                <FileUpload multiple={true} maxFiles={10} />
+                                <FileUpload />
                             </div>
 
                             {/* Artifact Information Section */}
@@ -90,7 +90,7 @@ export default function CreateZonePage(): JSX.Element {
                                     className='font-bold'
                                 >
                                     <Plus size={24} />
-                                    Add Artifact
+                                    Add New Artifact
                                 </Button>
                             </div>
                         </div>
