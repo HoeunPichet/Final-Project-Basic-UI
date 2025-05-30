@@ -9,7 +9,11 @@ import {
     DialogTrigger
 } from "@/components/ui/dialog";
 import { Ticket2 } from "iconsax-reactjs";
-import { FC, ReactNode, useState } from "react";
+import { FC, ReactNode, useState, useEffect } from "react";
+import Image from "next/image";
+import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
+import { SessionManager } from "@/app/(website)/(auth)/_components/login";
+import Link from "next/link";
 
 type BookingPopupProps = {
     buttonText?: string;
@@ -31,9 +35,66 @@ export const BookingPopup: FC<BookingPopupProps> = ({
     dialogIconColor = "#b50000"
 }) => {
     const [open, setOpen] = useState(false);
+    const [hasSession, setHasSession] = useState(false);
+    const [isLoading, setIsLoading] = useState(true);
+
+    // Check session status when component mounts and when dialog opens
+    useEffect(() => {
+        checkSession();
+    }, []);
+
+    useEffect(() => {
+        if (open) {
+            checkSession();
+        }
+    }, [open]);
+
+    const checkSession = () => {
+        try {
+            const userInfo = SessionManager.getUserInfo();
+            
+            // Check if user info exists (user has session)
+            setHasSession(!!userInfo);
+        } catch (error) {
+            console.error("Session check error:", error);
+            setHasSession(false);
+        } finally {
+            setIsLoading(false);
+        }
+    };
 
     const handleCloseDialog = () => {
         setOpen(false);
+    };
+
+    const renderDialogContent = () => {
+        if (isLoading) {
+            return (
+                <div className="flex justify-center items-center py-8">
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900"></div>
+                </div>
+            );
+        }
+
+        if (!hasSession) {
+            return (
+                <div className="text-center py-8">
+                    <Image 
+                        src="/images/action-pic.png" 
+                        width={300} 
+                        height={200} 
+                        alt="No Permission Illustration" 
+                        className="mx-auto mb-4" 
+                    />
+                    <div className="flex flex-col items-center gap-10">
+                    <p className="text-grey-900 text-h5">You have no permission to do this</p>
+                    <Link href="/register" className="w-full"><Button size={"md"} className="w-full" >Please to Register</Button></Link>
+                    </div>
+                </div>
+            );
+        }
+
+        return <BookingTicket onClose={handleCloseDialog} />;
     };
 
     return (
@@ -56,14 +117,20 @@ export const BookingPopup: FC<BookingPopupProps> = ({
                 onEscapeKeyDown={(e) => e.preventDefault()}
             >
                 <DialogHeader>
-                    <DialogTitle className="text-h5 flex items-center gap-2">
-                        {showDialogIcon && (
-                            <Ticket2 size={28} color={dialogIconColor} />
-                        )}
-                        Booking Ticket
-                    </DialogTitle>
+                    {hasSession && !isLoading ? (
+                        <DialogTitle className="text-h5 flex items-center gap-2">
+                            {showDialogIcon && (
+                                <Ticket2 size={28} color={dialogIconColor} />
+                            )}
+                            Booking Ticket
+                        </DialogTitle>
+                    ) : (
+                        <VisuallyHidden>
+                            <DialogTitle>Access Restricted</DialogTitle>
+                        </VisuallyHidden>
+                    )}
                 </DialogHeader>
-                <BookingTicket onClose={handleCloseDialog} />
+                {renderDialogContent()}
             </DialogContent>
         </Dialog>
     );
