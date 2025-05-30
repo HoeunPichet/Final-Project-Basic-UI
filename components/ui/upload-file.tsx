@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import { useState, useEffect, useId } from "react";
+import { useState, useEffect, useId, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 
@@ -38,6 +38,7 @@ export default function FileUpload({
     const [isUploading, setIsUploading] = useState(false);
     const [error, setError] = useState<string>("");
     const [previews, setPreviews] = useState<{ [key: string]: string }>({});
+    const previewsRef = useRef<{ [key: string]: string }>({});
 
     const validateFile = (file: File): string | null => {
         // Check file size
@@ -72,17 +73,26 @@ export default function FileUpload({
         return `${componentId}-${file.name}-${file.size}-${file.lastModified}`;
     };
 
+    const clearFileInput = () => {
+        const fileInput = document.getElementById(inputId) as HTMLInputElement;
+        if (fileInput) {
+            fileInput.value = "";
+        }
+    };
+
     const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
         const selectedFiles = Array.from(e.target.files || []);
         setError("");
 
         if (!multiple && selectedFiles.length > 1) {
             setError("Only one file can be uploaded");
+            clearFileInput();
             return;
         }
 
         if (multiple && files.length + selectedFiles.length > maxFiles) {
             setError(`Maximum ${maxFiles} files allowed`);
+            clearFileInput();
             return;
         }
 
@@ -91,22 +101,30 @@ export default function FileUpload({
             const validationError = validateFile(file);
             if (validationError) {
                 setError(validationError);
+                clearFileInput();
                 return;
             }
         }
 
-        // Check for duplicate files
-        const newFiles = selectedFiles.filter(
-            (newFile) =>
-                !files.some(
-                    (existingFile) =>
-                        existingFile.name === newFile.name &&
-                        existingFile.size === newFile.size
-                )
-        );
+        // For single file mode, replace existing files
+        // For multiple file mode, check for duplicates only among current files
+        let newFiles = selectedFiles;
 
-        if (newFiles.length !== selectedFiles.length) {
-            setError("Some files were already selected");
+        if (multiple) {
+            // Check for duplicate files only among currently selected files
+            newFiles = selectedFiles.filter(
+                (newFile) =>
+                    !files.some(
+                        (existingFile) =>
+                            existingFile.name === newFile.name &&
+                            existingFile.size === newFile.size &&
+                            existingFile.lastModified === newFile.lastModified
+                    )
+            );
+
+            if (newFiles.length !== selectedFiles.length) {
+                setError("Some files were already selected");
+            }
         }
 
         // Create previews for new files
@@ -117,17 +135,32 @@ export default function FileUpload({
             newPreviews[fileKey] = preview;
         }
 
-        setPreviews(prev => ({ ...prev, ...newPreviews }));
-
-        if (multiple) {
-            setFiles((prev) => [...prev, ...newFiles]);
-        } else {
+        // For single file mode, replace all previews
+        if (!multiple) {
+            // Clean up old previews
+            Object.values(previews).forEach(url => {
+                if (url.startsWith('blob:')) {
+                    URL.revokeObjectURL(url);
+                }
+            });
+            setPreviews(newPreviews);
+            previewsRef.current = newPreviews;
             setFiles(newFiles);
+        } else {
+            // For multiple files, add to existing
+            const updatedPreviews = { ...previews, ...newPreviews };
+            setPreviews(updatedPreviews);
+            previewsRef.current = updatedPreviews;
+            setFiles((prev) => [...prev, ...newFiles]);
         }
 
         if (onFileUpload) {
-            onFileUpload(multiple ? [...files, ...newFiles] : newFiles);
+            const finalFiles = multiple ? [...files, ...newFiles] : newFiles;
+            onFileUpload(finalFiles);
         }
+
+        // Clear the input after processing
+        clearFileInput();
     };
 
     const formatFileSize = (bytes: number): string => {
@@ -142,10 +175,15 @@ export default function FileUpload({
         const fileToRemove = files[index];
         const fileKey = generateFileKey(fileToRemove, componentId);
 
-        // Remove preview
+        // Remove preview and revoke blob URL
         setPreviews(prev => {
             const updated = { ...prev };
+            const url = updated[fileKey];
+            if (url && url.startsWith('blob:')) {
+                URL.revokeObjectURL(url);
+            }
             delete updated[fileKey];
+            previewsRef.current = updated;
             return updated;
         });
 
@@ -153,17 +191,27 @@ export default function FileUpload({
         setFiles(updatedFiles);
         setError("");
 
+        // Clear the input to allow re-uploading the same file
+        clearFileInput();
+
         if (onFileUpload) {
             onFileUpload(updatedFiles);
         }
     };
 
     const handleRemoveAllFiles = () => {
+        // Clean up all preview URLs
+        Object.values(previews).forEach(url => {
+            if (url.startsWith('blob:')) {
+                URL.revokeObjectURL(url);
+            }
+        });
+
         setFiles([]);
         setPreviews({});
+        previewsRef.current = {};
         setError("");
-        const fileInput = document.getElementById(inputId) as HTMLInputElement;
-        if (fileInput) fileInput.value = "";
+        clearFileInput();
 
         if (onFileUpload) {
             onFileUpload([]);
@@ -173,21 +221,29 @@ export default function FileUpload({
     // Cleanup previews when component unmounts
     useEffect(() => {
         return () => {
-            Object.values(previews).forEach(url => {
+            Object.values(previewsRef.current).forEach(url => {
                 if (url.startsWith('blob:')) {
                     URL.revokeObjectURL(url);
                 }
             });
         };
-    }, [previews]);
+    }, []);
 
     // Reset component state when required props change
     useEffect(() => {
+        // Clean up existing previews
+        Object.values(previews).forEach(url => {
+            if (url.startsWith('blob:')) {
+                URL.revokeObjectURL(url);
+            }
+        });
+
         setFiles([]);
         setPreviews({});
+        previewsRef.current = {};
         setError("");
-        const fileInput = document.getElementById(inputId) as HTMLInputElement;
-        if (fileInput) fileInput.value = "";
+        clearFileInput();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [multiple, maxFiles, maxFileSizeBytes, inputId]);
 
     return (
@@ -347,43 +403,3 @@ function UploadIcon(props: React.SVGProps<SVGSVGElement>) {
         </svg>
     );
 }
-
-/*
-Usage Examples:
-
-// Basic single file upload
-<FileUpload
-    title="Profile Picture"
-    onFileUpload={(files) => setProfileImage(files[0])}
-/>
-
-// Multiple files with custom settings
-<FileUpload
-    id="event-gallery"
-    title="Event Gallery"
-    multiple={true}
-    maxFiles={10}
-    maxFileSizeBytes={2 * 1024 * 1024}
-    required={true}
-    onFileUpload={(files) => setGalleryImages(files)}
-/>
-
-// Another instance on the same page
-<FileUpload
-    id="product-images"
-    title="Product Images"
-    multiple={true}
-    maxFiles={5}
-    onFileUpload={(files) => setProductImages(files)}
-/>
-
-// Document upload with different file types
-<FileUpload
-    id="documents"
-    title="Upload Documents"
-    acceptedFileTypes="PDF, DOC, DOCX"
-    multiple={true}
-    maxFiles={3}
-    onFileUpload={(files) => setDocuments(files)}
-/>
-*/
