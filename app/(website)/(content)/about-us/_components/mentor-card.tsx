@@ -39,13 +39,13 @@ const MentorCard = ({
                             </div>
                             {/* Name and Title */}
                             <div className="ml-4 mt-2">
-                                <h2 className="text-h5 text-gray-800">
+                                <h2 className="text-h5 text-gray-900">
                                     {name}
                                 </h2>
                                 <p className="text-red-700 text-s1 mt-2">
                                     {position}
                                 </p>
-                                <p className="mt-5 text-p1">{description}</p>
+                                <p className="mt-5 text-p1 text-grey-800">{description}</p>
                                 <div>
                                     <div className="flex space-x-4 mt-5">
                                         <a

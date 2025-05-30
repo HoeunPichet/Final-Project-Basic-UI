@@ -26,10 +26,10 @@ export const TourInfo: React.FC<{ status: string; }> = ({ status }) => {
                                     <span className="text-p3 text-blue">Request</span>
                                 </div>
                             )}
-                            {status == "pending" && (
-                                <div className="flex items-center gap-2 w-fit mx-auto rounded-full px-3 py-1.5 bg-yellow/30">
+                            {status == "unpaid" && (
+                                <div className="flex items-center gap-2 w-fit mx-auto rounded-full px-3 py-1.5 bg-yellow/25">
                                     <Timer1 size={20} className="[&>*]:stroke-yellow" />
-                                    <span className="text-p3 text-yellow">Pending</span>
+                                    <span className="text-p3 text-yellow">Unpaid</span>
                                 </div>
                             )}
                             {status == "paid" && (

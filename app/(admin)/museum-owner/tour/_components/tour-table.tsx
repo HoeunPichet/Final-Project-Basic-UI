@@ -9,7 +9,7 @@ type TourProps = {
     name: string;
     image: string;
     price: number;
-    status: string; // pending, request, paid
+    status: string; // unpaid, request, paid
 }
 
 const tours: TourProps[] = [
@@ -25,7 +25,7 @@ const tours: TourProps[] = [
         name: "Thireach",
         image: "/profile/man.webp",
         price: 65.00,
-        status: "pending"
+        status: "unpaid"
     },
     {
         id: 3,
@@ -46,7 +46,7 @@ const tours: TourProps[] = [
         name: "Ny Fong",
         image: "/profile/man.webp",
         price: 45.00,
-        status: "pending"
+        status: "unpaid"
     },
     {
         id: 6,
@@ -67,7 +67,7 @@ const tours: TourProps[] = [
         name: "Mengsrong",
         image: "/profile/man.webp",
         price: 90.00,
-        status: "pending"
+        status: "unpaid"
     },
     {
         id: 9,
@@ -91,8 +91,8 @@ export const TourTable: React.FC<{ tab: string; }> = ({ tab }) => {
     Array.from(tours).forEach(item => {
         if (tab == "request")
             item.status == "request" && tourData.push(item);
-        else if (tab == "pending")
-            item.status == "pending" && tourData.push(item);
+        else if (tab == "unpaid")
+            item.status == "unpaid" && tourData.push(item);
         else if (tab == "paid")
             item.status == "paid" && tourData.push(item);
         else tourData.push(item);
@@ -132,10 +132,10 @@ export const TourTable: React.FC<{ tab: string; }> = ({ tab }) => {
                                         <span className="text-p3 text-blue">Request</span>
                                     </div>
                                 )}
-                                {item.status == "pending" && (
-                                    <div className="flex items-center gap-2 w-fit mx-auto rounded-full px-3 py-1.5 bg-yellow/30">
+                                {item.status == "unpaid" && (
+                                    <div className="flex items-center gap-2 w-fit mx-auto rounded-full px-3 py-1.5 bg-yellow/25">
                                         <Timer1 size={20} className="[&>*]:stroke-yellow" />
-                                        <span className="text-p3 text-yellow">Pending</span>
+                                        <span className="text-p3 text-yellow">Unpaid</span>
                                     </div>
                                 )}
                                 {item.status == "paid" && (
