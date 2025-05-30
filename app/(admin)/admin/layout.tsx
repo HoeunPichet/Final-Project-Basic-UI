@@ -1,8 +1,8 @@
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/ui/app-sidebar";
-import { NotificationBing } from "iconsax-reactjs";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Suspense } from "react";
+import { RightDrawer } from "@/components/layout/right-drawer";
 
 export default function DashboardLayout({
     children,
@@ -16,10 +16,7 @@ export default function DashboardLayout({
                 <div className="w-full flex justify-between py-5 items-center px-7">
                     <SidebarTrigger />
                     <div className="flex gap-8">
-                        <div className="relative w-fit pt-1">
-                            <NotificationBing variant="Outline" size={26} />
-                            <span className="absolute -top-0.5 -right-4 text-xs rounded-full px-1 text-white bg-primary-700">99+</span>
-                        </div>
+                        <RightDrawer isAdmin={true} />
                         <div className="inline-flex items-center gap-2">
                             <Avatar>
                                 <AvatarImage src="https://github.com/shadcn.png" />
