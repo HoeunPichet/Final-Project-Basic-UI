@@ -3,7 +3,7 @@ import { FC, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import { Call, Camera, Key, User} from "iconsax-reactjs";
+import { Call, Camera, Key, User, Trash} from "iconsax-reactjs";
 import Image from "next/image";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
@@ -11,6 +11,7 @@ import { SelectValue } from "@radix-ui/react-select";
 
 export const EditProfileForm: FC = () => {
     const [profileImage, setProfileImage] = useState<string>("https://i.pinimg.com/736x/5c/eb/d2/5cebd253b1b972f1ed5d5d68a12ae63b.jpg");
+    const defaultImage = "https://i.pinimg.com/736x/5c/eb/d2/5cebd253b1b972f1ed5d5d68a12ae63b.jpg";
 
     const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.[0];
@@ -29,20 +30,45 @@ export const EditProfileForm: FC = () => {
         }
     };
 
+    const handleImageDelete = () => {
+        setProfileImage("");
+        // Clear the file input
+        const fileInput = document.getElementById('avatar-upload') as HTMLInputElement;
+        if (fileInput) {
+            fileInput.value = '';
+        }
+    };
+
+    const isCustomImage = profileImage !== defaultImage && profileImage !== "";
+
     return (
         <>
             <form>
                 <h1 className="text-p2 text-primary-700 border-b-2 border-b-primary-700 w-fit mb-6">Edit Profile</h1>
                 <div className="flex justify-between items-start">
-                    <div className="relative">
+                    <div className="relative group">
                         <Image
-                            src={profileImage}
+                            src={profileImage || defaultImage}
                             width={200}
                             height={200}
-                        
                             alt="profile"
                             className="rounded-full w-36 h-36 object-cover"
                         />
+                        
+                        {/* Delete overlay - appears on hover with centered icon */}
+                        {isCustomImage && (
+                            <div className="absolute inset-0 bg-grey-900 bg-opacity-1 rounded-full opacity-0 group-hover:opacity-50 transition-opacity duration-200 flex items-center justify-center">
+                                <button
+                                    type="button"
+                                    onClick={handleImageDelete}
+                                    className="bg-red-600 text-white rounded-full p-3 cursor-pointer hover:bg-red-700 transition-colors"
+                                    title="Remove image"
+                                >
+                                    <Trash className="w-4 h-4" />
+                                </button>
+                            </div>
+                        )}
+                        
                         <div className="p-2 w-fit rounded-full absolute bottom-3 right-0">
                             <label
                                 htmlFor="avatar-upload"
@@ -50,15 +76,16 @@ export const EditProfileForm: FC = () => {
                             >
                                 <Camera className="w-4 h-4" />
                             </label>
-                            <input
-                                id="avatar-upload"
-                                type="file"
-                                accept="image/*"
-                                defaultValue={""}
-                                className="hidden"
-                                onChange={handleImageUpload}
-                            />
                         </div>
+                        
+                        <input
+                            id="avatar-upload"
+                            type="file"
+                            accept="image/*"
+                            defaultValue={""}
+                            className="hidden"
+                            onChange={handleImageUpload}
+                        />
                     </div>
                     <div className="flex flex-col justify-center gap-5 w-[40%]">
                         <div className="flex flex-col gap-2">
@@ -113,7 +140,7 @@ export const EditProfileForm: FC = () => {
                     </div>
                 </div>
                 <div className="flex justify-end mt-6">
-                    <Button  variant={"outline"} size={"md"}>
+                    <Button type="button"  variant={"outline"} size={"md"}>
                         Save Changes
                     </Button>
                 </div>
@@ -169,7 +196,7 @@ export const EditProfileForm: FC = () => {
                     </div>
                 </div>
                 <div className="flex justify-end mt-6">
-                    <Button type="submit" variant={"outline"} size={"md"}>
+                    <Button type="button" variant={"outline"} size={"md"}>
                         Save Changes
                     </Button>
                 </div>
