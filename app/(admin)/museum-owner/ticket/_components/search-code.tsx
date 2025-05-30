@@ -15,7 +15,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Code } from "iconsax-reactjs"
 
-export function SearchCode() {
+        export function SearchCode() {
     return (
         <Dialog>
             <DialogTrigger asChild>
