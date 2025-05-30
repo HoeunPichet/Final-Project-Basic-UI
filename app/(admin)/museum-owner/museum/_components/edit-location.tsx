@@ -17,12 +17,10 @@ export function EditLocation() {
     return (
         <Dialog>
             <DialogTrigger asChild>
-                <div className="flex w-full justify-end">
-                    <Button size={'sm'} className="px-3 font-normal">
-                        <Edit size={16} color="#fff" className="[&>*]:stroke-2 text-p4" />
-                        Edit
-                    </Button>
-                </div>
+                <Button size={'sm'} className="px-3 font-normal">
+                    <Edit size={16} color="#fff" className="[&>*]:stroke-2 text-p4" />
+                    Edit
+                </Button>
             </DialogTrigger>
             <DialogContent
                 className="sm:max-w-2xl bg-white [&>button]:hidden"

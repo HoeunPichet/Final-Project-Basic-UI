@@ -41,7 +41,7 @@ import { Code } from "iconsax-reactjs"
                 </div>
                 <DialogFooter className="space-x-3 mt-3">
                     <DialogClose asChild>
-                        <Button className="px-6 w-full">Save Changes</Button>
+                        <Button className="px-6 w-full">Find Code</Button>
                     </DialogClose>
                 </DialogFooter>
             </DialogContent>

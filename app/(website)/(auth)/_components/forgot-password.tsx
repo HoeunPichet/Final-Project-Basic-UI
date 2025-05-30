@@ -29,21 +29,23 @@ export const ForgotPasswordForm: FC = () => {
                 </div>
                 <div className="justify-center flex w-full">
                     <div className="flex flex-col w-full gap-2">
-                        <Label htmlFor="email">
+                        <Label htmlFor="text">
                             Email Address
                         </Label>
                         <Input
-                            id="email"
-                            name="email"
-                            type="email"
+                            id="text"
+                            name="text"
+                            type="text"
                             startIcon={<Sms className="h-5 w-5 text-gray-400" />}
                             placeholder="Email..."
                         />
                     </div>
                 </div>
+                <Link  href={"/forgot-password/new-password"} className="w-full">
                 <Button className="w-full" type="submit">
                     Submit
                 </Button>
+                </Link>
                 <div className="flex flex-col gap-2 w-full">
                     <p className="text-s2 text-grey-900">
                         Or continue with

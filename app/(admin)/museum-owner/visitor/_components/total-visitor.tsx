@@ -1,6 +1,6 @@
 import { JSX } from "react";
 import { VisitorChart } from "./visitor-chart";
-import { User } from "iconsax-reactjs";
+import { Profile2User } from "iconsax-reactjs";
 import { SearchTable } from "@/components/feature/input/search-table";
 import Pagination from "@/components/feature/lib/pagination";
 import { Showing } from "@/components/feature/lib/showing";
@@ -12,11 +12,11 @@ export default function TotalVisitor(): JSX.Element {
             <VisitorChart />
             <div className="mb-5 flex items-center justify-between mt-7">
                 <div className="flex gap-2">
-                    <User
+                    <Profile2User
                         size={20}
                         className="[&>*]:stroke-primary-700"
                     />
-                    <h6 className="text-s2 text-grey-900">Visitors</h6>
+                    <h6 className="text-s2 text-grey-900">Visitor</h6>
                 </div>
                 <SearchTable />
             </div>
