@@ -20,11 +20,10 @@ export function EditZoneInformation() {
     return (
         <Dialog>
             <DialogTrigger asChild >
-                <div className="flex w-full justify-end">
-                    <Button size={'sm'} className="px-3 font-normal">
-                        <Edit size={16} color="#fff" className="[&>*]:stroke-2 text-p4" />
-                    </Button>
-                </div>
+                <Button size={'sm'} className="px-3 font-normal">
+                    <Edit size={16} color="#fff" className="[&>*]:stroke-2 text-p4" />
+                    Edit
+                </Button>
             </DialogTrigger>
             <DialogContent
                 className="sm:max-w-2xl bg-white [&>button]:hidden"
@@ -34,25 +33,25 @@ export function EditZoneInformation() {
                 <DialogHeader>
                     <DialogTitle className="text-grey-900 pb-3 border-b-1 border-grey-200">Edit Zone Information</DialogTitle>
                 </DialogHeader >
-                 <div className="grid gap-5 grid-cols-2">
+                <div className="grid gap-5 grid-cols-2">
                     <div className="grid gap-3" >
                         <Label>Title</Label>
-                        <Input placeholder="Production Zone"  className="text-grey-900"/>
+                        <Input placeholder="Production Zone" className="text-grey-900" />
                     </div>
                     <div className="grid gap-3">
                         <Label>Categories</Label>
-                       <SelectZoneEdit/>
+                        <SelectZoneEdit />
                     </div>
                     <div className="grid gap-3 col-span-2">
                         <Label>Video Link</Label>
-                        <Input placeholder="https://youtu.be/Zq5fmkH0T78?si=4f54IyLZ0rPgsPlJ"  className="text-grey-900"/>
+                        <Input placeholder="https://youtu.be/Zq5fmkH0T78?si=4f54IyLZ0rPgsPlJ" className="text-grey-900" />
                     </div>
-                     <div className="grid gap-3 col-span-2">
+                    <div className="grid gap-3 col-span-2">
                         <Label>Description</Label>
-                        <Textarea placeholder="Main production area with high-priority equipment monitoring" className="border-1 border-grey-400"/>
+                        <Textarea placeholder="Main production area with high-priority equipment monitoring" className="border-1 border-grey-400" />
                     </div>
                     <div className="grid gap-3 col-span-2 mb-3">
-                        <FileUpload title="Update 3D Artifacts"  acceptedFileTypes="STL, OBJ, FBX, and GBL"/> 
+                        <FileUpload title="Update 3D Artifacts" acceptedFileTypes="STL, OBJ, FBX, and GBL" />
                     </div>
                 </div>
                 <DialogFooter className="space-x-3 mt-3">

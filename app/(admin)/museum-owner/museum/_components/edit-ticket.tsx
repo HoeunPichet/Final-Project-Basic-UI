@@ -18,12 +18,10 @@ export function EditTicket() {
     return (
         <Dialog>
             <DialogTrigger asChild>
-                <div className="flex w-full justify-end">
-                    <Button size={'sm'} className="px-3 font-normal">
-                        <Edit size={16} color="#fff" className="[&>*]:stroke-2 text-p4" />
-                        Edit
-                    </Button>
-                </div>
+                <Button size={'sm'} className="px-3 font-normal">
+                    <Edit size={16} color="#fff" className="[&>*]:stroke-2 text-p4" />
+                    Edit
+                </Button>
             </DialogTrigger>
             <DialogContent
                 className="sm:max-w-sm bg-white [&>button]:hidden"
@@ -35,12 +33,12 @@ export function EditTicket() {
                 </DialogHeader>
                 <div className="grid w-full gap-5">
                     <div className="grid gap-3">
-                        <Label>Foreigner Price</Label>
-                        <Input placeholder="Enter Foreigner Price" />
+                        <Label>Foreigner Price ($)</Label>
+                        <Input placeholder="Enter Price" />
                     </div>
                     <div className="grid gap-3">
-                        <Label>Local Price</Label>
-                        <Input placeholder="Enter Local Price" />
+                        <Label>Local Price ($)</Label>
+                        <Input placeholder="Enter Price" />
                     </div>
                 </div>
                 <DialogFooter className="space-x-3 mt-3">

@@ -47,7 +47,9 @@ export default function MusuemPage(): JSX.Element {
                                     <dd className="text-p2 text-primary-700">June 14, 2025</dd>
                                 </dl>
                             </div>
-                            <EditMuseum />
+                            <div className="flex w-full justify-end">
+                                <EditMuseum />
+                            </div>
                         </Innercard>
 
                         <div className="grid grid-cols-3 gap-7">
@@ -95,7 +97,9 @@ export default function MusuemPage(): JSX.Element {
                                     <p className="text-p1 text-primary-700">Closed</p>
                                 </div>
                             </div>
-                            <EditSchedule />
+                            <div className="flex w-full justify-end">
+                                <EditSchedule />
+                            </div>
                         </Innercard>
                         {/* Ticket Prices */}
                         <Innercard className="gap-5">
@@ -130,7 +134,9 @@ export default function MusuemPage(): JSX.Element {
                                 <Location size={16} className="[&>*]:stroke-primary-700" />
                                 <p className="text-p1 text-grey-900">STREET 123, PHNOM PENH</p>
                             </div>
-                            <EditContact />
+                            <div className="flex w-full justify-end">
+                                <EditContact />
+                            </div>
                         </Innercard>
                     </div>
                 </div>
@@ -144,7 +150,9 @@ export default function MusuemPage(): JSX.Element {
                     <div className="w-full h-[26rem] rounded-sm border border-grey-400 overflow-hidden">
                         <iframe className="w-full h-full" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3908.8046230935715!2d104.92657147452695!3d11.565859544137748!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109514824227a9d%3A0xb8be437d2b4aa725!2sNational%20Museum%20of%20Cambodia!5e0!3m2!1sen!2skh!4v1747831834460!5m2!1sen!2skh" loading="lazy"></iframe>
                     </div>
-                    <EditLocation />
+                    <div className="flex w-full justify-end">
+                        <EditLocation />
+                    </div>
                 </Innercard>
             </Maincard>
         </>

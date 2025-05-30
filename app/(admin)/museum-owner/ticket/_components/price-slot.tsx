@@ -33,7 +33,10 @@ export const PriceSlot: FC = () => {
                     <dd className="text-p1 text-grey-900">20,000 riels</dd>
                 </dl>
             </div>
-            <EditTicket />
+            <div className="flex w-full justify-end">
+                <EditTicket />
+            </div>
+
         </Innercard>
     );
 }
