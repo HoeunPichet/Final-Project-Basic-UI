@@ -12,7 +12,7 @@ export const MEMBERS: MemberCardProps[] = [
     {
         id: 2,
 
-        roles: ["Leader-Fronted", "UX/UI", "Backend"],
+        roles: ["Leader-Frontend", "UX/UI", "Backend"],
 
         name: "Houen Pichet",
         image: "pichet.png",
@@ -34,8 +34,7 @@ export const MEMBERS: MemberCardProps[] = [
         roles: ["UX/UI", "Backend"],
         name: "Thun Mengse",
         image: "mengse.png",
-        description:
-            "Commit, push and pray.",
+        description: "Commit, push and pray.",
     },
     {
         id: 5,
@@ -43,8 +42,7 @@ export const MEMBERS: MemberCardProps[] = [
 
         name: "Lo Thireach",
         image: "thireach.png",
-        description:
-            "You don’t give up yet, doesn’t mean you will make it.",
+        description: "You don’t give up yet, doesn’t mean you will make it.",
     },
     {
         id: 6,
@@ -52,15 +50,13 @@ export const MEMBERS: MemberCardProps[] = [
 
         name: "San Neasa",
         image: "neasa.png",
-        description:
-            "What does JavaScript call its son? Json.",
+        description: "What does JavaScript call its son? Json.",
     },
     {
         id: 7,
         roles: ["UX/UI", "Frontend"],
         name: "Ouch Tikea",
         image: "tikea.png",
-        description:
-            "What’s computer favorite snack? Microchips.",
+        description: "What’s computer favorite snack? Microchips.",
     },
 ];

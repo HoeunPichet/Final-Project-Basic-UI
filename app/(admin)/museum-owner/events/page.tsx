@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
 import Events from "@/components/feature/card/event";
@@ -109,11 +108,11 @@ export default function EventsPage(): JSX.Element {
         },
     ]);
 
-    // const handleDeleteEvent = (id: number) => {
-    //     setEvents((prevEvents) =>
-    //         prevEvents.filter((event) => event.id !== id)
-    //     );
-    // };
+    const handleDeleteEvent = (id: number) => {
+        setEvents((prevEvents) =>
+            prevEvents.filter((event) => event.id !== id)
+        );
+    };
 
     return (
         <>
@@ -136,15 +135,16 @@ export default function EventsPage(): JSX.Element {
                                     New Event
                                 </Button>
                             </Link>
-                        </div> 
+                        </div>
                     </div>
 
-                    <div className=" container grid mt-12 gap-12">
+                    <div className="w-full grid mt-12 gap-12">
                         <section className="grid gap-7 w-full">
                             <section className="grid sm:grid-cols-2 lg:grid-cols-3 w-full gap-7 xl:gap-10">
                                 <Events
                                     items={events}
                                     isMuseumOwner={true}
+                                    onDelete={handleDeleteEvent}
                                 />
                             </section>
                             <div className="flex items-center justify-between">

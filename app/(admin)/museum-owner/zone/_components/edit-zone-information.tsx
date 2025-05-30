@@ -51,7 +51,7 @@ export function EditZoneInformation() {
                         <Textarea placeholder="Write description" defaultValue={"Main production area with high-priority equipment monitoring"} className="border-1 border-grey-400" />
                     </div>
                     <div className="grid gap-3 col-span-2 mb-3">
-                        <FileUpload title="Update 3D Artifact" acceptedFileTypes="STL, OBJ, FBX, and GBL" />
+                        <FileUpload title="Update Zone" acceptedFileTypes="PNG, JPG, JPEG, and WEBP" />
                     </div>
                 </div>
                 <DialogFooter className="space-x-3 mt-3">
