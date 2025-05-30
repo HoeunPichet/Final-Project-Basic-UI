@@ -3,16 +3,29 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Eye, EyeSlash } from "iconsax-reactjs"
 
+type ValidationMode = "default" | "text" | "number"
+
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
     startIcon?: React.ReactNode
     endIcon?: React.ReactNode
     className?: string
     togglePassword?: boolean
     isOpen?: boolean
+    validationMode?: ValidationMode
 }
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
-    ({ className, type, startIcon, endIcon, togglePassword = false, isOpen = false, ...props }, ref) => {
+    ({
+        className,
+        type,
+        startIcon,
+        endIcon,
+        togglePassword = false,
+        isOpen = false,
+        validationMode = "default",
+        onChange,
+        ...props
+    }, ref) => {
         const [showPassword, setShowPassword] = React.useState(isOpen)
 
         const handleTogglePassword = () => {
@@ -30,11 +43,25 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             </button>
         )
 
-        // Determine which icon to show at the end
         const displayEndIcon = togglePassword ? passwordEndIcon : endIcon
-
-        // Determine the input type based on password visibility
         const inputType = togglePassword && showPassword ? "text" : type
+
+        const filterValue = (value: string) => {
+            switch (validationMode) {
+                case "text":
+                    return value.replace(/[^a-zA-Z]/g, "")
+                case "number":
+                    return value.replace(/[^0-9]/g, "")
+                default:
+                    return value
+            }
+        }
+
+        const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+            const filtered = filterValue(e.target.value)
+            e.target.value = filtered
+            onChange?.(e)
+        }
 
         return (
             <div className="relative flex items-center w-full">
@@ -52,9 +79,10 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                         "focus-visible:border-primary-700 focus-visible:ring-primary-700/50 focus-visible:ring-[3px]",
                         "aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
                         startIcon && "pl-10",
-                        (displayEndIcon) && "pr-10",
+                        displayEndIcon && "pr-10",
                         className
                     )}
+                    onChange={handleInputChange}
                     {...props}
                 />
                 {displayEndIcon && (

@@ -33,11 +33,11 @@ export function EditTicket() {
                 </DialogHeader>
                 <div className="grid w-full gap-5">
                     <div className="grid gap-3">
-                        <Label>Local Visitor Price ($)</Label>
+                        <Label>Local Visitor Price (riels)</Label>
                         <Input placeholder="Enter Price" />
                     </div>
                     <div className="grid gap-3">
-                        <Label>Foreigner Visitor Price ($)</Label>
+                        <Label>Foreigner Visitor Price (riels)</Label>
                         <Input placeholder="Enter Price" />
                     </div>
                 </div>

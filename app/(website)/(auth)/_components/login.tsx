@@ -285,21 +285,21 @@ export const LoginForm: FC = () => {
     const mockUsers: User[] = [
       {
         id: "1",
-        email: "admin@selamonty.com",
+        email: "admin@gmail.com",
         password: "admin123",
         role: "admin",
         name: "System Administrator",
       },
       {
         id: "2", 
-        email: "owner@museum.com",
+        email: "owner@gmail.com",
         password: "owner123",
         role: "museum-owner",
         name: "Museum Owner",
       },
       {
         id: "3",
-        email: "visitor@example.com", 
+        email: "visitor@gmail.com", 
         password: "visitor123",
         role: "visitor",
         name: "Museum Visitor",

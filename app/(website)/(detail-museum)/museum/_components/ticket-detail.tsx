@@ -41,7 +41,7 @@ export const TicketDetail: FC = () => {
                     <div className="overflow-hidden w-full h-fit flex items-center p-px bg-yellow relative">
                         <div className="absolute -left-3 -top-3 w-6 h-6 rounded-full bg-yellow"></div>
                         <div className="w-full h-full flex justify-end bg-primary-700 px-2 py-1">
-                            <p className="text-p1 text-white">Foreign</p>
+                            <p className="text-p1 text-white">Foreigner</p>
                         </div>
                     </div>
                     <div className="overflow-hidden w-full h-fit flex items-center p-px bg-yellow relative">
