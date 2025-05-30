@@ -2,11 +2,13 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Key, Sms, User, Building, Location } from "iconsax-reactjs";
-import { Phone } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
+import FileUpload from "@/components/ui/upload-file";
+import { Key, Sms, Building } from "iconsax-reactjs";
 import Image from "next/image";
 import Link from "next/link";
 import { FC, useState } from "react";
+import { InputLocation } from "./input-location";
 
 export const RegisterMuseumOwnerForm: FC = () => {
     const [currentStep, setCurrentStep] = useState(1);
@@ -51,7 +53,7 @@ export const RegisterMuseumOwnerForm: FC = () => {
         <form className="mx-auto w-[33.5rem] justify-content-center" onSubmit={handleNext}>
             <div className="flex flex-col gap-1">
                 <h1 className="text-h4 lg:text-h4 text-primary-700">
-                    Personal Details
+                    Museum Details
                 </h1>
                 <p className="text-p1 text-grey-900">
                     Enter your personal details to register
@@ -60,23 +62,23 @@ export const RegisterMuseumOwnerForm: FC = () => {
 
             <fieldset className="flex flex-col gap-8 mt-5 relative z-10 w-full">
                 <div className="flex flex-col w-full gap-2">
-                    <Label htmlFor="fullname">
-                        Full Name
+                    <Label htmlFor="Museum Name">
+                        Museum Name
                     </Label>
                     <Input
-                        id="fullname"
-                        name="fullname"
+                        id="Museum Name"
+                        name="Museum Name"
                         type="text"
                         value={formData.fullname}
                         onChange={handleChange}
-                        startIcon={<User className="h-5 w-5 text-gray-400" />}
-                        placeholder="Full Name"
+                        startIcon={<Building className="h-5 w-5 text-grey-400" />}
+                        placeholder="Museum Name"
                      
                     />
                 </div>
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="email">
-                        Email Address
+                        Museum Address 
                     </Label>
                     <Input
                         id="email"
@@ -84,7 +86,7 @@ export const RegisterMuseumOwnerForm: FC = () => {
                         type="email"
                         value={formData.email}
                         onChange={handleChange}
-                        placeholder="Email Address"
+                        placeholder="Museum Address"
                         startIcon={<Sms className="h-5 w-5 text-gray-400" />}
                         
                     />
@@ -151,72 +153,31 @@ export const RegisterMuseumOwnerForm: FC = () => {
         <form className="mx-auto w-[33.5rem] justify-content-center" onSubmit={handleNext}>
             <div className="flex flex-col gap-1">
                 <h1 className="text-h4 lg:text-h4 text-primary-700">
-                    Museum Details
+                    Extra Museum Details
                 </h1>
                 <p className="text-p1 text-grey-900">
-                    Enter your museum information
+                    Enter your details to register
                 </p>
             </div>
 
             <fieldset className="flex flex-col gap-8 mt-5 relative z-10 w-full">
                 <div className="flex flex-col w-full gap-2">
-                    <Label htmlFor="museumName">
-                        Museum Name
-                    </Label>
-                    <Input
-                        id="museumName"
-                        name="museumName"
-                        type="text"
-                        value={formData.museumName}
-                        onChange={handleChange}
-                        startIcon={<Building className="h-5 w-5 text-gray-400" />}
-                        placeholder="Museum Name"
-                        required
-                    />
+                    <FileUpload acceptedFileTypes="SVG, PNG, JPG or GIF (MAX. 800x400px)"/>
                 </div>
-                <div className="flex flex-col w-full gap-2">
-                    <Label htmlFor="museumAddress">
-                        Museum Address
-                    </Label>
-                    <Input
-                        id="museumAddress"
-                        name="museumAddress"
-                        type="text"
-                        value={formData.museumAddress}
-                        onChange={handleChange}
-                        placeholder="Museum Address"
-                        startIcon={<Location className="h-5 w-5 text-gray-400" />}
-                        required
-                    />
-                </div>
-                <div className="flex flex-col w-full gap-2">
-                    <Label htmlFor="phoneNumber">
-                        Phone Number
-                    </Label>
-                    <Input
-                        id="phoneNumber"
-                        name="phoneNumber"
-                        type="tel"
-                        value={formData.phoneNumber}
-                        onChange={handleChange}
-                        placeholder="Phone Number"
-                        startIcon={<Phone className="h-5 w-5 text-gray-400" />}
-                        
-                    />
-                </div>
+                <InputLocation/>
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="description">
                         Museum Description
                     </Label>
-                    <textarea
+                    <Textarea   
                         id="description"
                         name="description"
                         value={formData.description}
                         onChange={handleChange}
-                        placeholder="Brief description of your museum"
-                        className="min-h-[100px] w-full rounded-md border border-gray-300 px-3 py-2 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        placeholder="Description..."
+                        className="border-1 border-grey-400"
+                        />
                         
-                    />
                 </div>
 
                 <div className="flex gap-4">
@@ -241,25 +202,6 @@ export const RegisterMuseumOwnerForm: FC = () => {
 
     return (
         <div>
-            {/* Progress indicator */}
-            <div className="flex justify-center mb-8">
-                <div className="flex items-center space-x-4">
-                    <div className={`flex items-center justify-center w-8 h-8 rounded-full ${
-                        currentStep >= 1 ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-600'
-                    }`}>
-                        1
-                    </div>
-                    <div className={`h-1 w-16 ${
-                        currentStep >= 2 ? 'bg-blue-600' : 'bg-gray-200'
-                    }`}></div>
-                    <div className={`flex items-center justify-center w-8 h-8 rounded-full ${
-                        currentStep >= 2 ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-600'
-                    }`}>
-                        2
-                    </div>
-                </div>
-            </div>
-
             {/* Render current step */}
             {currentStep === 1 && renderStep1()}
             {currentStep === 2 && renderStep2()}
