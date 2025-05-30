@@ -1,7 +1,7 @@
 "use client";
-import {FC, ReactNode, useState} from "react";
-import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger} from "@/components/ui/dialog";
-import {Button} from "@/components/ui/button";
+import { FC, ReactNode, useState } from "react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 import ModifyingGuide from "@/app/(admin)/museum-owner/guides/_components/modifying-guide";
 
 type GuideData = {
@@ -25,7 +25,7 @@ export const GuidePopup: FC<GuidePopupProps> = ({
     buttonText = "",
     buttonIcon,
     buttonVariant = "white",
-    buttonSize = "md",
+    buttonSize = "default",
     content = "add",
     guide,
 }) => {

@@ -13,6 +13,19 @@ import { EditLocation } from './_components/edit-location';
 import { EditSchedule } from './_components/edit-schedule';
 import { WebillForm } from './_components/webill-form';
 
+const defaultImages = [
+    {
+        url: "https://image-tc.galaxy.tf/wijpeg-87c83dri3kglj836kubeiybcf/the-national-museum-3.jpg",
+        name: "Landscape 1",
+        size: "543 KB"
+    },
+    {
+        url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0c/71/83/bc/photo1jpg.jpg?w=900&h=500&s=1",
+        name: "Landscape 2",
+        size: "788 KB"
+    },
+];
+
 export default function MusuemPage(): JSX.Element {
     const breadcrumbs = ["Home", "Musuem"];
 
@@ -78,7 +91,12 @@ export default function MusuemPage(): JSX.Element {
 
                         {/* Upload Landscape */}
                         <Innercard>
-                            <FileUpload className="upload-landscape" multiple={true} maxFiles={10} />
+                            <FileUpload
+                                className="upload-landscape"
+                                multiple={true}
+                                maxFiles={10}
+                                defaultImages={defaultImages}
+                            />
                         </Innercard>
                     </div>
                     <div className="col-span-2 grid gap-7 content-start">
