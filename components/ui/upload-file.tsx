@@ -5,6 +5,12 @@ import { useState, useEffect, useId, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 
+interface DefaultImage {
+    url: string;
+    name: string;
+    size: string; // Display size like "2.5 MB"
+}
+
 interface FileUploadProps {
     title?: string;
     description?: string;
@@ -17,6 +23,7 @@ interface FileUploadProps {
     maxFileSizeBytes?: number;
     required?: boolean;
     id?: string; // Optional custom ID
+    defaultImages?: DefaultImage[]; // Array of default images with metadata
 }
 
 export default function FileUpload({
@@ -28,7 +35,8 @@ export default function FileUpload({
     maxFiles = 5,
     maxFileSizeBytes = 5 * 1024 * 1024, // 5MB default
     required = false,
-    id: customId
+    id: customId,
+    defaultImages = []
 }: FileUploadProps) {
     const generatedId = useId();
     const componentId = customId || generatedId;
@@ -38,6 +46,7 @@ export default function FileUpload({
     const [isUploading, setIsUploading] = useState(false);
     const [error, setError] = useState<string>("");
     const [previews, setPreviews] = useState<{ [key: string]: string }>({});
+    const [defaultPreviews, setDefaultPreviews] = useState<{ [key: string]: DefaultImage }>({});
     const previewsRef = useRef<{ [key: string]: string }>({});
 
     const validateFile = (file: File): string | null => {
@@ -73,6 +82,36 @@ export default function FileUpload({
         return `${componentId}-${file.name}-${file.size}-${file.lastModified}`;
     };
 
+    // Initialize default images on component mount
+    useEffect(() => {
+        if (defaultImages.length > 0) {
+            const defaultPreviewsObj: { [key: string]: DefaultImage } = {};
+            defaultImages.forEach((defaultImage, index) => {
+                const key = `default-${index}`;
+                defaultPreviewsObj[key] = defaultImage;
+            });
+            setDefaultPreviews(defaultPreviewsObj);
+        }
+    }, [defaultImages]);
+
+    const handleRemoveDefaultImage = (key: string) => {
+        setDefaultPreviews(prev => {
+            const updated = { ...prev };
+            delete updated[key];
+            return updated;
+        });
+    };
+
+    // Get total count including default images
+    const getTotalCount = () => {
+        return files.length + Object.keys(defaultPreviews).length;
+    };
+
+    // Get available slots for new uploads
+    const getAvailableSlots = () => {
+        return maxFiles - getTotalCount();
+    };
+
     const clearFileInput = () => {
         const fileInput = document.getElementById(inputId) as HTMLInputElement;
         if (fileInput) {
@@ -90,8 +129,8 @@ export default function FileUpload({
             return;
         }
 
-        if (multiple && files.length + selectedFiles.length > maxFiles) {
-            setError(`Maximum ${maxFiles} files allowed`);
+        if (multiple && getTotalCount() + selectedFiles.length > maxFiles) {
+            setError(`Maximum ${maxFiles} files allowed (currently have ${getTotalCount()})`);
             clearFileInput();
             return;
         }
@@ -135,7 +174,7 @@ export default function FileUpload({
             newPreviews[fileKey] = preview;
         }
 
-        // For single file mode, replace all previews
+        // For single file mode, replace existing files but keep defaults
         if (!multiple) {
             // Clean up old previews
             Object.values(previews).forEach(url => {
@@ -213,6 +252,9 @@ export default function FileUpload({
         setError("");
         clearFileInput();
 
+        // Also clear default images
+        setDefaultPreviews({});
+
         if (onFileUpload) {
             onFileUpload([]);
         }
@@ -275,7 +317,7 @@ export default function FileUpload({
                         </p>
                         {multiple && (
                             <p className="text-xs text-grey-400 mt-1">
-                                You can select multiple files
+                                You can select multiple files ({getAvailableSlots()} slots available)
                             </p>
                         )}
                     </div>
@@ -299,14 +341,13 @@ export default function FileUpload({
             )}
 
             {/* File Preview */}
-            {files.length > 0 && (
+            {(files.length > 0 || Object.keys(defaultPreviews).length > 0) && (
                 <div className="mt-4 space-y-2">
                     <div className="flex items-center justify-between">
                         <p className="text-sm font-medium text-grey-700">
-                            Selected Files ({files.length}
-                            {multiple ? `/${maxFiles}` : ""})
+                            Files ({getTotalCount()}{multiple ? `/${maxFiles}` : ""})
                         </p>
-                        {multiple && files.length > 1 && (
+                        {getTotalCount() > 1 && (
                             <Button
                                 type="button"
                                 variant="outline"
@@ -321,6 +362,53 @@ export default function FileUpload({
                     </div>
 
                     <div className="max-h-[20rem] overflow-auto space-y-2">
+                        {/* Show default images first */}
+                        {Object.entries(defaultPreviews).map(([key, defaultImage]) => (
+                            <div
+                                key={key}
+                                className="p-3 bg-grey-50 rounded-md border border-grey-200"
+                            >
+                                <div className="flex items-center justify-between">
+                                    <div className="flex items-center gap-3 flex-1 min-w-0">
+                                        {/* Image Preview */}
+                                        <div className="w-12 h-12 rounded-md overflow-hidden bg-grey-200 flex-shrink-0">
+                                            <Image
+                                                src={defaultImage.url}
+                                                width={48}
+                                                height={48}
+                                                alt={defaultImage.name}
+                                                className="w-full h-full object-cover"
+                                            />
+                                        </div>
+
+                                        {/* File Info */}
+                                        <div className="flex-1 min-w-0">
+                                            <p className="font-medium text-grey-900 truncate">
+                                                {defaultImage.name}
+                                            </p>
+                                            <p className="text-sm text-grey-500">
+                                                {defaultImage.size} • Existing
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    {/* Remove Button */}
+                                    <div className="ml-4">
+                                        <Button
+                                            type="button"
+                                            variant="outline"
+                                            size="sm"
+                                            onClick={() => handleRemoveDefaultImage(key)}
+                                            disabled={isUploading}
+                                        >
+                                            Remove
+                                        </Button>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+
+                        {/* Show uploaded files */}
                         {files.map((file, index) => {
                             const fileKey = generateFileKey(file, componentId);
                             const previewUrl = previews[fileKey];
