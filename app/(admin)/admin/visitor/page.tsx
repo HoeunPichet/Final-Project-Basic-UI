@@ -5,7 +5,7 @@ import { SearchTable } from '@/components/feature/input/search-table';
 import Pagination from '@/components/feature/lib/pagination';
 import { Showing } from '@/components/feature/lib/showing';
 import { Breadcrumb } from '@/components/layout/breadcrumb'
-import { Bank, InfoCircle, Profile2User, Ticket } from 'iconsax-reactjs';
+import { InfoCircle, Profile2User, Ticket } from 'iconsax-reactjs';
 import Image from 'next/image';
 import Link from 'next/link';
 import React, { JSX } from 'react'
@@ -19,7 +19,7 @@ export default function VisitorPage(): JSX.Element {
             <Maincard>
                 <div className="grid w-full grid-cols-3 gap-7">
                     <TrendCard title="New Visitors" amount={166} icon={<Profile2User />} percent={-5} />
-                    <TrendCard title="Total Visitors" amount={48} icon={<Bank />} percent={10} />
+                    <TrendCard title="Total Visitors" amount={48} icon={<Profile2User />} percent={10} />
                     <TrendCard title="Total Bookings" amount={15} icon={<Ticket />} percent={5.5} />
                 </div>
 

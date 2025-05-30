@@ -35,7 +35,7 @@ export const VisitorInfo = () => {
                             <dd className="text-p1 text-grey-800">April ,08 2004</dd>
                         </dl>
                         <dl className="flex gap-2">
-                            <dt className="text-s2 text-grey-900">Created Date:</dt>
+                            <dt className="text-s2 text-grey-900">Joint Since:</dt>
                             <dd className="text-p1 text-grey-800">May ,12 2025</dd>
                         </dl>
                         <dl className="flex gap-2">

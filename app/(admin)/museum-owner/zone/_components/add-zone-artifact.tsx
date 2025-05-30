@@ -22,8 +22,8 @@ export function AddZoneArtifact() {
             <DialogTrigger asChild>
                 <div className="flex w-full justify-end">
                     <Button size={'md'} className="px-3 font-bold">
-                       <Plus size={24} />
-                        Add Artifact                   
+                        <Plus size={24} />
+                        Add Artifact
                     </Button>
                 </div>
             </DialogTrigger>
@@ -42,10 +42,10 @@ export function AddZoneArtifact() {
                     </div>
                     <div className="grid gap-3">
                         <Label>Description</Label>
-                        <Textarea placeholder="Description" className="border-1 border-grey-400"/>
+                        <Textarea placeholder="Write description" className="border-1 border-grey-400" />
                     </div>
                     <div className="grid gap-3">
-                        <FileUpload title="Update 3D Artifacts"  acceptedFileTypes="STL, OBJ, FBX, and GBL"/> 
+                        <FileUpload title="Upload 3D Artifacts" acceptedFileTypes="STL, OBJ, FBX, and GBL" />
                     </div>
                 </div>
                 <DialogFooter className="space-x-3 mt-3">

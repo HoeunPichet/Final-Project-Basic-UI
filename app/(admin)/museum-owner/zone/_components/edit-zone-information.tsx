@@ -36,7 +36,7 @@ export function EditZoneInformation() {
                 <div className="grid gap-5 grid-cols-2">
                     <div className="grid gap-3" >
                         <Label>Title</Label>
-                        <Input placeholder="Production Zone" className="text-grey-900" />
+                        <Input placeholder="Title" defaultValue={"Production Zone"} className="text-grey-900" />
                     </div>
                     <div className="grid gap-3">
                         <Label>Categories</Label>
@@ -44,11 +44,11 @@ export function EditZoneInformation() {
                     </div>
                     <div className="grid gap-3 col-span-2">
                         <Label>Video Link</Label>
-                        <Input placeholder="https://youtu.be/Zq5fmkH0T78?si=4f54IyLZ0rPgsPlJ" className="text-grey-900" />
+                        <Input placeholder="Video Link" defaultValue={"https://youtu.be/Zq5fmkH0T78?si=4f54IyLZ0rPgsPlJ"} className="text-grey-900" />
                     </div>
                     <div className="grid gap-3 col-span-2">
                         <Label>Description</Label>
-                        <Textarea placeholder="Main production area with high-priority equipment monitoring" className="border-1 border-grey-400" />
+                        <Textarea placeholder="Write description" defaultValue={"Main production area with high-priority equipment monitoring"} className="border-1 border-grey-400" />
                     </div>
                     <div className="grid gap-3 col-span-2 mb-3">
                         <FileUpload title="Update 3D Artifacts" acceptedFileTypes="STL, OBJ, FBX, and GBL" />

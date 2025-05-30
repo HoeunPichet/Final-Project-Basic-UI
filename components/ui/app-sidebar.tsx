@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/sidebar"
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Bank, Eye, Logout, UserSquare } from "iconsax-reactjs";
+import { Bank, Eye, Logout, Profile2User } from "iconsax-reactjs";
 
 import { clsx } from "clsx";
 import Link from "next/link";
@@ -31,7 +31,7 @@ const items = [
     {
         title: "Visitor",
         url: "/admin/visitor",
-        icon: UserSquare,
+        icon: Profile2User,
     },
 ]
 

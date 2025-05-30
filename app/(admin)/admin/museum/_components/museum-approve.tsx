@@ -2,7 +2,7 @@ import Innercard from "@/components/feature/card/inner-card";
 import TrendCard from "@/components/feature/card/trend-card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Bank, Call, Location, Message, Profile2User, TickCircle, Ticket } from "iconsax-reactjs";
+import { Call, Location, Message, Profile2User, TickCircle, Ticket } from "iconsax-reactjs";
 import Image from "next/image";
 import { FC } from "react";
 
@@ -20,7 +20,7 @@ export const MuseumApprove: FC = () => {
             {/* Trend Card */}
             <div className="grid w-full grid-cols-3 gap-7">
                 <TrendCard title="Total Followers" amount={1563} icon={<Profile2User />} percent={15} />
-                <TrendCard title="New Followers" amount={48} icon={<Bank />} percent={-10} />
+                <TrendCard title="New Followers" amount={48} icon={<Profile2User />} percent={-10} />
                 <TrendCard title="New Bookings" amount={15} icon={<Ticket />} percent={23.5} />
             </div>
 
