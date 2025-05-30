@@ -42,7 +42,7 @@ export default function DeatailsZone(): JSX.Element {
 
                             <div className="flex flex-col gap2">
                                 <label className="text-s2 text-grey-400">Video Link</label>
-                                <Link href={"https://youtu.be/Zq5fmkH0T78?si=4f54IyLZ0rPgsPlJ"} className="text-blue underline cursor-pointer">https://youtu.be/Zq5fmkH0T78?si=4f54IyLZ0rPgsPlJ</Link>
+                                <Link href={"https://youtu.be/iPrbvIXAyc0?si=OuiYT9FDNUszaR5S"} className="text-blue underline cursor-pointer">https://youtu.be/iPrbvIXAyc0?si=OuiYT9FDNUszaR5S</Link>
                             </div>
                             <div className="col-span-2 flex flex-col gap-2">
                                 <label className="text-s2 text-grey-400">Description</label>
@@ -56,7 +56,7 @@ export default function DeatailsZone(): JSX.Element {
                     </div>
                 </Innercard>
                 <Innercard>
-                    <div className="grid grid-cols-1 gap-5 mt-7">
+                    <div className="grid grid-cols-1 gap-5 ">
                         <div className="flex justify-between items-center gap-2">
                             <h1 className="text-s1 shrink-0">Artifact Information</h1>
                             <AddZoneArtifact />
