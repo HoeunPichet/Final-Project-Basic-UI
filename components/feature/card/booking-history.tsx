@@ -58,7 +58,7 @@ const BookingHistory: React.FC<BookingHistoryComponentProps> = ({ items }) => {
                         </div>
                         <div className="flex flex-col gap-2">
                             {/* Ticket Status */}
-                            <div className={`text-c2 bg-primary-50 p-2 text-center  rounded-[10px] ${item.ticketStatus === 'Confirmed' ? 'text-green-600' : 'text-primary-700'}`}>
+                            <div className={`text-c2  p-2 text-center  rounded-[10px] ${item.ticketStatus.trim() === 'Visited' ? 'bg-green-100 text-green-800' : item.ticketStatus.trim() === 'Not Yet' ? 'text-primary-600  bg-primary-50' : 'text-primary-700'}`}>
                                 {item.ticketStatus}
                             </div>
                             {/* Booking Type */}
