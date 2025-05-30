@@ -8,7 +8,7 @@ import { LocationTick } from 'iconsax-reactjs';
 import { Plus } from 'lucide-react';
 import Link from 'next/link';
 import React, { JSX } from 'react'
-import SelectCategories from './_components/select-categores';
+import SelectCategories from './_components/select-categories';
 
 export default function ZonePage(): JSX.Element {
     const breadcrumbs = ["Home", "Zone"];
@@ -19,21 +19,21 @@ export default function ZonePage(): JSX.Element {
         title: "Angkor Wat Bas-Relief",
         description: "Carvings from Angkor Wat depicting historical and mythological scenes.",
         imageUrl: "https://i.pinimg.com/736x/e8/10/54/e81054b1a622767f6db48c93e9d1dc78.jpg",
-        category: "Historical"
+        category: "Science"
       },
       {
         id: 2,
         title: "Bayon Temple Faces",
         description: "Iconic smiling faces carved into the towers of Bayon Temple.",
         imageUrl: "https://i.pinimg.com/736x/50/c7/ff/50c7ff48bb3ad8e892677bab2ee5b2c5.jpg",
-        category: "Archaeological"
+        category: "Science"
       },
       {
         id: 3,
         title: "Ta Prohm Ruins",
         description: "The jungle-covered ruins where trees grow through ancient stone.",
         imageUrl: "https://i.pinimg.com/736x/53/b0/65/53b0656638812f512ed608ee5a71d573.jpg",
-        category: "Nature"
+        category: "History"
       },
     {
         id: 4,
@@ -51,7 +51,7 @@ export default function ZonePage(): JSX.Element {
     },
     {
         id: 6,
-        title: "Bronze Buddhist Figures",
+        title: "Art",
         description: "10th-century Khmer bronze figures repatriated from U.S. collections to Cambodia.",
         imageUrl: "https://i.pinimg.com/736x/d7/3a/00/d73a00b56e70b56f8d663cd668ea875b.jpg",
         category: "Cultural Heritage"
