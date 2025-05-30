@@ -36,7 +36,7 @@ function getCookie(name: string): string | null {
     return null;
 }
 
-export const VisitorHeader: FC = () => {
+export const VisitorHeader: FC = ({ sticky = false }: { sticky?: boolean }) => {
     const pathname = usePathname();
     const [isLoggedIn, setIsLoggedIn] = useState(false);
     const [userName, setUserName] = useState("User");
@@ -65,7 +65,7 @@ export const VisitorHeader: FC = () => {
 
     return (
         <>
-            <header className="bg-primary-700 sticky top-0 z-50">
+            <header className={`bg-primary-700 ${sticky ? "sticky top-0 z-50" : ""}`}>
                 <article className="container h-10 flex items-center w-full justify-between pd-screen">
                     <div className="flex items-center gap-3">
                         <Facebook color="#ffffff" size={24} />
