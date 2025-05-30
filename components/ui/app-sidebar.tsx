@@ -146,7 +146,7 @@ export function AppSidebar() {
                 </SidebarGroup>
             </SidebarContent>
             <div className="px-7 pb-5">
-                <div className="rounded-sm px-5 h-10 flex items-center gap-2 hover:bg-primary-50 group/logout cursor-pointer" onClick={handleLogout}>
+                <div className="px-5 h-10 flex items-center gap-2  group/logout cursor-pointer hover:bg-grey-50 rounded-md" onClick={handleLogout}>
                     <LogoutCurve size={20} className="[&>*]:stroke-primary-700" />
                     <span className="text-p2 text-black group-hover/logout:text-primary-700">Logout</span>
                 </div>

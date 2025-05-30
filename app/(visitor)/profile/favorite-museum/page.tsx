@@ -28,7 +28,7 @@ export default function DashboardPage() {
             image: "https://www.cipdh.gob.ar/memorias-situadas/wp-content/uploads/2019/03/11958020455_dde0f72a1d_k-1.jpg",
             address: "Street 113, Phnom Penh, Cambodia",
             openHour: "Daily (8AM - 5PM)",
-            isFavorite: false,
+            isFavorite: true,
             email: "info@tuolslengmuseum.gov.kh"
         },
         {

@@ -118,7 +118,7 @@ export function AppSidebarVisitor() {
                         </SidebarMenu>
                     </SidebarGroupContent>
                     <SidebarFooter>
-                        <div className="flex items-center gap-2 px-6 cursor-pointer" onClick={handleLogout}>
+                        <div className="flex items-center gap-2 px-6 py-2 cursor-pointer hover:bg-grey-50 rounded-md" onClick={handleLogout}>
                             <LogoutCurve size={24} color="#B50000" />
                             <span className="text-p2 text-primary-700">Logout</span>
                         </div>
