@@ -17,7 +17,7 @@ export const TourTabbar: FC = () => {
     const tabbarItems: tabbarItem[] = [
         { name: "All Tours", href: "/museum-owner/tour", tab: "all" },
         { name: "Request", href: "/museum-owner/tour?tab=request", tab: "request" },
-        { name: "Pending", href: "/museum-owner/tour?tab=pending", tab: "pending" },
+        { name: "Unpaid", href: "/museum-owner/tour?tab=unpaid", tab: "unpaid" },
         { name: "Paid", href: "/museum-owner/tour?tab=paid", tab: "paid" },
     ];
 
