@@ -113,7 +113,7 @@ export const TicketTable: FC = () => {
     return (
         <Innercard>
             <div className="mb-5 flex items-center justify-between">
-                <div className="flex gap-2">
+                <div className="flex gap-2 items-center">
                     <Ticket
                         size={20}
                         className="[&>*]:stroke-primary-700"

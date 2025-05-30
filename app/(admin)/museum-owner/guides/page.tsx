@@ -9,7 +9,6 @@ import Pagination from "@/components/feature/lib/pagination";
 import {Showing} from "@/components/feature/lib/showing";
 import {GuidePopup} from "@/app/(admin)/museum-owner/guides/_components/guide-popup";
 import {GuideData} from "@/app/(admin)/museum-owner/guides/_components/guide-data";
-import {RightDrawer} from "@/components/layout/right-drawer";
 
 export default function GuidesPage(): JSX.Element {
     const breadcrumbs = ["Home", "Guides"];

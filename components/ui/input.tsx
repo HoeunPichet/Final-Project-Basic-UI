@@ -3,7 +3,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Eye, EyeSlash } from "iconsax-reactjs"
 
-type ValidationMode = "default" | "text" | "number"
+type ValidationMode = "default" | "text" | "number" | "float"
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
     startIcon?: React.ReactNode
@@ -52,6 +52,28 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                     return value.replace(/[^a-zA-Z]/g, "")
                 case "number":
                     return value.replace(/[^0-9]/g, "")
+                case "float":
+                    // Allow digits, one decimal point, and optional minus sign at the beginning
+                    let filtered = value.replace(/[^0-9.-]/g, "")
+                    
+                    // Ensure only one decimal point
+                    const decimalCount = (filtered.match(/\./g) || []).length
+                    if (decimalCount > 1) {
+                        const firstDecimalIndex = filtered.indexOf('.')
+                        filtered = filtered.slice(0, firstDecimalIndex + 1) + filtered.slice(firstDecimalIndex + 1).replace(/\./g, '')
+                    }
+                    
+                    // Ensure minus sign only at the beginning
+                    const minusCount = (filtered.match(/-/g) || []).length
+                    if (minusCount > 0) {
+                        const hasLeadingMinus = filtered.startsWith('-')
+                        filtered = filtered.replace(/-/g, '')
+                        if (hasLeadingMinus) {
+                            filtered = '-' + filtered
+                        }
+                    }
+                    
+                    return filtered
                 default:
                     return value
             }

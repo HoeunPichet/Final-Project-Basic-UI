@@ -85,6 +85,7 @@ export function ConfirmTour() {
                         <Input
                             placeholder="Enter Tour Price"
                             value={tourPrice}
+                            validationMode="float"
                             onChange={(e) => setTourPrice(e.target.value)}
                         />
                     </div>
