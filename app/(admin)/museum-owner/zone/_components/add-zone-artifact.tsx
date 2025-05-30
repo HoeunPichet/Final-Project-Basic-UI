@@ -45,7 +45,7 @@ export function AddZoneArtifact() {
                         <Textarea placeholder="Write description" className="border-1 border-grey-400" />
                     </div>
                     <div className="grid gap-3">
-                        <FileUpload title="Upload 3D Artifacts" acceptedFileTypes="STL, OBJ, FBX, and GBL" />
+                        <FileUpload title="Upload 3D Artifact" acceptedFileTypes="STL, OBJ, FBX, and GBL" />
                     </div>
                 </div>
                 <DialogFooter className="space-x-3 mt-3">

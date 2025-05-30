@@ -43,7 +43,7 @@ export function EditArtifacts() {
                         <Textarea placeholder="Write description" defaultValue={"Located in the southeast of the Indochina peninsula between longitudes 103º and 108º and between the 10th and 15th parallels, Cambodia is bounded on the north and west by Laos and Thailand, and to the south and east by Vietnam. It has a surface area of 181,035 square kilometres with a population of about eleven and one-half million people (statistics: 1998 census)."} className="border-1 border-grey-400" />
                     </div>
                     <div className="grid gap-3 col-span-2 mb-3">
-                        <FileUpload title="Update 3D Artifacts" acceptedFileTypes="STL, OBJ, FBX, and GBL" />
+                        <FileUpload title="Update 3D Artifact" acceptedFileTypes="STL, OBJ, FBX, and GBL" />
                     </div>
                 </div>
                 <DialogFooter className="space-x-3 mt-3">

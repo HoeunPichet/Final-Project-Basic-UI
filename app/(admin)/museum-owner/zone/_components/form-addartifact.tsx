@@ -50,7 +50,7 @@ export default function FormAddArtifact({ onDelete, artifactNumber }: FormAddArt
                     <ArrowDown2
                         className={`transition-transform duration-200 ${isExpanded ? 'rotate-0' : 'rotate-180'
                             }`}
-                        size={  20}
+                        size={20}
                         color="#dc2626"
                     />
                 </div>
@@ -73,7 +73,7 @@ export default function FormAddArtifact({ onDelete, artifactNumber }: FormAddArt
                                 </div>
 
                                 <div className="col-span-2">
-                                    <FileUpload multiple={true} maxFiles={10} title="Upload 3D Artifacts" />
+                                    <FileUpload title="Upload 3D Artifact" acceptedFileTypes="STL, OBJ, FBX, and GBL" />
                                 </div>
                             </div>
                         </div>
@@ -85,7 +85,7 @@ export default function FormAddArtifact({ onDelete, artifactNumber }: FormAddArt
                         >
                             <Trash size={18} color="#FFFFFF" />
                         </Button>
-                        
+
                     </div>
                 )}
             </section>
