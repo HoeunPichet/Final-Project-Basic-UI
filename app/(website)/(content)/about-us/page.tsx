@@ -32,11 +32,11 @@ export default function AboutUsPage(): JSX.Element {
                 </div>
                 <div className="col-span-8">
                     <div className="text-justify">
-                        <h1 className="font-bold text-h2">
+                        <h1 className="font-bold text-h2 text-grey-900">
                             A Few Words About Us
                         </h1>
                         <div className="w-60.5 h-1 bg-red-700 rounded-full mb-5"></div>
-                        <p className="text-p1">
+                        <p className="text-p1 text-grey-800">
                             Selamonty is an innovative digital platform created
                             to bring together museums and cultural experiences
                             from around the <br></br> world in one accessible
@@ -44,7 +44,7 @@ export default function AboutUsPage(): JSX.Element {
                             appreciate the richness of global history, art,
                             <br></br> and heritage, no matter where they are.
                         </p>
-                        <p className="text-p1">
+                        <p className="text-p1 text-grey-800">
                             The project is developed by a dedicated team of
                             seven, passionate members, supported and mentored by
                             three <br></br> experienced instructors from the
@@ -56,7 +56,7 @@ export default function AboutUsPage(): JSX.Element {
                             their understanding of the world&apos;s diverse
                             civilizations.{" "}
                         </p>
-                        <p>
+                        <p className="text-p1 text-grey-800">
                             At Selamonty, we believe that museums are more than
                             just buildings; they are windows into the past,
                             present, and future <br></br> of humanity. Through
@@ -65,7 +65,7 @@ export default function AboutUsPage(): JSX.Element {
                             <br></br> traditions and innovations across
                             continents.
                         </p>
-                        <p>
+                        <p className="text-p1 text-grey-800">
                             Whether you&apos;re planning a visit, conducting
                             research, or simply exploring out of curiosity,
                             Selamonty is your gateway to <br></br> the world&apos;s
@@ -91,7 +91,7 @@ export default function AboutUsPage(): JSX.Element {
                             <span className="text-red-700 text-h4">
                                 Global Reach{" "}
                             </span>
-                            <span className="text-h6">
+                            <span className="text-h6 text-grey-900">
                                 : Showcasing museums from every corner of the
                                 world{" "}
                             </span>
@@ -109,7 +109,7 @@ export default function AboutUsPage(): JSX.Element {
                             <span className="text-red-700 text-h4">
                                 Knowledge{" "}
                             </span>
-                            <span className="text-h6">
+                            <span className="text-h6 text-grey-900">
                                 : Verified information you can trust
                             </span>
                         </h1>
@@ -126,7 +126,7 @@ export default function AboutUsPage(): JSX.Element {
                             <span className="text-red-700 text-h4">
                                 Stewardship
                             </span>
-                            <span className="text-h6">
+                            <span className="text-h6 text-grey-900">
                                 : Supporting museums through visibility
                             </span>
                         </h1>
@@ -164,7 +164,7 @@ export default function AboutUsPage(): JSX.Element {
                             <span className="text-red-700 text-h4">
                                 Seamless Tech
                             </span>
-                            <span className="text-h6">
+                            <span className="text-h6 text-grey-900">
                                 : Showcasing museums from every corner of the
                                 world
                             </span>
@@ -181,7 +181,7 @@ export default function AboutUsPage(): JSX.Element {
                             <span className="text-red-700 text-h4">
                                 Knowledge
                             </span>
-                            <span className="text-h6">
+                            <span className="text-h6 text-grey-900">
                                 : Innovate for universal accessibility
                             </span>
                         </h1>
@@ -197,7 +197,7 @@ export default function AboutUsPage(): JSX.Element {
                             <span className="text-red-700 text-h4">
                                 Stewardship
                             </span>
-                            <span className="text-h6">
+                            <span className="text-h6 text-grey-900">
                                 : Technology that uplifts, not overwhelms
                             </span>
                         </h1>
@@ -232,7 +232,7 @@ export default function AboutUsPage(): JSX.Element {
                 <HeadingTitle title="OUR" highlight="STRATEGY" />
             </div>
             <div className="mt-10">
-                <h1 className="text-center text-p1">
+                <h1 className="text-center text-h6 text-grey-900">
                     Our approach combines rigorous research, technological
                     innovation, and museum partnerships to create the definitive
                     museum resource:
@@ -244,11 +244,11 @@ export default function AboutUsPage(): JSX.Element {
                                 1
                             </span>
                             <div></div>
-                            <h1 className="text-red-700 text-s2">
+                            <h1 className="text-red-700 text-h4">
                                 Comprehensive Coverage
                             </h1>
                         </div>
-                        <h1 className="pd-screen ml-4 text-p1">
+                        <h1 className="pd-screen ml-4 text-h6 text-grey-900">
                             We&apos;re methodically documenting every museum
                             worldwide, from major institutions to niche
                             collections, ensuring no cultural gem goes
@@ -261,11 +261,11 @@ export default function AboutUsPage(): JSX.Element {
                                 2
                             </span>
                             <div></div>
-                            <h1 className="text-red-700 text-s2">
+                            <h1 className="text-red-700 text-h4">
                                 Authentic Representation
                             </h1>
                         </div>
-                        <h1 className="pd-screen ml-4 text-p1">
+                        <h1 className="pd-screen ml-4 text-h6 text-grey-900">
                             We work directly with museums to ensure information
                             is accurate and presentations reflect each
                             institution&apos;s unique character and mission.
@@ -277,11 +277,11 @@ export default function AboutUsPage(): JSX.Element {
                                 3
                             </span>
                             <div></div>
-                            <h1 className="text-red-700 text-s2">
+                            <h1 className="text-red-700 text-h4">
                                 Visitor-Centric Design
                             </h1>
                         </div>
-                        <h1 className="pd-screen ml-4 text-p1">
+                        <h1 className="pd-screen ml-4 text-h6 text-grey-900">
                             Every feature is developed based on extensive
                             visitor research, making cultural trip planning
                             effortless and enjoyable.
