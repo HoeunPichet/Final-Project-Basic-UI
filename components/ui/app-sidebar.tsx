@@ -42,7 +42,7 @@ export function AppSidebar() {
             <div className="flex justify-center w-full">
                 <Image src="/logo.svg" width={79} height={92} alt="Logo" />
             </div>
-            <SidebarContent className="px-5 mt-5">
+            <SidebarContent className="px-5 mt-5 hover-custom-scrollbar">
                 <SidebarGroup className="flex flex-col gap-3.5">
                     <h6 className="text-s2">Dashboard</h6>
                     <SidebarGroupContent>

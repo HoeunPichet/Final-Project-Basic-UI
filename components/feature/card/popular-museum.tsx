@@ -31,7 +31,7 @@ const popularMuseums: PopularMuseumProps[] = [
         id: 2,
         name: "NATIONAL MUSEUM OF CAMBODIA",
         description: "The museum houses one of the world's largest collections of Khmer art, including sculptural, Khmer ceramics, bronzes, and ethnographic objects.",
-        image: "/card/national-museum.jpg",
+        image: "/card/zone-2.jpg",
         address: "Phnom Penh, Cambodia",
         phone: "+855 (0)23 211 753",
         rating: 4.5,
@@ -41,7 +41,7 @@ const popularMuseums: PopularMuseumProps[] = [
         id: 3,
         name: "NATIONAL MUSEUM OF CAMBODIA",
         description: "The museum houses one of the world's largest collections of Khmer art, including sculptural, Khmer ceramics, bronzes, and ethnographic objects.",
-        image: "/card/national-museum.jpg",
+        image: "/card/sosoro.webp",
         address: "Phnom Penh, Cambodia",
         phone: "+855 (0)23 211 753",
         rating: 4.8,
@@ -51,7 +51,7 @@ const popularMuseums: PopularMuseumProps[] = [
         id: 4,
         name: "NATIONAL MUSEUM OF CAMBODIA",
         description: "The museum houses one of the world's largest collections of Khmer art, including sculptural, Khmer ceramics, bronzes, and ethnographic objects.",
-        image: "/card/national-museum.jpg",
+        image: "/card/zone-4.jpg",
         address: "Phnom Penh, Cambodia",
         phone: "+855 (0)23 211 753",
         rating: 3.5,
@@ -74,7 +74,7 @@ export const PopularMuseum: FC = () => {
                     <div key={museum.id} className={`relative flex flex-col sm:flex-row lg:flex-col xl:flex-row bg-primary-700 rounded-md py-6`}>
                         <div className={`basis-2/3 flex flex-col sm:flex-row gap-5 pb-5 sm:pb-0 lg:pb-5 xl:pb-0 pl-6 ${isLeft ? "" : "sm:order-last lg:order-first xl:order-last"}`}>
                             <div className="w-full flex pr-5 sm:pr-0">
-                                <Image src="/card/national-museum.jpg" className="rounded-sm w-full sm:w-[8.25rem] h-56 sm:h-[11.75rem] shrink-0 object-cover" width={133} height={189} alt="National Museum of Cambodia" />
+                                <Image src={museum.image} className="rounded-sm w-full sm:w-[8.25rem] h-56 sm:h-[11.75rem] shrink-0 object-cover" width={133} height={189} alt="National Museum of Cambodia" />
                             </div>
                             <div className="flex flex-col gap-4 text-white pr-3">
                                 <div className="flex items-center gap-2.5">
@@ -95,7 +95,7 @@ export const PopularMuseum: FC = () => {
                                             <span className="text-p3 px-3">Explore</span>
                                         </Button>
                                     </Link>
-                                    <BookingPopup/>
+                                    <BookingPopup />
                                 </nav>
                             </div>
                         </div>
