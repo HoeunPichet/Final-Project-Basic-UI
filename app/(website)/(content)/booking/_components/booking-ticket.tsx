@@ -129,7 +129,7 @@ const BookingTicket: React.FC<BookingTicketProps> = ({ onClose }) => {
                                     >
                                         <div className="text-h6 text-grey-900">{type}</div>
                                         <div className="text-p1 text-grey-900">
-                                            {ticketPrices[type].toLocaleString()} riels /{ticketPrices[type] === ticketPrices.Local ? '1$' : '5$'}
+                                            {ticketPrices[type].toLocaleString()} riels /{ticketPrices[type] === ticketPrices.Local ? '1.00$' : '5.00$'}
                                         </div>
                                     </div>
                                 ))}

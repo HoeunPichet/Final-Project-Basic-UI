@@ -36,39 +36,38 @@ export default function AboutUsPage(): JSX.Element {
                             A Few Words About Us
                         </h1>
                         <div className="w-47.5 h-1 bg-red-700 rounded-full mb-5"></div>
-                        <p className="text-p1">
+                        <p className="text-p1 text-justify">
                             Selamonty is an innovative digital platform created
                             to bring together museums and cultural experiences
-                            from around the <br></br> world in one accessible
+                            from around the  world in one accessible
                             space. Our mission is to help people explore and
                             appreciate the richness of global history, art,
-                            <br></br> and heritage, no matter where they are.
-                        </p>
-                        <p className="text-p1">
+                            and heritage, no matter where they are.
+                            <br></br>
                             The project is developed by a dedicated team of
-                            seven, passionate members, supported and mentored by
-                            three <br></br> experienced instructors from the
+                            seven,passionate members, supported and mentored by
+                            three experienced instructors from the
                             Korea Software HRD Center (KSHRD). Together, we aim
-                            to bridge the gap between <br></br> cultural
+                            to bridge the gap between cultural
                             institutions and curious minds by providing a
                             centralized hub where users can discover treasures,
-                            learn about<br></br> different cultures, and deepen
+                            learn about different cultures, and deepen
                             their understanding of the world&apos;s diverse
                             civilizations.{" "}
                         </p>
-                        <p>
+                        <p className="text-p1 text-justify">
                             At Selamonty, we believe that museums are more than
                             just buildings; they are windows into the past,
-                            present, and future <br></br> of humanity. Through
+                            present, and future of humanity. Through
                             our platform, visitors can explore museum profiles,
                             view cultural highlights, and gain insights into{" "}
-                            <br></br> traditions and innovations across
+                            traditions and innovations across
                             continents.
                         </p>
-                        <p>
+                        <p className="text-p1 text-justify">
                             Whether you&apos;re planning a visit, conducting
                             research, or simply exploring out of curiosity,
-                            Selamonty is your gateway to <br></br> the world&apos;s
+                            Selamonty is your gateway to the world&apos;s
                             culture.
                         </p>
                     </div>
