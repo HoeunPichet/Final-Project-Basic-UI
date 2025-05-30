@@ -72,7 +72,7 @@ function verifySignedToken(signedToken: string): UserData | null {
     }
     
     const tokenData = JSON.parse(tokenString);
-    
+      
     // Check if token is expired
     if (Date.now() > tokenData.expiresAt) {
       return null;
@@ -89,20 +89,20 @@ function verifySignedToken(signedToken: string): UserData | null {
 async function authenticateUser(email: string, password: string): Promise<UserData | null> {
   // Restricted users for admin and museum-owner roles
   const restrictedUsers: Record<string, { password: string; userData: UserData }> = {
-    "admin@example.com": {
+    "admin123@gmail.com": {
       password: "admin123",
       userData: {
         id: crypto.randomUUID(),
-        email: "admin@example.com", 
+        email: "admin123@gmail.com", 
         name: "Admin User",
         role: "admin"
       }
     },
-    "museum-owner@example.com": {
+    "museumowner@gmail.com": {
       password: "museum123",
       userData: {
         id: crypto.randomUUID(),
-        email: "museum-owner@example.com",
+        email: "museumowner@gmail.com",
         name: "Museum Owner",
         role: "museum-owner"
       }
