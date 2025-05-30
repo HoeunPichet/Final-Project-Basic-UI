@@ -302,7 +302,7 @@ export const LoginForm: FC = () => {
         email: "visitor@gmail.com", 
         password: "visitor123",
         role: "visitor",
-        name: "Museum Visitor",
+        name: "Bunath smos",
       }
     ];
 

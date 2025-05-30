@@ -39,6 +39,7 @@ export const EditProfileForm: FC = () => {
                             src={profileImage}
                             width={200}
                             height={200}
+                        
                             alt="profile"
                             className="rounded-full w-36 h-36 object-cover"
                         />
@@ -53,6 +54,7 @@ export const EditProfileForm: FC = () => {
                                 id="avatar-upload"
                                 type="file"
                                 accept="image/*"
+                                defaultValue={""}
                                 className="hidden"
                                 onChange={handleImageUpload}
                             />
@@ -67,6 +69,7 @@ export const EditProfileForm: FC = () => {
                                 id="fullname"
                                 name="fullname"
                                 type="text"
+                                defaultValue={"Bunath smos"}
                                 startIcon={<User className="h-4 w-4 text-grey-400" />}
                                 placeholder="Full Name"
                             />
@@ -79,6 +82,7 @@ export const EditProfileForm: FC = () => {
                                 id="phonenumber"
                                 name="phonenumber"
                                 validationMode="number"
+                                defaultValue={"087270311"}
                                 type="tel"
                                 startIcon={<Call className="h-4 w-4 text-grey-400" />}
                                 placeholder="Phone Number"
@@ -109,7 +113,7 @@ export const EditProfileForm: FC = () => {
                     </div>
                 </div>
                 <div className="flex justify-end mt-6">
-                    <Button type="submit" variant={"outline"} size={"md"}>
+                    <Button  variant={"outline"} size={"md"}>
                         Save Changes
                     </Button>
                 </div>
