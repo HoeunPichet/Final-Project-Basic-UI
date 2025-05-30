@@ -16,7 +16,7 @@ import { Plus } from "lucide-react";
 
 export default function CreateZonePage(): JSX.Element {
     const breadcrumbs = ["Home", "Zone", "Create"];
-    
+
     // State to manage artifact forms
     const [artifactForms, setArtifactForms] = useState<number[]>([]);
     const [nextId, setNextId] = useState(1);
@@ -62,39 +62,39 @@ export default function CreateZonePage(): JSX.Element {
                                 <Textarea placeholder="Write your description" />
                             </div>
                             <div className="col-span-2">
-                                <FileUpload multiple={true} maxFiles={10} />
+                                <FileUpload />
                             </div>
-                            
+
                             {/* Artifact Information Section */}
                             <div className="col-span-2">
                                 <Label className="text-s1">Artifact Information</Label>
                             </div>
-                            
+
                             {/* Render all artifact forms */}
                             {artifactForms.map((formId) => (
                                 <div key={formId} className="col-span-2">
-                                    <FormAddArtifact 
-                                        onDelete={() => removeArtifactForm(formId)           
-                                        } 
+                                    <FormAddArtifact
+                                        onDelete={() => removeArtifactForm(formId)
+                                        }
                                         artifactNumber={formId}
                                     />
                                 </div>
                             ))}
-                            
+
                             {/* Add Artifact Button */}
                             <div className="col-span-2 pb-3">
-                                <Button 
+                                <Button
                                     type="button"
                                     onClick={addArtifactForm}
-                                    size={"md"} 
+                                    size={"md"}
                                     className='font-bold'
                                 >
-                                    <Plus size={24}/>
-                                    Add New Zone
+                                    <Plus size={24} />
+                                    Add New Artifact
                                 </Button>
                             </div>
                         </div>
-                        
+
                         {/* Form Actions */}
                         <div className=" border-t-[2px] pt-3">
                             <div className="flex gap-5 justify-end">

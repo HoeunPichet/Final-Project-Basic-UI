@@ -57,7 +57,7 @@ export default function AboutUsPage(): JSX.Element {
                             civilizations.{" "}
                         </p>
                         <p>
-                            At Selamoniy, we believe that museums are more than
+                            At Selamonty, we believe that museums are more than
                             just buildings; they are windows into the past,
                             present, and future <br></br> of humanity. Through
                             our platform, visitors can explore museum profiles,
@@ -68,7 +68,7 @@ export default function AboutUsPage(): JSX.Element {
                         <p>
                             Whether you&apos;re planning a visit, conducting
                             research, or simply exploring out of curiosity,
-                            Selamoniy is your gateway to <br></br> the world&apos;s
+                            Selamonty is your gateway to <br></br> the world&apos;s
                             culture.
                         </p>
                     </div>

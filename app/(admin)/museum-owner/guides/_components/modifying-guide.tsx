@@ -51,9 +51,9 @@ const ModifyingGuide: React.FC<ModifyingGuideProps> = ({ onClose, content = "add
                 <Label className="text-s2">Contact Number</Label>
                 <Input
                     placeholder="Contact Number"
+                    validationMode="number"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full h-10 px-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
                 />
             </div>
 

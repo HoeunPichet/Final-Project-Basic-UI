@@ -33,11 +33,11 @@ export default function CreateEventPage(): JSX.Element {
                             </div>
                             <div className="flex flex-col">
                                 <Label className="mb-3">Start Date</Label>
-                                <DatePicker />
+                                <DatePicker placeholder="Select Start Date" />
                             </div>
                             <div className="flex flex-col">
                                 <Label className="mb-3">End Date</Label>
-                                <DatePicker />
+                                <DatePicker placeholder="Select End Date" />
                             </div>
                             <div>
                                 <Label className="mb-3 ">Content</Label>

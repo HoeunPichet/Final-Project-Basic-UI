@@ -1,6 +1,6 @@
 "use client";
 
-import { Facebook, SmsTracking, NotificationBing } from "iconsax-reactjs";
+import { Facebook, SmsTracking } from "iconsax-reactjs";
 import React, { FC, useEffect, useState } from "react";
 import { SwitchLanguage } from "@/components/feature/button/switch-language";
 import Image from "next/image";
@@ -9,6 +9,8 @@ import { usePathname } from "next/navigation";
 import { Button } from "../ui/button";
 import { SearchInput } from "../feature/input/search-input";
 import { Avatar, AvatarImage } from "@/components/ui/avatar";
+import { SessionManager } from "@/app/(website)/(auth)/_components/login";
+import { VisitorDrawer } from "./visitor-drawer";
 
 // Define the navigation item type
 type NavItem = {
@@ -24,54 +26,72 @@ const navigationItems: NavItem[] = [
     { name: "FAQ", href: "/faq" },
 ];
 
-// Helper function to get cookie value in client-side
-function getCookie(name: string): string | null {
-    if (typeof document === 'undefined') return null;
-
-    const value = `; ${document.cookie}`;
-    const parts = value.split(`; ${name}=`);
-    if (parts.length === 2) {
-        return parts.pop()?.split(';').shift() || null;
-    }
-    return null;
+interface VisitorHeaderProps {
+    sticky?: boolean;
 }
 
-export const VisitorHeader: FC = () => {
+export const VisitorHeader: FC<VisitorHeaderProps> = ({ sticky = false }) => {
     const pathname = usePathname();
     const [isLoggedIn, setIsLoggedIn] = useState(false);
     const [userName, setUserName] = useState("User");
+    const [userRole, setUserRole] = useState<string | null>(null);
 
     useEffect(() => {
-        // Check for any of your authentication cookies
-        const authToken = getCookie("auth-token");
-        const sessionToken = getCookie("session-token");
-        const userData = getCookie("user-data");
+        // Check session status
+        const checkSession = () => {
+            const loggedIn = SessionManager.isLoggedIn();
+            const role = SessionManager.getUserRole();
+            const userInfo = SessionManager.getUserInfo();
+            
+            setIsLoggedIn(loggedIn);
+            setUserRole(role);
+            setUserName(userInfo?.name || "User");
+        };
 
-        // User is logged in if any of these cookies exist
-        const loggedIn = !!(authToken || sessionToken || userData);
-        setIsLoggedIn(loggedIn);
+        // Initial check
+        checkSession();
 
-        // Parse user data if available
-        if (userData && loggedIn) {
-            try {
-                const parsedUserData = JSON.parse(decodeURIComponent(userData));
-                setUserName(parsedUserData.name || "User");
-            } catch (error) {
-                console.error("Error parsing user data:", error);
-                setUserName("User");
+        // Set up interval to check session periodically
+        const sessionCheckInterval = setInterval(checkSession, 30000); // Check every 30 seconds
+
+        // Set up activity tracking for session refresh
+        const handleActivity = () => {
+            if (SessionManager.isLoggedIn()) {
+                SessionManager.updateActivity();
             }
-        }
+        };
+
+        const events = ['mousedown', 'mousemove', 'keypress', 'scroll', 'touchstart', 'click'];
+        events.forEach(event => {
+            document.addEventListener(event, handleActivity, { passive: true });
+        });
+
+        return () => {
+            clearInterval(sessionCheckInterval);
+            events.forEach(event => {
+                document.removeEventListener(event, handleActivity);
+            });
+        };
     }, []);
+
+
+
+    // Only show this header for visitors or non-logged-in users
+    // If user has admin or museum-owner role, they should see their respective headers
+    if (isLoggedIn && userRole && userRole !== 'visitor') {
+        return null; // Don't render this header for non-visitor roles
+    }
 
     return (
         <>
-            <header className="bg-primary-700 sticky top-0 z-50">
+            <header className={`bg-primary-700 ${sticky ? "sticky top-0 z-50" : ""}`}>
                 <article className="container h-10 flex items-center w-full justify-between pd-screen">
                     <div className="flex items-center gap-3">
                         <Facebook color="#ffffff" size={24} />
                         <SmsTracking color="#ffffff" size={24} />
                     </div>
-                    <div className="flex items-center">
+                    <div className="flex items-center gap-4">
+
                         <SwitchLanguage color={"text-white"} />
                     </div>
                 </article>
@@ -107,27 +127,27 @@ export const VisitorHeader: FC = () => {
                                     );
                                 })}
                             </nav>
-                            {isLoggedIn ? (
+                            {isLoggedIn && userRole === 'visitor' ? (
                                 <div className="flex gap-8 items-center">
                                     <div className="relative w-fit pt-1">
-                                        <NotificationBing variant="Outline" size={26} />
-                                        <span className="absolute -top-0.5 -right-4 text-xs rounded-full px-1 text-white bg-primary-700">
-                                            99+
-                                        </span>
+                                        <VisitorDrawer />
                                     </div>
-                                    <Link href={"/profile"}>
-                                        <div className="flex items-center gap-2 rounded-full pr-3 py-1 bg-[#F3F3F3]">
-
-                                            <Avatar>
-                                                <AvatarImage
-                                                    src="https://github.com/shadcn.png"
-                                                    alt="@shadcn"
-                                                    className="w-10 h-10 object-cover rounded-full"
-                                                />
-                                            </Avatar>
-                                            <h6 className="text-btn-sm">{userName}</h6>
-                                        </div>
-                                    </Link>
+                                    
+                                    {/* User Profile Dropdown */}
+                                    <div className="relative group">
+                                        <Link href={"/profile"}>
+                                            <div className="flex items-center gap-2 rounded-full pr-3 py-1 bg-[#F3F3F3] hover:bg-gray-200 transition-colors">
+                                                <Avatar>
+                                                    <AvatarImage
+                                                        src="https://github.com/shadcn.png"
+                                                        alt="@shadcn"
+                                                        className="w-10 h-10 object-cover rounded-full"
+                                                    />
+                                                </Avatar>
+                                                <h6 className="text-btn-sm">{userName}</h6>
+                                            </div>
+                                        </Link>
+                                    </div>
                                 </div>
                             ) : (
                                 <div className="flex gap-5">

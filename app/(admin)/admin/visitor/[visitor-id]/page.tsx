@@ -5,7 +5,7 @@ import { SearchTable } from '@/components/feature/input/search-table';
 import Pagination from '@/components/feature/lib/pagination';
 import { Showing } from '@/components/feature/lib/showing';
 import { Breadcrumb } from '@/components/layout/breadcrumb'
-import { Bank, Profile2User, Ticket } from 'iconsax-reactjs';
+import { Bank, Ticket } from 'iconsax-reactjs';
 import React, { JSX } from 'react'
 import { VisitorInfo } from '../_components/visitor-info';
 
@@ -22,7 +22,7 @@ export default function VisitorPage(): JSX.Element {
                     </Innercard>
                     <div className="grid gap-7">
                         <TrendCard title="Total Tickets" amount={48} icon={<Ticket />} percent={10} />
-                        <TrendCard title="Total Bookings" amount={15} icon={<Profile2User />} percent={5.5} />
+                        <TrendCard title="Total Bookings" amount={15} icon={<Ticket />} percent={5.5} />
                     </div>
                 </div>
 
@@ -30,7 +30,7 @@ export default function VisitorPage(): JSX.Element {
                     <div className="flex items-center justify-between w-full gap-5">
                         <div className="flex gap-2 items-center">
                             <Bank size={24} className="[&>*]:stroke-primary-700" />
-                            <h4 className="text-s1 text-grey-900">Book Musueum</h4>
+                            <h4 className="text-s1 text-grey-900">Booked Musueum</h4>
                         </div>
                         <SearchTable />
                     </div>

@@ -25,7 +25,7 @@ export function UploadBanner() {
             >
                 <DialogTitle></DialogTitle>
                 <div className="grid w-full">
-                    <FileUpload className="upload-banner" required />
+                    <FileUpload className="upload-banner" />
                 </div>
                 <DialogFooter className="space-x-3 mt-3">
                     <DialogClose asChild>

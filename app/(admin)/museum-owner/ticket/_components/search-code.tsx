@@ -15,7 +15,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Code } from "iconsax-reactjs"
 
-export function SearchCode() {
+        export function SearchCode() {
     return (
         <Dialog>
             <DialogTrigger asChild>
@@ -41,7 +41,7 @@ export function SearchCode() {
                 </div>
                 <DialogFooter className="space-x-3 mt-3">
                     <DialogClose asChild>
-                        <Button className="px-6 w-full">Save Changes</Button>
+                        <Button className="px-6 w-full">Find Code</Button>
                     </DialogClose>
                 </DialogFooter>
             </DialogContent>
