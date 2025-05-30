@@ -16,7 +16,11 @@ import { Label } from "@/components/ui/label"
 import { Key, Link, MoneyForbidden, User } from "iconsax-reactjs"
 import Image from "next/image"
 
-export function AddAccount() {
+interface AddAccountProps {
+    onConnect?: () => void
+}
+
+export function AddAccount({ onConnect }: AddAccountProps) {
     const [open, setOpen] = useState(false)
     const [formData, setFormData] = useState({
         accountName: '',
@@ -81,12 +85,16 @@ export function AddAccount() {
 
         try {
             // Simulate API call
-            await new Promise(resolve => setTimeout(resolve, 2000))
+            await new Promise(resolve => setTimeout(resolve, 500))
 
             // Here you would make your actual API call
             console.log('Form submitted:', formData)
 
-            localStorage.setItem("connect-webill", "true");
+            // Set localStorage
+            localStorage.setItem("connect-webill", "true")
+
+            // Call parent callback to trigger re-render
+            onConnect?.()
 
             // Reset form and close dialog on success
             setFormData({

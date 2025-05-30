@@ -7,15 +7,61 @@ import { useEffect, useState } from "react";
 import { Disconnect } from "./disconnect";
 
 export function WebillForm() {
-    const [isConnect, setIsConnect] = useState<string | null>(null);
+    const [isConnect, setIsConnect] = useState<boolean>(false);
+    const [isLoading, setIsLoading] = useState<boolean>(true);
+
+    // Function to check localStorage and update state
+    const checkConnectionStatus = () => {
+        try {
+            const webillConnection = localStorage.getItem("connect-webill");
+            setIsConnect(webillConnection === "true");
+        } catch (error) {
+            console.error("Error reading from localStorage:", error);
+            setIsConnect(false);
+        }
+    };
 
     useEffect(() => {
-        const webill: string | null = localStorage.getItem("connect-webill") || null;
-        setIsConnect(webill);
-    }, [])
+        checkConnectionStatus();
+        setIsLoading(false);
+    }, []);
 
-    console.log(isConnect);
+    const handleConnect = () => {
+        try {
+            localStorage.setItem("connect-webill", "true");
+            setIsConnect(true);
+        } catch (error) {
+            console.error("Error saving to localStorage:", error);
+        }
+    };
 
+    const handleDisconnect = () => {
+        try {
+            localStorage.removeItem("connect-webill");
+            setIsConnect(false);
+        } catch (error) {
+            console.error("Error removing from localStorage:", error);
+        }
+    };
+
+    // Show loading state during hydration
+    if (isLoading) {
+        return (
+            <Innercard>
+                <div className="grid w-full gap-5">
+                    <div className="flex gap-5 items-center justify-between w-full">
+                        <div className="grid gap-1">
+                            <div className="flex items-center gap-2">
+                                <EmptyWallet size={28} className="[&>*]:stroke-grey-900" />
+                                <h4 className="text-h4 text-grey-900">WeBill365 Information</h4>
+                            </div>
+                            <p className="text-p1 text-grey-600">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+            </Innercard>
+        );
+    }
 
     return (
         <>
@@ -30,8 +76,8 @@ export function WebillForm() {
                             <p className="text-p1 text-grey-600">Manage Webill Information for room payment</p>
                         </div>
 
-                        {!isConnect && <AddAccount />}
-                        {isConnect && <Disconnect />}
+                        {!isConnect && <AddAccount onConnect={handleConnect} />}
+                        {isConnect && <Disconnect onDisconnect={handleDisconnect} />}
                     </div>
 
                     {!isConnect && (

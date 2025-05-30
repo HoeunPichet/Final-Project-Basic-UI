@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import {
     Dialog,
@@ -13,9 +14,26 @@ import {
 } from "@/components/ui/dialog"
 import { CloseCircle, Link } from "iconsax-reactjs"
 
-export function Disconnect() {
+interface DisconnectProps {
+    onDisconnect?: () => void
+}
+
+export function Disconnect({ onDisconnect }: DisconnectProps) {
+    const [isOpen, setIsOpen] = useState(false)
+
+    const handleDisconnect = async () => {
+        // Remove from localStorage
+        localStorage.removeItem("connect-webill")
+
+        // Call parent callback to trigger re-render
+        onDisconnect?.()
+
+        // Close dialog
+        setIsOpen(false)
+    }
+
     return (
-        <Dialog>
+        <Dialog open={isOpen} onOpenChange={setIsOpen}>
             <DialogTrigger asChild>
                 <Button size={'md'}>
                     <Link size={20} />
@@ -31,16 +49,30 @@ export function Disconnect() {
                     <div className="flex items-center justify-center">
                         <CloseCircle size={64} className="fill-primary-700 [&>*]:stroke-white" />
                     </div>
-                    <DialogTitle className="text-s1 text-center text-grey-900 pb-3">Disconnect Account</DialogTitle>
-                    <DialogDescription className="text-p1 text-center text-grey-800">Are you sure you want to disconnect account?</DialogDescription>
+                    <DialogTitle className="text-s1 text-center text-grey-900 pb-3">
+                        Disconnect Account
+                    </DialogTitle>
+                    <DialogDescription className="text-p1 text-center text-grey-800">
+                        Are you sure you want to disconnect account?
+                    </DialogDescription>
                 </DialogHeader>
                 <DialogFooter className="grid grid-cols-2 gap-5 w-full mt-3">
                     <DialogClose asChild>
-                        <Button size={"md"} variant={"outline"} className="w-full">No</Button>
+                        <Button
+                            size={"md"}
+                            variant={"outline"}
+                            className="w-full"
+                        >
+                            No
+                        </Button>
                     </DialogClose>
-                    <DialogClose asChild>
-                        <Button size={"md"} className="px-6 w-full">Yes</Button>
-                    </DialogClose>
+                    <Button
+                        size={"md"}
+                        className="px-6 w-full"
+                        onClick={handleDisconnect}
+                    >
+                        Yes
+                    </Button>
                 </DialogFooter>
             </DialogContent>
         </Dialog>
