@@ -10,11 +10,13 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Heart, LogoutCurve, Ticket2, User } from "iconsax-reactjs";
 
 import { clsx } from "clsx";
 import Link from "next/link";
+import { SessionManager } from "@/app/(website)/(auth)/_components/login";
+import { toast } from "react-toastify";
 
 // Menu items.
 const items = [
@@ -37,7 +39,31 @@ const items = [
 
 export function AppSidebarVisitor() {
     const pathname = usePathname();
+    const router = useRouter();
 
+    const handleLogout = () => {
+        try {
+            // Get user info before clearing session
+            const userInfo = SessionManager.getUserInfo();
+
+            // Clear the session
+            SessionManager.clearSession();
+
+            // Show logout message
+            if (userInfo?.name) {
+                toast.success(`Goodbye ${userInfo.name}! You've been logged out.`);
+            } else {
+                toast.success("You've been logged out successfully.");
+            }
+            // Redirect to login page
+            router.push("/login");
+        } catch (error) {
+            console.error("Logout error:", error);
+            toast.error("An error occurred during logout");
+            // Still redirect to login even if there's an error
+            router.push("/login");
+        }
+    }
     // Function to check if a menu item is active
     const isActiveRoute = (itemUrl: string) => {
         // Exact match for dashboard root
@@ -92,10 +118,10 @@ export function AppSidebarVisitor() {
                         </SidebarMenu>
                     </SidebarGroupContent>
                     <SidebarFooter>
-                        <Link href="/login" className="flex items-center gap-2 px-6">
+                        <div className="flex items-center gap-2 px-6 cursor-pointer" onClick={handleLogout}>
                             <LogoutCurve size={24} color="#B50000" />
                             <span className="text-p2 text-primary-700">Logout</span>
-                        </Link>
+                        </div>
                     </SidebarFooter>
                 </SidebarGroup>
             </SidebarContent>

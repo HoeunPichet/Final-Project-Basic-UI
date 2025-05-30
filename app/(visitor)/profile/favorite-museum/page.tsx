@@ -39,6 +39,15 @@ export default function DashboardPage() {
             openHour: "Daily (8AM - 6PM)",
             isFavorite: true,
             email: "info@culturalvillage.com"
+        },
+        {
+            id: 5,
+            name: "Cambodian Cultural Village",
+            image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSb_lJDwSly1o8Tt6Hg7jrek28A7T_yC8MJ8aAa5gCH4o96rmz8E8_NlBy25_IzYmBIM6g&usqp=CAU",
+            address: "Siem Reap, Cambodia",
+            openHour: "Daily (8AM - 6PM)",
+            isFavorite: true,
+            email: "info@culturalvillage.com"
         }
     ];
     return (

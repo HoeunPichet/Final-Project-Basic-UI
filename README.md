@@ -30,14 +30,15 @@ git clone https://github.com/13-Generation-Basic-Course-Projects/selamunty-ui.gi
     - Input your email and password .
     - Account for Testing
         - For role admin:
-            - Email: admin@example.com
+            - Email: admin123@gmail.com
             - Password: admin123
         - For role museum Owner:
-            - Email: museum-owner@example.com
+            - Email: museumowner@gmail.com
             - Password: museum123
         - For role visitor:
             - Email: visitor@example.com
             - Password: visitor123
+            - can use everyting for email
 
 3. Forgot Password
 
