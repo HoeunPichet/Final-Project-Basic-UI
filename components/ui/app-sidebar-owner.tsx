@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/sidebar"
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { Bank, CalendarAdd, Eye, LocationTick , LogoutCurve, Profile2User, Ticket2, User, UserTag } from "iconsax-reactjs";
+import { Bank, CalendarAdd, Eye, LocationTick, LogoutCurve, Profile2User, Ticket2, User, UserTag } from "iconsax-reactjs";
 
 import { clsx } from "clsx";
 import Link from "next/link";
@@ -58,7 +58,7 @@ const items = [
     },
     {
         group: 3,
-        title: "Guide",
+        title: "Guides",
         url: "/museum-owner/guides",
         icon: User,
     },
@@ -213,7 +213,7 @@ export function AppSidebarOwer() {
                 </SidebarGroup>
             </SidebarContent>
             <div className="px-7 pb-5">
-                <div  className="rounded-sm px-5 h-10 flex items-center gap-2 hover:bg-primary-50 group/logout cursor-pointer" onClick={handleLogout}>
+                <div className="rounded-sm px-5 h-10 flex items-center gap-2 hover:bg-primary-50 group/logout cursor-pointer" onClick={handleLogout}>
                     <LogoutCurve size={20} className="[&>*]:stroke-primary-700" />
                     <span className="text-p2 text-black group-hover/logout:text-primary-700">Logout</span>
                 </div>

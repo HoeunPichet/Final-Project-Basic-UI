@@ -55,8 +55,8 @@ export const MuseumApprove: FC = () => {
                             </dl>
                         </div>
                         <div className="flex items-center gap-2 rounded-full w-fit px-3 py-1.5 bg-light-green">
-                            <TickCircle size={20} className="[&>*]:stroke-green" />
-                            <span className="text-p3 text-green">Approved</span>
+                            <TickCircle size={20} className="[&>*]:fill-green [&>*:first-child]:stroke-green [&>*]:stroke-white" />
+                            <span className="text-p3 text-grey-900">Approved</span>
                         </div>
                     </Innercard>
                     {/* Events */}

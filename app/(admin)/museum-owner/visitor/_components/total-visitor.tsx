@@ -16,7 +16,7 @@ export default function TotalVisitor(): JSX.Element {
                         size={20}
                         className="[&>*]:stroke-primary-700"
                     />
-                    <h6 className="text-s2 text-grey-900">Visitors</h6>
+                    <h6 className="text-s2 text-grey-900">Visitor</h6>
                 </div>
                 <SearchTable />
             </div>
