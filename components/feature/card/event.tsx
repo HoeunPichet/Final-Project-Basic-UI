@@ -22,13 +22,13 @@ type EventProps = {
 type EventComponentProps = {
     items: EventProps[];
     isMuseumOwner?: boolean;
-    onDelete: (id: number) => void;
+    onDelete?: (id: number) => void;
 };
 
 const Events: React.FC<EventComponentProps> = ({
     items,
     isMuseumOwner = false,
-    onDelete,
+    onDelete = () => { },
 }) => {
     const [openMenuId, setOpenMenuId] = useState<number | null>(null);
     const [isDeleting, setIsDeleting] = useState<number | null>(null);
