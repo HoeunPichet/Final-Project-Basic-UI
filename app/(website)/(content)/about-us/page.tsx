@@ -35,7 +35,7 @@ export default function AboutUsPage(): JSX.Element {
                         <h1 className="font-bold text-h2">
                             A Few Words About Us
                         </h1>
-                        <div className="w-47.5 h-1 bg-red-700 rounded-full mb-5"></div>
+                        <div className="w-60.5 h-1 bg-red-700 rounded-full mb-5"></div>
                         <p className="text-p1">
                             Selamonty is an innovative digital platform created
                             to bring together museums and cultural experiences
