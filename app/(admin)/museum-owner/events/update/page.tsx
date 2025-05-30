@@ -12,6 +12,19 @@ import FileUpload from "@/components/ui/upload-file";
 import Link from "next/link";
 import { JSX, useState } from "react";
 
+const defaultImages = [
+    {
+        url: "https://image-tc.galaxy.tf/wijpeg-87c83dri3kglj836kubeiybcf/the-national-museum-3.jpg",
+        name: "Museum 1",
+        size: "543 KB"
+    },
+    {
+        url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0c/71/83/bc/photo1jpg.jpg?w=900&h=500&s=1",
+        name: "Museum 2",
+        size: "788 KB"
+    },
+];
+
 export default function UpdateEventPage(): JSX.Element {
     const breadcrumbs = ["Home", "Events", "Update"];
 
@@ -112,7 +125,7 @@ export default function UpdateEventPage(): JSX.Element {
                             </div>
                         </div>
                         <div className="mb-7">
-                            <FileUpload multiple={true} maxFiles={10} />
+                            <FileUpload multiple={true} maxFiles={10} defaultImages={defaultImages} />
                         </div>
                         <div className="mb-3 border-t-[2px] pt-3">
                             <div className="flex gap-5 justify-end">

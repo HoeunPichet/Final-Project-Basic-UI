@@ -47,7 +47,9 @@ export default function FileUpload({
     const [error, setError] = useState<string>("");
     const [previews, setPreviews] = useState<{ [key: string]: string }>({});
     const [defaultPreviews, setDefaultPreviews] = useState<{ [key: string]: DefaultImage }>({});
+    const [isDragOver, setIsDragOver] = useState(false);
     const previewsRef = useRef<{ [key: string]: string }>({});
+    const dragCounterRef = useRef(0);
 
     const validateFile = (file: File): string | null => {
         // Check file size
@@ -119,19 +121,16 @@ export default function FileUpload({
         }
     };
 
-    const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-        const selectedFiles = Array.from(e.target.files || []);
+    const processFiles = async (selectedFiles: File[]) => {
         setError("");
 
         if (!multiple && selectedFiles.length > 1) {
             setError("Only one file can be uploaded");
-            clearFileInput();
             return;
         }
 
         if (multiple && getTotalCount() + selectedFiles.length > maxFiles) {
             setError(`Maximum ${maxFiles} files allowed (currently have ${getTotalCount()})`);
-            clearFileInput();
             return;
         }
 
@@ -140,7 +139,6 @@ export default function FileUpload({
             const validationError = validateFile(file);
             if (validationError) {
                 setError(validationError);
-                clearFileInput();
                 return;
             }
         }
@@ -197,9 +195,56 @@ export default function FileUpload({
             const finalFiles = multiple ? [...files, ...newFiles] : newFiles;
             onFileUpload(finalFiles);
         }
+    };
 
+    const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        const selectedFiles = Array.from(e.target.files || []);
+        await processFiles(selectedFiles);
         // Clear the input after processing
         clearFileInput();
+    };
+
+    // Drag and Drop handlers
+    const handleDragEnter = (e: React.DragEvent<HTMLLabelElement>) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dragCounterRef.current++;
+        if (e.dataTransfer.items && e.dataTransfer.items.length > 0) {
+            setIsDragOver(true);
+        }
+    };
+
+    const handleDragLeave = (e: React.DragEvent<HTMLLabelElement>) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dragCounterRef.current--;
+        if (dragCounterRef.current === 0) {
+            setIsDragOver(false);
+        }
+    };
+
+    const handleDragOver = (e: React.DragEvent<HTMLLabelElement>) => {
+        e.preventDefault();
+        e.stopPropagation();
+    };
+
+    const handleDrop = async (e: React.DragEvent<HTMLLabelElement>) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setIsDragOver(false);
+        dragCounterRef.current = 0;
+
+        if (isUploading) return;
+
+        const droppedFiles = Array.from(e.dataTransfer.files);
+        // Filter for image files only
+        const imageFiles = droppedFiles.filter(file => file.type.startsWith('image/'));
+
+        if (imageFiles.length > 0) {
+            await processFiles(imageFiles);
+        } else if (droppedFiles.length > 0) {
+            setError("Please drop only image files");
+        }
     };
 
     const formatFileSize = (bytes: number): string => {
@@ -302,20 +347,30 @@ export default function FileUpload({
             <div className="mt-1">
                 <label
                     htmlFor={inputId}
-                    className="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-grey-300 rounded-md cursor-pointer bg-white hover:bg-slate-light transition-colors"
+                    className={`flex flex-col items-center justify-center w-full h-40 border-2 border-dashed rounded-md cursor-pointer bg-white transition-all duration-200 ${isDragOver
+                        ? 'border-primary-700 bg-primary-50'
+                        : 'border-grey-300 hover:bg-slate-light hover:border-grey-400'
+                        } ${isUploading ? 'pointer-events-none opacity-50' : ''}`}
+                    onDragEnter={handleDragEnter}
+                    onDragLeave={handleDragLeave}
+                    onDragOver={handleDragOver}
+                    onDrop={handleDrop}
                 >
                     <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                        <UploadIcon className="w-8 h-8 text-grey-400 mb-4" />
-                        <p className="mb-2 text-lg text-grey-900">
+                        <UploadIcon className={`w-8 h-8 mb-4 transition-colors ${isDragOver ? 'text-primary-700' : 'text-grey-400'
+                            }`} />
+                        <p className={`mb-2 text-lg transition-colors ${isDragOver ? 'text-primary-700' : 'text-grey-900'
+                            }`}>
                             <span className="font-semibold">
-                                Click to upload
+                                {isDragOver ? 'Drop files here' : 'Click to upload'}
                             </span>{" "}
-                            or drag and drop
+                            {!isDragOver && 'or drag and drop'}
                         </p>
-                        <p className="text-sm text-grey-500">
+                        <p className={`text-sm transition-colors ${isDragOver ? 'text-primary-700' : 'text-grey-500'
+                            }`}>
                             {acceptedFileTypes}
                         </p>
-                        {multiple && (
+                        {multiple && !isDragOver && (
                             <p className="text-xs text-grey-400 mt-1">
                                 You can select multiple files ({getAvailableSlots()} slots available)
                             </p>
