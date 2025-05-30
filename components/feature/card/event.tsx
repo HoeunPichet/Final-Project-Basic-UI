@@ -88,9 +88,8 @@ const Events: React.FC<EventComponentProps> = ({
                         {isMuseumOwner ? (
                             // Museum owner: unclickable card, only 3 dots are clickable
                             <div
-                                className={`block overflow-hidden shadow-300 rounded-md cursor-default ${
-                                    isDeleting === item.id ? "opacity-50" : ""
-                                }`}
+                                className={`block overflow-hidden shadow-300 rounded-md cursor-default ${isDeleting === item.id ? "opacity-50" : ""
+                                    }`}
                             >
                                 <div className="relative">
                                     <Image
@@ -215,16 +214,16 @@ const Events: React.FC<EventComponentProps> = ({
                             >
                                 <div className="">
                                     <Link href={"/museum-owner/events/update"}>
-                                        <button className="w-full text-left px-4 py-2 text-s2 text-grey-700 hover:bg- transition-colors hover:cursor-pointer rounded-tl-md rounded-tr-md flex gap-x-2 hover:text-primary-700">
-                                            <Edit />
-                                            Edit Event
+                                        <button className="w-full px-4 py-2 text-s2 text-grey-900 hover:bg-grey-50 transition-colors hover:cursor-pointer rounded-tl-md rounded-tr-md flex gap-x-2 items-center">
+                                            <Edit size={20} className="[&>*]:stroke-2 [&>*]:stroke-grey-900" />
+                                            Edit
                                         </button>
                                     </Link>
                                     <Dialog>
                                         <DialogTrigger asChild>
-                                            <button className="w-full text-left px-4 py-2 text-s2 text-grey-700 hover:bg-grey-50 transition-colors hover:cursor-pointer rounded-bl-md rounded-br-md flex gap-x-2 hover:text-primary-700">
-                                                <Trash size={24} />
-                                                Delete Event
+                                            <button className="w-full px-4 py-2 text-s2 text-primary-700 hover:bg-grey-50 transition-colors hover:cursor-pointer rounded-bl-md rounded-br-md flex gap-x-2 items-center">
+                                                <Trash size={20} className="[&>*]:stroke-2 [&>*]:stroke-primary-700" />
+                                                Delete
                                             </button>
                                         </DialogTrigger>
                                         <DialogContent

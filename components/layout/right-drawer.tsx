@@ -1,18 +1,23 @@
+"use client"
 import {
     Sheet,
-    SheetClose,
     SheetContent,
     SheetHeader,
     SheetTitle,
     SheetTrigger,
 } from "@/components/ui/sheet"
-import { NotificationBing } from "iconsax-reactjs";
-import { BottomDrawer } from "@/components/layout/bottom-drawer";
+import { NotificationBing, SmsStar } from "iconsax-reactjs";
 import { AdminNotification } from "@/components/feature/card/admin-notification";
-import { X } from "lucide-react";
 import { OwnerNotification } from "../feature/card/owner-notification";
+import { useState } from "react";
 
 export const RightDrawer: React.FC<{ isAdmin?: boolean }> = ({ isAdmin = true }) => {
+    const [isRead, setIsRead] = useState<boolean>(false);
+
+    const readAll = () => {
+        setIsRead(true);
+    }
+
     return (
         <Sheet>
             <SheetTrigger asChild>
@@ -21,21 +26,19 @@ export const RightDrawer: React.FC<{ isAdmin?: boolean }> = ({ isAdmin = true })
                     <span className="absolute -top-0.5 -right-4 text-xs rounded-full px-1 text-white bg-primary-700">99+</span>
                 </div>
             </SheetTrigger>
-            <SheetContent className="p-5 sm:max-w-sm w-full [&>button]:hidden">
+            <SheetContent className="py-5 sm:max-w-md w-full [&>button]:hidden rounded-tl-md rounded-bl-md">
                 <SheetHeader className="p-0">
-                    <div className="flex justify-between w-full items-center">
-                        <SheetTitle className="text-btn-lg text-grey-900">Notifications</SheetTitle>
-                        <div className="flex gap-2">
-                            <BottomDrawer />
-                            <SheetClose asChild>
-                                <X size={24} className="stroke-grey-900 cursor-pointer" />
-                            </SheetClose>
+                    <div className="flex justify-between w-full items-center px-5">
+                        <SheetTitle className="text-xl text-grey-900">Notifications</SheetTitle>
+                        <div onClick={readAll} className="cursor-pointer flex items-center gap-2 group">
+                            <SmsStar size={18} className="[&>*]:stroke-primary-700" />
+                            <span className="text-p1 text-primary-700">Mask as read</span>
                         </div>
                     </div>
                 </SheetHeader>
 
-                {isAdmin && <AdminNotification />}
-                {!isAdmin && <OwnerNotification />}
+                {isAdmin && <AdminNotification mark={isRead} />}
+                {!isAdmin && <OwnerNotification mark={isRead} />}
             </SheetContent>
         </Sheet>
     )
