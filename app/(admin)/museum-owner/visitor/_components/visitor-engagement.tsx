@@ -12,7 +12,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select";
-import { Send2, User } from "iconsax-reactjs";
+import { Profile2User, Send2 } from "iconsax-reactjs";
 import Image from "next/image";
 import Link from "next/link";
 import { JSX } from "react";
@@ -67,7 +67,7 @@ export default function VisitorEngagement(): JSX.Element {
         <>
             <div className="flex items-center justify-between w-full gap-5 mb-7">
                 <div className="flex gap-2 items-center">
-                    <User size={24} className="[&>*]:stroke-primary-700" />
+                    <Profile2User size={24} className="[&>*]:stroke-primary-700" />
                     <h4 className="text-s1 text-grey-900">Visitor</h4>
                 </div>
                 <div className="flex gap-6 items-center">

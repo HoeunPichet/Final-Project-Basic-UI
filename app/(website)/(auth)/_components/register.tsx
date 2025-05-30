@@ -49,7 +49,7 @@ export const RegisterForm: FC = () => {
 
                             startIcon={<User className="h-5 w-5 text-gray-400" />}
                             placeholder="full Name"
-                            required
+                            
                         />
                     </div>
                     <div className="flex flex-col w-full gap-2">
@@ -62,7 +62,7 @@ export const RegisterForm: FC = () => {
                             type="email"
                             placeholder="Email Address"
                             startIcon={<Sms className="h-5 w-5 text-gray-400" />}
-                            required
+                            
                         />
                     </div>
                     <div className="flex flex-col w-full gap-2">
@@ -78,16 +78,18 @@ export const RegisterForm: FC = () => {
                             placeholder="Enter password"
                             startIcon={<Key className="h-5 w-5 text-gray-400" />}
                             togglePassword={true}
-                            required
+                            
                         />
                     </div>
                       {/* Next Button */}
+                      <Link href={"/register/visitor/otp"}>
                     <Button
-                     
+                         className='w-full'
                         type="submit"
                     >
                         <span>Register</span>
                     </Button>
+                    </Link>
                     <div className="flex flex-col w-full gap-5">
                         <div className="flex items-center justify-center gap-2">
                             <span className="text-gray-900">
@@ -120,9 +122,6 @@ export const RegisterForm: FC = () => {
                             </button>
                         </div>
                     </div>
-
-                  
-
                 </fieldset>
             </form>
         </div>

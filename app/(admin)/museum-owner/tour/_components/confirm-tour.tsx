@@ -81,10 +81,11 @@ export function ConfirmTour() {
                 </DialogHeader>
                 <div className="grid w-full gap-5">
                     <div className="grid gap-3">
-                        <Label>Tour Price <span className="text-red-500">*</span></Label>
+                        <Label>Tour Price</Label>
                         <Input
                             placeholder="Enter Tour Price"
                             value={tourPrice}
+                            validationMode="float"
                             onChange={(e) => setTourPrice(e.target.value)}
                         />
                     </div>
@@ -139,7 +140,7 @@ export function ConfirmTour() {
                     <p className="text-p2 text-grey-900">
                         Selected Guides: <span className="text-primary-700">{selectedGuides.length}</span>
                     </p>
-                    <div className="space-x-3">
+                    <div className="space-x-5">
                         <DialogClose asChild>
                             <Button
                                 size={"md"}
@@ -149,12 +150,15 @@ export function ConfirmTour() {
                                 Cancel
                             </Button>
                         </DialogClose>
-                        <Button
-                            size={"md"}
-                            className="px-4"
-                        >
-                            Confirm
-                        </Button>
+                        <DialogClose asChild>
+                            <Button
+                                size={"md"}
+                                className="px-4"
+                                onClick={resetForm}
+                            >
+                                Confirm
+                            </Button>
+                        </DialogClose>
                     </div>
                 </DialogFooter>
             </DialogContent>

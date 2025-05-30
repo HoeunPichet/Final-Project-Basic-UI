@@ -29,12 +29,17 @@ export const MuseumTabbar: FC = () => {
                     <Link
                         key={item.href}
                         href={item.href}
-                        className={`transition-colors text-s2 px-3 py-5 border-b-3 hover:border-primary-700 hover:text-primary-700 ${isActive
+                        className={`transition-colors text-s2 px-3 py-5 relative border-b-3 hover:border-primary-700 hover:text-primary-700 ${isActive
                             ? "text-primary-700 border-primary-700"
                             : "text-grey-900 border-transparent"
                             }`}
                     >
                         {item.name}
+                        {item.tab == "request" && (
+                            <div className="absolute top-0 right-0 px-2 py-px rounded-2xl flex items-center justify-center bg-primary-700">
+                                <span className="text-c3 text-white pt-px">7</span>
+                            </div>
+                        )}
                     </Link>
                 );
             })}

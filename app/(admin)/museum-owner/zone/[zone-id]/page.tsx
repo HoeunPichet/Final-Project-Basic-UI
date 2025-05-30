@@ -19,13 +19,15 @@ export default function DeatailsZone(): JSX.Element {
                 <Innercard>
                     <div className="">
                         <h2 className="text-s1 font-bold text-primary-700 border-b-1 border-grey-100 pb-3 mb-7">
-                            Create Zone
+                            Detail Zone
                         </h2>
                         <div className="flex justify-between W-full items-center">
                             <h2 className="text-s1 text-grey-900 shrink-0 ">
                                 Zone Information
                             </h2>
-                            <EditZoneInformation />
+                            <div className="flex w-full justify-end">
+                                <EditZoneInformation />
+                            </div>
 
                         </div>
                         <div className="grid grid-cols-2 gap-5 mt-7">
@@ -55,12 +57,12 @@ export default function DeatailsZone(): JSX.Element {
                 </Innercard>
                 <Innercard>
                     <div className="grid grid-cols-1 gap-5 mt-7">
-                    <div className="flex justify-between items-center gap-2">
-                        <h1 className="text-s1 shrink-0">Artifact Information</h1>
-                        <AddZoneArtifact />
-                    </div>
-                    <ArtifactZone />
-                     <ArtifactZone />
+                        <div className="flex justify-between items-center gap-2">
+                            <h1 className="text-s1 shrink-0">Artifact Information</h1>
+                            <AddZoneArtifact />
+                        </div>
+                        <ArtifactZone />
+                        <ArtifactZone />
                     </div>
                 </Innercard>
             </Maincard>

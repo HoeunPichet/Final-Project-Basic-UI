@@ -38,7 +38,6 @@ export default function RegisterMuseumOwnerPage(): JSX.Element {
                 </div>
                 <div className="col-span-7 my-auto relative">
                     <RegisterMuseumOwnerForm />
-
                 </div>
                 <div className="absolute bottom-0  w-[25rem] right-0">
                     <Image

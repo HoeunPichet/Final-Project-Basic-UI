@@ -42,8 +42,7 @@ export default function OtpPage(): JSX.Element {
                             height={140}
                             alt="Romdom"
                         />
-                    </div>
-                  
+                    </div>     
         </>
     );
 

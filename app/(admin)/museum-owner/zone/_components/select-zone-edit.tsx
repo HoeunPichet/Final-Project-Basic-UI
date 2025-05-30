@@ -7,13 +7,14 @@ export default function SelectZoneEdit() {
         <>
             <Select name="category">
                 <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Historical" />
+                    <SelectValue placeholder="History" />
                 </SelectTrigger>
                 <SelectContent>
-                    <SelectItem value="2">Historical</SelectItem>
-                    <SelectItem value="3">History</SelectItem>
+                    <SelectItem value="1">History</SelectItem>
+                    <SelectItem value="2">Art</SelectItem>
+                    <SelectItem value="3">Science</SelectItem>
                 </SelectContent>
             </Select>
-        </> 
+        </>
     )
 }

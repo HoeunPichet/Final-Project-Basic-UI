@@ -19,9 +19,9 @@ type FavoriteMuseumComponentProps = {
 const FavoriteMuseum: React.FC<FavoriteMuseumComponentProps> = ({ items }) => {
     return (
         <>
-        <div className="grid lg:grid-cols-4 w-full gap-7 xl:gap-8">
+        <div className="grid lg:grid-cols-4 md:grid-cols-3 xl:grid-cols-4 max-w-full gap-7 shrink-0 ">
             {items && items.map(item => (
-                <div key={item.id} className="max-w-80 mx-auto bg-white rounded-[10px] shadow-md overflow-hidden">
+                <div key={item.id} className="max-w-90 w-full mx-auto bg-white rounded-[10px] shadow-md overflow-hidden">
                     {/* Image Section */}
                     <div className="relative">
                         <Image

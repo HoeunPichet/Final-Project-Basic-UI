@@ -28,11 +28,20 @@ export default function DashboardPage() {
             image: "https://www.cipdh.gob.ar/memorias-situadas/wp-content/uploads/2019/03/11958020455_dde0f72a1d_k-1.jpg",
             address: "Street 113, Phnom Penh, Cambodia",
             openHour: "Daily (8AM - 5PM)",
-            isFavorite: false,
+            isFavorite: true,
             email: "info@tuolslengmuseum.gov.kh"
         },
         {
             id: 4,
+            name: "Cambodian Cultural Village",
+            image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSb_lJDwSly1o8Tt6Hg7jrek28A7T_yC8MJ8aAa5gCH4o96rmz8E8_NlBy25_IzYmBIM6g&usqp=CAU",
+            address: "Siem Reap, Cambodia",
+            openHour: "Daily (8AM - 6PM)",
+            isFavorite: true,
+            email: "info@culturalvillage.com"
+        },
+        {
+            id: 5,
             name: "Cambodian Cultural Village",
             image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSb_lJDwSly1o8Tt6Hg7jrek28A7T_yC8MJ8aAa5gCH4o96rmz8E8_NlBy25_IzYmBIM6g&usqp=CAU",
             address: "Siem Reap, Cambodia",
