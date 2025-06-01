@@ -5,11 +5,12 @@ export default function SelectCategories() {
         <>
             <Select name="category">
                 <SelectTrigger className="w-full">
-                    <SelectValue placeholder="All catetories" />
+                    <SelectValue placeholder="All Categories" />
                 </SelectTrigger>
                 <SelectContent>
-                    <SelectItem value="2">Art</SelectItem>
-                    <SelectItem value="3">History</SelectItem>
+                    <SelectItem value="1">Art</SelectItem>
+                    <SelectItem value="2">History</SelectItem>
+                    <SelectItem value="3">Science</SelectItem>
                 </SelectContent>
             </Select>
         </> 

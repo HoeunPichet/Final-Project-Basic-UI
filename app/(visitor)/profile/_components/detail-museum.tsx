@@ -42,11 +42,11 @@ const BookingInfoItem: FC<BookingInfoItemProps> = ({ label, value, isStatus = fa
     const getStatusColor = (status: string) => {
         switch (status.toLowerCase()) {
             case 'valid':
-                return 'text-green-600 text-center bg-green-50 px-2 py-1 rounded-md';
+                return 'text-green-600 text-center bg-green-50 px-2  rounded-md';
             case 'invalid':
-                return 'text-red-600 text-center bg-red-50 px-2 py-1 rounded-md';
+                return 'text-red-600 text-center bg-red-50 px-2  rounded-md';
             case 'expired':
-                return 'text-orange-600 text-center bg-orange-50 px-2 py-1 rounded-md';
+                return 'text-orange-600 text-center bg-orange-50 px-2  rounded-md';
             default:
                 return 'text-gray-900';
         }

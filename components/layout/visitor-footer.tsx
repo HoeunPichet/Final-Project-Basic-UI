@@ -39,7 +39,7 @@ export const VisitorFooter: FC = () => {
                         <h3 className="text-h5 text-grey-900">Contact</h3>
                         <p className="text-p1 text-grey-900 inline-flex items-center gap-2">
                             <SmsTracking className="text-grey-900" size={22} />
-                            selanonti@gmail.com
+                            selamonty@gmail.com
                         </p>
                     </div>
                 </div>

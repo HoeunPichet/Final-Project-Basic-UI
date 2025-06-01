@@ -53,7 +53,7 @@ export default function DashboardPage() {
     return (
         <>
             <section className='bg-white'>
-                <h1 className="text-s1 text-grey-900 border-b-1 border-b-grey-100 pb-5 mb-6">Booking History</h1>
+                <h1 className="text-s1 text-grey-900 border-b-1 border-b-grey-100 pb-5 mb-6">Favorite Museum</h1>
                 <FavoriteMuseum items={mockFavoriteMuseums} />
             </section>
         </>

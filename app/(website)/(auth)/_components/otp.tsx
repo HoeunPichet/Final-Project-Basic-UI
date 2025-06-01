@@ -6,6 +6,7 @@ import { REGEXP_ONLY_DIGITS } from "input-otp"
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp"
 import { Button } from "@/components/ui/button"
 import { verifyOtpAction } from "@/action/auth/otp-action"
+import Link from "next/link"
 
 export const OtpForm: FC = () => {
   const [state, formAction] = useActionState(verifyOtpAction, {
@@ -45,8 +46,8 @@ export const OtpForm: FC = () => {
         <p className="text-p1 text-grey-500 text-center">
           The OTP has been expired in <span className="text-primary-700">2:30</span> s
         </p>
-
-        <Button className="w-36" type="submit">Verify</Button>
+        <Link href="/login" className="text-p1 text-grey-500 underline underline-offset-3 cursor-pointer"><Button className="w-36" type="submit">Verify</Button></Link>
+        
 
         <button type="button">
           <span className="text-p1 text-grey-500 underline underline-offset-3 cursor-pointer">

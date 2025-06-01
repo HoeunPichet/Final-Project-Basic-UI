@@ -1,14 +1,14 @@
 import Maincard from "@/components/feature/card/main-card";
 import Innercard from "@/components/feature/card/inner-card";
-import {Breadcrumb} from "@/components/layout/breadcrumb";
-import React, {JSX} from "react";
-import {GuideTabbar} from "@/app/(admin)/museum-owner/guides/_components/guide-tabbar";
-import {Add, User} from "iconsax-reactjs";
-import {SearchTable} from "@/components/feature/input/search-table";
+import { Breadcrumb } from "@/components/layout/breadcrumb";
+import React, { JSX } from "react";
+import { GuideTabbar } from "@/app/(admin)/museum-owner/guides/_components/guide-tabbar";
+import { User } from "iconsax-reactjs";
+import { SearchTable } from "@/components/feature/input/search-table";
 import Pagination from "@/components/feature/lib/pagination";
-import {Showing} from "@/components/feature/lib/showing";
-import {GuidePopup} from "@/app/(admin)/museum-owner/guides/_components/guide-popup";
-import {GuideData} from "@/app/(admin)/museum-owner/guides/_components/guide-data";
+import { Showing } from "@/components/feature/lib/showing";
+import { GuideData } from "@/app/(admin)/museum-owner/guides/_components/guide-data";
+import { AddGuide } from "./_components/add-guide";
 
 export default function GuidesPage(): JSX.Element {
     const breadcrumbs = ["Home", "Guides"];
@@ -26,12 +26,7 @@ export default function GuidesPage(): JSX.Element {
                         </div>
                         <div className="flex gap-5 items-center">
                             <SearchTable />
-
-                            <GuidePopup
-                                buttonIcon={<Add size={24} className="white" />}
-                                buttonText="New Guide"
-                                content="add"
-                            />
+                            <AddGuide />
                         </div>
                     </div>
 
