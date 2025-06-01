@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
     // Content type and encoding
     metadataBase: siteUrl,
-    // manifest: '/manifest.json',
+    manifest: "/manifest.json",
 
     // Open Graph metadata for social sharing
     openGraph: {
