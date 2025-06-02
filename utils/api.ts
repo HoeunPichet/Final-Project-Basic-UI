@@ -32,9 +32,7 @@ export async function apiRequest<T>(
     if (body) {
         options.body = JSON.stringify(body);
     }
-
     const response = await fetch(`${API_BASE_URL}${endpoint}`, options);
     const data: T = await response.json();
-
     return data;
 }
