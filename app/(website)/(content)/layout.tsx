@@ -1,3 +1,4 @@
+import AOSProvider from "@/components/feature/animation/AOSProvider";
 import ScrollToTop from "@/components/feature/button/scroll-top";
 import { VisitorFooter } from "@/components/layout/visitor-footer";
 import { VisitorHeader } from "@/components/layout/visitor-header";
@@ -11,7 +12,9 @@ export default function ContentLayout({
         <VisitorHeader />
         <ScrollToTop />
         <main className="grid w-full">
-            {children}
+            <AOSProvider>
+                {children}
+            </AOSProvider>
         </main>
         <VisitorFooter />
     </>)
