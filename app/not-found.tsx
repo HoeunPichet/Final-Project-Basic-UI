@@ -1,5 +1,4 @@
 "use client"
-
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "iconsax-reactjs";
 import Image from "next/image";
