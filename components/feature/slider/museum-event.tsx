@@ -41,6 +41,7 @@ const Autoplay = (options = { interval: 2000 }): KeenSliderPlugin => (slider) =>
 const MuseumEventCarousel: FC = () => {
     const [currentSlide, setCurrentSlide] = React.useState(0)
     const [loaded, setLoaded] = useState(false)
+    const [isLoading, setIsLoading] = useState(true)
 
     const [sliderRef, instanceRef] = useKeenSlider<HTMLDivElement>(
         {
@@ -50,7 +51,12 @@ const MuseumEventCarousel: FC = () => {
                 setCurrentSlide(slider.track.details.rel)
             },
             created() {
-                setLoaded(true)
+                // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+                setLoaded(true),
+                    // Simulate loading time for content
+                    setTimeout(() => {
+                        setIsLoading(false)
+                    }, 800)
             },
         },
         [Autoplay({ interval: 3000 })] // 👈 Add the autoplay plugin here
@@ -67,7 +73,11 @@ const MuseumEventCarousel: FC = () => {
 
     return (
         <>
-            <div ref={sliderRef} className="keen-slider flex w-full overflow-hidden">
+            {isLoading && (
+                <div className="h-96 bg-grey-100 animate-pulse w-full rounded-md"></div>
+            )}
+
+            <div ref={sliderRef} className={`keen-slider flex w-full overflow-hidden ${isLoading ? "opacity-0" : "opacity-100"}`}>
                 {renderedItems}
             </div>
             <div className="my-10 flex justify-center gap-2">
