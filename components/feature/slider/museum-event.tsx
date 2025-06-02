@@ -74,7 +74,7 @@ const MuseumEventCarousel: FC = () => {
     return (
         <>
             {isLoading && (
-                <div className="h-96 bg-grey-100 animate-pulse w-full rounded-md"></div>
+                <div className="h-120 bg-grey-100 animate-pulse w-full rounded-md"></div>
             )}
 
             <div ref={sliderRef} className={`keen-slider flex w-full overflow-hidden ${isLoading ? "opacity-0" : "opacity-100"}`}>
