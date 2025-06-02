@@ -3,6 +3,7 @@ const API_BASE_URL = `${process.env.NEXT_PUBLIC_API_URL}`;
 
 interface ApiRequestOptions {
     method?: "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     body?: Record<string, any> | null;
     headers?: Record<string, string>;
     fetchOptions?: RequestInit;

@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "@/style/globals.css";
 import { satoshi } from "@/lib/font";
-import AOSProvider from "@/components/feature/animation/AOSProvider";
 
 const siteUrl = new URL(process.env.SITE_URL || "http://localhost:3000");
 
@@ -17,7 +16,7 @@ export const metadata: Metadata = {
 
     // Content type and encoding
     metadataBase: siteUrl,
-    // manifest: '/manifest.json',
+    manifest: "/manifest.json",
 
     // Open Graph metadata for social sharing
     openGraph: {
@@ -123,10 +122,8 @@ export default function RootLayout({
                 />
             </head>
             <body className={`text-p1 ${satoshi.className}`}>
-                <AOSProvider>
-                    {children}
-                </AOSProvider>
+                {children}
             </body>
-        </html>
+        </html >
     );
 }
