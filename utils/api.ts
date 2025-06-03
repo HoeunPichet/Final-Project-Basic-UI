@@ -3,6 +3,7 @@ const API_BASE_URL = `${process.env.NEXT_PUBLIC_API_URL}`;
 
 interface ApiRequestOptions {
     method?: "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     body?: Record<string, any> | null;
     headers?: Record<string, string>;
     fetchOptions?: RequestInit;
@@ -32,9 +33,7 @@ export async function apiRequest<T>(
     if (body) {
         options.body = JSON.stringify(body);
     }
-
     const response = await fetch(`${API_BASE_URL}${endpoint}`, options);
     const data: T = await response.json();
-
     return data;
 }

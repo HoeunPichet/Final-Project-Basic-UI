@@ -69,10 +69,9 @@ export const PopularMuseum: FC = () => {
             {popularMuseums && popularMuseums.map((museum, idx) => {
                 const isLeft = idx % 2 == 0;
                 const border: string = isLeft ? lborder : rborder;
-
                 return (
-                    <div key={museum.id} className={`relative flex flex-col sm:flex-row lg:flex-col xl:flex-row bg-primary-700 rounded-md py-6`} 
-          >
+                    <div key={museum.id} className={`relative flex flex-col sm:flex-row lg:flex-col xl:flex-row bg-primary-700 rounded-md py-6`} data-aos="zoom-in"
+                        data-aos-delay="200" data-aos-duration="600">
                         <div className={`basis-2/3 flex flex-col sm:flex-row gap-5 pb-5 sm:pb-0 lg:pb-5 xl:pb-0 pl-6 ${isLeft ? "" : "sm:order-last lg:order-first xl:order-last"}`}>
                             <div className="w-full flex pr-5 sm:pr-0">
                                 <Image src={museum.image} className="rounded-sm w-full sm:w-[8.25rem] h-56 sm:h-[11.75rem] shrink-0 object-cover" width={133} height={189} alt="National Museum of Cambodia" />

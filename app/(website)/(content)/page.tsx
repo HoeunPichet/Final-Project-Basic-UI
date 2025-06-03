@@ -15,12 +15,12 @@ export default function ExplorePage(): JSX.Element {
             <section className="bg-white relative h-[32rem] overflow-hidden">
                 <ParticlesComponent />
                 <div className="absolute z-10 top-1/2 left-10 lg:left-1/10 -translate-y-1/2 flex flex-col gap-5">
-                    <h2 className="flex flex-col gap-2 text-grey-900 text-h1">
+                    <h2 className="flex flex-col gap-2 text-grey-900 text-h1" data-aos="fade-right" data-aos-duration="500">
                         <p>Step into the museum</p>
                         <span>with <span className="text-primary-700">SelaMonty</span></span>
                     </h2>
-                    <p className="text-p1">Where art meets emotion and time slows down.</p>
-                    <Link href="/museum" className="w-fit">
+                    <p className="text-p1" data-aos="fade-right" data-aos-delay="200" data-aos-duration="500">Where art meets emotion and time slows down.</p>
+                    <Link href="/museum" className="w-fit" data-aos="fade-right" data-aos-delay="400" data-aos-duration="500">
                         <Button variant={"outline"} size={"md"}>
                             Explore
                             <ArrowRight size={24} className="stroke-primary-700" />
