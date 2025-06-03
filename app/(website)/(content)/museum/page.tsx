@@ -1,9 +1,9 @@
-import { JSX } from "react";
 import { MuseumNearYou } from "./_components/museum-near-you";
 import { MuseumCollection } from "./_components/museum-collection";
 import { SmartImage } from "@/components/feature/fallback/smart-image";
+import { PageProps } from "@/types/response";
 
-export default function MuseumPage(): JSX.Element {
+export default async function MuseumPage({ searchParams }: PageProps) {
     return (
         <div className="grid gap-12">
             {/* Banner Section */}
@@ -20,7 +20,7 @@ export default function MuseumPage(): JSX.Element {
                 {/* Museum Near You */}
                 <MuseumNearYou />
                 {/* Museum Collections */}
-                <MuseumCollection />
+                <MuseumCollection searchParams={searchParams} />
             </div>
         </div>
     );

@@ -8,10 +8,14 @@ const nextConfig: NextConfig = {
                 protocol: "https",
                 hostname: "*",
             },
+            {
+                protocol: "http",
+                hostname: "*",
+            },
         ],
     },
-  /* config options here */
-  output: "standalone",
+    /* config options here */
+    output: "standalone",
 };
 
 export default nextConfig;

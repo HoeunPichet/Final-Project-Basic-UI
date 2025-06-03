@@ -2,7 +2,7 @@ import { Star1 } from "iconsax-reactjs";
 import React from "react";
 
 type StarRatingProps = {
-    rating: number;
+    rating: number | undefined;
     size?: number;
 };
 
