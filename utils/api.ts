@@ -1,6 +1,8 @@
+import { auth } from "@/auth";
+
+
 // import { auth } from "@/auth";
 const API_BASE_URL = `${process.env.NEXT_PUBLIC_API_URL}`;
-
 interface ApiRequestOptions {
     method?: "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -23,13 +25,14 @@ export async function apiRequest<T>(
         "Content-Type": "application/json",
         ...headers,
     };
-
+    const session = await auth();
+    console.log("session" , session)
     const options: RequestInit = {
         method,
         headers: defaultHeaders,
         ...fetchOptions,
     };
-
+  
     if (body) {
         options.body = JSON.stringify(body);
     }

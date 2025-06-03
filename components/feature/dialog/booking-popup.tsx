@@ -12,7 +12,7 @@ import { Ticket2 } from "iconsax-reactjs";
 import { FC, ReactNode, useState, useEffect } from "react";
 import Image from "next/image";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
-import { SessionManager } from "@/app/(website)/(auth)/_components/login";
+// import { SessionManager } from "@/app/(website)/(auth)/_components/login";
 import Link from "next/link";
 
 type BookingPopupProps = {
@@ -51,10 +51,10 @@ export const BookingPopup: FC<BookingPopupProps> = ({
 
     const checkSession = () => {
         try {
-            const userInfo = SessionManager.getUserInfo();
+            // const userInfo = SessionManager.getUserInfo() || null;
             
             // Check if user info exists (user has session)
-            setHasSession(!!userInfo);
+            // setHasSession(!!userInfo);
         } catch (error) {
             console.error("Session check error:", error);
             setHasSession(false);

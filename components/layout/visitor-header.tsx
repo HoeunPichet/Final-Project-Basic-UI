@@ -1,16 +1,16 @@
 "use client";
 
 import { Facebook, SmsTracking } from "iconsax-reactjs";
-import React, { FC, useEffect, useState } from "react";
+import React, { FC, useEffect } from "react";
 import { SwitchLanguage } from "@/components/feature/button/switch-language";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "../ui/button";
 import { SearchInput } from "../feature/input/search-input";
-import { Avatar, AvatarImage } from "@/components/ui/avatar";
-import { SessionManager } from "@/app/(website)/(auth)/_components/login";
-import { VisitorDrawer } from "./visitor-drawer";
+// import { Avatar, AvatarImage } from "@/components/ui/avatar";
+// import { SessionManager } from "@/app/(website)/(auth)/_components/login";
+// import { VisitorDrawer } from "./visitor-drawer";
 
 // Define the navigation item type
 type NavItem = {
@@ -32,55 +32,55 @@ interface VisitorHeaderProps {
 
 export const VisitorHeader: FC<VisitorHeaderProps> = ({ sticky = false }) => {
     const pathname = usePathname();
-    const [isLoggedIn, setIsLoggedIn] = useState(false);
-    const [userName, setUserName] = useState("User");
-    const [userRole, setUserRole] = useState<string | null>(null);
+    // const [isLoggedIn, setIsLoggedIn] = useState(false);
+    // // const [userName, setUserName] = useState("User");
+    // const [userRole, setUserRole] = useState<string | null>(null);
 
     useEffect(() => {
         // Check session status
         const checkSession = () => {
-            const loggedIn = SessionManager.isLoggedIn();
-            const role = SessionManager.getUserRole();
-            const userInfo = SessionManager.getUserInfo();
+            // const loggedIn = SessionManager.isLoggedIn();
+            // const role = SessionManager.getUserRole();
+            // const userInfo = SessionManager.getUserInfo();
             
-            setIsLoggedIn(loggedIn);
-            setUserRole(role);
-            setUserName(userInfo?.name || "User");
+            // setIsLoggedIn(loggedIn);
+            // setUserRole(role);
+            // setUserName(userInfo?.name || "User");
         };
 
         // Initial check
         checkSession();
 
         // Set up interval to check session periodically
-        const sessionCheckInterval = setInterval(checkSession, 30000); // Check every 30 seconds
+        // const sessionCheckInterval = setInterval(checkSession, 30000); // Check every 30 seconds
 
         // Set up activity tracking for session refresh
-        const handleActivity = () => {
-            if (SessionManager.isLoggedIn()) {
-                SessionManager.updateActivity();
-            }
-        };
+        // const handleActivity = () => {
+        //     if (SessionManager.isLoggedIn()) {
+        //         SessionManager.updateActivity();
+        //     }
+        // };
 
-        const events = ['mousedown', 'mousemove', 'keypress', 'scroll', 'touchstart', 'click'];
-        events.forEach(event => {
-            document.addEventListener(event, handleActivity, { passive: true });
-        });
+        // const events = ['mousedown', 'mousemove', 'keypress', 'scroll', 'touchstart', 'click'];
+        // events.forEach(event => {
+        //     // document.addEventListener(event, handleActivity, { passive: true });
+        // });
 
-        return () => {
-            clearInterval(sessionCheckInterval);
-            events.forEach(event => {
-                document.removeEventListener(event, handleActivity);
-            });
-        };
+        // return () => {
+        //     clearInterval(sessionCheckInterval);
+        //     events.forEach(event => {
+        //         // document.removeEventListener(event, handleActivity);
+        //     });
+        // };
     }, []);
 
 
 
     // Only show this header for visitors or non-logged-in users
     // If user has admin or museum-owner role, they should see their respective headers
-    if (isLoggedIn && userRole && userRole !== 'visitor') {
-        return null; // Don't render this header for non-visitor roles
-    }
+    // if (isLoggedIn && userRole && userRole !== 'visitor') {
+    //     return null; // Don't render this header for non-visitor roles
+    // }
 
     return (
         <>
@@ -127,14 +127,14 @@ export const VisitorHeader: FC<VisitorHeaderProps> = ({ sticky = false }) => {
                                     );
                                 })}
                             </nav>
-                            {isLoggedIn && userRole === 'visitor' ? (
-                                <div className="flex gap-8 items-center">
+                            
+                                {/* <div className="flex gap-8 items-center">
                                     <div className="relative w-fit pt-1">
                                         <VisitorDrawer />
-                                    </div>
+                                    </div> */}
                                     
                                     {/* User Profile Dropdown */}
-                                    <div className="relative group">
+                                    {/* <div className="relative group">
                                         <Link href={"/profile"}>
                                             <div className="flex items-center gap-2 rounded-full pr-3 py-1 bg-[#F3F3F3] hover:bg-gray-200 transition-colors">
                                                 <Avatar>
@@ -144,12 +144,12 @@ export const VisitorHeader: FC<VisitorHeaderProps> = ({ sticky = false }) => {
                                                         className="w-10 h-10 object-cover rounded-full"
                                                     />
                                                 </Avatar>
-                                                <h6 className="text-btn-sm">{userName}</h6>
+                                                <h6 className="text-btn-sm">Numm</h6>
                                             </div>
                                         </Link>
                                     </div>
-                                </div>
-                            ) : (
+                                </div> */}
+                        
                                 <div className="flex gap-5">
                                     <Link href={"/register"}>
                                         <Button size={"md"} className="w-26" variant={"outline"}>
@@ -162,7 +162,7 @@ export const VisitorHeader: FC<VisitorHeaderProps> = ({ sticky = false }) => {
                                         </Button>
                                     </Link>
                                 </div>
-                            )}
+                        
                         </section>
                     </div>
                 </div>
