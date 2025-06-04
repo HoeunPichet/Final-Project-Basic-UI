@@ -2,10 +2,10 @@ import { MuseumNearYou } from "./_components/museum-near-you";
 import { MuseumCollection } from "./_components/museum-collection";
 import { SmartImage } from "@/components/feature/fallback/smart-image";
 import { PageProps } from "@/types/response";
-import { Suspense } from "react";
+import { JSX, Suspense } from "react";
 import { MuseumSkeleton } from "./_components/museum-skeleton";
 
-export default async function MuseumPage({ searchParams }: PageProps) {
+export default function MuseumPage({ searchParams }: PageProps): JSX.Element {
     return (
         <div className="grid gap-12">
             <Suspense fallback={<MuseumSkeleton />}>
