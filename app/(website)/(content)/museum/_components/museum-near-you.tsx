@@ -8,7 +8,6 @@ import { PageProps } from "@/types/response";
 export const MuseumNearYou: React.FC<PageProps> = async ({ searchParams }) => {
     const resolvedSearchParams = await searchParams;
     const suspenseKey = `${resolvedSearchParams?.lat || ''}-${resolvedSearchParams?.lng || ''}-${resolvedSearchParams?.distance || '0'}`;
-    console.log(suspenseKey);
 
     return (
         <div className="grid gap-12 w-full pd-screen">
