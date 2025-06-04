@@ -41,7 +41,7 @@ export const MuseumCollection: React.FC<PageProps> = async ({ searchParams }) =>
                 </div>
 
                 {/* Museum Items */}
-                <Suspense key={suspenseKey} name="MuseumCollection" fallback={<ColectionSkeleton />}>
+                <Suspense key={suspenseKey} fallback={<ColectionSkeleton />}>
                     <MuseumItem searchParams={searchParams} />
                 </Suspense>
             </section>

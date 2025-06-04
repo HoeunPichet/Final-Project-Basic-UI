@@ -1,10 +1,15 @@
 import HeadingTitle from "@/components/feature/label/heading-title"
-import { FC, Suspense } from "react"
+import { Suspense } from "react"
 import { MapPicker } from "./map-picker"
 import MuseumArea from "./museum-area";
 import { MuseumAreaSkeleton } from "./area-skeleton";
+import { PageProps } from "@/types/response";
 
-export const MuseumNearYou: FC = () => {
+export const MuseumNearYou: React.FC<PageProps> = async ({ searchParams }) => {
+    const resolvedSearchParams = await searchParams;
+    const suspenseKey = `${resolvedSearchParams?.lat || ''}-${resolvedSearchParams?.lng || ''}-${resolvedSearchParams?.distance || '0'}`;
+    console.log(suspenseKey);
+
     return (
         <div className="grid gap-12 w-full pd-screen">
             {/* Museum Near You */}
@@ -16,8 +21,8 @@ export const MuseumNearYou: FC = () => {
             {/* Museum in your area */}
             <section className="grid gap-10">
                 <HeadingTitle title="Museum" highlight="In Your Area" />
-                <Suspense fallback={<MuseumAreaSkeleton />}>
-                    <MuseumArea />
+                <Suspense key={suspenseKey} fallback={<MuseumAreaSkeleton />}>
+                    <MuseumArea searchParams={searchParams} />
                 </Suspense>
             </section>
         </div>
