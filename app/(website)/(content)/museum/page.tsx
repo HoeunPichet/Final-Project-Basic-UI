@@ -21,7 +21,7 @@ export default async function MuseumPage({ searchParams }: PageProps) {
 
                 <div className="container grid gap-12">
                     {/* Museum Near You */}
-                    <MuseumNearYou />
+                    <MuseumNearYou searchParams={searchParams} />
                     {/* Museum Collections */}
                     <MuseumCollection searchParams={searchParams} />
                 </div>

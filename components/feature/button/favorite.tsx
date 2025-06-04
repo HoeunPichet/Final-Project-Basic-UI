@@ -2,7 +2,7 @@ import { Heart } from "iconsax-reactjs";
 import React, { useId } from "react";
 
 type FavoriteProps = {
-    id: number;
+    id: string | number;
     isFavorite: boolean;
 };
 
