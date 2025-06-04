@@ -1,9 +1,9 @@
 import { Clock, Location, Star1 } from 'iconsax-reactjs';
 import Image from 'next/image';
 import React from 'react';
-import Favorite from '../button/favorite';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import Favorite from '@/components/feature/button/favorite';
 
 export type MuseumAreaProps = {
     id: number;

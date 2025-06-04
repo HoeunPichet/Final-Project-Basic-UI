@@ -9,7 +9,7 @@ export const ColectionSkeleton: FC = ({ count = 4 }: { count?: number }) => (
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 w-full gap-7 xl:gap-10">
             {Array.from({ length: count }).map((_, index) => (
-                <MuseumCardSkeleton key={index} />
+                <MuseumItemSkeleton key={index} />
             ))}
         </div>
     </>
@@ -17,7 +17,7 @@ export const ColectionSkeleton: FC = ({ count = 4 }: { count?: number }) => (
 
 
 // Individual skeleton card component
-const MuseumCardSkeleton: FC = () => (
+const MuseumItemSkeleton: FC = () => (
     <div className="overflow-hidden rounded-md relative bg-white shadow-400 animate-pulse">
         {/* Image skeleton */}
         <div className="h-52 bg-grey-100"></div>

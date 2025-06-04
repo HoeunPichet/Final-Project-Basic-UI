@@ -2,7 +2,6 @@
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { startTransition } from "react";
 
 type CategoryProps = {
     museumCategoryId: string;
@@ -25,9 +24,7 @@ export const SelectCategory: React.FC<{ items: CategoryProps[] }> = ({ items }) 
         // Reset to page 1 when category changes
         params.delete("page");
 
-        startTransition(() => {
-            router.push(`${pathname}?${params.toString()}`, { scroll: false });
-        })
+        router.push(`${pathname}?${params.toString()}`, { scroll: false });
     }
 
     return (

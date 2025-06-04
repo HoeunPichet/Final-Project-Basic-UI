@@ -19,6 +19,7 @@
         "@radix-ui/react-slot": "^1.2.3",
         "@radix-ui/react-switch": "^1.2.5",
         "@radix-ui/react-tooltip": "^1.2.7",
+        "@react-google-maps/api": "^2.20.6",
         "@react-three/drei": "^10.0.8",
         "@react-three/fiber": "^9.1.2",
         "aos": "^2.3.4",

@@ -33,9 +33,10 @@ type MuseumComponentProps = {
 export const MuseumItem: React.FC<PageProps> = async ({ searchParams }) => {
     const resolvedSearchParams = await searchParams;
     const page = resolvedSearchParams?.page || "";
-    const category = (resolvedSearchParams?.category == "all" ? "" : resolvedSearchParams?.category) || "";
+    const category = resolvedSearchParams?.category || "";
+    const search = resolvedSearchParams?.search || "";
 
-    const responseMuseum = await apiRequest<ApiResponse<MuseumComponentProps>>(`/museums/filter?page=${page}&size=10&museumCategoryId=${category}&status=APPROVED`);
+    const responseMuseum = await apiRequest<ApiResponse<MuseumComponentProps>>(`/museums/filter?page=${page}&size=10&search=${search}&museumCategoryId=${category}&status=APPROVED`);
     const museums = responseMuseum?.payload?.items || [];
     const paging = responseMuseum?.payload?.pagination;
 
