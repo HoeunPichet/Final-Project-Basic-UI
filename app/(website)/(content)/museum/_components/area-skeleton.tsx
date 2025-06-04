@@ -2,7 +2,7 @@
 const MuseumAreaItemSkeleton = () => (
     <div className="w-full flex items-center gap-8 overflow-hidden rounded-md bg-white shadow-400 animate-pulse">
         {/* Image skeleton */}
-        <div className="w-50 min-h-50 h-full bg-grey-200"></div>
+        <div className="w-50 min-h-50 h-full shrink-0 bg-grey-200"></div>
 
         {/* Content skeleton */}
         <div className="basis-full h-full flex flex-col gap-2 xl:gap-2.5 relative py-5 pr-5">
@@ -46,7 +46,7 @@ const MuseumAreaItemSkeleton = () => (
 );
 
 // Main skeleton component for the museum list
-const MuseumAreaSkeleton = ({ count = 6 }: { count?: number }) => (
+const MuseumAreaSkeleton = ({ count = 4 }: { count?: number }) => (
     <div className="grid lg:grid-cols-2 w-full gap-7 xl:gap-10">
         {[...Array(count)].map((_, index) => (
             <MuseumAreaItemSkeleton key={index} />
