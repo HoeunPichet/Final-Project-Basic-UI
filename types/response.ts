@@ -1,0 +1,25 @@
+export type ApiResponse<T> = {
+    success?: boolean;
+    message?: string;
+    payload?: T;
+    status?: string;
+    timestamp?: string;
+};
+
+// Pagination Type
+export type PaginationProps = {
+    totalItems: number;
+    totalPages: number;
+    currentPage: number;
+    pageSize: number;
+    hasNextPage?: number;
+    hasPreviousPage?: number;
+    nextPage?: number | null;
+    previousPage?: number | null;
+    firstPage?: number | null;
+    lastPage?: number | null;
+};
+
+export type PageProps = {
+    searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
+};
