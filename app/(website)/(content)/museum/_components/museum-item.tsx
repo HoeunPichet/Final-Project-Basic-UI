@@ -4,11 +4,11 @@ import Pagination from "@/components/feature/lib/pagination";
 import { ShowAmount } from "@/components/feature/lib/show-amount";
 import StarRating from "@/components/feature/lib/star-rating";
 import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ApiResponse, PageProps, PaginationProps } from "@/types/response";
 import { apiRequest } from "@/utils/api";
 import Link from "next/link";
 import { EmptyMuseum } from "./empty-museum";
+import { SortMuseum } from "./sort-museum";
 
 type MuseumProps = {
     museumId: number;
@@ -35,8 +35,9 @@ export const MuseumItem: React.FC<PageProps> = async ({ searchParams }) => {
     const page = resolvedSearchParams?.page || "";
     const category = resolvedSearchParams?.category || "";
     const search = resolvedSearchParams?.search || "";
+    const sort = resolvedSearchParams?.sort || "latest";
 
-    const responseMuseum = await apiRequest<ApiResponse<MuseumComponentProps>>(`/museums/filter?page=${page}&size=10&search=${search}&museumCategoryId=${category}&status=APPROVED`);
+    const responseMuseum = await apiRequest<ApiResponse<MuseumComponentProps>>(`/museums/filter?page=${page}&size=10&search=${search}&museumCategoryId=${category}&status=APPROVED&museumSort=${sort}`);
     const museums = responseMuseum?.payload?.items || [];
     const paging = responseMuseum?.payload?.pagination;
 
@@ -44,18 +45,7 @@ export const MuseumItem: React.FC<PageProps> = async ({ searchParams }) => {
         <>
             <div className="flex w-full justify-between items-center">
                 <ShowAmount paging={paging} />
-                <div className="flex items-center gap-5">
-                    <label htmlFor="sortby" className="text-p1">Sort by:</label>
-                    <Select name="sortby">
-                        <SelectTrigger className="w-48">
-                            <SelectValue placeholder="Latest" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectItem value="Latest">Latest</SelectItem>
-                            <SelectItem value="Popular">Popular</SelectItem>
-                        </SelectContent>
-                    </Select>
-                </div>
+                <SortMuseum />
             </div>
             {(!museums || museums.length === 0) && <EmptyMuseum />}
 
