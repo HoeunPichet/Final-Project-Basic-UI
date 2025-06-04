@@ -408,7 +408,7 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
                                 placeholder={
                                     isLoadingAddress
                                         ? (hasInitialized ? "Loading address..." : "Getting your location...")
-                                        : "Enter your location or use current location (Press Enter to search)"
+                                        : "Enter your location or use current location"
                                 }
                                 value={selectedAddress}
                                 onChange={handleAddressChange}
@@ -432,9 +432,6 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
                                             {suggestion.description}
                                         </button>
                                     ))}
-                                    <div className="px-4 py-2 text-xs text-gray-500 border-t border-grey-100">
-                                        Press Enter to select the first suggestion or Escape to close
-                                    </div>
                                 </div>
                             )}
                         </div>
