@@ -15,7 +15,7 @@ const HeadingTitle: React.FC<HeadingTitleProps> = ({
 }) => {
 
     return (
-        <h1 className={`text-h4 ${className}`}>
+        <h1 className={`text-h4 ${className}`} data-aos="fade-right" data-aos-delay="400" data-aos-duration="500">
             {first && (
                 <>
                     <span className="text-grey-900">{title} </span>{' '}
