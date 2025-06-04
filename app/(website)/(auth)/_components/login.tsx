@@ -13,6 +13,8 @@ import Image from "next/image";
 import { loginAction } from "@/action/auth/login-action";
 import { toast } from "react-toastify";
 import { signIn } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import loadingImage from "../../../../public/loading/loading.svg"
 // Zod validation schema
 const loginSchema = z.object({
   email: z
@@ -31,6 +33,8 @@ type LoginFormData = z.infer<typeof loginSchema>;
 export const LoginForm: FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+  const router = useRouter();
+
 
   const {
     register,
@@ -46,6 +50,7 @@ export const LoginForm: FC = () => {
 
   // Handle credentials login (your existing method)
   const handleLogin = async (data: LoginFormData) => {
+  
     setIsLoading(true);
     try {
       // Use your existing server action
@@ -53,24 +58,18 @@ export const LoginForm: FC = () => {
       console.log("Login response:", result);
       if (result?.data?.status === "OK") {
         toast.success(result?.data?.message);
-        
-        // After successful login with your API, create NextAuth session
-
-        // if (nextAuthResult?.error) {
-        //   console.error("NextAuth session creation failed:", nextAuthResult.error);
-          // Still redirect since your API login was successful
-        //   router.push("/");
-        // } else {
-        //   router.push("/");
-        // }
+        router.push("/");
       } else {
-        toast.error("Login failed. Please check your credentials.");
+        toast.error(
+          result?.data?.errors?.password ||
+          result?.data?.errors?.message 
+        );
       }
-    } catch (error) {   
+
+    } catch (error) {
       console.error("Login error:", error);
-      toast.error(error instanceof Error ? error.message : "Login failed");
     } finally {
-      setIsLoading(false);  
+      setIsLoading(false);
     }
   };
 
@@ -80,15 +79,9 @@ export const LoginForm: FC = () => {
     try {
       const result = await signIn("google", {
         redirect: true,
-        callbackUrl: "/",  
+        callbackUrl: "/",
       });
-      console.log(result);
-      // if (result?.error) {
-      //   toast.error("Google login failed. Please try again.");
-      //   console.error("Google login error:", result.error);
-      // } else if (result?.url) {
-      //   toast.success("Google login successful!");
-      // }
+      console.log(result)
     } catch (error) {
       console.error("Google login error:", error);
       toast.error("An error occurred during Google login");
@@ -99,7 +92,7 @@ export const LoginForm: FC = () => {
 
   return (
     <div className="w-full max-w-md mx-auto">
-      <form 
+      <form
         onSubmit={handleSubmit(handleLogin)}
         className="mx-auto w-[33.5rem] mt-20 lg:mt-0 flex flex-col justify-start"
       >
@@ -107,7 +100,7 @@ export const LoginForm: FC = () => {
           <h2 className="text-h4 md:text-4xl text-primary-700">
             Welcome to SelaMonty!
           </h2>
-          <h1 className="text-h4 pt-2">Login</h1>
+          <h1 className="text-h4 pt-2 text-grey-900">Login</h1>
         </div>
 
         <fieldset className="flex flex-col gap-8 mt-5 relative z-10">
@@ -167,13 +160,13 @@ export const LoginForm: FC = () => {
             className="w-full text-white"
             disabled={isLoading || isGoogleLoading}
           >
-            {isLoading ? "Logging in..." : "Login"}
+            {isLoading ? <Image src={loadingImage} className="w-7 h-7 object-cover" alt="loading"/> : "Login"}
           </Button>
 
           {/* Registration and Google Sign-in */}
           <div className="flex flex-col w-full gap-5">
             <div className="flex items-center justify-center gap-2">
-              <span className="text-gray-900">
+              <span className="text-grey-900">
                 Don&apos;t have an account?
               </span>
               <Link
@@ -183,13 +176,13 @@ export const LoginForm: FC = () => {
                 Register
               </Link>
             </div>
-            
+
             {/* Updated Google Sign-in Button */}
-            <button
+            <Button
               type="button"
               onClick={handleGoogleLogin}
               disabled={isLoading || isGoogleLoading}
-              className="flex items-center justify-center gap-2 bg-white rounded-md border border-gray-400 px-4 py-2.5 hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex items-center justify-center cursor-pointer gap-2 bg-white rounded-md border border-grey-400 px-4 py-2.5 hover:bg-grey-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Image
                 src="/auth/google.png"
@@ -197,10 +190,10 @@ export const LoginForm: FC = () => {
                 height={24}
                 alt="Google"
               />
-              <span className="font-medium text-gray-900">
-                {isGoogleLoading ? "Signing in..." : "Sign in with Google"}
+              <span className="text-s1 text-grey-700">
+                {isGoogleLoading ? <Image src={loadingImage} className="w-7 h-7 object-cover" alt="loading"/> : "Sign in with Google"}
               </span>
-            </button>
+            </Button>
           </div>
         </fieldset>
       </form>

@@ -1,6 +1,8 @@
 "use server";
 
+import { signIn } from "@/auth";
 import authService from "@/service/auth/auth.service";
+import { toast } from "react-toastify";
 // Define the type for the login parameters
 interface LoginParams {
   email: string;
@@ -14,11 +16,14 @@ export const loginAction = async ({ email, password }: LoginParams) => {
     }
    
     const result = await authService.loginService({ email, password });
-     
-    if (!result.success) {
-      throw new Error(result.error || "Login failed");
-    }
+     await signIn("credentials", {
+      email,
+      password,
+      redirect: false, 
+    });
     console.log(`Login successful for user: `, result);
+    const profileResult = await authService.getProfile();
+    console.log("Profile data:", profileResult.data);
     
     return {
       success: true,
@@ -28,6 +33,6 @@ export const loginAction = async ({ email, password }: LoginParams) => {
     
   } catch (error) {
     console.error("Login action error:", error);
-    throw new Error(error instanceof Error ? error.message : "Login failed");
-  }
+      toast.error(error instanceof Error ? error.message : "Login failed")
+    }
 };

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
@@ -12,6 +13,7 @@ const config: NextAuthConfig = {
         password: { label: "Password", type: "password" },
       },
       authorize: async (credentials): Promise<User | null> => {
+
         if (!credentials?.email || !credentials?.password) {
           return null;
         }
@@ -20,20 +22,19 @@ const config: NextAuthConfig = {
           email: credentials.email as string,
           password: credentials.password as string,
         };
-
+        
         try {
-          const response = await authService.loginService(loginCredentials);
-          console.log("📊 Login response:", response);
-          
-          if (response.data.status === "OK") {
-            console.log("✅ Login successful, user:", response.data.user);
-            return response.data.user;
+          const response = await authService.loginService(loginCredentials); 
+           
+          if (response?.data.status === "OK") {
+           
+            return response?.data;
           } else {
-            console.log("❌ Login failed:", response.data.errors);
-            return null;
+           
+            return response?.data || null; 
           }
         } catch (error) {
-          console.error("❌ Authorization error:", error);
+          console.error("❌ Error during credentials authorization:", error);
           return null;
         }
       },
@@ -51,12 +52,11 @@ const config: NextAuthConfig = {
   ],
   secret: process.env.NEXTAUTH_SECRET,
   callbacks: {
-    async signIn({ user, account, profile }) {
-      console.log("🔐 SignIn callback:", { user, account, profile });
+    async signIn({  account }) {
       
       if (account?.provider === "google" && account?.id_token) {
         try {
-          const response = await fetch(`${process.env.NEXTAUTH_URL}/api/v1/auths/google/sign-in/visitor`, {
+          const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL }/auths/google/sign-in/visitor`, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -65,7 +65,7 @@ const config: NextAuthConfig = {
               idToken: account.id_token
             })
           });
-          console.log("response:" , response)
+          
 
           if (response.ok) {
             const userData = await response.json();
@@ -85,7 +85,6 @@ const config: NextAuthConfig = {
     },
 
     async jwt({ token, user, account }) {
-      console.log("🎫 JWT callback - user:", user, "token:", token, "account:", account);
       
       if (user) {
         token.user = user;
@@ -99,10 +98,11 @@ const config: NextAuthConfig = {
     },
 
     async session({ session, token }) {
-      console.log("👤 Session callback - token:", token, "session:", session);
+     
       if (token.user) {
         session.user = {
           ...session.user,
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
           ...token.user as any,
         };
       }
@@ -110,8 +110,6 @@ const config: NextAuthConfig = {
       if (token.idToken) {
         (session as any).idToken = token.idToken;
       }
-      
-      console.log("📤 Final session:", session);
       return session;
     },
   },

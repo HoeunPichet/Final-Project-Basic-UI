@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "@/style/globals.css";
 import { satoshi } from "@/lib/font";
 import { ToastProvider } from "@/components/feature/toast/ToastProviderProps ";
+import SessionWrapper from "./SessionProvider";
 
 const siteUrl = new URL(process.env.SITE_URL || "http://localhost:3000");
 
@@ -122,12 +123,13 @@ export default function RootLayout({
                     }}
                 />
             </head>
-            <body className={`text-p1 ${satoshi.className}`}>
-                 <ToastProvider>
-          {children}
-        </ToastProvider>
-               
-            </body>
+            <SessionWrapper>
+                <body className={`text-p1 ${satoshi.className}`}>
+                    <ToastProvider>
+                        {children}
+                    </ToastProvider>
+                </body>  
+            </SessionWrapper>
         </html >
     );
 }
