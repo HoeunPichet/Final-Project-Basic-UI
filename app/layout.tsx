@@ -126,7 +126,7 @@ export default function RootLayout({
             <SessionWrapper>
                 <body className={`text-p1 ${satoshi.className}`}>
                         {children}
-                         <Toaster />
+                        <Toaster />
                 </body>  
             </SessionWrapper>
         </html >
