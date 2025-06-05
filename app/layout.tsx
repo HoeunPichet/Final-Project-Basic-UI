@@ -126,8 +126,13 @@ export default function RootLayout({
             <SessionWrapper>
                 <body className={`text-p1 ${satoshi.className}`}>
                         {children}
+<<<<<<< HEAD
                          <Toaster />
                 </body>  
+=======
+                    </ToastProvider>
+                </body>
+>>>>>>> 3afd69b5fe932caa318c56886967b022cedb3deb
             </SessionWrapper>
         </html >
     );

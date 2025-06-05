@@ -4,13 +4,14 @@
 import React, { useState, useCallback, useRef, useEffect } from "react";
 import {
     GoogleMap,
-    LoadScript,
+    useLoadScript,
     Marker,
 } from "@react-google-maps/api";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Gps } from "iconsax-reactjs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useRouter, useSearchParams } from 'next/navigation';
 
 // Props
 type LatLng = {
@@ -24,14 +25,25 @@ type AddressSuggestion = {
 };
 
 type MapPickerProps = {
-    onLocationSelect?: (coords: LatLng, address?: string) => void;
+    onLocationSelect?: (coords: LatLng, address?: string, distance?: string) => void;
 };
 
 const libraries: ("places")[] = ["places"];
 
 export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
+    const router = useRouter();
+    const searchParams = useSearchParams();
+
+    // Use useLoadScript hook instead of LoadScript component
+    const { isLoaded, loadError } = useLoadScript({
+        googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!,
+        libraries: libraries,
+        preventGoogleFontsLoading: true, // Prevents loading Google Fonts
+    });
+
     const [selectedPosition, setSelectedPosition] = useState<LatLng | null>(null);
     const [selectedAddress, setSelectedAddress] = useState<string>("");
+    const [selectedDistance, setSelectedDistance] = useState<string>("5");
     const [mapCenter, setMapCenter] = useState<LatLng>({
         lat: 11.5658595,
         lng: 104.9265715
@@ -54,6 +66,37 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
         mapTypeControl: true,
         fullscreenControl: true,
     };
+
+    // Function to update URL with current location and distance
+    const updateURL = useCallback((position: LatLng, distance: string) => {
+        const params = new URLSearchParams(searchParams.toString());
+        params.set('lat', position.lat.toFixed(6));
+        params.set('lng', position.lng.toFixed(6));
+        params.set('distance', distance);
+
+        // Use replace to avoid adding to browser history on every change
+        router.push(`?${params.toString()}`, { scroll: false });
+    }, [router, searchParams]);
+
+    // Initialize from URL parameters
+    useEffect(() => {
+        const lat = searchParams.get('lat');
+        const lng = searchParams.get('lng');
+        const distance = searchParams.get('distance');
+
+        if (lat && lng) {
+            const position = {
+                lat: parseFloat(lat),
+                lng: parseFloat(lng)
+            };
+            setSelectedPosition(position);
+            setMapCenter(position);
+        }
+
+        if (distance) {
+            setSelectedDistance(distance);
+        }
+    }, [searchParams]);
 
     // Move getAddressFromCoords BEFORE autoSelectInitialLocation
     const getAddressFromCoords = useCallback(async (position: LatLng) => {
@@ -82,6 +125,23 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
     const autoSelectInitialLocation = useCallback(async () => {
         if (hasInitialized) return;
 
+        // Check if we already have URL parameters
+        const urlLat = searchParams.get('lat');
+        const urlLng = searchParams.get('lng');
+
+        if (urlLat && urlLng) {
+            // Use URL parameters if available
+            const position = {
+                lat: parseFloat(urlLat),
+                lng: parseFloat(urlLng)
+            };
+            const address = await getAddressFromCoords(position);
+            setSelectedAddress(address);
+            onLocationSelect?.(position, address, selectedDistance);
+            setHasInitialized(true);
+            return;
+        }
+
         setHasInitialized(true);
         setIsLoadingAddress(true);
 
@@ -102,7 +162,9 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
                     setSelectedAddress(address);
                     setIsLoadingAddress(false);
 
-                    onLocationSelect?.(pos, address);
+                    // Update URL and call callback
+                    updateURL(pos, selectedDistance);
+                    onLocationSelect?.(pos, address, selectedDistance);
                 },
                 async () => {
                     // Geolocation denied or failed - use fallback location
@@ -120,7 +182,9 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
                     setSelectedAddress(address);
                     setIsLoadingAddress(false);
 
-                    onLocationSelect?.(fallbackPos, address);
+                    // Update URL and call callback
+                    updateURL(fallbackPos, selectedDistance);
+                    onLocationSelect?.(fallbackPos, address, selectedDistance);
                 },
                 {
                     enableHighAccuracy: true,
@@ -144,9 +208,11 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
             setSelectedAddress(address);
             setIsLoadingAddress(false);
 
-            onLocationSelect?.(fallbackPos, address);
+            // Update URL and call callback
+            updateURL(fallbackPos, selectedDistance);
+            onLocationSelect?.(fallbackPos, address, selectedDistance);
         }
-    }, [hasInitialized, getAddressFromCoords, onLocationSelect]);
+    }, [hasInitialized, getAddressFromCoords, onLocationSelect, selectedDistance, updateURL, searchParams]);
 
     // Initialize services when map loads
     const onMapLoad = useCallback((map: google.maps.Map) => {
@@ -164,13 +230,13 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
     // Auto-initialize when component mounts (fallback if map doesn't load)
     useEffect(() => {
         const timer = setTimeout(() => {
-            if (!hasInitialized) {
+            if (!hasInitialized && isLoaded) {
                 autoSelectInitialLocation();
             }
         }, 2000); // Wait 2 seconds for map to load
 
         return () => clearTimeout(timer);
-    }, [autoSelectInitialLocation, hasInitialized]);
+    }, [autoSelectInitialLocation, hasInitialized, isLoaded]);
 
     // Function to get place suggestions with debouncing
     const getPlaceSuggestions = useCallback((input: string) => {
@@ -226,13 +292,16 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
 
                     setSelectedPosition(position);
                     setMapCenter(position);
-                    onLocationSelect?.(position, description);
+
+                    // Update URL and call callback
+                    updateURL(position, selectedDistance);
+                    onLocationSelect?.(position, description, selectedDistance);
                 } else {
                     console.log("Place details request failed due to: " + status);
                 }
             }
         );
-    }, [onLocationSelect]);
+    }, [onLocationSelect, selectedDistance, updateURL]);
 
     // Function to search address when Enter is pressed
     const searchAddress = useCallback(async () => {
@@ -254,7 +323,10 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
                     setSelectedPosition(position);
                     setMapCenter(position);
                     setSelectedAddress(results[0].formatted_address);
-                    onLocationSelect?.(position, results[0].formatted_address);
+
+                    // Update URL and call callback
+                    updateURL(position, selectedDistance);
+                    onLocationSelect?.(position, results[0].formatted_address, selectedDistance);
                 } else {
                     console.log("Geocoder failed due to: " + status);
                     // If direct geocoding fails, try using the first suggestion if available
@@ -264,7 +336,7 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
                 }
             }
         );
-    }, [selectedAddress, addressSuggestions, selectPlaceFromSuggestion, onLocationSelect]);
+    }, [selectedAddress, addressSuggestions, selectPlaceFromSuggestion, onLocationSelect, selectedDistance, updateURL]);
 
     const handleMapClick = useCallback(
         async (event: google.maps.MapMouseEvent) => {
@@ -281,9 +353,11 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
             const address = await getAddressFromCoords(position);
             setSelectedAddress(address);
 
-            onLocationSelect?.(position, address);
+            // Update URL and call callback
+            updateURL(position, selectedDistance);
+            onLocationSelect?.(position, address, selectedDistance);
         },
-        [onLocationSelect, getAddressFromCoords]
+        [onLocationSelect, getAddressFromCoords, selectedDistance, updateURL]
     );
 
     const handleMarkerDragEnd = useCallback(
@@ -300,9 +374,11 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
             const address = await getAddressFromCoords(position);
             setSelectedAddress(address);
 
-            onLocationSelect?.(position, address);
+            // Update URL and call callback
+            updateURL(position, selectedDistance);
+            onLocationSelect?.(position, address, selectedDistance);
         },
-        [onLocationSelect, getAddressFromCoords]
+        [onLocationSelect, getAddressFromCoords, selectedDistance, updateURL]
     );
 
     const getCurrentLocation = () => {
@@ -322,7 +398,9 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
                     const address = await getAddressFromCoords(pos);
                     setSelectedAddress(address);
 
-                    onLocationSelect?.(pos, address);
+                    // Update URL and call callback
+                    updateURL(pos, selectedDistance);
+                    onLocationSelect?.(pos, address, selectedDistance);
                 },
                 (error) => {
                     console.log("Error getting current location:", error);
@@ -334,6 +412,17 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
                     maximumAge: 300000
                 }
             );
+        }
+    };
+
+    // Handle distance change
+    const handleDistanceChange = (value: string) => {
+        setSelectedDistance(value);
+
+        // Update URL if we have a selected position
+        if (selectedPosition) {
+            updateURL(selectedPosition, value);
+            onLocationSelect?.(selectedPosition, selectedAddress, value);
         }
     };
 
@@ -396,6 +485,15 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
         };
     }, []);
 
+    // Handle loading and error states
+    if (loadError) {
+        return <div className="self-center justify-self-center">Error loading Google Maps</div>;
+    }
+
+    if (!isLoaded) {
+        return <div className="self-center justify-self-center">Loading Google Maps...</div>;
+    }
+
     return (
         <div style={{ width: "100%", height: "500px" }}>
             <div className="grid gap-5">
@@ -447,15 +545,19 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
                     </div>
                     <div className="flex items-center gap-5">
                         <label htmlFor="distance" className="text-p1">Distance:</label>
-                        <Select name="distance">
+                        <Select
+                            name="distance"
+                            value={selectedDistance}
+                            onValueChange={handleDistanceChange}
+                        >
                             <SelectTrigger className="w-48">
                                 <SelectValue placeholder="Within 5 km" />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="1km">Within 1 km</SelectItem>
-                                <SelectItem value="2km">Within 2 km</SelectItem>
-                                <SelectItem value="5km">Within 5 km</SelectItem>
-                                <SelectItem value="10km">Within 10 km</SelectItem>
+                                <SelectItem value="1">Within 1 km</SelectItem>
+                                <SelectItem value="2">Within 2 km</SelectItem>
+                                <SelectItem value="5">Within 5 km</SelectItem>
+                                <SelectItem value="10">Within 10 km</SelectItem>
                             </SelectContent>
                         </Select>
                     </div>
@@ -463,28 +565,28 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
 
                 {/* Google Map */}
                 <div className="w-full h-[26rem] rounded-sm border border-grey-400 overflow-hidden">
-                    <LoadScript
-                        googleMapsApiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!}
-                        libraries={libraries}
+                    <GoogleMap
+                        ref={mapRef as any}
+                        mapContainerStyle={{ width: "100%", height: "500px" }}
+                        center={mapCenter}
+                        zoom={15}
+                        options={mapOptions}
+                        onClick={handleMapClick}
+                        onLoad={onMapLoad}
                     >
-                        <GoogleMap
-                            ref={mapRef as any}
-                            mapContainerStyle={{ width: "100%", height: "500px" }}
-                            center={mapCenter}
-                            zoom={15}
-                            options={mapOptions}
-                            onClick={handleMapClick}
-                            onLoad={onMapLoad}
-                        >
-                            {selectedPosition && (
-                                <Marker
-                                    position={selectedPosition}
-                                    draggable={true}
-                                    onDragEnd={handleMarkerDragEnd}
-                                />
-                            )}
-                        </GoogleMap>
-                    </LoadScript>
+                        {selectedPosition && (
+                            <Marker
+                                icon={{
+                                    url: "/icon/user-marker.png",
+                                    size: new google.maps.Size(40, 40), // Use the Size constructor
+                                    scaledSize: new google.maps.Size(40, 40) // Use the Size constructor
+                                }}
+                                position={selectedPosition}
+                                draggable={true}
+                                onDragEnd={handleMarkerDragEnd}
+                            />
+                        )}
+                    </GoogleMap>
                 </div>
             </div>
         </div>
