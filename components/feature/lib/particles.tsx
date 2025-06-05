@@ -5,7 +5,12 @@ import Particles from "react-tsparticles";
 import { loadSlim } from "tsparticles-slim";
 import type { Engine, IOptions, MoveDirection, RecursivePartial } from "tsparticles-engine";
 
-const ParticlesComponent = () => {
+type ParticlesComponentProps = {
+    id?: string;
+    number?: number
+}
+
+const ParticlesComponent: React.FC<ParticlesComponentProps> = ({ id = "tsparticles", number = 50 }) => {
     const particlesInit = useCallback(async (engine: Engine) => {
         await loadSlim(engine);
     }, []);
@@ -70,7 +75,7 @@ const ParticlesComponent = () => {
                     enable: true,
                     area: 800,
                 },
-                value: 50,
+                value: number,
             },
             opacity: {
                 value: 0.8,
@@ -79,7 +84,7 @@ const ParticlesComponent = () => {
                 type: "circle",
             },
             size: {
-                value: { min: 1, max: 3 },
+                value: { min: 2, max: 5 },
             },
         },
         detectRetina: true,
@@ -87,7 +92,7 @@ const ParticlesComponent = () => {
 
     return (
         <Particles
-            id="tsparticles"
+            id={id}
             init={particlesInit}
             options={options}
             className="absolute w-full h-full left-0 top-0 z-0"

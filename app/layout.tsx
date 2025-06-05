@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "@/style/globals.css";
 import { satoshi } from "@/lib/font";
+import { ToastProvider } from "@/components/feature/toast/ToastProviderProps ";
+import SessionWrapper from "./SessionProvider";
 
 const siteUrl = new URL(process.env.SITE_URL || "http://localhost:3000");
 
@@ -16,7 +18,7 @@ export const metadata: Metadata = {
 
     // Content type and encoding
     metadataBase: siteUrl,
-    // manifest: '/manifest.json',
+    manifest: "/manifest.json",
 
     // Open Graph metadata for social sharing
     openGraph: {
@@ -64,13 +66,13 @@ export const metadata: Metadata = {
     },
 
     // App information
-    applicationName: "Sela Monti",
+    applicationName: "Sela Monty",
     authors: [{ name: "BTB Class Team", url: `${siteUrl}/about-us` }],
     generator: "Next.js",
     keywords: [
         "សិលាមន្ទីរ",
         "selamonty",
-        "sela monti",
+        "sela monty",
         "digital museum",
         "cambodia museum",
         "khmer museum",
@@ -121,7 +123,13 @@ export default function RootLayout({
                     }}
                 />
             </head>
-            <body className={`text-p1 ${satoshi.className}`}>{children}</body>
-        </html>
+            <SessionWrapper>
+                <body className={`text-p1 ${satoshi.className}`}>
+                    <ToastProvider>
+                        {children}
+                    </ToastProvider>
+                </body>
+            </SessionWrapper>
+        </html >
     );
 }

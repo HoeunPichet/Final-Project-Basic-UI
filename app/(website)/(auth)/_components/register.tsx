@@ -27,18 +27,20 @@ export const RegisterForm: FC = () => {
     return (
         <div className="relative w-full min-h-screen p-6 flex items-center justify-between">
             <form  className=" mx-auto w-[33.5rem] justify-content-center">
+                <div className="flex flex-col gap-1">
                 <h1 className="text-h4 lg:text-h4 text-primary-700">
-                    REGISTRATION
+                    Registration
                 </h1>
                 <p className="text-p1 text-grey-900">
                     Enter your details to register
                 </p>
+                </div>
                 {/* Role Cards */}
 
                 <fieldset className="flex flex-col gap-8 mt-5 relative z-10 w-full">
                     <div className="flex flex-col w-full gap-2">
                         <Label htmlFor="fullname">
-                            Full Name<span className='text-primary-500'>*</span>
+                            Full Name
                         </Label>
                         <Input
                             id="fullname"
@@ -47,12 +49,12 @@ export const RegisterForm: FC = () => {
 
                             startIcon={<User className="h-5 w-5 text-gray-400" />}
                             placeholder="full Name"
-                            required
+                            
                         />
                     </div>
                     <div className="flex flex-col w-full gap-2">
                         <Label htmlFor="email">
-                            Email Adress<span className="text-primary-500">*</span>
+                            Email Adress
                         </Label>
                         <Input
                             id="email"
@@ -60,12 +62,12 @@ export const RegisterForm: FC = () => {
                             type="email"
                             placeholder="Email Address"
                             startIcon={<Sms className="h-5 w-5 text-gray-400" />}
-                            required
+                            
                         />
                     </div>
                     <div className="flex flex-col w-full gap-2">
                         <Label htmlFor="password">
-                            Password <span className="text-primary-500">*</span>
+                            Password 
                         </Label>
                         <Input
                             id="password"
@@ -76,23 +78,25 @@ export const RegisterForm: FC = () => {
                             placeholder="Enter password"
                             startIcon={<Key className="h-5 w-5 text-gray-400" />}
                             togglePassword={true}
-                            required
+                            
                         />
                     </div>
                       {/* Next Button */}
+                      <Link href={"/register/visitor/otp"}>
                     <Button
-                     
+                         className='w-full'
                         type="submit"
                     >
                         <span>Register</span>
                     </Button>
+                    </Link>
                     <div className="flex flex-col w-full gap-5">
                         <div className="flex items-center justify-center gap-2">
                             <span className="text-gray-900">
                                 Already have an account?
                             </span>
                             <Link
-                                href="/register"
+                                href="/login"
                                 className="text-red-700 hover:underline"
                             >
                                 Login
@@ -118,9 +122,6 @@ export const RegisterForm: FC = () => {
                             </button>
                         </div>
                     </div>
-
-                  
-
                 </fieldset>
             </form>
         </div>

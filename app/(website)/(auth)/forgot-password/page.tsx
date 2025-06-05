@@ -2,37 +2,29 @@ import { AuthHeader } from "@/components/layout/auth-header";
 import Image from "next/image";
 import { JSX } from "react";
 import { ForgotPasswordForm } from "../_components/forgot-password";
-import { ArrowLeft2 } from "iconsax-reactjs";
-import Link from "next/link";
 
 export default function ForgetPasswordPage(): JSX.Element {
     return (
         <>
             <div className="relative w-full min-h-screen p-6 flex items-center justify-between">
                 <AuthHeader />
-                <Link href={"/login"}> 
-                <button className="absolute top-30 left-5 text-grey-700 cursor-pointer hover:text-grey-900 flex items-center gap-1">
-                    <ArrowLeft2/>
-                    Back login
-                </button>
-                </Link>
                 <ForgotPasswordForm />
                 <div className="absolute bottom-0 left-0">
                     <Image
-                        src="/auth/Apsara.svg"
+                        src="/auth/apsara.svg"
                         className="object-cover w-[20rem] hidden md:block"
                         width={680}
                         height={680}
-                        alt="Apsara"
+                        alt="apsara"
                     />
                 </div>
                 <div className="absolute bottom-0 right-0 w-fit h-fit">
                     <Image
-                        src="/auth/Angkor.svg"
+                        src="/auth/angkor.svg"
                         className="object-cover ml-auto w-4/5 h-auto"
                         width={813}
                         height={462}
-                        alt="Angkor"
+                        alt="angkor"
                     />
                 </div>
 
@@ -42,7 +34,7 @@ export default function ForgetPasswordPage(): JSX.Element {
                         className="object-cover rotate-10"
                         width={140}
                         height={140}
-                        alt="Romdom"
+                        alt="romdom"
                     />
                 </div>
                 <div className="absolute top-4/7 right-1/7 w-fit h-fit hidden lg:block">
@@ -51,7 +43,7 @@ export default function ForgetPasswordPage(): JSX.Element {
                         className="object-cover rotate-10"
                         width={140}
                         height={140}
-                        alt="Romdom"
+                        alt="romdom"
                     />
                 </div>
             </div>

@@ -3,6 +3,7 @@
 import React, { FC, useState } from "react";
 import { useKeenSlider } from "keen-slider/react";
 import HeroSection from "./hero-section";
+import { ArrowLeft2, ArrowRight2 } from "iconsax-reactjs";
 
 const HeroSlide: FC = () => {
     const [currentSlide, setCurrentSlide] = React.useState(0);
@@ -30,7 +31,7 @@ const HeroSlide: FC = () => {
 
     return (
         <>
-            <div className="relative">
+            <div className="grid w-full relative">
                 <div
                     ref={sliderRef}
                     className="keen-slider flex w-full overflow-hidden"
@@ -42,21 +43,9 @@ const HeroSlide: FC = () => {
                 {loaded && instanceRef.current && (
                     <button
                         onClick={() => instanceRef.current?.prev()}
-                        className="absolute left-4 top-6/10 transform -translate-y-1/2 z-20 cursor-pointer text-white p-3 rounded-full transition-all duration-300"
+                        className="absolute left-4 top-1/2 transform -translate-y-1/2 z-20 cursor-pointer text-white p-3 rounded-full transition-all duration-300"
                     >
-                        <svg
-                            className="w-2xs h-12"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M15 19l-7-7 7-7"
-                            />
-                        </svg>
+                        <ArrowLeft2 size={50} className="[&>*]:stroke-2" />
                     </button>
                 )}
 
@@ -64,21 +53,9 @@ const HeroSlide: FC = () => {
                 {loaded && instanceRef.current && (
                     <button
                         onClick={() => instanceRef.current?.next()}
-                        className="absolute right-4 top-6/10 transform -translate-y-1/2 z-20  text-white cursor-pointer p-3 rounded-full transition-all duration-300"
+                        className="absolute right-4 top-1/2 transform -translate-y-1/2 z-20  text-white cursor-pointer p-3 rounded-full transition-all duration-300"
                     >
-                        <svg
-                            className="w-2xs h-12"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M9 5l7 7-7 7"
-                            />
-                        </svg>
+                        <ArrowRight2 size={50} className="[&>*]:stroke-2" />
                     </button>
                 )}
 
@@ -98,11 +75,10 @@ const HeroSlide: FC = () => {
                                         onClick={() => {
                                             instanceRef.current?.moveToIdx(idx);
                                         }}
-                                        className={`w-3 h-3 rounded-full cursor-pointer transition-all duration-300 ${
-                                            currentSlide === idx
-                                                ? "bg-red-700 scale-110"
-                                                : "bg-white bg-opacity-50 hover:bg-opacity-75"
-                                        }`}
+                                        className={`w-3 h-3 rounded-full cursor-pointer transition-all duration-300 ${currentSlide === idx
+                                            ? "bg-red-700 scale-110"
+                                            : "bg-white bg-opacity-50 hover:bg-opacity-75"
+                                            }`}
                                     ></button>
                                 );
                             })}

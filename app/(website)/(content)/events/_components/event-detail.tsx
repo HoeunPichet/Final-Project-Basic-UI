@@ -25,7 +25,7 @@ export const EventDetail: FC = () => {
             </article>
 
             {/* Date and Location */}
-            <section className="py-6 px-10 rounded-md bg-white shadow-600 border-l-8 border-primary-700">
+            <section className="py-6 px-10 bg-white shadow-600 rounded-sm border-l-8 border-primary-700">
                 <div className="grid grid-cols-3 gap-5 pb-6 border-b border-grey-200">
                     <dl className="grid gap-1">
                         <dt className="flex items-center gap-2.5">

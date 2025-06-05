@@ -8,8 +8,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "../ui/button";
 import { SearchInput } from "../feature/input/search-input";
-
-// Define the navigation item type
+import { useSession } from "next-auth/react";
 type NavItem = {
     name: string;
     href: string;
@@ -23,34 +22,46 @@ const navigationItems: NavItem[] = [
     { name: "FAQ", href: "/faq" },
 ];
 
-export const VisitorHeader: FC = () => {
+interface VisitorHeaderProps {
+    sticky?: boolean;
+}
+
+
+export const VisitorHeader: FC<VisitorHeaderProps> = ({ sticky = false }) => {
     const pathname = usePathname();
+    const { data: session } = useSession();
+    console.log("Session data:", session);
 
     return (
         <>
-            <header className="bg-primary-700">
+            <header className={`bg-primary-700 ${sticky ? "sticky top-0 z-50" : ""}`}>
                 <article className="container h-10 flex items-center w-full justify-between pd-screen">
                     <div className="flex items-center gap-3">
                         <Facebook color="#ffffff" size={24} />
                         <SmsTracking color="#ffffff" size={24} />
                     </div>
-                    <div className="flex items-center">
+                    <div className="flex items-center gap-4">
+
                         <SwitchLanguage color={"text-white"} />
                     </div>
                 </article>
                 <div className="bg-white w-full">
                     <div className="container h-24 flex items-center justify-between pd-screen">
-                        <Image
-                            src={"/logo.svg"}
-                            width={57}
-                            height={68}
-                            alt="Logo"
-                        />
+                        <Link href={"/"} className="cursor-pointer">
+                            <Image
+                                src={"/logo.svg"}
+                                width={70}
+                                height={68}
+                                alt="Logo"
+                            />
+                        </Link>
                         <section className="flex items-center gap-20">
                             <SearchInput />
                             <nav className="flex gap-7">
                                 {navigationItems.map((item) => {
-                                    const isActive: boolean = item.href == pathname || (pathname.startsWith(item.href) && item.href != "/");
+                                    const isActive =
+                                        item.href === pathname ||
+                                        (pathname.startsWith(item.href) && item.href !== "/");
 
                                     return (
                                         <Link
@@ -66,22 +77,43 @@ export const VisitorHeader: FC = () => {
                                     );
                                 })}
                             </nav>
-                            <div className="flex gap-5">
-                                <Link href={"/sign-up"}>
-                                    <Button
-                                        size={"md"}
-                                        className="w-26"
-                                        variant={"outline"}
-                                    >
-                                        Sign up
-                                    </Button>
-                                </Link>
-                                <Link href={"/login"}>
-                                    <Button size={"md"} className="w-26">
-                                        Login
-                                    </Button>
-                                </Link>
-                            </div>
+                            
+                                {/* <div className="flex gap-8 items-center">
+                                    <div className="relative w-fit pt-1">
+                                        <VisitorDrawer />
+                                    </div>
+                                    </div> */}
+                                    
+                                   
+                                    {/* <div className="relative group">
+                                        <Link href={"/profile"}>
+                                            <div className="flex items-center gap-2 rounded-full pr-3 py-1 bg-[#F3F3F3] hover:bg-gray-200 transition-colors">
+                                                <Avatar>
+                                                    <AvatarImage
+                                                        src="https://github.com/shadcn.png"
+                                                        alt="@shadcn"
+                                                        className="w-10 h-10 object-cover rounded-full"
+                                                    />
+                                                </Avatar>
+                                                <h6 className="text-btn-sm">Numm</h6>
+                                            </div>
+                                        </Link>
+                                    </div> */}
+                             
+                        
+                                <div className="flex gap-5">
+                                    <Link href={"/register"}>
+                                        <Button size={"md"} className="w-26" variant={"outline"}>
+                                            Sign up
+                                        </Button>
+                                    </Link>
+                                    <Link href={"/login"}>
+                                        <Button size={"md"} className="w-26">
+                                            Login
+                                        </Button>
+                                    </Link>
+                                </div>
+                        
                         </section>
                     </div>
                 </div>
