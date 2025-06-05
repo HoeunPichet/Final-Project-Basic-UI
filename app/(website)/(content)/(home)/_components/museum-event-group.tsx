@@ -1,3 +1,4 @@
+import { AnimatedSection } from "@/components/feature/animation/animation-section";
 import MuseumEventCarousel from "@/components/feature/slider/museum-event";
 import { ApiResponse } from "@/types/response";
 import { apiRequest } from "@/utils/api";
@@ -23,7 +24,9 @@ export const MuseumEventGroup: FC = async () => {
 
     return (
         <>
-            <MuseumEventCarousel events={events} />
+            <AnimatedSection className="grid" animation="fade-up" duration={1000}>
+                <MuseumEventCarousel events={events} />
+            </AnimatedSection>
         </>
     );
 }
