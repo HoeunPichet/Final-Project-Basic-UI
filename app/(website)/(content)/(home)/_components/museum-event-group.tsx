@@ -19,8 +19,9 @@ type MuseumEventsProps = {
 }
 
 export const MuseumEventGroup: FC = async () => {
-    const response = await apiRequest<ApiResponse<{ items: MuseumEventsProps[] }>>(`/events?page=1&size=5&event-status=ongoing`);
+    const response = await apiRequest<ApiResponse<{ items: MuseumEventsProps[] }>>(`/events/filter?page=1&size=5&event-status=ONGOING`);
     const events = response?.payload?.items || [];
+    console.log(events);
 
     return (
         <>
