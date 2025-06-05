@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Call, Location } from "iconsax-reactjs";
+import { Bank, Call, Location } from "iconsax-reactjs";
 import Image from "next/image";
 import Link from "next/link";
 import { FC } from "react";
@@ -93,6 +93,15 @@ export const PopularMuseum: FC = async () => {
                     </AnimatedSection>
                 )
             })}
+
+            {!museums || museums.length == 0 &&
+                <div className="col-span-full flex flex-col items-center justify-center w-full py-12 text-center">
+                    <div className="w-24 h-24 bg-grey-50 rounded-full flex items-center justify-center mb-4">
+                        <Bank size={40} className="[&>*]:stroke-grey-800" />
+                    </div>
+                    <h3 className="text-h6 font-medium text-grey-800 mb-2">No museums found</h3>
+                </div>
+            }
         </>
     );
 }
