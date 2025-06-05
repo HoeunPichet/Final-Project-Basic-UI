@@ -1,96 +1,56 @@
 import { Button } from "@/components/ui/button";
-import { Call, Location, Star1 } from "iconsax-reactjs";
+import { Call, Location } from "iconsax-reactjs";
 import Image from "next/image";
 import Link from "next/link";
 import { FC } from "react";
 import { BookingPopup } from "../dialog/booking-popup";
+import { apiRequest } from "@/utils/api";
+import { ApiResponse } from "@/types/response";
+import { SmartImage } from "../fallback/smart-image";
+import StarRating from "../lib/star-rating";
 
-type PopularMuseumProps = {
-    id: number;
+type MuseumPopularProps = {
+    museumId: number;
     name: string;
     description: string;
-    image: string;
-    address: string;
-    phone: string;
-    rating: number;
-    review: number;
-};
+    logoLink: string;
+    address?: string;
+    contactNumber?: string;
+    review?: {
+        averageRating?: number;
+        totalReviews?: number;
+    };
+}
 
-const popularMuseums: PopularMuseumProps[] = [
-    {
-        id: 1,
-        name: "NATIONAL MUSEUM OF CAMBODIA",
-        description: "The museum houses one of the world's largest collections of Khmer art, including sculptural, Khmer ceramics, bronzes, and ethnographic objects.",
-        image: "/card/national-museum.jpg",
-        address: "Phnom Penh, Cambodia",
-        phone: "+855 (0)23 211 753",
-        rating: 4.5,
-        review: 3245
-    },
-    {
-        id: 2,
-        name: "NATIONAL MUSEUM OF CAMBODIA",
-        description: "The museum houses one of the world's largest collections of Khmer art, including sculptural, Khmer ceramics, bronzes, and ethnographic objects.",
-        image: "/card/zone-2.jpg",
-        address: "Phnom Penh, Cambodia",
-        phone: "+855 (0)23 211 753",
-        rating: 4.5,
-        review: 545
-    },
-    {
-        id: 3,
-        name: "NATIONAL MUSEUM OF CAMBODIA",
-        description: "The museum houses one of the world's largest collections of Khmer art, including sculptural, Khmer ceramics, bronzes, and ethnographic objects.",
-        image: "/card/sosoro.webp",
-        address: "Phnom Penh, Cambodia",
-        phone: "+855 (0)23 211 753",
-        rating: 4.8,
-        review: 1245
-    },
-    {
-        id: 4,
-        name: "NATIONAL MUSEUM OF CAMBODIA",
-        description: "The museum houses one of the world's largest collections of Khmer art, including sculptural, Khmer ceramics, bronzes, and ethnographic objects.",
-        image: "/card/zone-4.jpg",
-        address: "Phnom Penh, Cambodia",
-        phone: "+855 (0)23 211 753",
-        rating: 3.5,
-        review: 345
-    },
-];
-
-export const PopularMuseum: FC = () => {
+export const PopularMuseum: FC = async () => {
     const lborder: string = "border-l-0 sm:border-l lg:border-l-0 xl:border-l border-t sm:border-t-0 lg:border-t xl:border-t-0";
     const rborder: string = "border-r-0 sm:border-r lg:border-r-0 xl:border-r border-t sm:border-t-0 lg:border-t xl:border-t-0";
 
+    const response = await apiRequest<ApiResponse<{ items: MuseumPopularProps[] }>>(`/museums/filter?page=1&size=4&status=APPROVED&museumSort=popular`);
+    const museums = response?.payload?.items || [];
 
     return (
         <>
-            {popularMuseums && popularMuseums.map((museum, idx) => {
+            {museums && museums.map((museum, idx) => {
                 const isLeft = idx % 2 == 0;
                 const border: string = isLeft ? lborder : rborder;
                 return (
-                    <div key={museum.id} className={`relative flex flex-col sm:flex-row lg:flex-col xl:flex-row bg-primary-700 rounded-md py-6`} data-aos="zoom-in"
-                        data-aos-delay="200" data-aos-duration="600">
+                    <div key={museum.museumId} className={`relative flex flex-col sm:flex-row lg:flex-col xl:flex-row bg-primary-700 rounded-md py-6`}>
                         <div className={`basis-2/3 flex flex-col sm:flex-row gap-5 pb-5 sm:pb-0 lg:pb-5 xl:pb-0 pl-6 ${isLeft ? "" : "sm:order-last lg:order-first xl:order-last"}`}>
-                            <div className="w-full flex pr-5 sm:pr-0">
-                                <Image src={museum.image} className="rounded-sm w-full sm:w-[8.25rem] h-56 sm:h-[11.75rem] shrink-0 object-cover" width={133} height={189} alt="National Museum of Cambodia" />
+                            <div className="flex pr-5 sm:pr-0 w-full sm:w-[8.25rem] h-56 sm:h-[11.75rem] shrink-0">
+                                <SmartImage src={museum?.logoLink} className="rounded-sm w-full h-full object-cover" width={133} height={189} alt="National Museum of Cambodia" />
                             </div>
                             <div className="flex flex-col gap-4 text-white pr-3">
                                 <div className="flex items-center gap-2.5">
                                     <div className="flex gap-1">
-                                        <Star1 className="fill-yellow [&>*]:stroke-yellow" />
-                                        <Star1 className="fill-yellow [&>*]:stroke-yellow" />
-                                        <Star1 className="fill-yellow [&>*]:stroke-yellow" />
-                                        <Star1 className="fill-yellow [&>*]:stroke-yellow" />
-                                        <Star1 className="[&>*]:stroke-slate-light-active" />
+                                        <StarRating rating={museum?.review?.averageRating} />
                                     </div>
-                                    <p className="text-p1">({museum.review} reviews)</p>
+                                    <p className="text-p1">({museum?.review?.totalReviews} {(museum?.review?.totalReviews || 0) > 1 ? "reviews" : "review"})</p>
                                 </div>
-                                <h4 className="text-p4 line-clamp-2">{museum.name}</h4>
-                                <p className="text-p5 line-clamp-5">{museum.description}</p>
+                                <h4 className="text-p4 line-clamp-2">{museum?.name}</h4>
+                                <p className="text-p5 line-clamp-5">{museum?.description}</p>
                                 <nav className="flex gap-5">
-                                    <Link href={`/museum/${museum.id}`}>
+                                    <Link href={`/museum/${museum?.museumId}`}>
                                         <Button variant={"outlineWhite"} size={"sm"}>
                                             <span className="text-p3 px-3">Explore</span>
                                         </Button>
@@ -104,11 +64,11 @@ export const PopularMuseum: FC = () => {
                             <div className="flex flex-col gap-1">
                                 <div className="flex items-center gap-2">
                                     <Location size={15} />
-                                    <p className="text-p5">{museum.address}</p>
+                                    <p className="text-p5">{museum?.address}</p>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <Call size={15} />
-                                    <p className="text-p5">{museum.phone}</p>
+                                    <p className="text-p5">{museum.contactNumber}</p>
                                 </div>
                             </div>
                             {isLeft ? (
