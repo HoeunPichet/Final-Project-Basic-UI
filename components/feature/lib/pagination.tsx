@@ -1,3 +1,5 @@
+"use client"
+
 import {
     Pagination as Page,
     PaginationContent,
@@ -8,6 +10,7 @@ import {
     PaginationPrevious
 } from "@/components/ui/pagination";
 import { PaginationProps } from "@/types/response";
+import { usePathname, useSearchParams } from "next/navigation";
 
 const defaultPagination = {
     totalItems: 50,
@@ -24,6 +27,14 @@ const defaultPagination = {
 
 const Pagination: React.FC<{ paging?: PaginationProps | undefined, scroll?: boolean }> = ({ paging = defaultPagination, scroll = true }) => {
     const { currentPage, totalPages } = paging;
+
+    const pathname = usePathname();
+    const searchParams = useSearchParams();
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete("page");
+    params.set("page", "");
+
+    const fullUrl = `${pathname}?${params.toString()}`;
 
     // Generate page numbers to display
     const generatePageNumbers = () => {
@@ -65,7 +76,7 @@ const Pagination: React.FC<{ paging?: PaginationProps | undefined, scroll?: bool
                         <PaginationContent>
                             {/* Previous Button */}
                             <PaginationItem>
-                                <PaginationPrevious href={`?page=${paging.previousPage}`} scroll={scroll} className={`${paging.hasPreviousPage ? "" : "opacity-50 pointer-events-none"}`} />
+                                <PaginationPrevious href={fullUrl + paging.previousPage} scroll={scroll} className={`${paging.hasPreviousPage ? "" : "opacity-50 pointer-events-none"}`} />
                             </PaginationItem>
 
                             {/* Page Numbers */}
@@ -75,9 +86,9 @@ const Pagination: React.FC<{ paging?: PaginationProps | undefined, scroll?: bool
                                         <PaginationEllipsis />
                                     ) : (
                                         <PaginationLink
-                                            href={`?page=${page}`}
+                                            href={fullUrl + page}
                                             isActive={page === paging.currentPage}
-                                            className={`${page === paging.currentPage ? "pointer-events-none" : ""}`}
+                                            className={`${page === paging.currentPage ? "pointer-events-none" : ""} `}
                                             scroll={scroll}
                                         >
                                             {page}
@@ -88,7 +99,7 @@ const Pagination: React.FC<{ paging?: PaginationProps | undefined, scroll?: bool
 
                             {/* Next Button */}
                             <PaginationItem>
-                                <PaginationNext href={`?page=${paging.nextPage}`} scroll={scroll} className={`${paging.hasNextPage ? "" : "opacity-50 pointer-events-none"}`} />
+                                <PaginationNext href={fullUrl + paging.nextPage} scroll={scroll} className={`${paging.hasNextPage ? "" : "opacity-50 pointer-events-none"} `} />
                             </PaginationItem>
                         </PaginationContent>
                     </Page>
