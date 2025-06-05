@@ -35,16 +35,20 @@ export const LoginForm: FC = () => {
   });
 
   // Handle credentials login (your existing method)
-  const handleLogin = async (data: LoginFormData) => {
-
+  const handleLogin = async (data: LoginFormData) => {  
     setIsLoading(true);
     try {
       // Use your existing server action
       const result = await loginAction(data);
-      if (result?.data?.status === "OK") {
+      console.log("login sucessfully:" , result)
+      if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_MUSEUM_OWNER") {
         toast.success(result?.data?.message);
+        router.push("/museum-owner/overview");
+      }else if(result?.data?.payload?.user?.appUserRegister.role === "ROLE_VISITOR"){
         router.push("/");
-      } else {
+      }else if(result?.data?.payload?.user?.appUserRegister.role === "ROLE_ADMIN"){
+        router.push("/admin/overview");
+      } else {  
         toast.error(
           result?.data?.errors?.password ||
           result?.data?.errors?.message

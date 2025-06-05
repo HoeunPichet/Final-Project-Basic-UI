@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { FC, useState } from "react";
-import loadingImage from "../../../../public/loading/loading.svg"
+import loadingImageGrey from "../../../../public/loading/loading-grey.svg"
 import { signIn } from "next-auth/react";
 import { toast } from "sonner";
 
@@ -40,7 +40,7 @@ const LoginGoogle: FC<LoginGoogleProps> = ({
             >
                 {isGoogleLoading ? (
                     <Image
-                        src={loadingImage}
+                        src={loadingImageGrey}
                         className="w-7 h-7 object-cover"
                         width={28}
                         height={28}
