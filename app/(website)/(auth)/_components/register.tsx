@@ -2,94 +2,156 @@
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-
-import {  Key, Sms, User } from 'iconsax-reactjs';
-import Image from 'next/image';
+import { Key, Sms, User } from 'iconsax-reactjs';
 import Link from 'next/link';
 import React, { FC, useState } from 'react';
-import 'react-toastify/dist/ReactToastify.css';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useRouter } from 'next/navigation';
+import loadingImage from "../../../../public/loading/loading.svg"
+
+
+// Import your schema and types (you'll need to define these)
+import { registerSchema, RegisterFormData } from '../_lib/validators';
+import { registerAction } from '@/action/auth/register-action';
+import LoginGoogle from './login-google';
+import Image from 'next/image';
+import { toast } from 'sonner';
 
 export const RegisterForm: FC = () => {
-    const [formData, setFormData] = useState({
-        email: "",
-        password: ""
+    const [isLoading, setIsLoading] = useState(false);
+    const router = useRouter();
+    const {
+        register,
+        handleSubmit,
+        formState: { errors },
+    } = useForm<RegisterFormData>({
+        resolver: zodResolver(registerSchema),
+        defaultValues: {
+            fullName: "",
+            email: "",
+            password: "",
+        },
     });
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const { name, value } = e.target;
-        setFormData(prev => ({
-            ...prev,
-            [name]: value
-        }));
-    };
+    // Handle registration (fixed method name and logic)
+const handleRegister = async (data: RegisterFormData) => {
+    setIsLoading(true);
+    try {
+        // Use register action instead of login action
+        const result = await registerAction(data);
+        console.log("Registration response:", result);
+        if (result?.data?.status == "CREATED") {
+            toast.success(result?.data?.message);
+            // Navigate to OTP page with query parameters
+            const queryParams = new URLSearchParams({
+                email: data.email,
+                // Add other relevant data you want to pass
+                ...(data.fullName && { fullName: data.fullName }),
+                ...(result?.data?.userId && { userId: result.data.userId.toString() }),
+                ...(result?.data?.token && { token: result.data.token })
+            });
+            
+            router.push(`/register/visitor/otp?${queryParams.toString()}`);
+            
+        } else {
+            const errors = result?.data?.errors;
+            if (errors && (errors.email || errors.password || errors.fullName || errors.message)) {
+                toast.error(
+                    errors.email ||
+                    errors.password ||
+                    errors.fullName ||
+                    errors.message
+                );
+            }
+        }
+    } catch (error) {
+        console.log(error);
+        // console.error("Registration error:", error);
+        toast.error("An error occurred during registration");
+    } finally {
+        setIsLoading(false);
+    }
+};
 
- 
     return (
-        <div className="relative w-full min-h-screen p-6 flex items-center justify-between">
-            <form  className=" mx-auto w-[33.5rem] justify-content-center">
+        <div className="relative w-full min-h-screen p-6 flex items-center justify-center">
+            <form onSubmit={handleSubmit(handleRegister)} className="mx-auto w-[33.5rem]">
                 <div className="flex flex-col gap-1">
-                <h1 className="text-h4 lg:text-h4 text-primary-700">
-                    Registration
-                </h1>
-                <p className="text-p1 text-grey-900">
-                    Enter your details to register
-                </p>
+                    <h1 className="text-h4 lg:text-h4 text-primary-700">
+                        Registration
+                    </h1>
+                    <p className="text-p1 text-grey-900">
+                        Enter your details to register
+                    </p>
                 </div>
-                {/* Role Cards */}
 
-                <fieldset className="flex flex-col gap-8 mt-5 relative z-10 w-full">
+                <fieldset className="flex flex-col gap-7 mt-5 relative z-10 w-full">
+                    {/* Full Name Field */}
                     <div className="flex flex-col w-full gap-2">
-                        <Label htmlFor="fullname">
+                        <Label htmlFor="fullName">
                             Full Name
                         </Label>
                         <Input
-                            id="fullname"
-                            name="fullname"
+                            id="fullName"
                             type="text"
-
                             startIcon={<User className="h-5 w-5 text-gray-400" />}
-                            placeholder="full Name"
-                            
+                            placeholder="Full Name"
+                            {...register("fullName")}
                         />
+                        {errors.fullName && (
+                            <span className="text-red-500 text-sm">{errors.fullName.message}</span>
+                        )}
                     </div>
+
+                    {/* Email Field */}
                     <div className="flex flex-col w-full gap-2">
                         <Label htmlFor="email">
-                            Email Adress
+                            Email Address
                         </Label>
                         <Input
                             id="email"
-                            name="email"
                             type="email"
                             placeholder="Email Address"
                             startIcon={<Sms className="h-5 w-5 text-gray-400" />}
-                            
+                            {...register("email")}
                         />
+                        {errors.email && (
+                            <span className="text-red-500 text-sm">{errors.email.message}</span>
+                        )}
                     </div>
+
+                    {/* Password Field */}
                     <div className="flex flex-col w-full gap-2">
                         <Label htmlFor="password">
-                            Password 
+                            Password
                         </Label>
                         <Input
                             id="password"
-                            name="password"
                             type="password"
-                            value={formData.password}
-                            onChange={handleChange}
                             placeholder="Enter password"
                             startIcon={<Key className="h-5 w-5 text-gray-400" />}
                             togglePassword={true}
-                            
+                            {...register("password")}
                         />
+                        {errors.password && (
+                            <span className="text-red-500 text-sm">{errors.password.message}</span>
+                        )}
                     </div>
-                      {/* Next Button */}
-                      <Link href={"/register/visitor/otp"}>
+
+                    {/* Submit Button */}
                     <Button
-                         className='w-full'
+                        className='w-full'
                         type="submit"
+                        disabled={isLoading}
                     >
-                        <span>Register</span>
+                        {isLoading ? (
+                            <Image src={loadingImage} className="w-7 h-7 object-cover" alt="loading" />
+                        ) : (
+                            <span>Register</span>
+                        )}
                     </Button>
-                    </Link>
+
                     <div className="flex flex-col w-full gap-5">
                         <div className="flex items-center justify-center gap-2">
                             <span className="text-gray-900">
@@ -102,24 +164,12 @@ export const RegisterForm: FC = () => {
                                 Login
                             </Link>
                         </div>
+
                         <div className="flex flex-col gap-2">
                             <p className="text-s2 text-grey-900">
                                 Or continue with
                             </p>
-                            <button
-                                type="submit"
-                                className="flex items-center justify-center gap-2 bg-white rounded-md border border-gray-400 px-4 py-2.5 hover:bg-gray-50 transition-colors"
-                            >
-                                <Image
-                                    src="/auth/google.png"
-                                    width={24}
-                                    height={24}
-                                    alt="Google"
-                                />
-                                <span className="font-medium text-gray-900">
-                                    Sign up with Google
-                                </span>
-                            </button>
+                            <LoginGoogle />
                         </div>
                     </div>
                 </fieldset>
