@@ -30,32 +30,32 @@ export const LoginForm: FC = () => {
     resolver: zodResolver(loginSchema),
     defaultValues: {
       email: "",
-      password: "", 
+      password: "",
     },
   });
 
   // Handle credentials login (your existing method)
-  const handleLogin = async (data: LoginFormData) => {  
+  const handleLogin = async (data: LoginFormData) => {
     setIsLoading(true);
     try {
       // Use your existing server action
       const result = await loginAction(data);
-      console.log("login sucessfully:" , result)
+      console.log("login sucessfully:", result)
       if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_MUSEUM_OWNER") {
         toast.success(result?.data?.message);
         router.push("/museum-owner/overview");
-      }else if(result?.data?.payload?.user?.appUserRegister.role === "ROLE_VISITOR"){
+      } else if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_VISITOR") {
         router.push("/");
-      }else if(result?.data?.payload?.user?.appUserRegister.role === "ROLE_ADMIN"){
+      } else if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_ADMIN") {
         router.push("/admin/overview");
-      } else {  
+      } else {
         toast.error(
           result?.data?.errors?.password ||
           result?.data?.errors?.message
         );
       }
 
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
     } finally {
       setIsLoading(false);
@@ -151,7 +151,12 @@ export const LoginForm: FC = () => {
             </div>
 
             {/* Updated Google Sign-in Button */}
-            <LoginGoogle/>
+            <div className="flex flex-col gap-2">
+              <p className="text-s2 text-grey-900">
+                Or continue with
+              </p>
+              <LoginGoogle />
+            </div>
           </div>
         </fieldset>
       </form>

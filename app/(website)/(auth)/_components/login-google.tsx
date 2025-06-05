@@ -14,20 +14,23 @@ const LoginGoogle: FC<LoginGoogleProps> = ({
     isLoading = false
 }) => {
     const [isGoogleLoading, setIsGoogleLoading] = useState(false);
-   // Handle Google login
+    // Handle Google login
     const handleGoogleLogin = async () => {
-      setIsGoogleLoading(true);
-      try {
-        await signIn("google", {
-          redirect: true,
-          callbackUrl: "/",
-        });
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      } catch (error) {
-        toast.error("An error occurred during Google login");
-      } finally {
-        setIsGoogleLoading(false);
-      }
+        setIsGoogleLoading(true);
+        try {
+            const result = await signIn("google", {
+                redirect: true,
+                callbackUrl: "/",
+            }
+            );
+            console.log("google-man", result)
+            
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        } catch (error) {
+            toast.error("An error occurred during Google login");
+        } finally {
+            setIsGoogleLoading(false);
+        }
     };
 
     return (
