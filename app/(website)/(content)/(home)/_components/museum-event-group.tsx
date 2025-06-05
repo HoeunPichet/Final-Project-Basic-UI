@@ -1,0 +1,29 @@
+import MuseumEventCarousel from "@/components/feature/slider/museum-event";
+import { ApiResponse } from "@/types/response";
+import { apiRequest } from "@/utils/api";
+import { FC } from "react";
+
+type MuseumEventsProps = {
+    eventId: string;
+    museum: {
+        name: string;
+        address: string;
+    };
+    title: string;
+    subTitle: string;
+    content: string;
+    startDate: string;
+    endDate: string;
+    imageLinks?: { images: Array<string> };
+}
+
+export const MuseumEventGroup: FC = async () => {
+    const response = await apiRequest<ApiResponse<{ items: MuseumEventsProps[] }>>(`/events?page=1&size=5&event-status=ongoing`);
+    const events = response?.payload?.items || [];
+
+    return (
+        <>
+            <MuseumEventCarousel events={events} />
+        </>
+    );
+}
