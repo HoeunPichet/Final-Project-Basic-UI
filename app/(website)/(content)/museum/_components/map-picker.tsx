@@ -4,7 +4,7 @@
 import React, { useState, useCallback, useRef, useEffect } from "react";
 import {
     GoogleMap,
-    LoadScript,
+    useLoadScript,
     Marker,
 } from "@react-google-maps/api";
 import { Input } from "@/components/ui/input";
@@ -33,6 +33,13 @@ const libraries: ("places")[] = ["places"];
 export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
     const router = useRouter();
     const searchParams = useSearchParams();
+
+    // Use useLoadScript hook instead of LoadScript component
+    const { isLoaded, loadError } = useLoadScript({
+        googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!,
+        libraries: libraries,
+        preventGoogleFontsLoading: true, // Prevents loading Google Fonts
+    });
 
     const [selectedPosition, setSelectedPosition] = useState<LatLng | null>(null);
     const [selectedAddress, setSelectedAddress] = useState<string>("");
@@ -223,13 +230,13 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
     // Auto-initialize when component mounts (fallback if map doesn't load)
     useEffect(() => {
         const timer = setTimeout(() => {
-            if (!hasInitialized) {
+            if (!hasInitialized && isLoaded) {
                 autoSelectInitialLocation();
             }
         }, 2000); // Wait 2 seconds for map to load
 
         return () => clearTimeout(timer);
-    }, [autoSelectInitialLocation, hasInitialized]);
+    }, [autoSelectInitialLocation, hasInitialized, isLoaded]);
 
     // Function to get place suggestions with debouncing
     const getPlaceSuggestions = useCallback((input: string) => {
@@ -478,6 +485,15 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
         };
     }, []);
 
+    // Handle loading and error states
+    if (loadError) {
+        return <div className="self-center justify-self-center">Error loading Google Maps</div>;
+    }
+
+    if (!isLoaded) {
+        return <div className="self-center justify-self-center">Loading Google Maps...</div>;
+    }
+
     return (
         <div style={{ width: "100%", height: "500px" }}>
             <div className="grid gap-5">
@@ -549,28 +565,28 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
 
                 {/* Google Map */}
                 <div className="w-full h-[26rem] rounded-sm border border-grey-400 overflow-hidden">
-                    <LoadScript
-                        googleMapsApiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!}
-                        libraries={libraries}
+                    <GoogleMap
+                        ref={mapRef as any}
+                        mapContainerStyle={{ width: "100%", height: "500px" }}
+                        center={mapCenter}
+                        zoom={15}
+                        options={mapOptions}
+                        onClick={handleMapClick}
+                        onLoad={onMapLoad}
                     >
-                        <GoogleMap
-                            ref={mapRef as any}
-                            mapContainerStyle={{ width: "100%", height: "500px" }}
-                            center={mapCenter}
-                            zoom={15}
-                            options={mapOptions}
-                            onClick={handleMapClick}
-                            onLoad={onMapLoad}
-                        >
-                            {selectedPosition && (
-                                <Marker
-                                    position={selectedPosition}
-                                    draggable={true}
-                                    onDragEnd={handleMarkerDragEnd}
-                                />
-                            )}
-                        </GoogleMap>
-                    </LoadScript>
+                        {selectedPosition && (
+                            <Marker
+                                icon={{
+                                    url: "/icon/user-marker.png",
+                                    size: new google.maps.Size(40, 40), // Use the Size constructor
+                                    scaledSize: new google.maps.Size(40, 40) // Use the Size constructor
+                                }}
+                                position={selectedPosition}
+                                draggable={true}
+                                onDragEnd={handleMarkerDragEnd}
+                            />
+                        )}
+                    </GoogleMap>
                 </div>
             </div>
         </div>
