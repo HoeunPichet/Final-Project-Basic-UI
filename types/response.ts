@@ -23,3 +23,8 @@ export type PaginationProps = {
 export type PageProps = {
     searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 };
+
+export type ErrorResponse = {
+    status: number;
+    message?: unknown;
+};

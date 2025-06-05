@@ -10,12 +10,35 @@ export const convertTo12Hour = (time24: string): string => {
     return `${hour12}${minuteString}${period}`;
 };
 
-export const formatDate = (dateString: string): string => {
-    const date = new Date(dateString);
-    if (isNaN(date.getTime())) return "Invalid date";
-    return date.toLocaleDateString('en-US', {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-    });
+export const formatDate = (isoDateTime: string | number | Date): string => {
+    try {
+        const date = new Date(isoDateTime);
+
+        if (isNaN(date.getTime())) {
+            return "Invalid date";
+        }
+
+        const day = date.getDate();
+        const monthNames = [
+            "January",
+            "February",
+            "March",
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September",
+            "October",
+            "November",
+            "December",
+        ];
+        const month = monthNames[date.getMonth()];
+        const year = date.getFullYear();
+
+        return `${day} ${month} ${year}`;
+    } catch (error) {
+        console.error("Error converting date:", error);
+        return "Invalid date";
+    }
 };

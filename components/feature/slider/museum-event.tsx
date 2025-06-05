@@ -1,8 +1,9 @@
 "use client"
 
-import React, { FC, useState } from 'react';
+import React, { useState } from 'react';
 import { useKeenSlider, KeenSliderPlugin } from "keen-slider/react"
-import MuseumEvent from '../card/museum-event';
+import MuseumEvent from '../../../app/(website)/(content)/(home)/_components/museum-event';
+import { MuseumEventSkeleton } from '@/app/(website)/(content)/(home)/_components/museum-event-skeleton';
 
 // 👇 Autoplay plugin
 const Autoplay = (options = { interval: 2000 }): KeenSliderPlugin => (slider) => {
@@ -38,7 +39,21 @@ const Autoplay = (options = { interval: 2000 }): KeenSliderPlugin => (slider) =>
     slider.on("updated", nextTimeout)
 }
 
-const MuseumEventCarousel: FC = () => {
+type MuseumEventsProps = {
+    eventId: string;
+    museum: {
+        name: string;
+        address: string;
+    };
+    title: string;
+    subTitle: string;
+    content: string;
+    startDate: string;
+    endDate: string;
+    imageLinks?: { images: Array<string> };
+}
+
+const MuseumEventCarousel: React.FC<{ events: MuseumEventsProps[] }> = ({ events }) => {
     const [currentSlide, setCurrentSlide] = React.useState(0)
     const [loaded, setLoaded] = useState(false)
     const [isLoading, setIsLoading] = useState(true)
@@ -62,24 +77,18 @@ const MuseumEventCarousel: FC = () => {
         [Autoplay({ interval: 3000 })] // 👈 Add the autoplay plugin here
     )
 
-    const renderedItems = []
-    for (let i = 0; i < 5; i++) {
-        renderedItems.push(
-            <div key={i} className="keen-slider__slide w-full">
-                <MuseumEvent />
-            </div>
-        )
-    }
-
     return (
         <>
-            {isLoading && (
-                <div className="h-120 bg-grey-100 animate-pulse w-full rounded-md"></div>
-            )}
+            {isLoading && <MuseumEventSkeleton />}
 
             <div ref={sliderRef} className={`keen-slider flex w-full overflow-hidden ${isLoading ? "opacity-0" : "opacity-100"}`}>
-                {renderedItems}
+                {events && events.map(item => (
+                    <div key={item.eventId} className={`keen-slider__slide w-full ${isLoading ? "hidden" : ""}`}>
+                        <MuseumEvent {...item} />
+                    </div>
+                ))}
             </div>
+
             <div className="my-10 flex justify-center gap-2">
                 {loaded && instanceRef.current && (
                     <div className="flex gap-4">
