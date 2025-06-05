@@ -8,15 +8,18 @@ import { MoreHorizontal } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
+import {formatDate} from "@/utils/format";
 
 type EventProps = {
-    id: number;
+    eventId: number;
     title: string;
-    subtitle: string;
-    image: string;
-    description?: string;
+    subTitle: string;
+    content: string;
     startDate: string;
     endDate: string;
+    imageLinks: {
+        images: string[];
+    };
 };
 
 type EventComponentProps = {
@@ -26,10 +29,10 @@ type EventComponentProps = {
 };
 
 const Events: React.FC<EventComponentProps> = ({
-    items,
-    isMuseumOwner = false,
-    onDelete = () => { },
-}) => {
+                                                   items,
+                                                   isMuseumOwner = false,
+                                                   onDelete = () => { },
+                                               }) => {
     const [openMenuId, setOpenMenuId] = useState<number | null>(null);
     const [isDeleting, setIsDeleting] = useState<number | null>(null);
     const menuRefs = useRef<{ [key: number]: HTMLDivElement | null }>({});
@@ -74,9 +77,9 @@ const Events: React.FC<EventComponentProps> = ({
         <>
             {items &&
                 items.map((item) => (
-                    <div key={item.id} className="relative">
+                    <div key={item.eventId} className="relative">
                         {/* Deleting overlay */}
-                        {isDeleting === item.id && (
+                        {isDeleting === item.eventId && (
                             <div className="absolute inset-0 bg-black/50 rounded-md flex items-center justify-center z-50">
                                 <div className="bg-white rounded-lg p-4 flex items-center gap-3">
                                     <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary-700"></div>
@@ -90,12 +93,12 @@ const Events: React.FC<EventComponentProps> = ({
                         {isMuseumOwner ? (
                             // Museum owner: unclickable card, only 3 dots are clickable
                             <div
-                                className={`block overflow-hidden shadow-300 rounded-md cursor-default ${isDeleting === item.id ? "opacity-50" : ""
-                                    }`}
+                                className={`block overflow-hidden shadow-300 rounded-md cursor-default ${isDeleting === item.eventId ? "opacity-50" : ""
+                                }`}
                             >
                                 <div className="relative">
                                     <Image
-                                        src={item.image}
+                                        src={item.imageLinks.images[0] || "/placeholder.png"}
                                         className="w-full h-72 object-cover"
                                         width={400}
                                         height={280}
@@ -105,11 +108,11 @@ const Events: React.FC<EventComponentProps> = ({
 
                                     {/* Three dots menu button - clickable for museum owners */}
                                     <button
-                                        data-menu-button={item.id}
+                                        data-menu-button={item.eventId}
                                         onClick={(e) =>
-                                            handleMenuToggle(item.id, e)
+                                            handleMenuToggle(item.eventId, e)
                                         }
-                                        disabled={isDeleting === item.id}
+                                        disabled={isDeleting === item.eventId}
                                         className="absolute top-4 right-4 p-2 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-colors z-10 cursor-pointer hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
                                         <MoreHorizontal
@@ -124,29 +127,31 @@ const Events: React.FC<EventComponentProps> = ({
                                         </h4>
                                         <div className="w-2/5 h-px bg-gradient-to-r from-transparent via-yellow to-transparent"></div>
                                         <p className="text-p5 drop-shadow-500 text-white line-clamp-1">
-                                            {item.subtitle}
+                                            {item.subTitle}
                                         </p>
                                     </div>
                                 </div>
                                 <div className="grid w-full p-7 gap-5">
                                     <div className="w-full h-px bg-gradient-to-r from-transparent via-primary-700 to-transparent"></div>
                                     <p className="text-grey-800 text-p1 line-clamp-3">
-                                        {item.description}
+                                        {item.content}
                                     </p>
                                     <div className="flex gap-2 items-center">
                                         <Calendar className="[&>*]:stroke-primary-700" />
                                         <dl className="flex gap-1">
+
                                             <dt className="text-p1 text-grey-900">
                                                 Date:
                                             </dt>
                                             <dd className="text-s2 text-primary-700">
-                                                {item.startDate}
+                                                {formatDate(item.startDate)}
                                             </dd>
+                                            <dd>{formatDate("2025-07-11T08:35:13")}</dd>
                                             <dd className="text-s2 text-grey-900">
                                                 -
                                             </dd>
                                             <dd className="text-s2 text-primary-700">
-                                                {item.endDate}
+                                                {formatDate(item.endDate)}
                                             </dd>
                                         </dl>
                                     </div>
@@ -156,12 +161,12 @@ const Events: React.FC<EventComponentProps> = ({
                         ) : (
                             // Visitor: fully clickable card
                             <Link
-                                href={`/events/${item.id}`}
+                                href={`/events/${item.eventId}`}
                                 className="block overflow-hidden shadow-300 rounded-md hover:cursor-pointer"
                             >
                                 <div className="relative">
                                     <Image
-                                        src={item.image}
+                                        src={item.imageLinks.images[0] || "/placeholder.png"}
                                         className="w-full h-72 object-cover"
                                         width={400}
                                         height={280}
@@ -175,14 +180,14 @@ const Events: React.FC<EventComponentProps> = ({
                                         </h4>
                                         <div className="w-2/5 h-px bg-gradient-to-r from-transparent via-yellow to-transparent"></div>
                                         <p className="text-p5 drop-shadow-500 text-white line-clamp-1">
-                                            {item.subtitle}
+                                            {item.subTitle}
                                         </p>
                                     </div>
                                 </div>
                                 <div className="grid w-full p-7 gap-5">
                                     <div className="w-full h-px bg-gradient-to-r from-transparent via-primary-700 to-transparent"></div>
                                     <p className="text-grey-800 text-p1 line-clamp-3">
-                                        {item.description}
+                                        {item.content}
                                     </p>
                                     <div className="flex gap-2 items-center">
                                         <Calendar className="[&>*]:stroke-primary-700" />
@@ -191,13 +196,13 @@ const Events: React.FC<EventComponentProps> = ({
                                                 Date:
                                             </dt>
                                             <dd className="text-s2 text-primary-700">
-                                                {item.startDate}
+                                                {formatDate(item.startDate)}
                                             </dd>
                                             <dd className="text-s2 text-grey-900">
                                                 -
                                             </dd>
                                             <dd className="text-s2 text-primary-700">
-                                                {item.endDate}
+                                                {formatDate(item.endDate)}
                                             </dd>
                                         </dl>
                                     </div>
@@ -206,11 +211,11 @@ const Events: React.FC<EventComponentProps> = ({
                             </Link>
                         )}
 
-                        {/* Dropdown menu - show only for museum owners */}
-                        {isMuseumOwner && openMenuId === item.id && (
+                        {/* Dropdown heiligenberg.de Dropdown menu - show only for museum owners */}
+                        {isMuseumOwner && openMenuId === item.eventId && (
                             <div
                                 ref={(el) => {
-                                    menuRefs.current[item.id] = el;
+                                    menuRefs.current[item.eventId] = el;
                                 }}
                                 className="absolute top-16 right-4 bg-white rounded-lg shadow-lg border z-20 min-w-[140px]"
                             >
@@ -266,7 +271,7 @@ const Events: React.FC<EventComponentProps> = ({
                                                     <Button
                                                         size={"md"}
                                                         className="px-6 w-full"
-                                                        onClick={() => onDelete(item.id)}
+                                                        onClick={() => onDelete(item.eventId)}
                                                     >
                                                         Yes
                                                     </Button>
@@ -277,7 +282,6 @@ const Events: React.FC<EventComponentProps> = ({
                                 </div>
                             </div>
                         )}
-
                     </div>
                 ))}
         </>

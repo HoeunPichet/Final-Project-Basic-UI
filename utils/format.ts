@@ -9,3 +9,13 @@ export const convertTo12Hour = (time24: string): string => {
 
     return `${hour12}${minuteString}${period}`;
 };
+
+export const formatDate = (dateString: string): string => {
+    const date = new Date(dateString);
+    if (isNaN(date.getTime())) return "Invalid date";
+    return date.toLocaleDateString('en-US', {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+    });
+};
