@@ -2,9 +2,8 @@
 import { Button } from '@/components/ui/button';
 import { ArrowRight, UserTag } from 'iconsax-reactjs';
 import React, { FC, useState } from 'react';
-import { toast, ToastContainer } from 'react-toastify';
 import { useRouter } from 'next/navigation';
-import 'react-toastify/dist/ReactToastify.css';
+import { toast } from 'sonner';
 
 export const RoleComponent: FC = () => {
   const [selectedRole, setSelectedRole] = useState<string | null>(null);
@@ -30,22 +29,12 @@ export const RoleComponent: FC = () => {
     } else {
       // Using toastId prevents duplicates
       toast.error("Please select a role to continue", {
-        toastId: 'role-selection-error', // This ensures only one error toast appears
       });
     }
   };
 
   return (
     <div className="text-center lg:text-left flex flex-col items-center lg:items-start gap-10 mx-auto">
-      {/* Simple toast container configuration */}
-      <ToastContainer 
-        position="top-right"
-        autoClose={3000}
-        hideProgressBar={false}
-        closeOnClick
-        pauseOnHover
-      />
-      
       <form onSubmit={handleSubmit} className="w-full">
         <h1 className="text-h5 lg:text-h4 text-primary-700 mb-6">
         Pick Your Role to Start

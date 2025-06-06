@@ -18,9 +18,14 @@ export type LoginCredentials = {
 
 
 export type RegisterData = {
-  name: string;
+  fullName: string;
   email: string;
   password: string;
+}
+
+export type OtpVerify = {
+  email: string;
+  otp: string;
 }
 
 export type AuthResponse = {
@@ -39,13 +44,13 @@ export type ApiResponse<T> = {
 // Authentication API functions
 export const authService = { 
   // Login user
-  async loginService(credentials: LoginCredentials): Promise<ApiResponse<any>> {    
+  async loginService(credentials: LoginCredentials): Promise<ApiResponse<any>> {  
+    
     try {
       const response = await apiRequest('/auths/login', {
         method: 'POST',
         body: credentials,
       });
-      console.log("📊 Login response:", response);
       return {
         success: true,  
         data: response,
@@ -55,6 +60,25 @@ export const authService = {
       return {
         success: false,
         error: error instanceof Error ? error.message : 'Login failed',
+      }; 
+    }
+  },
+  // Register user
+  async registerSevice(credentials: RegisterData): Promise<ApiResponse<any>> {  
+    try {
+      const response = await apiRequest('/auths/register/visitor', {
+        method: 'POST',
+        body: credentials,
+      });
+      return {
+        success: true,  
+        data: response,
+      };
+      
+    } catch (error) {
+      return {
+        success: false,
+        error: error instanceof Error ? error.message : 'Register failed',
       }; 
     }
   },
@@ -76,6 +100,61 @@ export const authService = {
       };
     }
   },
+
+  // Get Verify visitor
+  async verifyService(email: string, otp: string): Promise<ApiResponse<any>> {
+  try {
+    const response = await apiRequest(`/auths/verify?email=${encodeURIComponent(email)}&otp=${otp}`, {
+      method: 'POST',
+    });
+    return {
+      success: true,
+      data: response,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : 'Failed to verify OTP',
+    };
+  }
+  },
+  
+
+  //Get auths otp-expiration 
+  async verifyOtpExpirationService(email: string): Promise<ApiResponse<any>> {
+  try {
+    const response = await apiRequest(`/auths/otp-expiration?email=${encodeURIComponent(email)}`, {
+      method: 'GET',
+    });
+    return {
+      success: true,
+      data: response,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : 'auths otp-expiration',
+    };
+  }
+  },
+  //Get auths otp-expiration 
+  async resendOtpService(email: string): Promise<ApiResponse<any>> {
+  try {
+    const response = await apiRequest(`/auths/resend-otp?email=${encodeURIComponent(email)}`, {
+      method: 'POST',
+    });
+    return {
+      success: true,
+      data: response,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : 'auths otp-expiration',
+    };
+  }
+  }
+
 };
 
 export default authService;

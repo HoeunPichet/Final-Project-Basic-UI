@@ -1,7 +1,7 @@
+import { SmartImage } from '@/components/feature/fallback/smart-image';
 import { Button } from '@/components/ui/button';
 import { formatDate } from '@/utils/format';
 import { ArrowRight, Clock, Location } from 'iconsax-reactjs';
-import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 
@@ -25,32 +25,35 @@ const MuseumEvent: React.FC<MuseumEventsProps> = ({ ...item }) => {
         <div className="flex flex-col lg:flex-row gap-10 justify-between">
             <div className="w-full lg:w-1/2 flex flex-col p-6 md:p-10 rounded-md bg-primary-50 gap-6">
                 <div className="relative overflow-hidden">
-                    <div className="absolute left-0 top-0 rounded-ee-md rounded-ss-md bg-primary-700">
+                    <div className="absolute left-0 top-0 z-10 rounded-ee-md rounded-ss-md bg-primary-700">
                         <h4 className="text-s2 text-white px-5 py-1">{item?.museum?.name}</h4>
                     </div>
                     {item?.imageLinks?.images?.filter((_, idx) => idx === 0).map((img, idx) => (
-                        <Image
-                            key={idx}
-                            src={img}
-                            className={`w-full object-cover rounded-md ${item?.imageLinks?.images.length != 1 ? "h-44" : "h-full"}`}
-                            width={550}
-                            height={180}
-                            alt="Event"
-                        />
+                        <div key={idx} className={`rounded-md ${item?.imageLinks?.images.length != 1 ? "h-44" : "h-full"}`}>
+                            <SmartImage
+                                src={img}
+                                className={`w-full h-full object-cover rounded-md`}
+                                width={550}
+                                height={180}
+                                alt="Event"
+                            />
+                        </div>
                     ))}
                 </div>
 
                 {item?.imageLinks?.images && item?.imageLinks?.images.length > 1 &&
                     <div className="flex flex-col sm:flex-row gap-6">
                         {item?.imageLinks?.images?.filter((_, idx) => (idx > 0 && idx <= 2)).map((img, idx) => (
-                            <Image
-                                key={idx}
-                                src={img}
-                                className={`h-44 object-cover rounded-md ${item?.imageLinks?.images.length == 2 ? "w-full" : "w-full md:max-w-1/2"}`}
-                                width={250}
-                                height={180}
-                                alt="Event"
-                            />
+                            <div key={idx} className={`rounded-md ${item?.imageLinks?.images.length == 2 ? "w-full" : "w-full md:max-w-1/2"}`}>
+                                <SmartImage
+                                    key={idx}
+                                    src={img}
+                                    className={`h-44 w-full object-cover rounded-md`}
+                                    width={250}
+                                    height={180}
+                                    alt="Event"
+                                />
+                            </div>
                         ))}
                     </div>
                 }

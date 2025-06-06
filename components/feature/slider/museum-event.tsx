@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useKeenSlider, KeenSliderPlugin } from "keen-slider/react"
-import MuseumEvent from '../card/museum-event';
+import MuseumEvent from '../../../app/(website)/(content)/(home)/_components/museum-event';
 import { MuseumEventSkeleton } from '@/app/(website)/(content)/(home)/_components/museum-event-skeleton';
 
 // 👇 Autoplay plugin

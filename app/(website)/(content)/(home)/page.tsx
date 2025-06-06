@@ -1,4 +1,4 @@
-import { PopularMuseum } from "@/components/feature/card/popular-museum";
+import { PopularMuseum } from "@/app/(website)/(content)/(home)/_components/popular-museum";
 import HeadingTitle from "@/components/feature/label/heading-title";
 import ParticlesComponent from "@/components/feature/lib/particles";
 import ViewArtifact from "@/components/feature/lib/view-artifact";
@@ -10,6 +10,7 @@ import { PopularMuseumSkeleton } from "./_components/popular-skeleton";
 import ExploreSkeleton from "./_components/explore-skeleton";
 import { MuseumEventGroup } from "./_components/museum-event-group";
 import { MuseumEventSkeleton } from "./_components/museum-event-skeleton";
+import { AnimatedSection } from "@/components/feature/animation/animation-section";
 
 
 export default async function ExplorePage() {
@@ -22,16 +23,22 @@ export default async function ExplorePage() {
                         <ParticlesComponent />
                         <div className="absolute z-10 top-1/2 left-10 lg:left-1/10 -translate-y-1/2 flex flex-col gap-5">
                             <h2 className="flex flex-col gap-2 text-grey-900 text-h1">
-                                <p>Step into the museum</p>
-                                <span>with <span className="text-primary-700">SelaMonty</span></span>
+                                <AnimatedSection>
+                                    <p>Step into the museum</p>
+                                    <span>with <span className="text-primary-700">SelaMonty</span></span>
+                                </AnimatedSection>
                             </h2>
-                            <p className="text-p1">Where art meets emotion and time slows down.</p>
-                            <Link href="/museum" className="w-fit">
-                                <Button variant={"outline"} size={"md"}>
-                                    Explore
-                                    <ArrowRight size={24} className="stroke-primary-700" />
-                                </Button>
-                            </Link>
+                            <AnimatedSection delay={100}>
+                                <p className="text-p1">Where art meets emotion and time slows down.</p>
+                            </AnimatedSection>
+                            <AnimatedSection delay={200}>
+                                <Link href="/museum" className="w-fit">
+                                    <Button variant={"outline"} size={"md"}>
+                                        Explore
+                                        <ArrowRight size={24} className="stroke-primary-700" />
+                                    </Button>
+                                </Link>
+                            </AnimatedSection>
                         </div>
                         <div className="absolute top-1/2 right-1/2 min-[880px]:right-1/10 -translate-y-1/2 translate-x-1/2 min-[880px]:translate-x-0 opacity-80 min-[880px]:opacity-100">
                             <div className="w-96 h-[32rem]">
@@ -63,9 +70,7 @@ export default async function ExplorePage() {
                                 <HeadingTitle title="Museum's" highlight="Event" />
                             </div>
                             <Suspense fallback={<MuseumEventSkeleton />}>
-                                <div className="grid">
-                                    <MuseumEventGroup />
-                                </div>
+                                <MuseumEventGroup />
                             </Suspense>
                         </section>
                     </div>
