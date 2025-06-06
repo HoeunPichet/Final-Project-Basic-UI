@@ -9,8 +9,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import {formatDate} from "@/utils/format";
-import {EmptyMuseum} from "@/app/(website)/(content)/museum/_components/empty-museum";
 import {AnimatedSection} from "@/components/feature/animation/animation-section";
+import {EmptyEvent} from "@/app/(website)/(content)/events/_components/empty-event";
 
 type EventProps = {
     eventId: number;
@@ -77,7 +77,7 @@ const Events: React.FC<EventComponentProps> = ({
 
     return (
         <>
-            {(!items || items.length === 0) && <EmptyMuseum /> }
+            {(!items || items.length === 0) && <EmptyEvent /> }
 
             {(items && items.length > 0) && (
                 <>

@@ -2,6 +2,7 @@ import HeroSlide from "./_components/slide-hero";
 import {ApiResponse, PageProps, PaginationProps} from "@/types/response";
 import {apiRequest} from "@/utils/api";
 import EventSection from "@/app/(website)/(content)/events/_components/event-section";
+import {Suspense} from "react";
 export type EventPros = {
     eventId: number;
     title: string;
@@ -45,32 +46,34 @@ export default async function EventPage ({searchParams} : PageProps)  {
     return (
         <>
             <div className="grid w-full">
-                <HeroSlide />
-                <div className="pd-screen container grid mt-12 gap-12">
+                <Suspense fallback={null}>
+                    <HeroSlide />
+                    <div className="pd-screen container grid mt-12 gap-12">
 
-                    {/* Fetched Ongoing Events */}
-                    <EventSection
-                        title="Events"
-                        highlight="Ongoing"
-                        filterKey="ongoing_date"
-                        suspenseKey={suspenseKey}
-                        events={ongoingEvents}
-                        paging={ongoingPaging}
-                        mode={"ongoing"}
-                    />
+                        {/* Fetched Ongoing Events */}
+                        <EventSection
+                            title="Events"
+                            highlight="Ongoing"
+                            filterKey="ongoing_date"
+                            suspenseKey={suspenseKey}
+                            events={ongoingEvents}
+                            paging={ongoingPaging}
+                            mode={"ongoing"}
+                        />
 
-                    {/* Fetched Upcoming Events */}
-                    <EventSection
-                        title="Events"
-                        highlight="Coming soon"
-                        filterKey="upcoming_date"
-                        suspenseKey={suspenseKey}
-                        events={upcomingEvents}
-                        paging={upcomingPaging}
-                        mode={"upcoming"}
-                    />
+                        {/* Fetched Upcoming Events */}
+                        <EventSection
+                            title="Events"
+                            highlight="Coming soon"
+                            filterKey="upcoming_date"
+                            suspenseKey={suspenseKey}
+                            events={upcomingEvents}
+                            paging={upcomingPaging}
+                            mode={"upcoming"}
+                        />
 
-                </div>
+                    </div>
+                </Suspense>
             </div>
         </>
     );

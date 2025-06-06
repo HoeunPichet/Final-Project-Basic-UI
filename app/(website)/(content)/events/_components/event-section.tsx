@@ -9,7 +9,7 @@ import {EventPros} from "@/app/(website)/(content)/events/page";
 import {PaginationMode, PaginationProps} from "@/types/response";
 import {ShowAmount} from "@/components/feature/lib/show-amount";
 import {Suspense} from "react";
-import {ColectionSkeleton} from "@/app/(website)/(content)/museum/_components/collection-skeleton";
+import {EventSkeleton} from "@/app/(website)/(content)/events/_components/event-skeleton";
 
 type Props = {
     title: string;
@@ -63,7 +63,7 @@ export default function EventSection({
                     />
                 </div>
 
-                <Suspense key={suspenseKey} name="EventCollection" fallback={ <ColectionSkeleton /> }>
+                <Suspense key={suspenseKey} name="EventCollection" fallback={ <EventSkeleton /> }>
                     <Events items={events} />
                 </Suspense>
 
