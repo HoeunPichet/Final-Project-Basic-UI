@@ -1,10 +1,11 @@
-import { FC } from "react";
 import { EventPhoto } from "./event-photo";
 import { ArrowRight, Calendar, InfoCircle, Location, TickCircle } from "iconsax-reactjs";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
-export const EventDetail: FC = () => {
+export const EventDetail: React.FC<{ eventId: string }> = ({ eventId }) => {
+    console.log(eventId);
+
     return (
         <section className="col-span-2 grid gap-10">
             <div className="grid gap-5">

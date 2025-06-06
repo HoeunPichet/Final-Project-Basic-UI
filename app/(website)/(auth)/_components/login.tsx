@@ -1,5 +1,4 @@
 "use client";
-
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -8,31 +7,18 @@ import Link from "next/link";
 import React, { FC, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+
 import Image from "next/image";
 import { loginAction } from "@/action/auth/login-action";
-import { toast } from "react-toastify";
-import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import loadingImage from "../../../../public/loading/loading.svg"
-// Zod validation schema
-const loginSchema = z.object({
-  email: z
-    .string()
-    .min(1, "Email cannot be empty")
-    .email("Invalid email address"),
-  password: z
-    .string()
-    .min(1, "Password cannot be empty")
-    .min(8, "Password must have at least 8 characters")
-    .max(20, "Password cannot exceed 20 characters"),
-});
+import { LoginFormData, loginSchema } from "../_lib/validators";
+import LoginGoogle from "./login-google";
+import { toast } from "sonner";
 
-type LoginFormData = z.infer<typeof loginSchema>;
 
 export const LoginForm: FC = () => {
   const [isLoading, setIsLoading] = useState(false);
-  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const router = useRouter();
 
 
@@ -50,45 +36,32 @@ export const LoginForm: FC = () => {
 
   // Handle credentials login (your existing method)
   const handleLogin = async (data: LoginFormData) => {
-  
     setIsLoading(true);
     try {
       // Use your existing server action
       const result = await loginAction(data);
-      console.log("Login response:", result);
-      if (result?.data?.status === "OK") {
+      console.log("login sucessfully:", result)
+      if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_MUSEUM_OWNER") {
         toast.success(result?.data?.message);
+        router.push("/museum-owner/overview");
+      } else if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_VISITOR") {
         router.push("/");
+      } else if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_ADMIN") {
+        router.push("/admin/overview");
       } else {
         toast.error(
           result?.data?.errors?.password ||
-          result?.data?.errors?.message 
+          result?.data?.errors?.message
         );
       }
 
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
-      console.error("Login error:", error);
     } finally {
       setIsLoading(false);
     }
   };
 
-  // Handle Google login
-  const handleGoogleLogin = async () => {
-    setIsGoogleLoading(true);
-    try {
-      const result = await signIn("google", {
-        redirect: true,
-        callbackUrl: "/",
-      });
-      console.log(result)
-    } catch (error) {
-      console.error("Google login error:", error);
-      toast.error("An error occurred during Google login");
-    } finally {
-      setIsGoogleLoading(false);
-    }
-  };
 
   return (
     <div className="w-full max-w-md mx-auto">
@@ -158,9 +131,9 @@ export const LoginForm: FC = () => {
           <Button
             type="submit"
             className="w-full text-white"
-            disabled={isLoading || isGoogleLoading}
+            disabled={isLoading}
           >
-            {isLoading ? <Image src={loadingImage} className="w-7 h-7 object-cover" alt="loading"/> : "Login"}
+            {isLoading ? <Image src={loadingImage} className="w-7 h-7 object-cover" alt="loading" /> : "Login"}
           </Button>
 
           {/* Registration and Google Sign-in */}
@@ -178,22 +151,12 @@ export const LoginForm: FC = () => {
             </div>
 
             {/* Updated Google Sign-in Button */}
-            <Button
-              type="button"
-              onClick={handleGoogleLogin}
-              disabled={isLoading || isGoogleLoading}
-              className="flex items-center justify-center cursor-pointer gap-2 bg-white rounded-md border border-grey-400 px-4 py-2.5 hover:bg-grey-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              <Image
-                src="/auth/google.png"
-                width={24}
-                height={24}
-                alt="Google"
-              />
-              <span className="text-s1 text-grey-700">
-                {isGoogleLoading ? <Image src={loadingImage} className="w-7 h-7 object-cover" alt="loading"/> : "Sign in with Google"}
-              </span>
-            </Button>
+            <div className="flex flex-col gap-2">
+              <p className="text-s2 text-grey-900">
+                Or continue with
+              </p>
+              <LoginGoogle />
+            </div>
           </div>
         </fieldset>
       </form>

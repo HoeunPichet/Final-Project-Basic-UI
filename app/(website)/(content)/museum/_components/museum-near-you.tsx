@@ -8,7 +8,7 @@ import { AnimatedSection } from "@/components/feature/animation/animation-sectio
 
 export const MuseumNearYou: React.FC<PageProps> = async ({ searchParams }) => {
     const resolvedSearchParams = await searchParams;
-    const suspenseKey = `${resolvedSearchParams?.lat || ''}-${resolvedSearchParams?.lng || ''}-${resolvedSearchParams?.distance || '0'}`;
+    const suspenseKey = `${resolvedSearchParams?.lat || '11.565860'}-${resolvedSearchParams?.lng || '104.926571'}-${resolvedSearchParams?.distance || '5'}`;
 
     return (
         <div className="grid gap-12 w-full pd-screen">
