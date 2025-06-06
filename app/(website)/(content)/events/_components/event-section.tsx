@@ -6,16 +6,20 @@ import {DatePicker} from "@/components/ui/date-picker";
 import Pagination from "@/components/feature/lib/pagination";
 import Events from "@/components/feature/card/event";
 import {EventPros} from "@/app/(website)/(content)/events/page";
-import {PaginationProps} from "@/types/response";
+import {PaginationMode, PaginationProps} from "@/types/response";
 import {ShowAmount} from "@/components/feature/lib/show-amount";
+import {Suspense} from "react";
+import {ColectionSkeleton} from "@/app/(website)/(content)/museum/_components/collection-skeleton";
 
 type Props = {
     title: string;
     highlight: string;
-    filterKey: "ongoingDate" | "upcomingDate";
+    filterKey: "ongoing_date" | "upcoming_date";
     dateValue?: string;
+    suspenseKey?: string;
     events: EventPros[];
     paging?: PaginationProps;
+    mode?: PaginationMode;
 };
 
 export default function EventSection({
@@ -23,8 +27,10 @@ export default function EventSection({
     highlight,
     filterKey,
     dateValue,
+    suspenseKey,
     events,
-    paging
+    paging,
+    mode
 }: Props) {
     const router = useRouter();
     const searchParams = useSearchParams();
@@ -57,13 +63,13 @@ export default function EventSection({
                     />
                 </div>
 
-                <section className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7 xl:gap-10 w-full">
+                <Suspense key={suspenseKey} name="EventCollection" fallback={ <ColectionSkeleton /> }>
                     <Events items={events} />
-                </section>
+                </Suspense>
 
                 <div className="flex items-center justify-between">
                     <ShowAmount paging={paging} />
-                    <Pagination paging={paging} scroll={false} />
+                    <Pagination paging={paging} scroll={false} mode={mode} />
                 </div>
             </section>
 

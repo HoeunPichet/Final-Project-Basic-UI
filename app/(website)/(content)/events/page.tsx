@@ -21,13 +21,17 @@ type EventComponentProps = {
 
 export default async function EventPage ({searchParams} : PageProps)  {
     const resolvedSearchParams = await searchParams;
-    const page = resolvedSearchParams?.page || "";
+    // const page = resolvedSearchParams?.page || "";
+    const ongoingPage = resolvedSearchParams?.ongoing_page || "";
+    const upcomingPage = resolvedSearchParams?.upcoming_page || "";
 
-    const ongoingDate = resolvedSearchParams?.ongoingDate || "";
-    const upcomingDate = resolvedSearchParams?.upcomingDate || "";
+    const suspenseKey = `${resolvedSearchParams?.ongoing_page || '1'}-${resolvedSearchParams?.upcoming_page || '1'}-${resolvedSearchParams?.ongoing_date || ''}-${resolvedSearchParams?.upcoming_date || ''}`;
 
-    const responseOngoingEvents = await apiRequest<ApiResponse<EventComponentProps>>(`/events/filter?page=${page}&size=1&date-filter=${ongoingDate}&event-status=ONGOING`);
-    const responseUpcomingEvents = await apiRequest<ApiResponse<EventComponentProps>>(`/events/filter?page=${page}&size=1&date-filter=${upcomingDate}&event-status=UPCOMING`)
+    const ongoingDate = resolvedSearchParams?.ongoing_date || "";
+    const upcomingDate = resolvedSearchParams?.upcoming_date || "";
+
+    const responseOngoingEvents = await apiRequest<ApiResponse<EventComponentProps>>(`/events/filter?page=${ongoingPage}&size=1&date-filter=${ongoingDate}&event-status=ONGOING`);
+    const responseUpcomingEvents = await apiRequest<ApiResponse<EventComponentProps>>(`/events/filter?page=${upcomingPage}&size=1&date-filter=${upcomingDate}&event-status=UPCOMING`)
 
     console.log("responseOngoingEvents: ", responseOngoingEvents);
     console.log("responseUpcomingEvents: ", responseUpcomingEvents);
@@ -48,18 +52,22 @@ export default async function EventPage ({searchParams} : PageProps)  {
                     <EventSection
                         title="Events"
                         highlight="Ongoing"
-                        filterKey="ongoingDate"
+                        filterKey="ongoing_date"
+                        suspenseKey={suspenseKey}
                         events={ongoingEvents}
                         paging={ongoingPaging}
+                        mode={"ongoing"}
                     />
 
                     {/* Fetched Upcoming Events */}
                     <EventSection
                         title="Events"
                         highlight="Coming soon"
-                        filterKey="upcomingDate"
+                        filterKey="upcoming_date"
+                        suspenseKey={suspenseKey}
                         events={upcomingEvents}
                         paging={upcomingPaging}
+                        mode={"upcoming"}
                     />
 
                 </div>

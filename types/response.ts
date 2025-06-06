@@ -28,3 +28,5 @@ export type ErrorResponse = {
     status: number;
     message?: unknown;
 };
+
+export type PaginationMode = 'default' | 'ongoing' | 'upcoming';
