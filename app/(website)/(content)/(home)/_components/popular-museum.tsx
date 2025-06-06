@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Call, Location } from "iconsax-reactjs";
+import { Bank, Call, Location } from "iconsax-reactjs";
 import Image from "next/image";
 import Link from "next/link";
 import { FC } from "react";
@@ -36,8 +36,8 @@ export const PopularMuseum: FC = async () => {
                 const isLeft = idx % 2 == 0;
                 const border: string = isLeft ? lborder : rborder;
                 return (
-                    <AnimatedSection key={museum.museumId} animation="zoom-in">
-                        <div className={`relative flex flex-col sm:flex-row lg:flex-col xl:flex-row bg-primary-700 rounded-md py-6`}>
+                    <AnimatedSection key={museum.museumId} className="h-full" animation="zoom-in">
+                        <div className={`relative h-full flex flex-col sm:flex-row lg:flex-col xl:flex-row bg-primary-700 rounded-md py-6`}>
                             <div className={`basis-2/3 flex flex-col sm:flex-row gap-5 pb-5 sm:pb-0 lg:pb-5 xl:pb-0 pl-6 ${isLeft ? "" : "sm:order-last lg:order-first xl:order-last"}`}>
                                 <div className="flex pr-5 sm:pr-0 w-full sm:w-[8.25rem] h-56 sm:h-[11.75rem] shrink-0">
                                     <SmartImage src={museum?.logoLink} className="rounded-sm w-full h-full object-cover" width={133} height={189} alt="National Museum of Cambodia" />
@@ -50,7 +50,7 @@ export const PopularMuseum: FC = async () => {
                                         <p className="text-p1">({museum?.review?.totalReviews} {(museum?.review?.totalReviews || 0) > 1 ? "reviews" : "review"})</p>
                                     </div>
                                     <h4 className="text-p4 line-clamp-2">{museum?.name}</h4>
-                                    <p className="text-p5 line-clamp-5">{museum?.description}</p>
+                                    <p className="text-p5 line-clamp-4">{museum?.description}</p>
                                     <nav className="flex gap-5">
                                         <Link href={`/museum/${museum?.museumId}`}>
                                             <Button variant={"outlineWhite"} size={"sm"}>
@@ -93,6 +93,15 @@ export const PopularMuseum: FC = async () => {
                     </AnimatedSection>
                 )
             })}
+
+            {!museums || museums.length == 0 &&
+                <div className="col-span-full flex flex-col items-center justify-center w-full py-12 text-center">
+                    <div className="w-24 h-24 bg-grey-50 rounded-full flex items-center justify-center mb-4">
+                        <Bank size={40} className="[&>*]:stroke-grey-800" />
+                    </div>
+                    <h3 className="text-h6 font-medium text-grey-800 mb-2">No museums found</h3>
+                </div>
+            }
         </>
     );
 }

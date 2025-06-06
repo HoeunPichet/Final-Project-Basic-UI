@@ -66,11 +66,10 @@ const config: NextAuthConfig = {
             })
           });
           
-
           if (response.ok) {
             const userData = await response.json();
             console.log("✅ Google auth successful:", userData);
-            return true;
+            return userData;
           } else {
             console.error("❌ Google auth failed:", response.statusText);
             return false;

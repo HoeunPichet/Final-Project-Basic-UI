@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { FC } from "react";
 import { MoreEventCard } from "./more-event-card";
 
 const events = [
@@ -33,7 +32,9 @@ const events = [
     },
 ];
 
-export const MoreEvent: FC = () => {
+export const MoreEvent: React.FC<{ eventId: string }> = ({ eventId }) => {
+    console.log(eventId);
+
     return (
         <aside className="mt-7 grid w-full gap-12 content-start">
             {/* Popular Events */}

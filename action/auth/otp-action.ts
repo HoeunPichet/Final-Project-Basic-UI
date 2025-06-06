@@ -1,26 +1,31 @@
-// actions/verify-otp.ts
-'use server'
+"use server"
 
-import { otpSchema } from "../../app/(website)/(auth)/_lib/validators"
+import authService from "@/service/auth/auth.service";
 
-export async function verifyOtpAction(
-  prevState: object, 
-  formData: FormData
-): Promise<{ success: boolean | null; error: string | null }> {
-  const otp = formData.get("otp")
+interface OtpParams {
+  email: string;
+  otp: string;
+}
 
-  const result = otpSchema.safeParse({ otp })
-
-  if (!result.success) {
+export const verifyAction = async ({email, otp}: OtpParams) => {
+  try {
+    
+    const result = await authService.verifyService(email, otp);
+    if (result.success) {
+      return {
+        success: true,
+        data: result.data,
+      };
+    } else {
+      return {
+        success: false,
+      };
+    }
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  } catch (error) {
     return {
       success: false,
-      error: result.error.flatten().fieldErrors.otp?.[0] || "Invalid OTP"
-    }
+      error: "Something went wrong. Please try again."
+    };
   }
-
-  // TODO: Replace this with your actual OTP verification logic
-  return {
-    success: true,
-    error: null,
-  }
-}
+};
