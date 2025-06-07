@@ -99,7 +99,6 @@ export const authService = {
       const response = await apiRequest('/profile/visitor', {
         method: 'GET',
       });
-      console.log("👤 Profile response session", response);
       return {
         success: true,
         data: response,

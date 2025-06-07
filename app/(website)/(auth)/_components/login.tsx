@@ -40,7 +40,6 @@ export const LoginForm: FC = () => {
     try {
       // Use your existing server action
       const result = await loginAction(data);
-      console.log("login sucessfully:", result)
       if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_MUSEUM_OWNER") {
         toast.success(result?.data?.message);
         router.push("/museum-owner/overview");

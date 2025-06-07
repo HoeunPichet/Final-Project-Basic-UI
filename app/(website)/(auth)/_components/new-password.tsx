@@ -42,7 +42,6 @@ import Image from "next/image";
                     token,
                     newPassword: data.password,
                 });
-                console.log(result)
                  if(result?.data?.status === "OK"){
                      toast.success(result?.data?.message)
                      router.push("/login")

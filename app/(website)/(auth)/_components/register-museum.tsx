@@ -7,8 +7,8 @@ import FileUpload from "@/components/ui/upload-file";
 import { Key, Sms, Building, ArrowLeft2 } from "iconsax-reactjs";
 import Image from "next/image";
 import Link from "next/link";
-import { FC, useState, useEffect } from "react";
-import { useForm, SubmitHandler } from "react-hook-form";
+import { FC, useState, useEffect, useCallback } from "react";
+import { useForm, SubmitHandler, Controller } from "react-hook-form";
 import { InputLocation } from "./input-location";
 
 // Define form data types
@@ -19,7 +19,7 @@ interface Step1FormData {
 }
 
 interface Step2FormData {
-    museumImage?: FileList;
+    museumImage: File[]; // Changed from FileList to File[]
     location: string;
     description: string;
 }
@@ -29,7 +29,6 @@ interface CompleteFormData extends Step1FormData, Step2FormData { }
 export const RegisterMuseumOwnerForm: FC = () => {
     const [currentStep, setCurrentStep] = useState(1);
 
-    // Add debug logging whenever currentStep changes
     console.log("🔍 Component rendered - Current Step:", currentStep);
 
     // Form hooks for each step
@@ -45,6 +44,7 @@ export const RegisterMuseumOwnerForm: FC = () => {
     const step2Form = useForm<Step2FormData>({
         mode: "onChange",
         defaultValues: {
+            museumImage: [], // Initialize as empty array
             location: "",
             description: "",
         }
@@ -54,31 +54,79 @@ export const RegisterMuseumOwnerForm: FC = () => {
     const [formData, setFormData] = useState<Partial<CompleteFormData>>({});
 
     // Handle step 1 submission (going to next step)
-    const onStep1Submit: SubmitHandler<Step1FormData> = (data) => {
-        console.log("Step 1 data:", data);
-        // Save step 1 data
+    const onStep1Submit: SubmitHandler<Step1FormData> = useCallback((data) => {
+        console.log("✅ Step 1 data:", data);
         setFormData(prev => ({ ...prev, ...data }));
-        // Go to next step
         setCurrentStep(2);
-    };
+    }, []);
 
     // Handle step 2 submission (final submission)
-    const onStep2Submit: SubmitHandler<Step2FormData> = (data) => {
+    const onStep2Submit: SubmitHandler<Step2FormData> = useCallback(async (data) => {
         const completeData: CompleteFormData = {
             ...formData as Step1FormData,
             ...data,
         };
-        console.log("Complete form data:", completeData);
-        // Handle final form submission here
-        alert("Registration completed successfully!");
-    };
+        console.log("✅ Complete form data:", completeData);
+        
+        // Create FormData for API submission
+        const formDataToSubmit = new FormData();
+        
+        // Append text fields
+        formDataToSubmit.append('museumName', completeData.museumName);
+        formDataToSubmit.append('email', completeData.email);
+        formDataToSubmit.append('password', completeData.password);
+        formDataToSubmit.append('location', completeData.location);
+        formDataToSubmit.append('description', completeData.description);
+        
+        // Append files
+        completeData.museumImage.forEach((file, index) => {
+            formDataToSubmit.append(`museumImage[${index}]`, file);
+        });
 
+        try {
+            // Submit to your API
+            const response = await fetch('/api/museum/register', {
+                method: 'POST',
+                body: formDataToSubmit,
+            });
+            
+            if (response.ok) {
+                alert("Registration completed successfully!");
+                // Reset forms
+                step1Form.reset();
+                step2Form.reset();
+                setFormData({});
+                setCurrentStep(1);
+            } else {
+                alert("Registration failed. Please try again.");
+            }
+        } catch (error) {
+            console.error("Registration error:", error);
+            alert("Registration failed. Please try again.");
+        }
+    }, [formData, step1Form, step2Form]);
 
+    // Handle back button click
+    const handleBackClick = useCallback((e: { preventDefault: () => void; stopPropagation: () => void; }) => {
+        e.preventDefault();
+        e.stopPropagation();
+        console.log("🔙 Back button clicked! Going from step 2 to step 1");
+        
+        // Save current step 2 form data before going back
+        const currentStep2Data = step2Form.getValues();
+        console.log("💾 Saving step 2 data:", currentStep2Data);
+        setFormData(prev => ({ ...prev, ...currentStep2Data }));
+        
+        console.log("⬅️ Setting step to 1");
+        setCurrentStep(1);
+    }, [step2Form]);
 
     // Load saved data when switching steps
     useEffect(() => {
+        console.log("🔄 useEffect triggered - Step:", currentStep, "FormData:", formData);
+        
         if (currentStep === 1 && formData.museumName) {
-            // Restore step 1 data when going back
+            console.log("📝 Restoring step 1 data");
             step1Form.reset({
                 museumName: formData.museumName || "",
                 email: formData.email || "",
@@ -86,16 +134,17 @@ export const RegisterMuseumOwnerForm: FC = () => {
             });
         }
 
-        if (currentStep === 2 && formData.location) {
-            // Restore step 2 data if any
+        if (currentStep === 2) {
+            console.log("📝 Restoring step 2 data");
             step2Form.reset({
+                museumImage: formData.museumImage || [],
                 location: formData.location || "",
                 description: formData.description || "",
             });
         }
     }, [currentStep, formData, step1Form, step2Form]);
 
-    // Step 1 - Personal Details Form (Original Style)
+    // Step 1 - Personal Details Form
     const renderStep1 = () => (
         <form className="mx-auto w-[33.5rem] justify-content-center" onSubmit={step1Form.handleSubmit(onStep1Submit)}>
             <div className="flex flex-col gap-1">
@@ -225,22 +274,18 @@ export const RegisterMuseumOwnerForm: FC = () => {
         </form>
     );
 
-    // Step 2 - Museum Details Form (EXACT Original Style + Fixed Back Button)
+    // Step 2 - Museum Details Form with FileUpload Integration
     const renderStep2 = () => (
-        <div className="mx-auto w-[33.5rem] justify-content-center" >
+        <div className="mx-auto w-[33.5rem] justify-content-center">
             <div className="flex flex-col gap-2">
                 <button
-                    type="submit"
-                    onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        console.log("Back button clicked!");
-                        setCurrentStep(1);
-                    }}
-                    className="text-grey-700 cursor-pointer -translate-x-1 hover:text-grey-900 flex items-center gap-2"
+                    type="button"
+                    onClick={handleBackClick}
+                    className="flex items-center gap-2 text-grey-700 hover:text-grey-900 transition-colors cursor-pointer self-start mb-2 relative z-50 pointer-events-auto bg-transparent border-none p-2 -ml-2"
+                    style={{ zIndex: 9999 }}
                 >
-                    <ArrowLeft2 className="text-start" />
-                    Back
+                    <ArrowLeft2 size={16} className="black"/>
+                    <span className="">Back</span>
                 </button>
                 <h1 className="text-h4 lg:text-h4 text-primary-700">
                     Extra Museum Details
@@ -251,15 +296,45 @@ export const RegisterMuseumOwnerForm: FC = () => {
             </div>
             <form onSubmit={step2Form.handleSubmit(onStep2Submit)}>
                 <fieldset className="flex flex-col gap-8 mt-5 relative z-10 w-full">
+                    {/* FileUpload with Controller */}
                     <div className="flex flex-col w-full gap-2">
-                        <FileUpload
-                            acceptedFileTypes="SVG, PNG, JPG or GIF (MAX. 800x400px)"
-                            {...step2Form.register("museumImage")}
+                        <Controller
+                            name="museumImage"
+                            control={step2Form.control}
+                            rules={{ 
+                                required: "Please upload at least one museum image",
+                                validate: (files) => files.length > 0 || "Please upload at least one museum image"
+                            }}
+                            render={({ field }) => (
+                                <FileUpload
+                                    title="Museum Image"
+                                    acceptedFileTypes="SVG, PNG, JPG or GIF (MAX. 800x400px)"
+                                    required={true}
+                                    onFileUpload={(files) => {
+                                        field.onChange(files);
+                                        console.log("Files uploaded:", files);
+                                    }}
+                                />
+                            )}
                         />
+                        {step2Form.formState.errors.museumImage && (
+                            <p className="text-red-500 text-sm">
+                                {step2Form.formState.errors.museumImage.message}
+                            </p>
+                        )}
                     </div>
 
+                    {/* Location Input */}
                     <div className="flex flex-col w-full gap-2">
-                        <InputLocation
+                        <Controller
+                            name="location"
+                            control={step2Form.control}
+                            rules={{ required: "Location is required" }}
+                            render={({ field }) => (
+                                <InputLocation 
+
+                                />
+                            )}
                         />
                         {step2Form.formState.errors.location && (
                             <p className="text-red-500 text-sm">
@@ -268,6 +343,7 @@ export const RegisterMuseumOwnerForm: FC = () => {
                         )}
                     </div>
 
+                    {/* Description */}
                     <div className="flex flex-col w-full gap-2">
                         <Label htmlFor="description">
                             Museum Description
@@ -305,7 +381,6 @@ export const RegisterMuseumOwnerForm: FC = () => {
 
     return (
         <div>
-            {/* Render current step */}
             {currentStep === 1 && renderStep1()}
             {currentStep === 2 && renderStep2()}
         </div>

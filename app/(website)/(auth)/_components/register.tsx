@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -40,7 +41,6 @@ const handleRegister = async (data: RegisterFormData) => {
     try {
         // Use register action instead of login action
         const result = await registerAction(data);
-        console.log("Registration response:", result);
         if (result?.data?.status == "CREATED") {
             toast.success(result?.data?.message);
             // Navigate to OTP page with query parameters
@@ -66,8 +66,6 @@ const handleRegister = async (data: RegisterFormData) => {
             }
         }
     } catch (error) {
-        console.log(error);
-        // console.error("Registration error:", error);
         toast.error("An error occurred during registration");
     } finally {
         setIsLoading(false);

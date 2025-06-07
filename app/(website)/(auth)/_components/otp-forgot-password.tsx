@@ -110,8 +110,6 @@ export const OtpForgotPasswordForm: React.FC<{ email: string, expiration: string
     try {
       const otpData = { email: email, otp: data.otp };
       const result = await verifyForgotPasswordAction(otpData);
-
-      console.log("result:", result);
       if (result?.data?.status === "OK") {
         const queryParams = new URLSearchParams({
           token: result?.data?.payload?.token,
@@ -150,8 +148,6 @@ export const OtpForgotPasswordForm: React.FC<{ email: string, expiration: string
         // Get the new expiration time
         const otpExpiration = await verifyExpirationAction({email});
         const newExpiration = otpExpiration?.data?.payload?.expiration;
-
-        console.log("New expiration:", otpExpiration);
 
         // Calculate and start new countdown with the fresh expiration
         if (newExpiration) {
