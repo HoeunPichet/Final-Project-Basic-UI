@@ -4,7 +4,6 @@ import { MapPicker } from "./map-picker"
 import MuseumArea from "./museum-area";
 import { MuseumAreaSkeleton } from "./area-skeleton";
 import { PageProps } from "@/types/response";
-import { AnimatedSection } from "@/components/feature/animation/animation-section";
 
 export const MuseumNearYou: React.FC<PageProps> = async ({ searchParams }) => {
     const resolvedSearchParams = await searchParams;
@@ -15,9 +14,7 @@ export const MuseumNearYou: React.FC<PageProps> = async ({ searchParams }) => {
             {/* Museum Near You */}
             <section className="grid gap-10">
                 <HeadingTitle title="Museum" highlight="Near You" />
-                <AnimatedSection animation="fade-up">
-                    <MapPicker />
-                </AnimatedSection>
+                <MapPicker />
             </section>
 
             {/* Museum in your area */}

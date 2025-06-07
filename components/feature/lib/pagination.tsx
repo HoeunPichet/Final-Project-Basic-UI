@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import {
     Pagination as Page,
@@ -9,7 +9,7 @@ import {
     PaginationNext,
     PaginationPrevious
 } from "@/components/ui/pagination";
-import { PaginationProps } from "@/types/response";
+import { PaginationMode, PaginationProps } from "@/types/response";
 import { usePathname, useSearchParams } from "next/navigation";
 
 const defaultPagination = {
@@ -25,40 +25,50 @@ const defaultPagination = {
     lastPage: 1
 };
 
-const Pagination: React.FC<{ paging?: PaginationProps | undefined, scroll?: boolean }> = ({ paging = defaultPagination, scroll = true }) => {
-    const { currentPage, totalPages } = paging;
-
+const Pagination: React.FC<{
+    paging?: PaginationProps,
+    scroll?: boolean,
+    mode?: PaginationMode
+}> = ({
+          paging = defaultPagination,
+          scroll = true,
+          mode = 'default'
+      }) => {
     const pathname = usePathname();
     const searchParams = useSearchParams();
     const params = new URLSearchParams(searchParams.toString());
-    params.delete("page");
-    params.set("page", "");
 
-    const fullUrl = `${pathname}?${params.toString()}`;
+    // Define the param key based on the mode
+    const paramKey =
+        mode === 'ongoing' ? 'ongoing_page' :
+            mode === 'upcoming' ? 'upcoming_page' :
+                'page';
 
-    // Generate page numbers to display
+    const generateHref = (pageNumber: number | string | null | undefined) => {
+        if (!pageNumber || typeof pageNumber === 'string') return "#";
+        const newParams = new URLSearchParams(params.toString());
+        newParams.set(paramKey, String(pageNumber));
+        return `${pathname}?${newParams.toString()}`;
+    };
+
+    const currentPage = paging.currentPage;
+    const totalPages = paging.totalPages;
+
     const generatePageNumbers = () => {
         const pages = [];
 
-        if (typeof totalPages == "number") {
+        if (typeof totalPages === "number") {
             if (totalPages <= 5) {
-                // Show all pages if total pages <= 5
                 for (let i = 1; i <= totalPages; i++) {
                     pages.push(i);
                 }
             } else {
-                if (typeof currentPage == "number") {
-                    // Show smart pagination with ellipsis
-                    if (currentPage <= 3) {
-                        // Show first 3 pages, ellipsis, last page
-                        pages.push(1, 2, 3, '...', totalPages);
-                    } else if (currentPage >= totalPages - 2) {
-                        // Show first page, ellipsis, last 3 pages
-                        pages.push(1, '...', totalPages - 2, totalPages - 1, totalPages);
-                    } else {
-                        // Show first page, ellipsis, current-1, current, current+1, ellipsis, last page
-                        pages.push(1, '...', currentPage - 1, currentPage, currentPage + 1, '...', totalPages);
-                    }
+                if (currentPage <= 3) {
+                    pages.push(1, 2, 3, '...', totalPages);
+                } else if (currentPage >= totalPages - 2) {
+                    pages.push(1, '...', totalPages - 2, totalPages - 1, totalPages);
+                } else {
+                    pages.push(1, '...', currentPage - 1, currentPage, currentPage + 1, '...', totalPages);
                 }
             }
         }
@@ -76,7 +86,11 @@ const Pagination: React.FC<{ paging?: PaginationProps | undefined, scroll?: bool
                         <PaginationContent>
                             {/* Previous Button */}
                             <PaginationItem>
-                                <PaginationPrevious href={fullUrl + paging.previousPage} scroll={scroll} className={`${paging.hasPreviousPage ? "" : "opacity-50 pointer-events-none"}`} />
+                                <PaginationPrevious
+                                    href={generateHref(paging.previousPage)}
+                                    scroll={scroll}
+                                    className={paging.hasPreviousPage ? "" : "opacity-50 pointer-events-none"}
+                                />
                             </PaginationItem>
 
                             {/* Page Numbers */}
@@ -86,10 +100,10 @@ const Pagination: React.FC<{ paging?: PaginationProps | undefined, scroll?: bool
                                         <PaginationEllipsis />
                                     ) : (
                                         <PaginationLink
-                                            href={fullUrl + page}
-                                            isActive={page === paging.currentPage}
-                                            className={`${page === paging.currentPage ? "pointer-events-none" : ""} `}
+                                            href={generateHref(page)}
+                                            isActive={page === currentPage}
                                             scroll={scroll}
+                                            className={page === currentPage ? "pointer-events-none" : ""}
                                         >
                                             {page}
                                         </PaginationLink>
@@ -99,7 +113,11 @@ const Pagination: React.FC<{ paging?: PaginationProps | undefined, scroll?: bool
 
                             {/* Next Button */}
                             <PaginationItem>
-                                <PaginationNext href={fullUrl + paging.nextPage} scroll={scroll} className={`${paging.hasNextPage ? "" : "opacity-50 pointer-events-none"} `} />
+                                <PaginationNext
+                                    href={generateHref(paging.nextPage)}
+                                    scroll={scroll}
+                                    className={paging.hasNextPage ? "" : "opacity-50 pointer-events-none"}
+                                />
                             </PaginationItem>
                         </PaginationContent>
                     </Page>
