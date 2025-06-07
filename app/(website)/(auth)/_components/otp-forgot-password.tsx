@@ -13,7 +13,7 @@ import Image from "next/image"
 import loadingImage from "../../../../public/loading/loading.svg"
 import { forgotPasswordAction } from "@/action/auth/forgot-password-action"
 import { verifyForgotPasswordAction } from "@/action/auth/verify-forgot-password-action"
-
+import { verifyExpirationAction } from "@/action/auth/verify-expiration-action"
 
 interface OtpFormData {
   otp: string;
@@ -26,22 +26,22 @@ export const OtpForgotPasswordForm: React.FC<{ email: string, expiration: string
 
   const router = useRouter();
 
-  useEffect(() => {
-    // Handle different expiration formats
+  // Helper function to calculate remaining time from expiration
+  const calculateRemainingTime = (exp: string | number): number => {
     let initialTime: number;
 
-    if (typeof expiration === 'string') {
+    if (typeof exp === 'string') {
       // Try to parse as number first
-      initialTime = parseInt(expiration, 10);
+      initialTime = parseInt(exp, 10);
 
       // If it's still NaN, it might be a date string
       if (isNaN(initialTime)) {
-        const expirationDate = new Date(expiration);
+        const expirationDate = new Date(exp);
         const now = new Date();
         initialTime = Math.floor((expirationDate.getTime() - now.getTime()) / 1000);
       }
-    } else if (typeof expiration === 'number') {
-      initialTime = expiration;
+    } else if (typeof exp === 'number') {
+      initialTime = exp;
     } else {
       initialTime = 0;
     }
@@ -51,10 +51,14 @@ export const OtpForgotPasswordForm: React.FC<{ email: string, expiration: string
       initialTime = 0;
     }
 
-    // Set initial remaining time
-    setRemainingTime(initialTime);
+    return initialTime;
+  };
 
-    if (initialTime <= 0) return; // no need to start timer if already expired
+  // Function to start countdown timer
+  const startCountdown = (timeInSeconds: number) => {
+    setRemainingTime(timeInSeconds);
+
+    if (timeInSeconds <= 0) return; // no need to start timer if already expired
 
     const interval = setInterval(() => {
       setRemainingTime(prev => {
@@ -66,7 +70,12 @@ export const OtpForgotPasswordForm: React.FC<{ email: string, expiration: string
       });
     }, 1000);
 
-    return () => clearInterval(interval);
+    return interval;
+  };
+
+  useEffect(() => {
+    const initialTime = calculateRemainingTime(expiration);
+    startCountdown(initialTime);
   }, [expiration]);
 
   const formatTime = (seconds: number): string => {
@@ -79,8 +88,6 @@ export const OtpForgotPasswordForm: React.FC<{ email: string, expiration: string
     const s = seconds % 60;
     return `${m}:${s < 10 ? "0" : ""}${s}`;
   };
-
-
 
   const {
     control,
@@ -103,14 +110,14 @@ export const OtpForgotPasswordForm: React.FC<{ email: string, expiration: string
     try {
       const otpData = { email: email, otp: data.otp };
       const result = await verifyForgotPasswordAction(otpData);
-      
-    console.log("result:" ,  result);
+
+      console.log("result:", result);
       if (result?.data?.status === "OK") {
         const queryParams = new URLSearchParams({
-                token: result?.data?.payload?.token,
-                ...(result?.data?.userId && { userId: result.data.userId.toString() }),
-                ...(result?.data?.token && { token: result.data.token })
-            });
+          token: result?.data?.payload?.token,
+          ...(result?.data?.userId && { userId: result.data.userId.toString() }),
+          ...(result?.data?.token && { token: result.data.token })
+        });
         toast.success(result?.data?.message);
         router.push(`/forgot-password/otp-forgot-password/new-password?${queryParams.toString()}`);
       } else {
@@ -139,17 +146,25 @@ export const OtpForgotPasswordForm: React.FC<{ email: string, expiration: string
     setIsResending(true);
     try {
       const result = await forgotPasswordAction({ email });
-      console.log(result)
-      toast.success(result?.data?.message);
+      if (result?.data?.status === "OK") {
+        // Get the new expiration time
+        const otpExpiration = await verifyExpirationAction({email});
+        const newExpiration = otpExpiration?.data?.payload?.expiration;
 
-      if (result?.data?.status === "CREATED") {
+        console.log("New expiration:", otpExpiration);
+
+        // Calculate and start new countdown with the fresh expiration
+        if (newExpiration) {
+          const newRemainingTime = calculateRemainingTime(newExpiration);
+          startCountdown(newRemainingTime);
+        }
         toast.success(result?.data?.message);
+        reset(); // Reset the OTP input field
       } else {
         toast.error(
           result?.data?.errors?.message ||
           result?.data?.errors?.detail
         );
-        // Reset the form on error
         reset();
       }
     } catch (error) {
@@ -229,7 +244,7 @@ export const OtpForgotPasswordForm: React.FC<{ email: string, expiration: string
         <Button
           className="w-36"
           type="submit"
-          disabled={isLoading} // Disable verify button when expired
+          disabled={isLoading}
         >
           {isLoading ? <Image src={loadingImage} className="w-7 h-7 object-cover" alt="loading" /> : "Verify"}
         </Button>
@@ -240,10 +255,9 @@ export const OtpForgotPasswordForm: React.FC<{ email: string, expiration: string
           onClick={handleResendOtp}
           disabled={!isExpired || isResending}
           className={`text-p1 font-normal underline underline-offset-3 transition-colors duration-200 ${!isExpired || isResending
-              ? 'text-grey-400 cursor-not-allowed'
-              : 'text-grey-600 hover:text-grey-700 cursor-pointer'
+            ? 'text-grey-400 cursor-not-allowed'
+            : 'text-grey-600 hover:text-grey-700 cursor-pointer'
             }`}
-
         >
           {isResending ? "Resending..." : "Resend OTP"}
         </button>

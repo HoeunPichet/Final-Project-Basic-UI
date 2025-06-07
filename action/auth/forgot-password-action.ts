@@ -7,15 +7,12 @@ interface ForgotPasswordParams {
 }
 
 export const forgotPasswordAction = async ({ email }: ForgotPasswordParams) => {
-   
-    console.log(email)
   try {
     if (!email) {
       toast.error("Email and forgotPassword are required");
     }
    
     const result = await authService.forgotPasswordService({ email });
-    console.log("result forgotpassword:" , result);
     return {
       success: true,
       message: "Result forgotpassword successful",

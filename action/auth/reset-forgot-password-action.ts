@@ -4,12 +4,12 @@ import authService from "@/service/auth/auth.service";
 
 interface ResetForgotPasswordParams { 
   token : string;
-  password: string;
+  newPassword: string;
 }
 
-export const resetForgotPasswordActions = async ({token , password}: ResetForgotPasswordParams) => {
+export const resetForgotPasswordActions = async ({token , newPassword}: ResetForgotPasswordParams) => {
   try {
-    const result = await authService.resetPasswordSevice({token , password})
+    const result = await authService.resetPasswordSevice({token , newPassword});
     if (result.success) {
       return {
         success: true,

@@ -19,6 +19,7 @@ interface VisitorHeaderProps {
 
 export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) => {
     const session = await auth();
+     console.log(session?.user?.image)  
     return (
         <>
             <header className={`bg-primary-700 ${sticky ? "sticky top-0 z-50" : ""}`}>
@@ -57,6 +58,7 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
                                                 <Link href={"/profile"}>
                                                     <div className="flex items-center gap-2 rounded-full pr-3  bg-[#F3F3F3] hover:bg-gray-200 transition-colors">
                                                         {
+                                                           
                                                             session?.user?.image ? <Avatar>
                                                                 <AvatarImage
                                                                     src={session?.user?.image}
@@ -70,6 +72,7 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
                                                                     className="w-10 h-10 object-cover rounded-full"
                                                                 />
                                                             </Avatar>
+                                                            
                                                         }
 
                                                         <h6 className="text-btn-sm">{(session?.user as any)?.payload?.user?.fullName ||

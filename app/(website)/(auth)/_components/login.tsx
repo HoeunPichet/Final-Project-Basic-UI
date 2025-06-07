@@ -45,8 +45,10 @@ export const LoginForm: FC = () => {
         toast.success(result?.data?.message);
         router.push("/museum-owner/overview");
       } else if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_VISITOR") {
+        toast.success(result?.data?.message);
         router.push("/");
       } else if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_ADMIN") {
+        toast.success(result?.data?.message);
         router.push("/admin/overview");
       } else {
         toast.error(
@@ -64,7 +66,6 @@ export const LoginForm: FC = () => {
 
 
   return (
-    <div className="w-full max-w-md mx-auto">
       <form
         onSubmit={handleSubmit(handleLogin)}
         className="mx-auto w-[33.5rem] mt-20 lg:mt-0 flex flex-col justify-start"
@@ -86,7 +87,7 @@ export const LoginForm: FC = () => {
               id="email"
               type="email"
               placeholder="Email..."
-              startIcon={<Sms className="h-5 w-5 text-gray-400" />}
+              startIcon={<Sms className="h-5 w-5 text-grey-400" />}
               {...register("email")}
               className={errors.email ? "border-primary-500" : ""}
               disabled={isLoading}
@@ -107,7 +108,7 @@ export const LoginForm: FC = () => {
               id="password"
               type="password"
               placeholder="Enter password"
-              startIcon={<Key className="h-5 w-5 text-gray-400" />}
+              startIcon={<Key className="h-5 w-5 text-gre y-400" />}
               togglePassword={true}
               {...register("password")}
               className={errors.password ? "border-primary-500" : ""}
@@ -160,6 +161,5 @@ export const LoginForm: FC = () => {
           </div>
         </fieldset>
       </form>
-    </div>
   );
 };

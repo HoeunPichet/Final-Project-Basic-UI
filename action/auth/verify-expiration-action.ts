@@ -6,7 +6,7 @@ interface OtpParams {
   email: string;
 }
 
-export const verifyExpriationAction = async ({email}: OtpParams) => {
+export const verifyExpirationAction = async ({email}: OtpParams) => {
   try {
     
     const result = await authService.verifyOtpExpirationService(email)

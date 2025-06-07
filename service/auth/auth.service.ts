@@ -30,7 +30,7 @@ export type RegisterData = {
 
 export type ResetPasswordData = {
   token : string;
-  password: string;
+  newPassword: string;
 }
  
 
