@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Gps } from "iconsax-reactjs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useRouter, useSearchParams } from 'next/navigation';
+import { AnimatedSection } from "@/components/feature/animation/animation-section";
 
 // Props
 type LatLng = {
@@ -564,30 +565,32 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
                 </fieldset>
 
                 {/* Google Map */}
-                <div className="w-full h-[26rem] rounded-sm border border-grey-400 overflow-hidden">
-                    <GoogleMap
-                        ref={mapRef as any}
-                        mapContainerStyle={{ width: "100%", height: "500px" }}
-                        center={mapCenter}
-                        zoom={15}
-                        options={mapOptions}
-                        onClick={handleMapClick}
-                        onLoad={onMapLoad}
-                    >
-                        {selectedPosition && (
-                            <Marker
-                                icon={{
-                                    url: "/icon/user-marker.png",
-                                    size: new google.maps.Size(40, 40), // Use the Size constructor
-                                    scaledSize: new google.maps.Size(40, 40) // Use the Size constructor
-                                }}
-                                position={selectedPosition}
-                                draggable={true}
-                                onDragEnd={handleMarkerDragEnd}
-                            />
-                        )}
-                    </GoogleMap>
-                </div>
+                <AnimatedSection animation="fade-up">
+                    <div className="w-full h-[26rem] rounded-sm border border-grey-400 overflow-hidden">
+                        <GoogleMap
+                            ref={mapRef as any}
+                            mapContainerStyle={{ width: "100%", height: "500px" }}
+                            center={mapCenter}
+                            zoom={15}
+                            options={mapOptions}
+                            onClick={handleMapClick}
+                            onLoad={onMapLoad}
+                        >
+                            {selectedPosition && (
+                                <Marker
+                                    icon={{
+                                        url: "/icon/user-marker.png",
+                                        size: new google.maps.Size(40, 40), // Use the Size constructor
+                                        scaledSize: new google.maps.Size(40, 40) // Use the Size constructor
+                                    }}
+                                    position={selectedPosition}
+                                    draggable={true}
+                                    onDragEnd={handleMarkerDragEnd}
+                                />
+                            )}
+                        </GoogleMap>
+                    </div>
+                </AnimatedSection>
             </div>
         </div>
     );

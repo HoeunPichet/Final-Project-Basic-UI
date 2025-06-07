@@ -1,13 +1,17 @@
-import React, { FC } from "react";
-import Image from "next/image";
-import { ArrowLeft2, Heart, Star1 } from "iconsax-reactjs";
+import React from "react";
+import { ArrowLeft2, Heart } from "iconsax-reactjs";
 import Link from "next/link";
 import { BookingPopup } from "../feature/dialog/booking-popup";
+import { MuseumDetailProps } from "@/types/museum";
+import StarRating from "../feature/lib/star-rating";
+import { SmartImage } from "../feature/fallback/smart-image";
 
-export const MuseumHeader: FC = () => {
+export const MuseumHeader: React.FC<{ payload: MuseumDetailProps | null }> = ({ payload }) => {
     return (
         <header className="grid w-full relative mb-20">
-            <Image src={"/banner/national-museum.webp"} className="object-cover w-full h-105" width={1440} height={420} alt="Angkor Museum" />
+            <div className="w-full h-105">
+                <SmartImage src={payload?.bannerLink || ""} fallbackSrc={`https://placehold.co/500x500/f3f3f3/a1a1a1?text=${payload?.name || ""}`} className="object-cover w-full h-full" width={1440} height={420} alt={payload?.name || ""} />
+            </div>
             <div className="absolute top-0 left-0 w-full h-full bg-black/30"></div>
             {/* Back button */}
             <div className="absolute top-5 left-5">
@@ -17,21 +21,17 @@ export const MuseumHeader: FC = () => {
                 </Link>
             </div>
             {/* Header Content */}
-            <section className="container pd-screen grid gap-16 absolute left-1/2 -translate-x-1/2 -bottom-13">
-                <h2 className="drop-shadow-300 text-h2 text-white">NATIONAL MUSEUM OF CAMBODIA</h2>
-                <div className="bg-white px-10 shadow-600 h-26 rounded-xl flex items-center justify-between">
+            <section className="container pd-screen grid gap-12 absolute left-1/2 -translate-x-1/2 -bottom-13">
+                <h2 className="drop-shadow-300 text-h2 text-white">{payload?.name || ""}</h2>
+                <div className="bg-white border-t-4 border-primary-700 px-10 shadow-600 h-26 rounded-xl flex items-center justify-between">
                     <div className="flex items-center gap-5">
-                        <Image src={"/logo.svg"} width={57} height={68} alt="Logo" />
+                        <SmartImage src={payload?.bannerLink || ""} width={57} height={68} alt="Logo" />
                         <div className="flex items-center gap-1">
-                            <Star1 className="fill-yellow [&>*]:stroke-yellow" />
-                            <Star1 className="fill-yellow [&>*]:stroke-yellow" />
-                            <Star1 className="fill-yellow [&>*]:stroke-yellow" />
-                            <Star1 className="fill-yellow [&>*]:stroke-yellow" />
-                            <Star1 className="[&>*]:stroke-slate-light-active" />
+                            <StarRating rating={payload?.review?.averageRating || 0} />
                         </div>
-                        <h6 className="flex gap-1">
-                            <span className="text-s2 text-primary-700">4.8</span>
-                            <span className="text-p1 text-grey-800">(3225 reviews)</span>
+                        <h6 className="flex  items-center gap-1">
+                            <span className="text-s2 text-primary-700">{payload?.review?.averageRating || 0}</span>
+                            <span className="text-p1 text-grey-800 shrink-0">({payload?.review?.totalReviews || 0} {(payload?.review?.totalReviews && payload?.review?.totalReviews > 1) ? "reviews" : "review"})</span>
                         </h6>
                     </div>
                     <div className="flex gap-5">
@@ -42,7 +42,7 @@ export const MuseumHeader: FC = () => {
                                 Favorite
                             </div>
                         </label>
-                       <BookingPopup buttonSize="default" buttonVariant="default" buttonText="Booking Tickets" textClassName="text-btn-md"/>
+                        <BookingPopup buttonSize="default" buttonVariant="default" buttonText="Booking Tickets" textClassName="text-btn-md" />
                     </div>
                 </div>
             </section>

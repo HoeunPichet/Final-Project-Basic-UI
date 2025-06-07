@@ -43,7 +43,7 @@ export const SmartImage: React.FC<SmartImageProps> = ({
         <div className="relative overflow-hidden w-full h-full">
             {/* Skeleton loader */}
             {isLoading && showSkeleton && (
-                <div className="absolute inset-0 rounded-md overflow-hidden bg-gradient-to-r from-grey-200 via-grey-100 to-grey-200 animate-pulse">
+                <div className="absolute inset-0 rounded-md overflow-hidden bg-gradient-to-r from-grey-100 via-grey-50 to-grey-100 animate-pulse">
                     <div className="flex items-center justify-center h-full">
                         <svg className="w-12 h-12 text-grey-400 mb-2" fill="currentColor" viewBox="0 0 20 20">
                             <path fillRule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clipRule="evenodd" />
@@ -54,13 +54,12 @@ export const SmartImage: React.FC<SmartImageProps> = ({
 
             {/* Error state */}
             {hasError && (
-                <div className="absolute inset-0 rounded-md overflow-hidden bg-gradient-to-r from-grey-200 via-grey-100 to-grey-200 animate-pulse">
-                    <div className="flex items-center justify-center h-full">
-                        <svg className="w-12 h-12 text-grey-400 mb-2" fill="currentColor" viewBox="0 0 20 20">
-                            <path fillRule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clipRule="evenodd" />
-                        </svg>
-                    </div>
-                </div>
+                <Image
+                    {...props}
+                    src={fallbackSrc}
+                    alt={alt}
+                    className={`${className}`}
+                />
             )}
 
             <Image

@@ -42,3 +42,9 @@ export const formatDate = (isoDateTime: string | number | Date): string => {
         return "Invalid date";
     }
 };
+
+export const formatRiel = (value: number): string => {
+    const amount: number = isNaN(value) ? 0 : value;
+    const formatted: string = new Intl.NumberFormat("en-US").format(amount);
+    return formatted;
+};

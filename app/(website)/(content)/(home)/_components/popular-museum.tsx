@@ -64,12 +64,12 @@ export const PopularMuseum: FC = async () => {
                             <div className={`relative basis-1/3 px-6 pt-5 sm:pt-0 lg:pt-5 xl:pt-0 text-white border-dashed border-white grid content-start gap-3 sm:gap-10 lg:gap-3 xl:gap-10 ${border}`}>
                                 <h5 className="text-p1 text-center">Information</h5>
                                 <div className="flex flex-col gap-1">
-                                    <div className="flex items-center gap-2">
-                                        <Location size={15} />
-                                        <p className="text-p5">{museum?.address}</p>
+                                    <div className="flex items-start gap-2">
+                                        <Location size={15} className="shrink-0" />
+                                        <p className="text-p5 line-clamp-2">{museum?.address}</p>
                                     </div>
-                                    <div className="flex items-center gap-2">
-                                        <Call size={15} />
+                                    <div className="flex items-start gap-2">
+                                        <Call size={15} className="shrink-0" />
                                         <p className="text-p5">{museum.contactNumber}</p>
                                     </div>
                                 </div>
