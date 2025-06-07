@@ -1,8 +1,18 @@
+import { Suspense } from "react";
+import { apiRequest } from "@/utils/api";
 import HeroSlide from "./_components/slide-hero";
-import {ApiResponse, PageProps, PaginationProps} from "@/types/response";
-import {apiRequest} from "@/utils/api";
-import EventSection from "@/app/(website)/(content)/events/_components/event-section";
-import {Suspense} from "react";
+import EventSection from "./_components/event-section";
+import { EventSkeleton } from "./_components/event-skeleton";
+import { ApiResponse, PageProps, PaginationProps } from "@/types/response";
+
+// Utility function to normalize searchParams value to string
+const getStringParam = (param: string | string[] | undefined): string => {
+    if (Array.isArray(param)) {
+        return param[0] || ""; // Take the first value if it's an array, or empty string
+    }
+    return param || ""; // Return the string or empty string if undefined
+};
+
 export type EventPros = {
     eventId: number;
     title: string;
@@ -10,9 +20,7 @@ export type EventPros = {
     content: string;
     startDate: string;
     endDate: string;
-    imageLinks: {
-        images: string[];
-    };
+    imageLinks: { images: string[] };
 };
 
 type EventComponentProps = {
@@ -20,61 +28,75 @@ type EventComponentProps = {
     pagination: PaginationProps;
 };
 
-export default async function EventPage ({searchParams} : PageProps)  {
-    const resolvedSearchParams = await searchParams;
-    // const page = resolvedSearchParams?.page || "";
-    const ongoingPage = resolvedSearchParams?.ongoing_page || "";
-    const upcomingPage = resolvedSearchParams?.upcoming_page || "";
-
-    const suspenseKey = `${resolvedSearchParams?.ongoing_page || '1'}-${resolvedSearchParams?.upcoming_page || '1'}-${resolvedSearchParams?.ongoing_date || ''}-${resolvedSearchParams?.upcoming_date || ''}`;
-
-    const ongoingDate = resolvedSearchParams?.ongoing_date || "";
-    const upcomingDate = resolvedSearchParams?.upcoming_date || "";
-
-    const responseOngoingEvents = await apiRequest<ApiResponse<EventComponentProps>>(`/events/filter?page=${ongoingPage}&size=1&date-filter=${ongoingDate}&event-status=ONGOING`);
-    const responseUpcomingEvents = await apiRequest<ApiResponse<EventComponentProps>>(`/events/filter?page=${upcomingPage}&size=1&date-filter=${upcomingDate}&event-status=UPCOMING`)
-
-    console.log("responseOngoingEvents: ", responseOngoingEvents);
-    console.log("responseUpcomingEvents: ", responseUpcomingEvents);
+async function EventDataLoader({
+                                   ongoingPage,
+                                   upcomingPage,
+                                   ongoingDate,
+                                   upcomingDate,
+                               }: {
+    ongoingPage: string;
+    upcomingPage: string;
+    ongoingDate: string;
+    upcomingDate: string;
+}) {
+    const responseOngoingEvents = await apiRequest<ApiResponse<EventComponentProps>>(
+        `/events/filter?page=${ongoingPage || "1"}&size=10&date-filter=${ongoingDate}&event-status=ONGOING`
+    );
+    const responseUpcomingEvents = await apiRequest<ApiResponse<EventComponentProps>>(
+        `/events/filter?page=${upcomingPage || "1"}&size=10&date-filter=${upcomingDate}&event-status=UPCOMING`
+    );
 
     const ongoingEvents = responseOngoingEvents?.payload?.items || [];
     const ongoingPaging = responseOngoingEvents?.payload?.pagination;
-
     const upcomingEvents = responseUpcomingEvents?.payload?.items || [];
     const upcomingPaging = responseUpcomingEvents?.payload?.pagination;
 
+    const suspenseKey = `${ongoingPage}-${upcomingPage}-${ongoingDate}-${upcomingDate}`;
+
     return (
         <>
-            <div className="grid w-full">
-                <Suspense fallback={null}>
-                    <HeroSlide />
-                    <div className="pd-screen container grid mt-12 gap-12">
-
-                        {/* Fetched Ongoing Events */}
-                        <EventSection
-                            title="Events"
-                            highlight="Ongoing"
-                            filterKey="ongoing_date"
-                            suspenseKey={suspenseKey}
-                            events={ongoingEvents}
-                            paging={ongoingPaging}
-                            mode={"ongoing"}
-                        />
-
-                        {/* Fetched Upcoming Events */}
-                        <EventSection
-                            title="Events"
-                            highlight="Coming soon"
-                            filterKey="upcoming_date"
-                            suspenseKey={suspenseKey}
-                            events={upcomingEvents}
-                            paging={upcomingPaging}
-                            mode={"upcoming"}
-                        />
-
-                    </div>
-                </Suspense>
+            <HeroSlide />
+            <div className="pd-screen container grid mt-12 gap-12">
+                <EventSection
+                    title="Events"
+                    highlight="Ongoing"
+                    filterKey="ongoing_date"
+                    suspenseKey={suspenseKey}
+                    events={ongoingEvents}
+                    paging={ongoingPaging}
+                    mode="ongoing"
+                />
+                <EventSection
+                    title="Events"
+                    highlight="Coming soon"
+                    filterKey="upcoming_date"
+                    suspenseKey={suspenseKey}
+                    events={upcomingEvents}
+                    paging={upcomingPaging}
+                    mode="upcoming"
+                />
             </div>
         </>
     );
-};
+}
+
+export default async function EventPage({ searchParams }: PageProps) {
+    const resolvedSearchParams = await searchParams; // Resolve the Promise
+    const ongoingPage = getStringParam(resolvedSearchParams?.ongoing_page);
+    const upcomingPage = getStringParam(resolvedSearchParams?.upcoming_page);
+    const ongoingDate = getStringParam(resolvedSearchParams?.ongoing_date);
+    const upcomingDate = getStringParam(resolvedSearchParams?.upcoming_date);
+
+    return (
+        <div className="grid w-full">
+            <Suspense fallback={<EventSkeleton />}>
+                <EventDataLoader
+                    ongoingPage={ongoingPage}
+                    upcomingPage={upcomingPage}
+                    ongoingDate={ongoingDate}
+                    upcomingDate={upcomingDate}
+                />
+            </Suspense>
+        </div>
+    );
+}
