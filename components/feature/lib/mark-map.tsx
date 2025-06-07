@@ -285,7 +285,7 @@ export const MarkMap: React.FC<GoogleMapProps> = ({
         return (
             <div className="w-full h-full min-h-[400px] flex items-center justify-center bg-grey-100">
                 <div className="text-center">
-                    <div className="animate-spin w-8 h-8 border-4 border-primary-500 border-t-transparent rounded-full mx-auto mb-4"></div>
+                    <div className="animate-spin w-8 h-8 border-4 border-grey-500 border-t-transparent rounded-full mx-auto mb-4"></div>
                     <div className="text-gray-600">
                         {isLoading ? 'Loading Google Maps...' : 'Initializing map...'}
                     </div>
