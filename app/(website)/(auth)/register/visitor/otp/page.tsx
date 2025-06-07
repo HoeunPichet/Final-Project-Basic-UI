@@ -11,8 +11,7 @@ interface OtpPageProps {
 }
 
 export default async function OtpPage({ searchParams }: OtpPageProps){
-    const email = searchParams?.email || "";
-    
+    const email = await searchParams?.email || "";
     console.log(email)
     const otpExprition = await authService.verifyOtpExpirationService(email);  
     const exprition  = otpExprition?.data?.payload?.expiration;

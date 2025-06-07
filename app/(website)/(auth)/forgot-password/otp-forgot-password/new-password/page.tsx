@@ -1,15 +1,22 @@
-import { JSX } from "react";
-import { NewPasswordForm } from "../../_components/new-password";
+
 import Image from "next/image";
 import { AuthHeader } from "@/components/layout/auth-header";
+import { NewPasswordForm } from "../../../_components/new-password";
 
-export default function NewPassword(): JSX.Element {
+interface NewPasswordPageProps {
+    searchParams: {
+        token?: string;
+    };
+}
+
+export default  async function  NewPassword({ searchParams }: NewPasswordPageProps) {
+    const token = await (searchParams?.token || "");
     return (
         <>
             <AuthHeader />
             <div className="grid grid-cols-12 min-h-screen overflow-hidden">
                 <div className="col-span-7 relative">
-                    <NewPasswordForm />
+                    <NewPasswordForm token={token} />
                     <div className="absolute bottom-0 left-0">
                         <Image
                          src="/auth/angkor.svg"

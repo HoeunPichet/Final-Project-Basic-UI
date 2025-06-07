@@ -73,8 +73,7 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
                                                         }
 
                                                         <h6 className="text-btn-sm">{(session?.user as any)?.payload?.user?.fullName ||
-                                                            session?.user?.name ||
-                                                            'Guest'}</h6>
+                                                            session?.user?.name }</h6>
                                                     </div>
                                                 </Link>
                                             </div>

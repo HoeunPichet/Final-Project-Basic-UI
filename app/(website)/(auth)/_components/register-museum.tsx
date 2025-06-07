@@ -7,50 +7,97 @@ import FileUpload from "@/components/ui/upload-file";
 import { Key, Sms, Building, ArrowLeft2 } from "iconsax-reactjs";
 import Image from "next/image";
 import Link from "next/link";
-import { FC, useState } from "react";
+import { FC, useState, useEffect } from "react";
+import { useForm, SubmitHandler } from "react-hook-form";
 import { InputLocation } from "./input-location";
+
+// Define form data types
+interface Step1FormData {
+    museumName: string;
+    email: string;
+    password: string;
+}
+
+interface Step2FormData {
+    museumImage?: FileList;
+    location: string;
+    description: string;
+}
+
+interface CompleteFormData extends Step1FormData, Step2FormData { }
 
 export const RegisterMuseumOwnerForm: FC = () => {
     const [currentStep, setCurrentStep] = useState(1);
-    const [formData, setFormData] = useState({
-        // Step 1 - Personal Details
-        fullname: "",
-        email: "",
-        password: "",
-        // Step 2 - Museum Details
-        museumName: "",
-        museumAddress: "",
-        phoneNumber: "",
-        description: ""
+
+    // Add debug logging whenever currentStep changes
+    console.log("🔍 Component rendered - Current Step:", currentStep);
+
+    // Form hooks for each step
+    const step1Form = useForm<Step1FormData>({
+        mode: "onChange",
+        defaultValues: {
+            museumName: "",
+            email: "",
+            password: "",
+        }
     });
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        const { name, value } = e.target;
-        setFormData(prev => ({
-            ...prev,
-            [name]: value
-        }));
-    };
-
-    const handleNext = (e: React.FormEvent) => {
-        e.preventDefault();
-        if (currentStep < 2) {
-            setCurrentStep(currentStep + 1);
-        } else {
-            // Handle final form submission
-            console.log("Form submitted:", formData);
+    const step2Form = useForm<Step2FormData>({
+        mode: "onChange",
+        defaultValues: {
+            location: "",
+            description: "",
         }
+    });
+
+    // Store form data to persist between steps
+    const [formData, setFormData] = useState<Partial<CompleteFormData>>({});
+
+    // Handle step 1 submission (going to next step)
+    const onStep1Submit: SubmitHandler<Step1FormData> = (data) => {
+        console.log("Step 1 data:", data);
+        // Save step 1 data
+        setFormData(prev => ({ ...prev, ...data }));
+        // Go to next step
+        setCurrentStep(2);
     };
 
-    const handleBack = () => {
-        if (currentStep > 1) {
-            setCurrentStep(currentStep - 1);
+    // Handle step 2 submission (final submission)
+    const onStep2Submit: SubmitHandler<Step2FormData> = (data) => {
+        const completeData: CompleteFormData = {
+            ...formData as Step1FormData,
+            ...data,
+        };
+        console.log("Complete form data:", completeData);
+        // Handle final form submission here
+        alert("Registration completed successfully!");
+    };
+
+
+
+    // Load saved data when switching steps
+    useEffect(() => {
+        if (currentStep === 1 && formData.museumName) {
+            // Restore step 1 data when going back
+            step1Form.reset({
+                museumName: formData.museumName || "",
+                email: formData.email || "",
+                password: formData.password || "",
+            });
         }
-    };
 
-    // Step 1 - Personal Details Form
+        if (currentStep === 2 && formData.location) {
+            // Restore step 2 data if any
+            step2Form.reset({
+                location: formData.location || "",
+                description: formData.description || "",
+            });
+        }
+    }, [currentStep, formData, step1Form, step2Form]);
+
+    // Step 1 - Personal Details Form (Original Style)
     const renderStep1 = () => (
-        <form className="mx-auto w-[33.5rem] justify-content-center" onSubmit={handleNext}>
+        <form className="mx-auto w-[33.5rem] justify-content-center" onSubmit={step1Form.handleSubmit(onStep1Submit)}>
             <div className="flex flex-col gap-1">
                 <h1 className="text-h4 lg:text-h4 text-primary-700">
                     Museum Details
@@ -62,56 +109,83 @@ export const RegisterMuseumOwnerForm: FC = () => {
 
             <fieldset className="flex flex-col gap-8 mt-5 relative z-10 w-full">
                 <div className="flex flex-col w-full gap-2">
-                    <Label htmlFor="Museum Name">
+                    <Label htmlFor="museumName">
                         Museum Name
                     </Label>
                     <Input
-                        id="Museum Name"
-                        name="Museum Name"
+                        id="museumName"
                         type="text"
-                        // value={formData.fullname}
-                        // onChange={handleChange}
                         startIcon={<Building className="h-5 w-5 text-grey-400" />}
                         placeholder="Museum Name"
-                        required
-
+                        {...step1Form.register("museumName", {
+                            required: "Museum name is required",
+                            minLength: {
+                                value: 2,
+                                message: "Museum name must be at least 2 characters"
+                            }
+                        })}
                     />
+                    {step1Form.formState.errors.museumName && (
+                        <p className="text-red-500 text-sm">
+                            {step1Form.formState.errors.museumName.message}
+                        </p>
+                    )}
                 </div>
+
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="email">
                         Email Address
                     </Label>
                     <Input
                         id="email"
-                        name="email"
                         type="email"
-                        value={formData.email}
-                        onChange={handleChange}
                         placeholder="Email Address"
-                        required
                         startIcon={<Sms className="h-5 w-5 text-gray-400" />}
-
+                        {...step1Form.register("email", {
+                            required: "Email is required",
+                            pattern: {
+                                value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                                message: "Invalid email address"
+                            }
+                        })}
                     />
+                    {step1Form.formState.errors.email && (
+                        <p className="text-red-500 text-sm">
+                            {step1Form.formState.errors.email.message}
+                        </p>
+                    )}
                 </div>
+
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="password">
                         Password
                     </Label>
                     <Input
                         id="password"
-                        name="password"
                         type="password"
-                        value={formData.password}
-                        onChange={handleChange}
                         placeholder="Enter password"
                         startIcon={<Key className="h-5 w-5 text-gray-400" />}
                         togglePassword={true}
-                        required
-
+                        {...step1Form.register("password", {
+                            required: "Password is required",
+                            minLength: {
+                                value: 8,
+                                message: "Password must be at least 8 characters"
+                            },
+                            pattern: {
+                                value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/,
+                                message: "Password must contain at least one uppercase letter, one lowercase letter, and one number"
+                            }
+                        })}
                     />
+                    {step1Form.formState.errors.password && (
+                        <p className="text-red-500 text-sm">
+                            {step1Form.formState.errors.password.message}
+                        </p>
+                    )}
                 </div>
 
-                <Button type="submit">
+                <Button type="submit" disabled={!step1Form.formState.isValid}>
                     <span>Next</span>
                 </Button>
 
@@ -151,13 +225,22 @@ export const RegisterMuseumOwnerForm: FC = () => {
         </form>
     );
 
-    // Step 2 - Museum Details Form
+    // Step 2 - Museum Details Form (EXACT Original Style + Fixed Back Button)
     const renderStep2 = () => (
-        <form className="mx-auto w-[33.5rem] justify-content-center" onSubmit={handleNext}>
+        <div className="mx-auto w-[33.5rem] justify-content-center" >
             <div className="flex flex-col gap-2">
-                <button onClick={handleBack} className="text-grey-700 cursor-pointer -translate-x-1  hover:text-grey-900 flex items-center gap-2  ">
+                <button
+                    type="submit"
+                    onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        console.log("Back button clicked!");
+                        setCurrentStep(1);
+                    }}
+                    className="text-grey-700 cursor-pointer -translate-x-1 hover:text-grey-900 flex items-center gap-2"
+                >
                     <ArrowLeft2 className="text-start" />
-                    Back login
+                    Back
                 </button>
                 <h1 className="text-h4 lg:text-h4 text-primary-700">
                     Extra Museum Details
@@ -166,37 +249,58 @@ export const RegisterMuseumOwnerForm: FC = () => {
                     Enter your details to register
                 </p>
             </div>
+            <form onSubmit={step2Form.handleSubmit(onStep2Submit)}>
+                <fieldset className="flex flex-col gap-8 mt-5 relative z-10 w-full">
+                    <div className="flex flex-col w-full gap-2">
+                        <FileUpload
+                            acceptedFileTypes="SVG, PNG, JPG or GIF (MAX. 800x400px)"
+                            {...step2Form.register("museumImage")}
+                        />
+                    </div>
 
-            <fieldset className="flex flex-col gap-8 mt-5 relative z-10 w-full">
-                <div className="flex flex-col w-full gap-2">
-                    <FileUpload acceptedFileTypes="SVG, PNG, JPG or GIF (MAX. 800x400px)" />
-                </div>
-                <InputLocation />
-                <div className="flex flex-col w-full gap-2">
-                    <Label htmlFor="description">
-                        Museum Description
-                    </Label>
-                    <Textarea
-                        id="description"
-                        name="description"
-                        value={formData.description}
-                        onChange={handleChange}
-                        placeholder="Description..."
-                        className="border-1 border-grey-400"
-                    />
+                    <div className="flex flex-col w-full gap-2">
+                        <InputLocation
+                        />
+                        {step2Form.formState.errors.location && (
+                            <p className="text-red-500 text-sm">
+                                {step2Form.formState.errors.location.message}
+                            </p>
+                        )}
+                    </div>
 
-                </div>
-                <Link href={"/login"}>
+                    <div className="flex flex-col w-full gap-2">
+                        <Label htmlFor="description">
+                            Museum Description
+                        </Label>
+                        <Textarea
+                            id="description"
+                            placeholder="Description..."
+                            className="border-1 border-grey-400"
+                            {...step2Form.register("description", {
+                                required: "Description is required",
+                                minLength: {
+                                    value: 10,
+                                    message: "Description must be at least 10 characters"
+                                }
+                            })}
+                        />
+                        {step2Form.formState.errors.description && (
+                            <p className="text-red-500 text-sm">
+                                {step2Form.formState.errors.description.message}
+                            </p>
+                        )}
+                    </div>
+
                     <Button
                         type="submit"
                         className="w-full"
-
+                        disabled={!step2Form.formState.isValid}
                     >
                         <span>Register</span>
                     </Button>
-                </Link>
-            </fieldset>
-        </form>
+                </fieldset>
+            </form>
+        </div>
     );
 
     return (

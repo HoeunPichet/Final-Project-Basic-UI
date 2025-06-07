@@ -18,7 +18,6 @@ export const registerAction = async ({ fullName , email, password }: RegisterPar
     const result = await authService.registerSevice({ fullName , email, password });    
     return {
       success: true,
-      message: "Login successful",
       data: result.data,
     };
     

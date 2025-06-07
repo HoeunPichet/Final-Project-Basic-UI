@@ -11,6 +11,9 @@ import { verifyAction } from "@/action/auth/otp-action"
 // import { resendOtpAction } from "@/action/auth/resend-otp-action"
 import { toast } from "sonner"
 import { resendOtpAction } from "@/action/auth/resend-otp-action"
+import Image from "next/image"
+import loadingImage from "../../../../public/loading/loading.svg"
+
 
 interface OtpFormData {
   otp: string;
@@ -225,7 +228,7 @@ export const OtpForm: React.FC<{ email: string, expiration: string }> = ({ email
           type="submit"
           disabled={isLoading || isExpired} // Disable verify button when expired
         >
-          {isLoading ? "Verifying..." : "Verify"}
+          {isLoading ? <Image src={loadingImage} className="w-7 h-7 object-cover" alt="loading" />  : "Verify"}
         </Button>
 
         {/* Resend button - enabled only when expired and not currently resending */}
@@ -233,7 +236,7 @@ export const OtpForm: React.FC<{ email: string, expiration: string }> = ({ email
           type="button"
           onClick={handleResendOtp}
           disabled={!isExpired || isResending}
-          className="text-p1 font-normal text-grey-500 underline underline-offset-3 cursor-pointer hover:text-primary-700"
+          className="text-p1 font-normal text-grey-900 underline underline-offset-3 cursor-pointer "
         >
           {isResending ? "Resending..." : "Resend OTP"}
         </button>
