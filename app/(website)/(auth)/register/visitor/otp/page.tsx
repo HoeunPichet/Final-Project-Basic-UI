@@ -11,17 +11,15 @@ interface OtpPageProps {
 }
 
 export default async function OtpPage({ searchParams }: OtpPageProps){
-    const email = searchParams?.email || "";
-    
+    const email = await searchParams?.email || "";
     console.log(email)
-    const otpExprition = await authService.verifyOtpExpirationService(email);  
-    const exprition  = otpExprition?.data?.payload?.expiration;
-
+    const otpExpiration = await authService.verifyOtpExpirationService(email);  
+    const expiration  = otpExpiration?.data?.payload?.expiration;
     return (
         <>
             <AuthHeader/>
             {/* Pass the query parameters to OtpForm */}
-            <OtpForm email={email} expiration={exprition} />
+            <OtpForm email={email} expiration={expiration} />
             
             <div className="absolute bottom-0 right-0">
                 <Image

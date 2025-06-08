@@ -17,11 +17,22 @@ export type LoginCredentials = {
 }
 
 
+export type ForgetpasswordCredentials = {
+  email: string;
+}
+
+
 export type RegisterData = {
   fullName: string;
   email: string;
   password: string;
 }
+
+export type ResetPasswordData = {
+  token : string;
+  newPassword: string;
+}
+ 
 
 export type OtpVerify = {
   email: string;
@@ -88,7 +99,6 @@ export const authService = {
       const response = await apiRequest('/profile/visitor', {
         method: 'GET',
       });
-      console.log("👤 Profile response session", response);
       return {
         success: true,
         data: response,
@@ -153,7 +163,67 @@ export const authService = {
       error: error instanceof Error ? error.message : 'auths otp-expiration',
     };
   }
+  },
+  
+  // Forgotpassword user
+  async forgotPasswordService(credentials: ForgetpasswordCredentials): Promise<ApiResponse<any>> {  
+    
+    try {
+      const response = await apiRequest('/auths/forgot-password', {
+        method: 'POST',
+        body: credentials,
+      });
+      return {
+        success: true,  
+        data: response,
+      };
+      
+    } catch (error) {
+      return {
+        success: false,
+        error: error instanceof Error ? error.message : 'Forgot Password failed',
+      }; 
+    }
+  },
+
+   // Get Verify forgotpassword
+  async verifyForgotPasswordService(email: string, otp: string): Promise<ApiResponse<any>> {
+  try {
+    const response = await apiRequest(`/auths/forgot-password/verify-otp?email=${encodeURIComponent(email)}&otp=${otp}`, {
+      method: 'POST',
+    });
+    return {
+      success: true,
+      data: response,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : 'Failed to verifyForgotPAssword OTP',
+    };
   }
+  },
+
+  // Reset forgotpassword
+  async resetPasswordSevice(credentials: ResetPasswordData): Promise<ApiResponse<any>> {  
+    try {
+      const response = await apiRequest('/auths/forgot-password/reset-password', {
+        method: 'POST',
+        body: credentials,
+      });
+      return {
+        success: true,  
+        data: response,
+      };
+      
+    } catch (error) {
+      return {
+        success: false,
+        error: error instanceof Error ? error.message : 'Reset forgotpassword failed',
+      }; 
+    }
+  },
+
 
 };
 

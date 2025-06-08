@@ -24,7 +24,7 @@ const MuseumEvent: React.FC<MuseumEventsProps> = ({ ...item }) => {
     return (
         <div className="flex flex-col lg:flex-row gap-10 justify-between">
             <div className="w-full lg:w-1/2 flex flex-col p-6 md:p-10 rounded-md bg-primary-50 gap-6">
-                <div className="relative overflow-hidden">
+                <div className="relative overflow-hidden border-4 border-white rounded-md">
                     <div className="absolute left-0 top-0 z-10 rounded-ee-md rounded-ss-md bg-primary-700">
                         <h4 className="text-s2 text-white px-5 py-1">{item?.museum?.name}</h4>
                     </div>
@@ -48,7 +48,7 @@ const MuseumEvent: React.FC<MuseumEventsProps> = ({ ...item }) => {
                                 <SmartImage
                                     key={idx}
                                     src={img}
-                                    className={`h-44 w-full object-cover rounded-md`}
+                                    className={`h-44 w-full border-4 border-white object-cover rounded-md`}
                                     width={250}
                                     height={180}
                                     alt="Event"

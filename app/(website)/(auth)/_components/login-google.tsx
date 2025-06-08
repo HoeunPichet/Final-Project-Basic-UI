@@ -18,12 +18,11 @@ const LoginGoogle: FC<LoginGoogleProps> = ({
     const handleGoogleLogin = async () => {
         setIsGoogleLoading(true);
         try {
-            const result = await signIn("google", {
+            await signIn("google", {
                 redirect: true,
                 callbackUrl: "/",
             }
             );
-            console.log("google-man", result)
             
             // eslint-disable-next-line @typescript-eslint/no-unused-vars
         } catch (error) {

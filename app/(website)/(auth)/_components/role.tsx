@@ -17,7 +17,6 @@ export const RoleComponent: FC = () => {
     e.preventDefault();
     
     if (selectedRole) {
-      console.log(`Selected role: ${selectedRole}`);
       
       // Navigate based on selected role
       if (selectedRole === 'visitor') {

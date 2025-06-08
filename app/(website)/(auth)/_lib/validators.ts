@@ -31,7 +31,7 @@ export const registerSchema = z.object({
 export const forgotPasswordSchema = z.object({
   email: z
     .string()
-    .min(1, "Email cannot be empty")
+    .min(1, "Email is required")
     .email("Invalid email address"),
 });
 

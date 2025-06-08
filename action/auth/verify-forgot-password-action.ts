@@ -2,14 +2,15 @@
 
 import authService from "@/service/auth/auth.service";
 
-interface OtpParams {
+interface verifyForgotPasswordParams {
   email: string;
+  otp: string;
 }
 
-export const verifyExpriationAction = async ({email}: OtpParams) => {
+export const verifyForgotPasswordAction = async ({email, otp}: verifyForgotPasswordParams) => {
   try {
     
-    const result = await authService.verifyOtpExpirationService(email)
+    const result = await authService.verifyForgotPasswordService(email, otp);
     if (result.success) {
       return {
         success: true,

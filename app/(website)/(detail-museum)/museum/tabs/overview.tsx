@@ -1,24 +1,20 @@
-import { FC } from "react"
 import { MuseumFeature } from "../_components/museum-feature";
 import { Landscape } from "../_components/landscape";
 import { TicketDetail } from "../_components/ticket-detail";
 import { SearchNormal } from "iconsax-reactjs";
 import HeadingTitle from "@/components/feature/label/heading-title";
+import { MuseumDetailProps } from "@/types/museum";
 
-export const OverviewTab: FC = () => {
-
+export const OverviewTab: React.FC<{ payload: MuseumDetailProps | null }> = ({ payload }) => {
     return (
         <div className="grid gap-12">
             {/* Museum Detail */}
             <article className="grid w-full gap-7 mt-10">
-                <h4 className="text-h4 text-grey-900">ABOUT NATIONAL MUSEUM OF CAMOBODIA</h4>
+                <h4 className="text-h4 text-grey-900 uppercase">ABOUT {payload?.name || ""}</h4>
                 <div className="grid grid-cols-5 w-full gap-x-5 gap-y-7">
-                    <p className="col-span-3 text-p1 text-grey-800">
-                        The museum houses one of the world&apos;s largest collections of Khmer art, including sculptural, Khmer ceramics, bronzes, and ethnographic objects. Its collection includes over 14,000 items, from prehistoric times to periods before, during and after the Khmer Empire, which at its height stretched from Thailand, across present-day Cambodia, to southern Vietnam.<br></br><br></br>
-                        The National Museum of Cambodia is located on Street 10 in central Phnom Penh, to the north of the Royal Palace and on the west side of Veal Preah Man square. The visitors&apos; entrance to the compound is at the corner of Streets 13 and 178. The Royal University of Fine Arts is located on the west side of the museum. The museum is under the authority of the Cambodian Ministry of Culture and Fine Arts. The museum buildings, inspired by Khmer temple architecture, were constructed between 1917 and 1924, the museum was officially inaugurated in 1920, and it was renovated in 1968. The museum promotes awareness, understanding and appreciation of Cambodia&apos;s culture and heritage, aiming to educate and inspire its visitors.
-                    </p>
+                    <p className="col-span-3 text-p1 text-grey-800 whitespace-pre-line">{payload?.description || ""}</p>
                     <div className="col-span-2 w-full">
-                        <TicketDetail />
+                        <TicketDetail payload={payload} />
                     </div>
                 </div>
             </article>

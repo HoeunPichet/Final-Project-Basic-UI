@@ -12,7 +12,7 @@ interface LoginParams {
 export const loginAction = async ({ email, password }: LoginParams) => {
   try {
     if (!email || !password) {
-      throw new Error("Email and password are required");
+      toast.error("Email and password are required");
     }
    
     const result = await authService.loginService({ email, password });
@@ -24,7 +24,6 @@ export const loginAction = async ({ email, password }: LoginParams) => {
     
     return {
       success: true,
-      message: "Login successful",
       data: result.data,
     };
     

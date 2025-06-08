@@ -1,4 +1,5 @@
 "use client"
+import { signOut } from "next-auth/react";
 import { Button } from "@/components/ui/button"
 import {
     Dialog,
@@ -10,7 +11,16 @@ import {
     DialogTrigger,
 } from "@/components/ui/dialog"
 import { LogoutCurve } from "iconsax-reactjs"
+import { useRouter } from "next/navigation";
 export function Logout() {
+     const router = useRouter();
+
+  const handleLogout = async () => {
+    await signOut({
+      redirect: false, // Prevent automatic redirect
+    });
+    router.push("/login"); // Manually redirect to login
+  };
     return (
         <Dialog>
             <DialogTrigger asChild >
@@ -34,7 +44,7 @@ export function Logout() {
                         <Button size={"md"} variant={"outline"}>Cancel</Button>
                     </DialogClose>
                     <DialogClose asChild>
-                        <Button size={"md"} className="px-6">Logout</Button>
+                        <Button size={"md"} className="px-6" onClick={handleLogout}>Logout</Button>
                     </DialogClose>
                 </DialogFooter>
             </DialogContent>

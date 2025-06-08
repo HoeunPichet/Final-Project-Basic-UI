@@ -3,25 +3,38 @@ import { ZoneTab } from "../tabs/zone";
 import { EventsTab } from "../tabs/events";
 import { ReviewTab } from "../tabs/review";
 import { DetailZone } from "../tabs/detail-zone";
+import { ApiResponse, PageProps } from "@/types/response";
+import { apiRequest } from "@/utils/api";
+import { MuseumDetailProps } from "@/types/museum";
+import { MuseumHeader } from "@/components/layout/museum-header";
+import { MuseumTabbar } from "../_components/museum-tabbar";
+import { MuseumFooter } from "@/components/layout/museum-footer";
 
 // This tells Next.js that this is a Server Component
-export default async function MusuemDetailPage({
-    searchParams,
-}: {
-    searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
-}) {
-    const params = await searchParams;
+export default async function MusuemDetailPage({ searchParams, params }: PageProps) {
+    const resolveSearchParams = await searchParams;
 
-    const currentTab = (params.tab as string) || "overview";
-    const zoneTab = (params["zone-id"] as string) || "";
+    const param = await params;
+    const museumId = param?.["museum-id"] ?? "";
+
+    const currentTab = (resolveSearchParams?.tab as string) || "overview";
+    const zoneTab = (resolveSearchParams?.["zone-id"] as string) || "";
+
+    const response = await apiRequest<ApiResponse<MuseumDetailProps>>(`/museums/${museumId}`);
+    const museums = response?.payload || null;
 
     return (
         <>
-            {currentTab === "overview" && <OverviewTab />}
-            {currentTab === "zones" && !zoneTab && <ZoneTab />}
-            {currentTab === "zones" && zoneTab && <DetailZone />}
-            {currentTab === "events" && <EventsTab />}
-            {currentTab === "reviews" && <ReviewTab />}
+            <MuseumHeader payload={museums} />
+            <main className="grid w-full pd-screen container">
+                <MuseumTabbar />
+                {currentTab === "overview" && <OverviewTab payload={museums} />}
+                {currentTab === "zones" && !zoneTab && <ZoneTab />}
+                {currentTab === "zones" && zoneTab && <DetailZone />}
+                {currentTab === "events" && <EventsTab />}
+                {currentTab === "reviews" && <ReviewTab />}
+            </main>
+            <MuseumFooter />
         </>
     );
 }
