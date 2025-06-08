@@ -52,6 +52,7 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
     const [addressSuggestions, setAddressSuggestions] = useState<AddressSuggestion[]>([]);
     const [showSuggestions, setShowSuggestions] = useState(false);
     const [hasInitialized, setHasInitialized] = useState(false);
+    const [locationError, setLocationError] = useState<string>("");
 
     const mapRef = useRef<google.maps.Map | null>(null);
     const geocoderRef = useRef<google.maps.Geocoder | null>(null);
@@ -66,6 +67,51 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
         mapTypeControl: true,
         fullscreenControl: true,
     };
+
+    // Enhanced geolocation function with retry logic
+    const getCurrentLocationWithRetry = useCallback(async (maxRetries: number = 2): Promise<GeolocationPosition> => {
+        for (let attempt = 0; attempt < maxRetries; attempt++) {
+            try {
+                const position = await new Promise<GeolocationPosition>((resolve, reject) => {
+                    navigator.geolocation.getCurrentPosition(
+                        resolve,
+                        reject,
+                        {
+                            enableHighAccuracy: true,
+                            timeout: 15000,
+                            maximumAge: attempt === 0 ? 0 : 60000 // Fresh location on first try, 1min cache on retry
+                        }
+                    );
+                });
+
+                // Log accuracy for debugging
+                console.log(`Geolocation attempt ${attempt + 1} success:`, {
+                    coords: position.coords,
+                    accuracy: position.coords.accuracy,
+                    timestamp: new Date(position.timestamp).toLocaleString()
+                });
+
+                // If accuracy is poor and we have retries left, try again
+                if (position.coords.accuracy && position.coords.accuracy > 100 && attempt < maxRetries - 1) {
+                    console.log(`Location accuracy poor (${position.coords.accuracy}m), retrying...`);
+                    // Wait a bit before retry
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+                    continue;
+                }
+
+                return position;
+            } catch (error) {
+                console.log(`Geolocation attempt ${attempt + 1} failed:`, error);
+
+                if (attempt === maxRetries - 1) {
+                    throw error;
+                }
+                // Wait before retry
+                await new Promise(resolve => setTimeout(resolve, 1000));
+            }
+        }
+        throw new Error('All geolocation attempts failed');
+    }, []);
 
     // Function to update URL with current location and distance
     const updateURL = useCallback((position: LatLng, distance: string) => {
@@ -144,57 +190,56 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
 
         setHasInitialized(true);
         setIsLoadingAddress(true);
+        setLocationError("");
 
         // Try to get current location first
         if (navigator.geolocation) {
-            navigator.geolocation.getCurrentPosition(
-                async (position) => {
-                    const pos = {
-                        lat: position.coords.latitude,
-                        lng: position.coords.longitude,
-                    };
+            try {
+                const position = await getCurrentLocationWithRetry(2);
+                const pos = {
+                    lat: position.coords.latitude,
+                    lng: position.coords.longitude,
+                };
 
-                    setMapCenter(pos);
-                    setSelectedPosition(pos);
+                setMapCenter(pos);
+                setSelectedPosition(pos);
 
-                    // Get address for current location
-                    const address = await getAddressFromCoords(pos);
-                    setSelectedAddress(address);
-                    setIsLoadingAddress(false);
+                // Get address for current location
+                const address = await getAddressFromCoords(pos);
+                setSelectedAddress(address);
+                setIsLoadingAddress(false);
 
-                    // Update URL and call callback
-                    updateURL(pos, selectedDistance);
-                    onLocationSelect?.(pos, address, selectedDistance);
-                },
-                async () => {
-                    // Geolocation denied or failed - use fallback location
-                    console.log("Geolocation denied, using fallback location");
-                    const fallbackPos = {
-                        lat: 11.5658595,
-                        lng: 104.9265715
-                    };
+                // Update URL and call callback
+                updateURL(pos, selectedDistance);
+                onLocationSelect?.(pos, address, selectedDistance);
 
-                    setMapCenter(fallbackPos);
-                    setSelectedPosition(fallbackPos);
+            } catch (error: any) {
+                console.log("Geolocation failed:", error);
+                setLocationError(getGeolocationErrorMessage(error));
 
-                    // Get address for fallback location
-                    const address = await getAddressFromCoords(fallbackPos);
-                    setSelectedAddress(address);
-                    setIsLoadingAddress(false);
+                // Use fallback location
+                const fallbackPos = {
+                    lat: 11.5658595,
+                    lng: 104.9265715
+                };
 
-                    // Update URL and call callback
-                    updateURL(fallbackPos, selectedDistance);
-                    onLocationSelect?.(fallbackPos, address, selectedDistance);
-                },
-                {
-                    enableHighAccuracy: true,
-                    timeout: 10000, // 10 second timeout
-                    maximumAge: 300000 // 5 minutes cache
-                }
-            );
+                setMapCenter(fallbackPos);
+                setSelectedPosition(fallbackPos);
+
+                // Get address for fallback location
+                const address = await getAddressFromCoords(fallbackPos);
+                setSelectedAddress(address);
+                setIsLoadingAddress(false);
+
+                // Update URL and call callback
+                updateURL(fallbackPos, selectedDistance);
+                onLocationSelect?.(fallbackPos, address, selectedDistance);
+            }
         } else {
             // Geolocation not supported - use fallback location
             console.log("Geolocation not supported, using fallback location");
+            setLocationError("Geolocation is not supported by this browser");
+
             const fallbackPos = {
                 lat: 11.5658595,
                 lng: 104.9265715
@@ -212,7 +257,24 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
             updateURL(fallbackPos, selectedDistance);
             onLocationSelect?.(fallbackPos, address, selectedDistance);
         }
-    }, [hasInitialized, getAddressFromCoords, onLocationSelect, selectedDistance, updateURL, searchParams]);
+    }, [hasInitialized, getAddressFromCoords, onLocationSelect, selectedDistance, updateURL, searchParams, getCurrentLocationWithRetry]);
+
+    // Helper function to get user-friendly error messages
+    const getGeolocationErrorMessage = (error: any): string => {
+        if (error?.code) {
+            switch (error.code) {
+                case 1: // PERMISSION_DENIED
+                    return "Location access denied. Please enable location permissions and try again.";
+                case 2: // POSITION_UNAVAILABLE
+                    return "Location unavailable. Please check your GPS/location settings.";
+                case 3: // TIMEOUT
+                    return "Location request timed out. Please try again.";
+                default:
+                    return "Unable to get your location. Using default location.";
+            }
+        }
+        return "Location detection failed. Using default location.";
+    };
 
     // Initialize services when map loads
     const onMapLoad = useCallback((map: google.maps.Map) => {
@@ -381,39 +443,42 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
         [onLocationSelect, getAddressFromCoords, selectedDistance, updateURL]
     );
 
-    const getCurrentLocation = () => {
-        if (navigator.geolocation) {
-            setIsLoadingAddress(true);
-            navigator.geolocation.getCurrentPosition(
-                async (position) => {
-                    const pos = {
-                        lat: position.coords.latitude,
-                        lng: position.coords.longitude,
-                    };
-                    setMapCenter(pos);
-                    setSelectedPosition(pos);
-                    setShowSuggestions(false);
-
-                    // Get address for current location
-                    const address = await getAddressFromCoords(pos);
-                    setSelectedAddress(address);
-
-                    // Update URL and call callback
-                    updateURL(pos, selectedDistance);
-                    onLocationSelect?.(pos, address, selectedDistance);
-                },
-                (error) => {
-                    console.log("Error getting current location:", error);
-                    setIsLoadingAddress(false);
-                },
-                {
-                    enableHighAccuracy: true,
-                    timeout: 10000,
-                    maximumAge: 300000
-                }
-            );
+    // Enhanced getCurrentLocation function
+    const getCurrentLocation = useCallback(async () => {
+        if (!navigator.geolocation) {
+            setLocationError("Geolocation is not supported by this browser");
+            return;
         }
-    };
+
+        setIsLoadingAddress(true);
+        setLocationError("");
+
+        try {
+            const position = await getCurrentLocationWithRetry(3); // More retries for manual requests
+            const pos = {
+                lat: position.coords.latitude,
+                lng: position.coords.longitude,
+            };
+
+            setMapCenter(pos);
+            setSelectedPosition(pos);
+            setShowSuggestions(false);
+
+            // Get address for current location
+            const address = await getAddressFromCoords(pos);
+            setSelectedAddress(address);
+
+            // Update URL and call callback
+            updateURL(pos, selectedDistance);
+            onLocationSelect?.(pos, address, selectedDistance);
+
+        } catch (error: any) {
+            console.log("Manual geolocation failed:", error);
+            setLocationError(getGeolocationErrorMessage(error));
+        } finally {
+            setIsLoadingAddress(false);
+        }
+    }, [getCurrentLocationWithRetry, getAddressFromCoords, updateURL, selectedDistance, onLocationSelect]);
 
     // Handle distance change
     const handleDistanceChange = (value: string) => {
@@ -506,6 +571,13 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
     return (
         <div style={{ width: "100%", height: "500px" }}>
             <div className="grid gap-5">
+                {/* Show location error if any */}
+                {locationError && (
+                    <div className="bg-yellow-50 border border-yellow-200 text-yellow-800 px-4 py-2 rounded-md text-sm">
+                        {locationError}
+                    </div>
+                )}
+
                 <fieldset className="flex w-full items-center justify-between gap-5">
                     <div className="basis-1/2 flex items-center gap-5">
                         <div className="flex-1 relative" ref={inputRef}>
@@ -548,6 +620,7 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
                             size={"icon"}
                             className="h-12 w-12"
                             disabled={isLoadingAddress}
+                            title="Get current location"
                         >
                             <Gps size={32} />
                         </Button>

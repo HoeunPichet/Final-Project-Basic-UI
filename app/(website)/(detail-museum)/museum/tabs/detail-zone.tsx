@@ -1,10 +1,11 @@
 import HeadingTitle from "@/components/feature/label/heading-title";
 import Pagination from "@/components/feature/lib/pagination";
 import { Artifacts } from "../_components/artifacts";
-import { FC } from "react";
 import { SearchData } from "../_components/search-data";
 
-export const DetailZone: FC = () => {
+export const DetailZone: React.FC<{ museumId: string }> = ({ museumId }) => {
+    console.log(museumId);
+
     const artifacts = [
         {
             id: 1,

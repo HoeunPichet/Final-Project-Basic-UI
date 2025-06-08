@@ -29,8 +29,8 @@ export default async function MusuemDetailPage({ searchParams, params }: PagePro
             <main className="grid w-full pd-screen container">
                 <MuseumTabbar />
                 {currentTab === "overview" && <OverviewTab payload={museums} />}
-                {currentTab === "zones" && !zoneTab && <ZoneTab />}
-                {currentTab === "zones" && zoneTab && <DetailZone />}
+                {currentTab === "zones" && !zoneTab && <ZoneTab museumId={museumId} />}
+                {currentTab === "zones" && zoneTab && <DetailZone museumId={museumId} />}
                 {currentTab === "events" && <EventsTab />}
                 {currentTab === "reviews" && <ReviewTab />}
             </main>

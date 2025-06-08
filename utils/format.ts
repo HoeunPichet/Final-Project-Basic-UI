@@ -1,5 +1,3 @@
-import { LatLng } from "@/types/location";
-
 export const convertTo12Hour = (time24: string): string => {
     if (!time24) return "";
 
@@ -49,16 +47,4 @@ export const formatRiel = (value: number): string => {
     const amount: number = isNaN(value) ? 0 : value;
     const formatted: string = new Intl.NumberFormat("en-US").format(amount);
     return formatted;
-};
-
-export const roundLatLng = (
-    lat: number,
-    lng: number,
-    decimalPlaces: number = 6
-): LatLng => {
-    const factor = Math.pow(10, decimalPlaces);
-    return {
-        lat: Math.round(Number(lat) * factor) / factor,
-        lng: Math.round(Number(lng) * factor) / factor,
-    };
 };
