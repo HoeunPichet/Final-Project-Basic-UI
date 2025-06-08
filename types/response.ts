@@ -1,0 +1,34 @@
+export type ApiResponse<T> = {
+    error: any;
+    success?: boolean;
+    message?: string;
+    payload?: T;
+    status?: string;
+    timestamp?: string;
+};
+
+// Pagination Type
+export type PaginationProps = {
+    totalItems: number;
+    totalPages: number;
+    currentPage: number;
+    pageSize: number;
+    hasNextPage?: number;
+    hasPreviousPage?: number;
+    nextPage?: number | null;
+    previousPage?: number | null;
+    firstPage?: number | null;
+    lastPage?: number | null;
+};
+
+export type PageProps = {
+    searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
+    params?: Promise<{ [key: string]: string | undefined }>;
+};
+
+export type ErrorResponse = {
+    status: number;
+    message?: unknown;
+};
+
+export type PaginationMode = 'default' | 'ongoing' | 'upcoming';

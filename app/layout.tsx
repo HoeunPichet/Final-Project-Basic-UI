@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "@/style/globals.css";
 import { satoshi } from "@/lib/font";
+import { Toaster } from "@/components/ui/sonner";
+import SessionWrapper from "@/context/SessionProvider";
 
 const siteUrl = new URL(process.env.SITE_URL || "http://localhost:3000");
 
@@ -121,9 +123,12 @@ export default function RootLayout({
                     }}
                 />
             </head>
-            <body className={`text-p1 ${satoshi.className}`}>
-                {children}
-            </body>
+            <SessionWrapper>
+                <body className={`text-p1 ${satoshi.className}`}>
+                        {children}
+                        <Toaster />
+                </body>  
+            </SessionWrapper>
         </html >
     );
 }

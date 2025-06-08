@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Image, { ImageProps } from 'next/image'
 
 type SmartImageProps = {
-    src: string;
+    src: string | null;
     fallbackSrc?: string;
     alt: string;
     showSkeleton?: boolean;
@@ -14,7 +14,7 @@ type SmartImageProps = {
 
 export const SmartImage: React.FC<SmartImageProps> = ({
     src,
-    fallbackSrc = '/placeholder.jpg',
+    fallbackSrc = '/images/placeholder.svg',
     alt,
     showSkeleton = true,
     priority = false,
@@ -40,29 +40,31 @@ export const SmartImage: React.FC<SmartImageProps> = ({
     }
 
     return (
-        <div className="relative overflow-hidden">
+        <div className="relative overflow-hidden w-full h-full">
             {/* Skeleton loader */}
             {isLoading && showSkeleton && (
-                <div className="absolute inset-0 bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200 animate-pulse">
+                <div className="absolute inset-0 rounded-md overflow-hidden bg-gradient-to-r from-grey-100 via-grey-50 to-grey-100 animate-pulse">
                     <div className="flex items-center justify-center h-full">
-                        <div className="w-8 h-8 border-2 border-gray-300 border-t-transparent rounded-full animate-spin"></div>
+                        <svg className="w-12 h-12 text-grey-400 mb-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fillRule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clipRule="evenodd" />
+                        </svg>
                     </div>
                 </div>
             )}
 
             {/* Error state */}
             {hasError && (
-                <div className="absolute inset-0 bg-gray-50 flex flex-col items-center justify-center">
-                    <svg className="w-12 h-12 text-gray-400 mb-2" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clipRule="evenodd" />
-                    </svg>
-                    <span className="text-gray-500 text-sm">Image unavailable</span>
-                </div>
+                <Image
+                    {...props}
+                    src={fallbackSrc}
+                    alt={alt}
+                    className={`${className}`}
+                />
             )}
 
             <Image
                 {...props}
-                src={currentSrc}
+                src={currentSrc || fallbackSrc}
                 alt={alt}
                 priority={priority}
                 onLoad={handleLoad}
