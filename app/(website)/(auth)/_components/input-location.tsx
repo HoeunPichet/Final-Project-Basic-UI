@@ -1,9 +1,9 @@
 "use client"
 
+import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import {
     Dialog,
-    DialogClose,
     DialogContent,
     DialogFooter,
     DialogHeader,
@@ -12,23 +12,97 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import {  Gps, Location } from "iconsax-reactjs"
+import { Location } from "iconsax-reactjs"
+import { MapPickerMuseumRegister } from "./map-picker-museum"
 
-export function InputLocation() {
+type LatLng = {
+    lat: number;
+    lng: number;
+};
+
+type LocationData = {
+    address: string;
+    coords: LatLng;
+};
+
+interface InputLocationProps {
+    onLocationChange?: (location: LocationData) => void;
+    initialValue?: LocationData;
+    error?: string;
+}
+
+export function InputLocation({ 
+    onLocationChange, 
+    initialValue,
+    error 
+}: InputLocationProps) {
+    const [selectedLocation, setSelectedLocation] = useState<LocationData | null>(
+        initialValue || null
+    );
+    const [inputValue, setInputValue] = useState(initialValue?.address || "");
+    const [isOpen, setIsOpen] = useState(false);
+
+    // Update local state when initialValue changes (for form restoration)
+    useEffect(() => {
+        if (initialValue) {
+            setSelectedLocation(initialValue);
+            setInputValue(initialValue.address);
+        }
+    }, [initialValue]);
+
+    // Handle location selection from map
+    const handleLocationSelect = (coords: LatLng, address?: string) => {
+        const locationData: LocationData = {
+            coords,
+            address: address || ""
+        };
+        setSelectedLocation(locationData);
+    };
+
+    // Handle save button click
+    const handleSave = () => {
+        if (selectedLocation) {
+            setInputValue(selectedLocation.address);
+            // Notify parent component about the location change
+            onLocationChange?.(selectedLocation);
+            setIsOpen(false);
+        }
+    };
+
+    // Handle cancel button click
+    const handleCancel = () => {
+        // Reset to current input value if cancelled
+        if (selectedLocation && selectedLocation.address !== inputValue) {
+            setSelectedLocation({ 
+                ...selectedLocation, 
+                address: inputValue 
+            });
+        }
+        setIsOpen(false);
+    };
+
     return (
-        <Dialog>
+        <Dialog open={isOpen} onOpenChange={setIsOpen}>
             <DialogTrigger asChild>
-                 <div className="flex flex-col w-full gap-2">
-                    <Label htmlFor="LocationMuseum ">
-                        Location Museum 
+                <div className="flex flex-col w-full gap-2">
+                    <Label htmlFor="LocationMuseum">
+                        Location Museum <span className="text-red-500">*</span>
                     </Label>
                     <Input
-                        id="LocationMuseum "
-                        name="LocationMuseum "
+                        id="LocationMuseum"
+                        name="LocationMuseum"
                         type="text"
-                        placeholder="Location Museum "
-                        startIcon={<Location className="h-5 w-5 text-gray-400" />}   
+                        placeholder="Click to select location"
+                        value={inputValue}
+                        readOnly
+                        startIcon={<Location className="h-5 w-5 text-gray-400" />}
+                        className={error ? "border-red-500" : ""}
                     />
+                    {error && (
+                        <p className="text-red-500 text-sm">
+                            {error}
+                        </p>
+                    )}
                 </div>
             </DialogTrigger>
             <DialogContent
@@ -39,24 +113,26 @@ export function InputLocation() {
                 <DialogHeader>
                     <DialogTitle className="text-grey-900 pb-3">Choose Location</DialogTitle>
                 </DialogHeader>
-                <div className="grid w-full gap-5">
-                    <div className="flex items-center gap-5">
-                        <Input type="text" name="search" placeholder="Enter your location or use current location" />
-                        <Button size={"icon"} className="h-12 w-12 shrink-0">
-                            <Gps size={32} />
-                        </Button>
-                    </div>
-                    <div className="w-full h-[16rem] rounded-sm border border-grey-400 overflow-hidden">
-                        <iframe className="w-full h-full" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3908.8046230935715!2d104.92657147452695!3d11.565859544137748!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109514824227a9d%3A0xb8be437d2b4aa725!2sNational%20Museum%20of%20Cambodia!5e0!3m2!1sen!2skh!4v1747831834460!5m2!1sen!2skh" loading="lazy"></iframe>
-                    </div>
-                </div>
+                <MapPickerMuseumRegister 
+                    onLocationSelect={handleLocationSelect}
+                    initialLocation={selectedLocation?.coords}
+                />
                 <DialogFooter className="space-x-3 mt-3">
-                    <DialogClose asChild>
-                        <Button size={"md"} variant={"outline"}>Cancel</Button>
-                    </DialogClose>
-                    <DialogClose asChild>
-                        <Button size={"md"} className="px-6">Save</Button>
-                    </DialogClose>
+                    <Button 
+                        size={"md"} 
+                        variant={"outline"}
+                        onClick={handleCancel}
+                    >
+                        Cancel
+                    </Button>
+                    <Button 
+                        size={"md"} 
+                        className="px-6"
+                        onClick={handleSave}
+                        disabled={!selectedLocation}
+                    >
+                        Save
+                    </Button>
                 </DialogFooter>
             </DialogContent>
         </Dialog>

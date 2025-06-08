@@ -4,13 +4,14 @@ import { AuthHeader } from "@/components/layout/auth-header";
 import { NewPasswordForm } from "../../../_components/new-password";
 
 interface NewPasswordPageProps {
-    searchParams: {
+    searchParams: Promise<{
         token?: string;
-    };
+    }>;
 }
 
-export default  async function  NewPassword({ searchParams }: NewPasswordPageProps) {
-    const token = await (searchParams?.token || "");
+export default async function NewPassword({ searchParams }: NewPasswordPageProps) {
+    const resolvedSearchParams = await searchParams;
+    const token = resolvedSearchParams?.token || "";
     return (
         <>
             <AuthHeader />
@@ -19,7 +20,7 @@ export default  async function  NewPassword({ searchParams }: NewPasswordPagePro
                     <NewPasswordForm token={token} />
                     <div className="absolute bottom-0 left-0">
                         <Image
-                         src="/auth/angkor.svg"
+                            src="/auth/angkor.svg"
                             className="object-cover w-4/6 h-auto"
                             width={840}
                             height={462}

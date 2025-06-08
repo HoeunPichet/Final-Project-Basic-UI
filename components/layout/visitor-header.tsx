@@ -8,7 +8,6 @@ import Link from "next/link";
 import { Button } from "../ui/button";
 import { SearchInput } from "../feature/input/search-input";
 import { VisitorDrawer } from "./visitor-drawer";
-import { Avatar, AvatarImage } from "@radix-ui/react-avatar";
 import { NavbarItems } from "./navbar-items";
 import { auth } from "@/auth";
 
@@ -19,7 +18,8 @@ interface VisitorHeaderProps {
 
 export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) => {
     const session = await auth();
-     console.log(session?.user?.image)  
+    console.log("session server:", session);
+    console.log(session?.user?.image)
     return (
         <>
             <header className={`bg-primary-700 ${sticky ? "sticky top-0 z-50" : ""}`}>
@@ -47,7 +47,7 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
                             <SearchInput />
                             <NavbarItems />
                             {
-                                session ? (
+                                (session?.user as any)?.status === "OK" || session?.user?.image ? (
                                     <>
                                         <div className="flex gap-8 items-center">
                                             <div className="relative w-fit pt-1">
@@ -58,25 +58,17 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
                                                 <Link href={"/profile"}>
                                                     <div className="flex items-center gap-2 rounded-full pr-3  bg-[#F3F3F3] hover:bg-gray-200 transition-colors">
                                                         {
-                                                           
-                                                            session?.user?.image ? <Avatar>
-                                                                <AvatarImage
-                                                                    src={session?.user?.image}
-                                                                    alt={session?.user.name || "@shadcn"}
-                                                                    className="w-10 h-10 object-cover rounded-full"
+                                                            <div className="relative w-10 h-10">
+                                                                <Image
+                                                                    src={session?.user?.image || "https://github.com/shadcn.png"}
+                                                                    alt={session?.user?.name || "User"}
+                                                                    fill
+                                                                    className="rounded-full object-cover"
                                                                 />
-                                                            </Avatar> : <Avatar>
-                                                                <AvatarImage
-                                                                    src="https://github.com/shadcn.png"
-                                                                    alt="@shadcn"
-                                                                    className="w-10 h-10 object-cover rounded-full"
-                                                                />
-                                                            </Avatar>
-                                                            
+                                                            </div>
                                                         }
-
                                                         <h6 className="text-btn-sm">{(session?.user as any)?.payload?.user?.fullName ||
-                                                            session?.user?.name }</h6>
+                                                            session?.user?.name}</h6>
                                                     </div>
                                                 </Link>
                                             </div>

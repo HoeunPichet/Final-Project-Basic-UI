@@ -26,14 +26,14 @@ export const OtpForm: React.FC<{ email: string, expiration: string }> = ({ email
 
   const router = useRouter();
 
-   useEffect(() => {    
+  useEffect(() => {
     // Handle different expiration formats
     let initialTime: number;
-    
+
     if (typeof expiration === 'string') {
       // Try to parse as number first
       initialTime = parseInt(expiration, 10);
-      
+
       // If it's still NaN, it might be a date string
       if (isNaN(initialTime)) {
         const expirationDate = new Date(expiration);
@@ -45,7 +45,7 @@ export const OtpForm: React.FC<{ email: string, expiration: string }> = ({ email
     } else {
       initialTime = 0;
     }
-        
+
     // Ensure we have a valid positive number
     if (isNaN(initialTime) || initialTime < 0) {
       initialTime = 0;
@@ -74,7 +74,7 @@ export const OtpForm: React.FC<{ email: string, expiration: string }> = ({ email
     if (isNaN(seconds) || seconds < 0) {
       return "0:00";
     }
-    
+
     const m = Math.floor(seconds / 60);
     const s = seconds % 60;
     return `${m}:${s < 10 ? "0" : ""}${s}`;
@@ -115,7 +115,7 @@ export const OtpForm: React.FC<{ email: string, expiration: string }> = ({ email
         // Reset the form on error
         reset();
       }
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
       toast.error("Something went wrong. Please try again.");
       reset();
@@ -130,15 +130,15 @@ export const OtpForm: React.FC<{ email: string, expiration: string }> = ({ email
       toast.error("Email not found. Please try again.");
       return;
     }
-    
+
     setIsResending(true);
     try {
       // Replace this with your actual resend OTP action
       // const result = await resendOtpAction({ email });
-      const result = await resendOtpAction({email});
-   
-      
-    if (result?.data?.status === "CREATED") {
+      const result = await resendOtpAction({ email });
+
+
+      if (result?.data?.status === "CREATED") {
         toast.success(result?.data?.message);
       } else {
         toast.error(
@@ -228,7 +228,7 @@ export const OtpForm: React.FC<{ email: string, expiration: string }> = ({ email
           type="submit"
           disabled={isLoading || isExpired} // Disable verify button when expired
         >
-          {isLoading ? <Image src={loadingImage} className="w-7 h-7 object-cover" alt="loading" />  : "Verify"}
+          {isLoading ? <Image src={loadingImage} className="w-7 h-7 object-cover" alt="loading" /> : "Verify"}
         </Button>
 
         {/* Resend button - enabled only when expired and not currently resending */}
@@ -236,7 +236,10 @@ export const OtpForm: React.FC<{ email: string, expiration: string }> = ({ email
           type="button"
           onClick={handleResendOtp}
           disabled={!isExpired || isResending}
-          className="text-p1 font-normal text-grey-900 underline underline-offset-3 cursor-pointer "
+          className={`text-p1 font-normal underline underline-offset-3 transition-colors duration-200 ${!isExpired || isResending
+            ? 'text-grey-400 cursor-not-allowed'
+            : 'text-grey-600 hover:text-grey-700 cursor-pointer'
+            }`}
         >
           {isResending ? "Resending..." : "Resend OTP"}
         </button>
