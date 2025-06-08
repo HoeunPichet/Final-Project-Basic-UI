@@ -1,17 +1,18 @@
-import { OtpForm } from "../../../_components/otp";
+import { OtpForm } from "../../_components/otp";
 import Image from "next/image";
 import { AuthHeader } from "@/components/layout/auth-header";
 import authService from "@/service/auth/auth.service";
 
 interface OtpPageProps {
-    searchParams: {
+    searchParams: Promise<{
         email?: string;
         fullName?: string;
-    };
+    }>;
 }
 
 export default async function OtpPage({ searchParams }: OtpPageProps){
-    const email = await searchParams?.email || "";
+    const resolvedSearchParams = await searchParams;
+    const email = resolvedSearchParams?.email || "";
     console.log(email)
     const otpExpiration = await authService.verifyOtpExpirationService(email);  
     const expiration  = otpExpiration?.data?.payload?.expiration;

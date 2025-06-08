@@ -7,32 +7,36 @@ import FileUpload from "@/components/ui/upload-file";
 import { Key, Sms, Building, ArrowLeft2 } from "iconsax-reactjs";
 import Image from "next/image";
 import Link from "next/link";
-import { FC, useState, useEffect, useCallback } from "react";
+import { FC, useState, useEffect, useCallback, useTransition } from "react";
 import { useForm, SubmitHandler, Controller } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { InputLocation } from "./input-location";
+import { toast } from "sonner";
+import loadingImage from "../../../../public/loading/loading.svg"
 
-// Define form data types
-interface Step1FormData {
-    museumName: string;
-    email: string;
-    password: string;
-}
-
-interface Step2FormData {
-    museumImage: File[]; // Changed from FileList to File[]
-    location: string;
-    description: string;
-}
-
-interface CompleteFormData extends Step1FormData, Step2FormData { }
+;
+import {
+    museumRegistrationStep1Schema,
+    museumRegistrationStep2Schema,
+    type MuseumRegistrationStep1Data,
+    type MuseumRegistrationStep2Data,
+    type CompleteMuseumRegistrationData,
+    type LocationData
+} from "../_lib/validators";
+import { registerMuseumAction, registerMuseumWithImageAction, uploadMuseumImageAction } from "@/action/auth/logo-museum-action";
+import { useRouter } from "next/navigation";
 
 export const RegisterMuseumOwnerForm: FC = () => {
     const [currentStep, setCurrentStep] = useState(1);
+    const [uploadedImageUrl, setUploadedImageUrl] = useState<string>("");
+    const [isUploading, setIsUploading] = useState(false);
+    const [isPending, startTransition] = useTransition();
+    const router = useRouter();
 
-    console.log("🔍 Component rendered - Current Step:", currentStep);
 
-    // Form hooks for each step
-    const step1Form = useForm<Step1FormData>({
+    // Form hooks with Zod validation
+    const step1Form = useForm<MuseumRegistrationStep1Data>({
+        resolver: zodResolver(museumRegistrationStep1Schema),
         mode: "onChange",
         defaultValues: {
             museumName: "",
@@ -41,92 +45,183 @@ export const RegisterMuseumOwnerForm: FC = () => {
         }
     });
 
-    const step2Form = useForm<Step2FormData>({
+    const step2Form = useForm<MuseumRegistrationStep2Data>({
+        resolver: zodResolver(museumRegistrationStep2Schema),
         mode: "onChange",
         defaultValues: {
-            museumImage: [], // Initialize as empty array
-            location: "",
+            location: {
+                address: "",
+                coords: { lat: 0, lng: 0 }
+            },
             description: "",
+            museumImage: undefined,
         }
     });
 
     // Store form data to persist between steps
-    const [formData, setFormData] = useState<Partial<CompleteFormData>>({});
+    const [formData, setFormData] = useState<Partial<CompleteMuseumRegistrationData>>({});
+
+    // Handle file upload using Server Action
+    const handleFileUpload = useCallback(async (files: File[]) => {
+        if (files.length === 0) return;
+        const file = files[0]; // Take only the first file for single upload
+        setIsUploading(true);
+        try {
+
+            // Create FormData for server action
+            const formData = new FormData();
+            formData.append('file', file);
+
+            // Call server action
+            const result = await uploadMuseumImageAction(formData);
+
+            if (result.success && result.data) {
+                setUploadedImageUrl(result.data.fileUrl);
+                // Update form value
+                step2Form.setValue('museumImage', [file], { shouldValidate: true });
+                toast.success("Image uploaded successfully!");
+            } else {
+                throw new Error(result.error || 'Upload failed');
+            }
+
+        } catch (error) {
+            console.error('❌ Client: File upload error:', error);
+            const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+            toast.error(`File upload failed: ${errorMessage}`);
+            setUploadedImageUrl("");
+        } finally {
+            setIsUploading(false);
+        }
+    }, [step2Form]);
 
     // Handle step 1 submission (going to next step)
-    const onStep1Submit: SubmitHandler<Step1FormData> = useCallback((data) => {
-        console.log("✅ Step 1 data:", data);
+    const onStep1Submit: SubmitHandler<MuseumRegistrationStep1Data> = useCallback((data) => {
         setFormData(prev => ({ ...prev, ...data }));
         setCurrentStep(2);
     }, []);
 
-    // Handle step 2 submission (final submission)
-    const onStep2Submit: SubmitHandler<Step2FormData> = useCallback(async (data) => {
-        const completeData: CompleteFormData = {
-            ...formData as Step1FormData,
+    // Handle step 2 submission using your museum registration service
+    const onStep2Submit: SubmitHandler<MuseumRegistrationStep2Data> = useCallback(async (data) => {
+        const completeData: CompleteMuseumRegistrationData = {
+            ...formData as MuseumRegistrationStep1Data,
             ...data,
         };
-        console.log("✅ Complete form data:", completeData);
-        
-        // Create FormData for API submission
-        const formDataToSubmit = new FormData();
-        
-        // Append text fields
-        formDataToSubmit.append('museumName', completeData.museumName);
-        formDataToSubmit.append('email', completeData.email);
-        formDataToSubmit.append('password', completeData.password);
-        formDataToSubmit.append('location', completeData.location);
-        formDataToSubmit.append('description', completeData.description);
-        
-        // Append files
-        completeData.museumImage.forEach((file, index) => {
-            formDataToSubmit.append(`museumImage[${index}]`, file);
-        });
 
-        try {
-            // Submit to your API
-            const response = await fetch('/api/museum/register', {
-                method: 'POST',
-                body: formDataToSubmit,
-            });
-            
-            if (response.ok) {
-                alert("Registration completed successfully!");
-                // Reset forms
-                step1Form.reset();
-                step2Form.reset();
-                setFormData({});
-                setCurrentStep(1);
-            } else {
-                alert("Registration failed. Please try again.");
+        // Use transition for server action
+        startTransition(async () => {
+            try {
+                // Prepare data for your museum registration service
+                const registrationData = {
+                    museumName: completeData.museumName,
+                    email: completeData.email,
+                    password: completeData.password,
+                    locationAddress: completeData.location.address,
+                    latitude: completeData.location.coords.lat,
+                    longitude: completeData.location.coords.lng,
+                    description: completeData.description,
+                    imageUrl: uploadedImageUrl, // Logo link from uploaded image
+                };
+
+                // Call server action that uses your registration service
+                const result = await registerMuseumAction(registrationData);
+                if (result?.data?.status === "CREATED") {
+                    toast.success('message' in result && result.message ? result.message : "Museum registration completed successfully!");
+
+                    // Reset forms and state
+                    step1Form.reset();
+                    step2Form.reset();
+                    setFormData({});
+                    setUploadedImageUrl("");
+                    setCurrentStep(1);
+                    router.push("")
+
+                    // Navigate to OTP page with query parameters
+                    const queryParams = new URLSearchParams({
+                        email: result.data?.payload?.email,
+                        // Add other relevant data you want to pass
+                        ...(result?.data?.userId && { userId: result.data.userId.toString() }),
+                        ...(result?.data?.token && { token: result.data.token })
+                    });
+
+                    router.push(`/register/otp?${queryParams.toString()}`);
+                    // Optional: Redirect to success page or dashboard
+                    // You can add redirect logic here
+
+                }else{
+                    toast.error(result?.data?.errors?.email)
+                }
+
+            } catch (error) {
+                console.error("❌ Client: Registration error:", error);
+                const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+                toast.error(`Registration failed: ${errorMessage}`);
             }
-        } catch (error) {
-            console.error("Registration error:", error);
-            alert("Registration failed. Please try again.");
-        }
-    }, [formData, step1Form, step2Form]);
+        });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [formData, step1Form, step2Form, uploadedImageUrl]);
+
+    // Alternative: Handle form submission with combined action (FormData approach)
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const handleCombinedFormSubmission = useCallback((event: React.FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+
+        const formElement = event.currentTarget;
+        const formData = new FormData(formElement);
+
+        // Add step 1 data to FormData
+        const step1Data = step1Form.getValues();
+        formData.append('museumName', step1Data.museumName);
+        formData.append('email', step1Data.email);
+        formData.append('password', step1Data.password);
+
+        // Add location data
+        const locationData = step2Form.getValues('location');
+        formData.append('locationAddress', locationData.address);
+        formData.append('latitude', locationData.coords.lat.toString());
+        formData.append('longitude', locationData.coords.lng.toString());
+
+        startTransition(async () => {
+            try {
+                const result = await registerMuseumWithImageAction(formData);
+
+                if (result.success) {
+                    toast.success('message' in result && result.message ? result.message : "Museum registration completed successfully!");
+
+                    // Reset forms and state
+                    step1Form.reset();
+                    step2Form.reset();
+                    setFormData({});
+                    setUploadedImageUrl("");
+                    setCurrentStep(1);
+                } else {
+                    toast.error(result.error || "Registration failed");
+                }
+            } catch (error) {
+                console.error("❌ Client: Combined registration error:", error);
+                toast.error("Registration failed");
+            }
+        });
+    }, [step1Form, step2Form]);
 
     // Handle back button click
     const handleBackClick = useCallback((e: { preventDefault: () => void; stopPropagation: () => void; }) => {
         e.preventDefault();
         e.stopPropagation();
-        console.log("🔙 Back button clicked! Going from step 2 to step 1");
-        
-        // Save current step 2 form data before going back
+
         const currentStep2Data = step2Form.getValues();
-        console.log("💾 Saving step 2 data:", currentStep2Data);
         setFormData(prev => ({ ...prev, ...currentStep2Data }));
-        
-        console.log("⬅️ Setting step to 1");
+
         setCurrentStep(1);
+    }, [step2Form]);
+
+    // Handle location selection from InputLocation component
+    const handleLocationChange = useCallback((locationData: LocationData) => {
+        step2Form.setValue('location', locationData, { shouldValidate: true });
     }, [step2Form]);
 
     // Load saved data when switching steps
     useEffect(() => {
-        console.log("🔄 useEffect triggered - Step:", currentStep, "FormData:", formData);
-        
         if (currentStep === 1 && formData.museumName) {
-            console.log("📝 Restoring step 1 data");
             step1Form.reset({
                 museumName: formData.museumName || "",
                 email: formData.email || "",
@@ -135,11 +230,10 @@ export const RegisterMuseumOwnerForm: FC = () => {
         }
 
         if (currentStep === 2) {
-            console.log("📝 Restoring step 2 data");
             step2Form.reset({
-                museumImage: formData.museumImage || [],
-                location: formData.location || "",
+                location: formData.location || { address: "", coords: { lat: 0, lng: 0 } },
                 description: formData.description || "",
+                museumImage: formData.museumImage,
             });
         }
     }, [currentStep, formData, step1Form, step2Form]);
@@ -166,13 +260,7 @@ export const RegisterMuseumOwnerForm: FC = () => {
                         type="text"
                         startIcon={<Building className="h-5 w-5 text-grey-400" />}
                         placeholder="Museum Name"
-                        {...step1Form.register("museumName", {
-                            required: "Museum name is required",
-                            minLength: {
-                                value: 2,
-                                message: "Museum name must be at least 2 characters"
-                            }
-                        })}
+                        {...step1Form.register("museumName")}
                     />
                     {step1Form.formState.errors.museumName && (
                         <p className="text-red-500 text-sm">
@@ -190,13 +278,7 @@ export const RegisterMuseumOwnerForm: FC = () => {
                         type="email"
                         placeholder="Email Address"
                         startIcon={<Sms className="h-5 w-5 text-gray-400" />}
-                        {...step1Form.register("email", {
-                            required: "Email is required",
-                            pattern: {
-                                value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                                message: "Invalid email address"
-                            }
-                        })}
+                        {...step1Form.register("email")}
                     />
                     {step1Form.formState.errors.email && (
                         <p className="text-red-500 text-sm">
@@ -215,17 +297,7 @@ export const RegisterMuseumOwnerForm: FC = () => {
                         placeholder="Enter password"
                         startIcon={<Key className="h-5 w-5 text-gray-400" />}
                         togglePassword={true}
-                        {...step1Form.register("password", {
-                            required: "Password is required",
-                            minLength: {
-                                value: 8,
-                                message: "Password must be at least 8 characters"
-                            },
-                            pattern: {
-                                value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/,
-                                message: "Password must contain at least one uppercase letter, one lowercase letter, and one number"
-                            }
-                        })}
+                        {...step1Form.register("password")}
                     />
                     {step1Form.formState.errors.password && (
                         <p className="text-red-500 text-sm">
@@ -234,7 +306,7 @@ export const RegisterMuseumOwnerForm: FC = () => {
                     )}
                 </div>
 
-                <Button type="submit" disabled={!step1Form.formState.isValid}>
+                <Button type="submit" disabled={!step1Form.formState.isValid || isPending}>
                     <span>Next</span>
                 </Button>
 
@@ -274,7 +346,7 @@ export const RegisterMuseumOwnerForm: FC = () => {
         </form>
     );
 
-    // Step 2 - Museum Details Form with FileUpload Integration
+    // Step 2 - Museum Details Form with Your Registration Service
     const renderStep2 = () => (
         <div className="mx-auto w-[33.5rem] justify-content-center">
             <div className="flex flex-col gap-2">
@@ -284,8 +356,8 @@ export const RegisterMuseumOwnerForm: FC = () => {
                     className="flex items-center gap-2 text-grey-700 hover:text-grey-900 transition-colors cursor-pointer self-start mb-2 relative z-50 pointer-events-auto bg-transparent border-none p-2 -ml-2"
                     style={{ zIndex: 9999 }}
                 >
-                    <ArrowLeft2 size={16} className="black"/>
-                    <span className="">Back</span>
+                    <ArrowLeft2 size={16} />
+                    <span>Back</span>
                 </button>
                 <h1 className="text-h4 lg:text-h4 text-primary-700">
                     Extra Museum Details
@@ -294,51 +366,52 @@ export const RegisterMuseumOwnerForm: FC = () => {
                     Enter your details to register
                 </p>
             </div>
+
+            {/* Using React Hook Form with your registration service */}
             <form onSubmit={step2Form.handleSubmit(onStep2Submit)}>
                 <fieldset className="flex flex-col gap-8 mt-5 relative z-10 w-full">
-                    {/* FileUpload with Controller */}
+                    {/* Single Image Upload Component */}
                     <div className="flex flex-col w-full gap-2">
                         <Controller
-                            name="museumImage"
                             control={step2Form.control}
-                            rules={{ 
-                                required: "Please upload at least one museum image",
-                                validate: (files) => files.length > 0 || "Please upload at least one museum image"
-                            }}
-                            render={({ field }) => (
+                            name="museumImage"
+                            // eslint-disable-next-line @typescript-eslint/no-unused-vars
+                            render={({ field: { onChange }, fieldState: { error } }) => (
                                 <FileUpload
-                                    title="Museum Image"
-                                    acceptedFileTypes="SVG, PNG, JPG or GIF (MAX. 800x400px)"
-                                    required={true}
+                                    title="Museum Logo"
+                                    acceptedFileTypes="PNG, JPG, JPEG, and WEBP (MAX. 5MB)"
+                                    multiple={false}
+                                    maxFiles={1}
+                                    maxFileSizeBytes={5 * 1024 * 1024}
+                                    required={false}
                                     onFileUpload={(files) => {
-                                        field.onChange(files);
-                                        console.log("Files uploaded:", files);
+                                        onChange(files);
+                                        handleFileUpload(files);
                                     }}
                                 />
                             )}
                         />
+
                         {step2Form.formState.errors.museumImage && (
                             <p className="text-red-500 text-sm">
-                                {step2Form.formState.errors.museumImage.message}
+                                {typeof step2Form.formState.errors.museumImage?.message === "string"
+                                    ? step2Form.formState.errors.museumImage.message
+                                    : "Please select a valid image file"}
                             </p>
                         )}
                     </div>
 
                     {/* Location Input */}
                     <div className="flex flex-col w-full gap-2">
-                        <Controller
-                            name="location"
-                            control={step2Form.control}
-                            rules={{ required: "Location is required" }}
-                            render={({ field }) => (
-                                <InputLocation 
-
-                                />
-                            )}
+                        <InputLocation
+                            onLocationChange={handleLocationChange}
+                            initialValue={step2Form.getValues('location')}
                         />
                         {step2Form.formState.errors.location && (
                             <p className="text-red-500 text-sm">
-                                {step2Form.formState.errors.location.message}
+                                {step2Form.formState.errors.location.message ||
+                                    step2Form.formState.errors.location.address?.message ||
+                                    "Please select a valid location"}
                             </p>
                         )}
                     </div>
@@ -352,13 +425,7 @@ export const RegisterMuseumOwnerForm: FC = () => {
                             id="description"
                             placeholder="Description..."
                             className="border-1 border-grey-400"
-                            {...step2Form.register("description", {
-                                required: "Description is required",
-                                minLength: {
-                                    value: 10,
-                                    message: "Description must be at least 10 characters"
-                                }
-                            })}
+                            {...step2Form.register("description")}
                         />
                         {step2Form.formState.errors.description && (
                             <p className="text-red-500 text-sm">
@@ -370,9 +437,9 @@ export const RegisterMuseumOwnerForm: FC = () => {
                     <Button
                         type="submit"
                         className="w-full"
-                        disabled={!step2Form.formState.isValid}
+                        disabled={!step2Form.formState.isValid || isUploading || isPending}
                     >
-                        <span>Register</span>
+                        <span>{isPending ? <Image src={loadingImage} className="w-7 h-7 object-cover" alt="loading" /> : "Register Museum"}</span>
                     </Button>
                 </fieldset>
             </form>

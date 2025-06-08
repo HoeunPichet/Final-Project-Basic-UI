@@ -52,7 +52,7 @@ const handleRegister = async (data: RegisterFormData) => {
                 ...(result?.data?.token && { token: result.data.token })
             });
             
-            router.push(`/register/visitor/otp?${queryParams.toString()}`);
+            router.push(`/register/otp?${queryParams.toString()}`);
             
         } else {
             const errors = result?.data?.errors;
