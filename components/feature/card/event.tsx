@@ -8,21 +8,10 @@ import { MoreHorizontal } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
-import {formatDate} from "@/utils/format";
-import {AnimatedSection} from "@/components/feature/animation/animation-section";
-import {EmptyEvent} from "@/app/(website)/(content)/events/_components/empty-event";
-
-type EventProps = {
-    eventId: number;
-    title: string;
-    subTitle: string;
-    content: string;
-    startDate: string;
-    endDate: string;
-    imageLinks: {
-        images: string[];
-    };
-};
+import { formatDate } from "@/utils/format";
+import { AnimatedSection } from "@/components/feature/animation/animation-section";
+import { EmptyEvent } from "@/app/(website)/(content)/events/_components/empty-event";
+import { EventProps } from "@/types/events";
 
 type EventComponentProps = {
     items: EventProps[];
@@ -31,10 +20,10 @@ type EventComponentProps = {
 };
 
 const Events: React.FC<EventComponentProps> = ({
-                                                   items,
-                                                   isMuseumOwner = false,
-                                                   onDelete = () => { },
-                                               }) => {
+    items,
+    isMuseumOwner = false,
+    onDelete = () => { },
+}) => {
     const [openMenuId, setOpenMenuId] = useState<number | null>(null);
     const [isDeleting, setIsDeleting] = useState<number | null>(null);
     const menuRefs = useRef<{ [key: number]: HTMLDivElement | null }>({});
@@ -77,7 +66,7 @@ const Events: React.FC<EventComponentProps> = ({
 
     return (
         <>
-            {(!items || items.length === 0) && <EmptyEvent /> }
+            {(!items || items.length === 0) && <EmptyEvent />}
 
             {(items && items.length > 0) && (
                 <>
@@ -91,8 +80,8 @@ const Events: React.FC<EventComponentProps> = ({
                                             <div className="bg-white rounded-lg p-4 flex items-center gap-3">
                                                 <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary-700"></div>
                                                 <span className="text-sm font-medium">
-                                        Deleting event...
-                                    </span>
+                                                    Deleting event...
+                                                </span>
                                             </div>
                                         </div>
                                     )}
@@ -101,7 +90,7 @@ const Events: React.FC<EventComponentProps> = ({
                                         // Museum owner: unclickable card, only 3 dots are clickable
                                         <div
                                             className={`block overflow-hidden shadow-300 rounded-md cursor-default ${isDeleting === item?.eventId ? "opacity-50" : ""
-                                            }`}
+                                                }`}
                                         >
                                             <div className="relative">
                                                 <Image

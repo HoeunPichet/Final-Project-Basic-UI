@@ -1,9 +1,11 @@
 "use client";
 
 import { useRef, useEffect, Suspense, useState } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { OrbitControls, useGLTF } from "@react-three/drei";
+import { Canvas, useFrame, useThree, useLoader } from "@react-three/fiber";
+import { OrbitControls, Html } from "@react-three/drei";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
 import * as THREE from "three";
+import { ErrorBoundary } from "react-error-boundary";
 
 type ViewArtifactProps = {
     src: string;
@@ -11,8 +13,8 @@ type ViewArtifactProps = {
     minDistance?: number;
     maxDistance?: number;
     isZoom?: boolean;
-    showCircle?: boolean; // New prop to control circle visibility
-    circleRadius?: number; // New prop to control circle size
+    showCircle?: boolean;
+    circleRadius?: number;
 };
 
 const ViewArtifact = ({
@@ -22,7 +24,7 @@ const ViewArtifact = ({
     maxDistance = 30,
     isZoom = false,
     showCircle = false,
-    circleRadius = 12
+    circleRadius = 12,
 }: ViewArtifactProps) => {
     return (
         <div className="w-full h-full cursor-grab">
@@ -30,9 +32,7 @@ const ViewArtifact = ({
                 shadows
                 camera={{ fov: 75, near: 0.1, far: 1000, position: [0, 0, 10] }}
             >
-                {/* Higher ambient light for overall illumination */}
                 <ambientLight intensity={2} />
-                {/* Multiple directional lights from different angles */}
                 <directionalLight
                     position={[10, 10, 10]}
                     intensity={2}
@@ -40,20 +40,17 @@ const ViewArtifact = ({
                     shadow-mapSize-width={2048}
                     shadow-mapSize-height={2048}
                 />
-                <directionalLight
-                    position={[-10, 10, -10]}
-                    intensity={2}
-                />
-                <directionalLight
-                    position={[0, -10, 0]}
-                    intensity={2}
-                />
+                <directionalLight position={[-10, 10, -10]} intensity={2} />
+                <directionalLight position={[0, -10, 0]} intensity={2} />
 
-                <Suspense fallback={null}>
-                    <Model src={src} isMove={isMove} />
-                    {showCircle && <WhiteCircle radius={circleRadius} />}
-                </Suspense>
-                {!isZoom && (
+                <ErrorBoundary fallback={<FallbackError />}>
+                    <Suspense fallback={<FallbackLoading />}>
+                        <Model src={src} isMove={isMove} />
+                        {showCircle && <WhiteCircle radius={circleRadius} />}
+                    </Suspense>
+                </ErrorBoundary>
+
+                {!isZoom ? (
                     <OrbitControls
                         enableDamping
                         dampingFactor={0.05}
@@ -61,8 +58,7 @@ const ViewArtifact = ({
                         maxDistance={maxDistance}
                         target={[0, 0, 0]}
                     />
-                )}
-                {isZoom && (
+                ) : (
                     <ZoomControls
                         minDistance={minDistance}
                         maxDistance={maxDistance}
@@ -78,10 +74,8 @@ const WhiteCircle = ({ radius }: { radius: number }) => {
 
     useEffect(() => {
         if (circleRef.current) {
-            // Position the circle at the base of the scene
-            circleRef.current.rotation.x = -Math.PI / 2; // Rotate to lie flat
-            circleRef.current.position.y = -15; // Position at the bottom
-            // Scale to create an oval shape (wider on X-axis, narrower on Z-axis)
+            circleRef.current.rotation.x = -Math.PI / 2;
+            circleRef.current.position.y = -15;
             circleRef.current.scale.set(1.5, 0.8, 0.8);
         }
     }, []);
@@ -100,13 +94,18 @@ const WhiteCircle = ({ radius }: { radius: number }) => {
     );
 };
 
-const ZoomControls = ({ minDistance, maxDistance }: { minDistance: number, maxDistance: number }) => {
+const ZoomControls = ({
+    minDistance,
+    maxDistance,
+}: {
+    minDistance: number;
+    maxDistance: number;
+}) => {
     const { camera, gl, raycaster, scene } = useThree();
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const controlsRef = useRef<any>(null);
     const [isAnimating, setIsAnimating] = useState(false);
-
-    const zoomDistance = useRef(minDistance); // Zoom-in distance
+    const zoomDistance = useRef(minDistance);
 
     useEffect(() => {
         const handleDoubleClick = (event: MouseEvent) => {
@@ -114,57 +113,54 @@ const ZoomControls = ({ minDistance, maxDistance }: { minDistance: number, maxDi
 
             event.preventDefault();
             setIsAnimating(true);
-
             const controls = controlsRef.current;
 
-            // Calculate mouse position in normalized device coordinates
             const rect = gl.domElement.getBoundingClientRect();
-            const mouse = new THREE.Vector2();
-            mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-            mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+            const mouse = new THREE.Vector2(
+                ((event.clientX - rect.left) / rect.width) * 2 - 1,
+                -((event.clientY - rect.top) / rect.height) * 2 + 1
+            );
 
-            // Update raycaster
             raycaster.setFromCamera(mouse, camera);
-
-            // Find intersections with the scene
             const intersects = raycaster.intersectObjects(scene.children, true);
 
             let targetPoint: THREE.Vector3;
 
             if (intersects.length > 0) {
-                // If we hit something, zoom to that point
                 targetPoint = intersects[0].point.clone();
             } else {
-                // If no intersection, project the click onto a plane at the current target
                 const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
                 const planeIntersect = new THREE.Vector3();
                 raycaster.ray.intersectPlane(plane, planeIntersect);
                 targetPoint = planeIntersect || controls.target.clone();
             }
 
-            // Calculate new camera position
             const direction = new THREE.Vector3();
             direction.subVectors(camera.position, targetPoint).normalize();
-            const targetCameraPosition = targetPoint.clone().add(direction.multiplyScalar(zoomDistance.current));
+            const targetCameraPosition = targetPoint
+                .clone()
+                .add(direction.multiplyScalar(zoomDistance.current));
 
-            // Store animation start values
             const startCameraPosition = camera.position.clone();
             const startTarget = controls.target.clone();
             const startTime = Date.now();
-            const duration = 800; // Animation duration in ms
+            const duration = 800;
 
             const animate = () => {
                 const elapsed = Date.now() - startTime;
                 const progress = Math.min(elapsed / duration, 1);
-
-                // Smooth easing function
                 const easeInOutCubic = (t: number) =>
-                    t < 0.5 ? 4 * t * t * t : (t - 1) * (2 * t - 2) * (2 * t - 2) + 1;
+                    t < 0.5
+                        ? 4 * t * t * t
+                        : (t - 1) * (2 * t - 2) * (2 * t - 2) + 1;
 
                 const easedProgress = easeInOutCubic(progress);
 
-                // Interpolate camera position and target
-                camera.position.lerpVectors(startCameraPosition, targetCameraPosition, easedProgress);
+                camera.position.lerpVectors(
+                    startCameraPosition,
+                    targetCameraPosition,
+                    easedProgress
+                );
                 controls.target.lerpVectors(startTarget, targetPoint, easedProgress);
                 controls.update();
 
@@ -178,10 +174,9 @@ const ZoomControls = ({ minDistance, maxDistance }: { minDistance: number, maxDi
             animate();
         };
 
-        gl.domElement.addEventListener('dblclick', handleDoubleClick);
-
+        gl.domElement.addEventListener("dblclick", handleDoubleClick);
         return () => {
-            gl.domElement.removeEventListener('dblclick', handleDoubleClick);
+            gl.domElement.removeEventListener("dblclick", handleDoubleClick);
         };
     }, [camera, gl, raycaster, scene, isAnimating]);
 
@@ -197,49 +192,34 @@ const ZoomControls = ({ minDistance, maxDistance }: { minDistance: number, maxDi
     );
 };
 
-const Model = ({ src, isMove }: { src: string, isMove: boolean }) => {
-    const gltf = useGLTF(src);
+const Model = ({ src, isMove }: { src: string; isMove: boolean }) => {
+    const gltf = useLoader(GLTFLoader, src);
     const groupRef = useRef<THREE.Group>(null);
     const { camera } = useThree();
 
     useEffect(() => {
-        if (!groupRef.current || !gltf.scene) return;
+        if (!groupRef.current || !gltf?.scene) return;
 
-        // Clear any existing children
         groupRef.current.clear();
-
-        // Clone the scene to avoid modifying the original
         const modelClone = gltf.scene.clone();
-
-        // Calculate bounding box
         const box = new THREE.Box3().setFromObject(modelClone);
         const center = new THREE.Vector3();
         const size = new THREE.Vector3();
-
         box.getCenter(center);
         box.getSize(size);
-
-        // Center the model by adjusting its position
         modelClone.position.sub(center);
 
-        // Scale to fit in viewport
         const maxDim = Math.max(size.x, size.y, size.z);
-        if (maxDim > 0) {
-            const targetSize = 35; // Desired size in world units
-            const scale = targetSize / maxDim;
-            modelClone.scale.setScalar(scale);
-        }
+        const scale = 35 / maxDim;
+        modelClone.scale.setScalar(scale);
 
-        // Add the centered and scaled model to our group
         groupRef.current.add(modelClone);
 
-        // Position camera appropriately
-        const distance = Math.max(size.x, size.y, size.z) * 1.5;
+        const distance = maxDim * 1.5;
         camera.position.set(distance * 0, distance * 0.5, distance);
         camera.lookAt(0, 0, 0);
         camera.updateProjectionMatrix();
-
-    }, [gltf.scene, camera]);
+    }, [gltf, camera]);
 
     useFrame(() => {
         if (isMove && groupRef.current) {
@@ -247,7 +227,35 @@ const Model = ({ src, isMove }: { src: string, isMove: boolean }) => {
         }
     });
 
-    return <group ref={groupRef} position={[0, 0, 0]} />;
-}
+    return <group ref={groupRef} />;
+};
+
+const FallbackLoading = () => {
+    return (
+        <Html center>
+            <div style={{
+                width: 50,
+                height: 50,
+                border: '6px solid #e0e0e0',
+                borderTop: '6px solid #b50000',
+                borderRadius: '50%',
+                animation: 'spin 1s linear infinite'
+            }} />
+            <style>{`
+                @keyframes spin {
+                    0% { transform: rotate(0deg); }
+                    100% { transform: rotate(360deg); }
+                }
+            `}</style>
+        </Html>
+    );
+};
+
+const FallbackError = () => (
+    <mesh>
+        <boxGeometry args={[5, 5, 5]} />
+        <meshStandardMaterial color="red" />
+    </mesh>
+);
 
 export default ViewArtifact;

@@ -18,6 +18,17 @@ export type ReviewStatsProps = {
     oneStarPercentage?: number;
 };
 
+export type MuseumArtifactProps = {
+    artifactId?: string;
+    zoneId?: string;
+    title?: string;
+    description?: string;
+    thirdDModelLink?: string;
+    createdAt?: string;
+    updatedAt?: string;
+    deleted?: boolean;
+};
+
 export type MuseumDetailProps = {
     museumId?: string; // UUID format
     museumCategory?: MuseumCategoryProps;
@@ -29,8 +40,11 @@ export type MuseumDetailProps = {
     lng?: number;
     logoLink?: string | null;
     bannerLink?: string | null;
-    landscapeLink?: string | null;
+    landscapeLink?: {
+        images: [];
+    };
     description?: string;
+    museumArtifact?: MuseumArtifactProps;
     isApproved?: boolean;
     schedule?: []; // Assuming it's an array, content type not specified
     createdAt?: string; // ISO date-time string
