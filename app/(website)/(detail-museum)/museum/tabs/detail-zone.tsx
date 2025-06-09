@@ -3,8 +3,8 @@ import Pagination from "@/components/feature/lib/pagination";
 import { Artifacts } from "../_components/artifacts";
 import { SearchData } from "../_components/search-data";
 
-export const DetailZone: React.FC<{ museumId: string }> = ({ museumId }) => {
-    console.log(museumId);
+export const DetailZone: React.FC<{ search: string, museumId: string }> = ({ search, museumId }) => {
+    console.log(search, museumId);
 
     const artifacts = [
         {
