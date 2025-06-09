@@ -11,24 +11,23 @@ export const RoleComponent: FC = () => {
   
   const handleRoleSelection = (role: string) => {
     setSelectedRole(role);
+    console.log(`✅ Role selected: ${role}`);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
     if (selectedRole) {
-      
-      // Navigate based on selected role
+      // Navigate based on selected role with query parameters
       if (selectedRole === 'visitor') {
-        router.push('/register/visitor');
+        // Navigate to: /register/visitor?visitor=visitor
+        router.push('/register/visitor?role=visitor');
       } else if (selectedRole === 'museum_owner') {
-        // Add navigation for museum owner if needed
-        router.push('/register/museum-owner'); // or whatever route you prefer
+        // Navigate to: /register/museum-owner?museum_owner=museum_owner
+        router.push('/register/museum-owner?role=museum_owner');
       }
     } else {
-      // Using toastId prevents duplicates
-      toast.error("Please select a role to continue", {
-      });
+      toast.error("Please select a role to continue");
     }
   };
 
@@ -36,8 +35,9 @@ export const RoleComponent: FC = () => {
     <div className="text-center lg:text-left flex flex-col items-center lg:items-start gap-10 mx-auto">
       <form onSubmit={handleSubmit} className="w-full">
         <h1 className="text-h5 lg:text-h4 text-primary-700 mb-6">
-        Pick Your Role to Start
-      </h1>
+          Pick Your Role to Start
+        </h1>
+        
         {/* Role Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
           {/* Visitor Card */}
@@ -52,7 +52,7 @@ export const RoleComponent: FC = () => {
               type="radio"
               name="role"
               value="visitor"
-              className="sr-only" // Visually hidden but accessible
+              className="sr-only"
               checked={selectedRole === 'visitor'}
               onChange={() => handleRoleSelection('visitor')}
             />
@@ -83,7 +83,7 @@ export const RoleComponent: FC = () => {
               type="radio"
               name="role"
               value="museum_owner"
-              className="sr-only" // Visually hidden but accessible
+              className="sr-only"
               checked={selectedRole === 'museum_owner'}
               onChange={() => handleRoleSelection('museum_owner')}
             />
@@ -113,6 +113,5 @@ export const RoleComponent: FC = () => {
         </Button>
       </form>
     </div>
-  
   );
 };
