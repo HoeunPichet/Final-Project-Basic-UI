@@ -5,16 +5,13 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import FileUpload from "@/components/ui/upload-file";
 import { Key, Sms, Building, ArrowLeft2 } from "iconsax-reactjs";
-import Image from "next/image";
 import Link from "next/link";
 import { FC, useState, useEffect, useCallback, useTransition } from "react";
 import { useForm, SubmitHandler, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { InputLocation } from "./input-location";
 import { toast } from "sonner";
-import loadingImage from "../../../../public/loading/loading.svg"
-
-;
+   
 import {
     museumRegistrationStep1Schema,
     museumRegistrationStep2Schema,
@@ -25,8 +22,14 @@ import {
 } from "../_lib/validators";
 import { registerMuseumAction, registerMuseumWithImageAction, uploadMuseumImageAction } from "@/action/auth/logo-museum-action";
 import { useRouter } from "next/navigation";
+import LoginGoogleMuseumOwner from "./login-google-museum-owner";
+import LoadingForm from "@/components/feature/loading/loading-form";
 
-export const RegisterMuseumOwnerForm: FC = () => {
+interface RoleProps {
+  role: string;
+}
+
+export const RegisterMuseumOwnerForm: FC<RoleProps> = ({role}) => {
     const [currentStep, setCurrentStep] = useState(1);
     const [uploadedImageUrl, setUploadedImageUrl] = useState<string>("");
     const [isUploading, setIsUploading] = useState(false);
@@ -326,20 +329,7 @@ export const RegisterMuseumOwnerForm: FC = () => {
                         <p className="text-s2 text-grey-900">
                             Or continue with
                         </p>
-                        <button
-                            type="button"
-                            className="flex items-center justify-center gap-2 bg-white rounded-md border border-gray-400 px-4 py-2.5 hover:bg-gray-50 transition-colors"
-                        >
-                            <Image
-                                src="/auth/google.png"
-                                width={24}
-                                height={24}
-                                alt="Google"
-                            />
-                            <span className="font-medium text-gray-900">
-                                Sign up with Google
-                            </span>
-                        </button>
+                        <LoginGoogleMuseumOwner role={role}/>
                     </div>
                 </div>
             </fieldset>
@@ -439,7 +429,7 @@ export const RegisterMuseumOwnerForm: FC = () => {
                         className="w-full"
                         disabled={!step2Form.formState.isValid || isUploading || isPending}
                     >
-                        <span>{isPending ? <Image src={loadingImage} className="w-7 h-7 object-cover" alt="loading" /> : "Register Museum"}</span>
+                        <span>{isPending ? <LoadingForm title="Registering..."/> : "Register Museum"}</span>
                     </Button>
                 </fieldset>
             </form>
