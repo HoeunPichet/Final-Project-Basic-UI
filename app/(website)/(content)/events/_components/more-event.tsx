@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { MoreEventCard } from "./more-event-card";
+import {apiRequest} from "@/utils/api";
+import {ApiResponse} from "@/types/response";
 
 const events = [
     {
@@ -32,12 +34,33 @@ const events = [
     },
 ];
 
-export const MoreEvent: React.FC<{ eventId: string }> = ({ eventId }) => {
-    console.log(eventId);
+type EventPros = {
+    eventId: string;
+    title: string;
+    subTitle: string;
+    content: string;
+    startDate: string;
+    endDate: string;
+    imageLinks: { images: string[] };
+    curator: string;
+    accessibilityNote: string;
+    museum: {
+        museumId: string;
+        name: string;
+    };
+};
+
+export const MoreEvent: React.FC<{ eventId: string }> = async ({ eventId }) => {
+    console.log("Event ID: ", eventId);
+
+    const responseEvent = await apiRequest<ApiResponse<EventPros>>(
+        `/events/${eventId}`);
+    const event = responseEvent?.payload;
 
     return (
         <aside className="mt-7 grid w-full gap-12 content-start">
             {/* Popular Events */}
+            {/*Ending Soon*/}
             <section className="grid gap-7">
                 <div className="flex items-center justify-between gap-3 w-full">
                     <h6 className="text-s1 text-grey-900">Popular Events</h6>
@@ -47,6 +70,7 @@ export const MoreEvent: React.FC<{ eventId: string }> = ({ eventId }) => {
             </section>
 
             {/* Latest Events */}
+            {/*New & Upcoming Events*/}
             <section className="grid gap-7">
                 <div className="flex items-center justify-between gap-3 w-full">
                     <h6 className="text-s1 text-grey-900">Latest Events</h6>
