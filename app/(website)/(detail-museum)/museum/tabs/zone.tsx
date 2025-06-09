@@ -3,7 +3,7 @@ import Image from "next/image";
 import { ZoneList } from "../_components/zone-list";
 import { SearchData } from "../_components/search-data";
 
-export const ZoneTab: React.FC<{ museumId: string }> = async ({ museumId }) => {
+export const ZoneTab: React.FC<{ search: string, museumId: string }> = async ({ search, museumId }) => {
     return (
         <div className="grid w-full mt-10 gap-12">
             {/* Search Seaction */}
@@ -18,7 +18,7 @@ export const ZoneTab: React.FC<{ museumId: string }> = async ({ museumId }) => {
             {/* Zone Lists */}
             <section className="grid gap-8">
                 <HeadingTitle title="Museum" highlight="Zone" className="text-center" />
-                <ZoneList museumId={museumId} />
+                <ZoneList search={search} museumId={museumId} />
             </section>
         </div>
     );

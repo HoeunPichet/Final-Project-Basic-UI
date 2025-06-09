@@ -11,7 +11,7 @@ export const MuseumFeature: React.FC<{ payload: MuseumDetailProps | null }> = ({
             <div className="w-full px-36 relative grid grid-cols-2">
                 <div className="flex justify-end w-full">
                     <div className="h-[42rem] translate-x-10 rounded-4xl bg-primary-800 w-full max-w-xl flex items-center">
-                        <ViewArtifact src="/artifact/buddha-naga.glb" />
+                        <ViewArtifact src={payload?.museumArtifact?.thirdDModelLink || ""} />
                     </div>
                 </div>
                 <div className="h-[42rem] p-8 -translate-x-10 translate-y-32 outline-8 outline-white rounded-4xl bg-primary-800 w-full max-w-xl flex flex-col gap-5">

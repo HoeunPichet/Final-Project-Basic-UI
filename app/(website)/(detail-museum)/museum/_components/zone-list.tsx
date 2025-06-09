@@ -6,8 +6,8 @@ import { apiRequest } from "@/utils/api";
 import { LocationTick } from "iconsax-reactjs";
 import Link from "next/link";
 
-export const ZoneList: React.FC<{ museumId: string }> = async ({ museumId }) => {
-    const response = await apiRequest<ApiResponse<{ items: ZoneProps[] }>>(`/zones?museumId=${museumId}`);
+export const ZoneList: React.FC<{ search: string, museumId: string }> = async ({ search, museumId }) => {
+    const response = await apiRequest<ApiResponse<{ items: ZoneProps[] }>>(`/zones/filter?museumId=${museumId}&search=${search}&page=1&size=50`);
     const zone = response?.payload?.items || [];
 
     return (
@@ -15,8 +15,8 @@ export const ZoneList: React.FC<{ museumId: string }> = async ({ museumId }) => 
             {zone && zone.length > 0 && (
                 <div className="columns-1 sm:columns-2 md:columns-3 2xl:columns-4 gap-10">
                     {zone.map(item => (
-                        <Link key={item?.zoneId} href={`/museum/${museumId}?tab=zones&zone-id=${item?.zoneId}`} className="mb-10 relative overflow-hidden flex rounded-lg">
-                            <SmartImage src={""} className="w-full h-auto rounded-lg aspect-auto object-cover" width={400} height={500} alt={item?.zoneName || ""} />
+                        <Link key={item?.zoneId} href={`/museum/${museumId}?tab=zones&zone-id=${item?.zoneId}`} className="break-before-page mb-10 relative overflow-hidden flex rounded-lg">
+                            <SmartImage src={item?.pictureLink || ""} className="w-full h-auto rounded-lg aspect-auto object-cover" width={400} height={500} alt={item?.zoneName || ""} />
                             <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-transparent via-black/60 to-black/80"></div>
                             <div className="absolute top-1/2 left-1/2 -translate-1/2 p-5 w-full grid justify-center gap-3">
                                 <h4 className="text-h4 text-center text-white drop-shadow-500">{item?.zoneName || ""}</h4>
