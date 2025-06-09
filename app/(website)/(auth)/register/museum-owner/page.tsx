@@ -1,8 +1,15 @@
-import { JSX } from "react";
 import { AuthHeader } from "@/components/layout/auth-header";
 import Image from "next/image";
 import { RegisterMuseumOwnerForm } from "../../_components/register-museum";
-export default function RegisterMuseumOwnerPage(): JSX.Element {
+
+interface  RoleProps{
+    searchParams: Promise<{
+        role?: string;
+    }>;
+}
+export default async function RegisterMuseumOwnerPage({ searchParams }: RoleProps){
+    const resolvedSearchParams = await searchParams;
+    const roles = resolvedSearchParams?.role || "";
     return (
         <>
             <AuthHeader />
@@ -37,7 +44,7 @@ export default function RegisterMuseumOwnerPage(): JSX.Element {
                     </div>
                 </div>
                 <div className="col-span-7 my-auto relative">
-                    <RegisterMuseumOwnerForm />
+                    <RegisterMuseumOwnerForm role={roles} />
                 </div>
                 <div className="absolute bottom-0  w-[25rem] right-0">
                     <Image

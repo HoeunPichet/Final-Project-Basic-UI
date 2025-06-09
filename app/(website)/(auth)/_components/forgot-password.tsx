@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { ArrowLeft2, Sms } from "iconsax-reactjs";
-import Image from "next/image";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -12,8 +11,8 @@ import { ForgotPasswordFormData, forgotPasswordSchema } from "../_lib/validators
 import { forgotPasswordAction } from "@/action/auth/forgot-password-action";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
-import loadingImage from "../../../../public/loading/loading.svg"
 import LoginGoogle from "./login-google";
+import LoadingForm from "@/components/feature/loading/loading-form";
 export const ForgotPasswordForm: FC = () => {
     const [isLoading, setIsLoading] = useState(false);
     const router = useRouter();
@@ -95,7 +94,7 @@ export const ForgotPasswordForm: FC = () => {
                 <Button type="submit" className="w-full text-white"
                     disabled={isLoading}>
                     {
-                        isLoading ? <Image src={loadingImage} className="w-7 h-7 object-cover" alt="loading" /> : "Submit"
+                        isLoading ? <LoadingForm title="Submiting..."/> : "Submit"
                     }
 
                 </Button>
