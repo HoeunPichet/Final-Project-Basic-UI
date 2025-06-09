@@ -70,7 +70,7 @@ export const TicketDetail: React.FC<{ payload: MuseumDetailProps | null }> = asy
 
 
             {!schedule || schedule.length === 0 &&
-                <h5 className="text-h6 text-primary-700 bg-primary-50 rounded-lg px-5 py-2">Closed</h5>
+                <h5 className="text-s2 text-primary-700 bg-primary-50 rounded-lg px-5 py-2">Closed</h5>
             }
         </aside>
     );
