@@ -28,7 +28,7 @@ export const ZoneList: React.FC<{ search: string, museumId: string }> = async ({
                                     </dl>
                                     <dl className="flex gap-2 text-white">
                                         <dt className="text-p1 drop-shadow-500">Artifact:</dt>
-                                        <dd className="text-s2 drop-shadow-500">2</dd>
+                                        <dd className="text-s2 drop-shadow-500">{item?.countArtifact || 0}</dd>
                                     </dl>
                                 </div>
                             </div>

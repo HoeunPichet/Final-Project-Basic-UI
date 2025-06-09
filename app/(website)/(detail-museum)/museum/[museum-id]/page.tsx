@@ -18,7 +18,7 @@ export default async function MusuemDetailPage({ searchParams, params }: PagePro
     const museumId = param?.["museum-id"] ?? "";
 
     const currentTab = (resolveSearchParams?.tab as string) || "overview";
-    const zoneTab = (resolveSearchParams?.["zone-id"] as string) || "";
+    const zoneId = (resolveSearchParams?.["zone-id"] as string) || "";
 
     const search = (resolveSearchParams?.search as string) || "";
 
@@ -31,8 +31,8 @@ export default async function MusuemDetailPage({ searchParams, params }: PagePro
             <main className="grid w-full pd-screen container">
                 <MuseumTabbar />
                 {currentTab === "overview" && <OverviewTab payload={museums} />}
-                {currentTab === "zones" && !zoneTab && <ZoneTab search={search} museumId={museumId} />}
-                {currentTab === "zones" && zoneTab && <DetailZone search={search} museumId={museumId} />}
+                {currentTab === "zones" && !zoneId && <ZoneTab search={search} museumId={museumId} />}
+                {currentTab === "zones" && zoneId && <DetailZone search={search} zoneId={zoneId} />}
                 {currentTab === "events" && <EventsTab />}
                 {currentTab === "reviews" && <ReviewTab />}
             </main>
