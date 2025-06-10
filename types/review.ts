@@ -12,3 +12,14 @@ export type ReviewStatsProps = {
     fourStarPercentage?: number;
     fiveStarPercentage?: number;
 };
+
+export type ReviewCommentProps = {
+    reviewId?: string;
+    museumId?: string;
+    fullName?: string;
+    comment?: string;
+    rating?: number;
+    createdAt?: string;
+    updatedAt?: string;
+    isReviewed?: boolean;
+};

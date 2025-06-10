@@ -15,6 +15,7 @@ type ViewArtifactProps = {
     isZoom?: boolean;
     showCircle?: boolean;
     circleRadius?: number;
+    modelId?: string; // Add unique identifier for each model
 };
 
 const ViewArtifact = ({
@@ -25,7 +26,10 @@ const ViewArtifact = ({
     isZoom = false,
     showCircle = false,
     circleRadius = 12,
+    modelId,
 }: ViewArtifactProps) => {
+    const [cameraInitialized, setCameraInitialized] = useState(false);
+
     return (
         <div className="w-full h-full cursor-grab">
             <Canvas
@@ -45,7 +49,12 @@ const ViewArtifact = ({
 
                 <ErrorBoundary fallback={<FallbackError />}>
                     <Suspense fallback={<FallbackLoading />}>
-                        <Model src={src} isMove={isMove} />
+                        <Model
+                            src={src}
+                            isMove={isMove}
+                            modelId={modelId}
+                            onCameraInit={() => setCameraInitialized(true)}
+                        />
                         {showCircle && <WhiteCircle radius={circleRadius} />}
                     </Suspense>
                 </ErrorBoundary>
@@ -57,11 +66,13 @@ const ViewArtifact = ({
                         minDistance={minDistance}
                         maxDistance={maxDistance}
                         target={[0, 0, 0]}
+                        enabled={cameraInitialized} // Prevent controls until camera is set
                     />
                 ) : (
                     <ZoomControls
                         minDistance={minDistance}
                         maxDistance={maxDistance}
+                        enabled={cameraInitialized}
                     />
                 )}
             </Canvas>
@@ -97,9 +108,11 @@ const WhiteCircle = ({ radius }: { radius: number }) => {
 const ZoomControls = ({
     minDistance,
     maxDistance,
+    enabled = true,
 }: {
     minDistance: number;
     maxDistance: number;
+    enabled?: boolean;
 }) => {
     const { camera, gl, raycaster, scene } = useThree();
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -108,6 +121,8 @@ const ZoomControls = ({
     const zoomDistance = useRef(minDistance);
 
     useEffect(() => {
+        if (!enabled) return;
+
         const handleDoubleClick = (event: MouseEvent) => {
             if (isAnimating || !controlsRef.current) return;
 
@@ -178,7 +193,7 @@ const ZoomControls = ({
         return () => {
             gl.domElement.removeEventListener("dblclick", handleDoubleClick);
         };
-    }, [camera, gl, raycaster, scene, isAnimating]);
+    }, [camera, gl, raycaster, scene, isAnimating, enabled]);
 
     return (
         <OrbitControls
@@ -188,20 +203,37 @@ const ZoomControls = ({
             minDistance={minDistance}
             maxDistance={maxDistance}
             target={[0, 0, 0]}
+            enabled={enabled}
         />
     );
 };
 
-const Model = ({ src, isMove }: { src: string; isMove: boolean }) => {
+const Model = ({
+    src,
+    isMove,
+    modelId,
+    onCameraInit
+}: {
+    src: string;
+    isMove: boolean;
+    modelId?: string;
+    onCameraInit?: () => void;
+}) => {
     const gltf = useLoader(GLTFLoader, src);
     const groupRef = useRef<THREE.Group>(null);
     const { camera } = useThree();
+    const [cameraSet, setCameraSet] = useState(false);
+
+    // Use a ref to track if this is the first model or if camera should be repositioned
+    const shouldSetCamera = useRef(!modelId || modelId === "primary");
 
     useEffect(() => {
         if (!groupRef.current || !gltf?.scene) return;
 
         groupRef.current.clear();
         const modelClone = gltf.scene.clone();
+
+        // Center the model
         const box = new THREE.Box3().setFromObject(modelClone);
         const center = new THREE.Vector3();
         const size = new THREE.Vector3();
@@ -209,17 +241,26 @@ const Model = ({ src, isMove }: { src: string; isMove: boolean }) => {
         box.getSize(size);
         modelClone.position.sub(center);
 
+        // Scale the model consistently
         const maxDim = Math.max(size.x, size.y, size.z);
         const scale = 35 / maxDim;
         modelClone.scale.setScalar(scale);
 
         groupRef.current.add(modelClone);
 
-        const distance = maxDim * 1.5;
-        camera.position.set(distance * 0, distance * 0.5, distance);
-        camera.lookAt(0, 0, 0);
-        camera.updateProjectionMatrix();
-    }, [gltf, camera]);
+        // Only set camera position for the primary model or first model
+        if (shouldSetCamera.current && !cameraSet) {
+            const distance = 40; // Fixed distance instead of based on model size
+            camera.position.set(distance * 0, distance * 0.5, distance);
+            camera.lookAt(0, 0, 0);
+            camera.updateProjectionMatrix();
+            setCameraSet(true);
+            onCameraInit?.();
+        } else if (!shouldSetCamera.current) {
+            // For secondary models, just notify that they're ready
+            onCameraInit?.();
+        }
+    }, [gltf, camera, cameraSet, modelId, onCameraInit]);
 
     useFrame(() => {
         if (isMove && groupRef.current) {

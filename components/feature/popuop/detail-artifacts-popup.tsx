@@ -21,20 +21,18 @@ export const DetailArtifactPop: FC = ({
             </DialogTrigger>
             <DialogContent className="w-full p-10 backdrop-blur-xs" closeIcon={<XIcon className="text-white" />}>
                 <DialogHeader>
-                    <DialogTitle className="text-white text-center text-2xl"> Angkorian art</DialogTitle>
+                    <DialogTitle className="text-white text-center text-2xl">Naga Buddha</DialogTitle>
                 </DialogHeader>
                 <div className="text-white text-p1 leading-6 text-justify">
-                    This statue is dated to the Bayon style. Portraiture art of this period is marked by smiling and mystical expression. The quality of the modelling of this work reveals an exceptional mastery of the art.
-                    His facial expression is accentuated by semi-closed eyes, a light smile, nose with thr  ee lobes, large forehead, lips that are neither thin nor thick, and long ear lobes. All these traits represent the Khmer physiognomy. The king’s power as expressed by his facial expression evokes supreme knowledge, compassion and peacefulness.
-                    Today, Cambodians, with support from the international community, are working to resurrect the memory of the Angkor period.
+                    The Buddhist naga has the form of a great cobra, usually depicted with a single head but sometimes with many heads. The naga which is seen sheltering the Buddha while meditating is known as Mucilanda. Mucilanda is believed to have protected the Buddha from the elements like rain and storm after he attained enlightenment.
                 </div>
                 <div className="flex justify-center w-full">
                     <div className="w-4/5 rounded-full border border-white flex items-center gap-3 p-3">
                         <Play className="[&>*]:stroke-white" />
-                        <div className="grow-1 h-px bg-white relative">
-                            <div className="absolute left-1/2 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-white"></div>
+                        <div className="grow-1 h-px bg-white relative flex">
+                            <div className="shrink-0 absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-white"></div>
                         </div>
-                        <p className="text-p1 text-white">2:30</p>
+                        <p className="text-p1 text-white">0:30</p>
                     </div>
                 </div>
             </DialogContent>
