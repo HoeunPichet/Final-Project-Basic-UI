@@ -1,19 +1,22 @@
 "use client"
 
-import { reviewMuseum } from "@/action/review/review-action";
+import { reviewMuseum, updateReview } from "@/action/review/review-action";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { ReviewCommentProps } from "@/types/review";
 import { Star1 } from "iconsax-reactjs";
 import Image from "next/image";
 import { useParams } from "next/navigation";
-import { FC, useState } from "react";
+import { useState } from "react";
+import { toast } from "sonner";
 
-export const SubmitReview: FC = () => {
+export const SubmitReview: React.FC<{ visitorId: string | null, payload: ReviewCommentProps | null }> = ({ visitorId, payload }) => {
     const { "museum-id": museumId } = useParams();
+    const reviewId = payload?.reviewId || ""
 
-    const [rating, setRating] = useState<number>(0); // 0 to 5
-    const [comment, setComment] = useState<string>("");
+    const [rating, setRating] = useState<number>(payload?.rating || 0); // 0 to 5
+    const [comment, setComment] = useState<string>(payload?.comment || "");
     const [isLoading, setLoading] = useState<boolean>(false);
 
     const handleStarClick = (index: number) => {
@@ -26,15 +29,41 @@ export const SubmitReview: FC = () => {
 
         // Validate form
         if (rating === 0 || !comment.trim()) return;
+        if (!visitorId) {
+            toast.error("Please login first.");
+            setLoading(false);
+            return;
+        }
 
-        // Create review data
-        const reviewData = {
-            museumId,
-            rating,
-            comment: comment.trim(),
-        };
+        if (payload) {
+            // Update review data
+            const reviewData = {
+                reviewId,
+                rating,
+                comment: comment.trim(),
+            };
 
-        await reviewMuseum(reviewData);
+            const response = await updateReview(reviewData);
+            if (response?.status === 400 || response?.status === 500) {
+                toast.error("Updating review failed!");
+            } else {
+                toast.error("Updating review successfully!");
+            }
+        } else {
+            // Create review data
+            const reviewData = {
+                museumId,
+                rating,
+                comment: comment.trim(),
+            };
+
+            const response = await reviewMuseum(reviewData);
+            if (response?.status === 400 || response?.status === 500) {
+                toast.error("Submitting review failed!");
+            } else {
+                toast.error("Submitting review successfully!");
+            }
+        }
         setLoading(false);
     }
 
@@ -83,7 +112,7 @@ export const SubmitReview: FC = () => {
                 {isFormValid && (
                     <Button className="cursor-pointer" disabled={isLoading || false}>
                         {isLoading && <Image src={"/loading/loading.svg"} className="w-7 h-7 object-cover" width={28} height={28} alt="loading" />}
-                        Submit Review</Button>
+                        {payload ? "Update Review" : "Submit Review"}</Button>
                 )}
                 {!isFormValid && (
                     <Button type="button" className="cursor-pointer pointer-events-none" disabled>Submit Review</Button>

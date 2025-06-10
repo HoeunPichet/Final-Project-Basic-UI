@@ -12,7 +12,7 @@ export const ReviewRating: React.FC<{ museumId: string }> = async ({ museumId })
         <section className="grid grid-cols-8 w-full shadow-600 rounded-md py-8 px-10 gap-7">
             {/* Total Rating */}
             <div className="col-span-3 border-r-2 border-grey-800 flex flex-col items-center justify-center gap-2">
-                <h1 className="text-h1 text-grey-900">{reviews?.averageRating || 0}</h1>
+                <h1 className="text-h1 text-grey-900">{reviews?.averageRating?.toFixed(1) || 0}</h1>
                 <div className="flex gap-1">
                     <StarRating rating={reviews?.averageRating || 0} />
                 </div>

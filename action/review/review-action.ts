@@ -5,7 +5,8 @@ import { apiRequest } from "@/utils/api";
 import { ParamValue } from "next/dist/server/request/params";
 
 type ReviewProps = {
-    museumId: ParamValue;
+    reviewId?: string;
+    museumId?: ParamValue;
     rating: number;
     comment: string;
 };
@@ -15,11 +16,27 @@ export const reviewMuseum = async ({
     rating,
     comment,
 }: ReviewProps) => {
-    const response = await apiRequest<ApiResponse<unknown>>(
-        `/reviews?museumId=${museumId}`,
+    const response = await apiRequest<ApiResponse<null>>(
+        `/reviews/${museumId}`,
         {
             method: "POST",
-            body: { rating, comment },
+            body: { rating: rating, comment: comment },
+        }
+    );
+
+    return response;
+};
+
+export const updateReview = async ({
+    reviewId,
+    rating,
+    comment,
+}: ReviewProps) => {
+    const response = await apiRequest<ApiResponse<null>>(
+        `/reviews/${reviewId}`,
+        {
+            method: "PUT",
+            body: { rating: rating, comment: comment },
         }
     );
 
