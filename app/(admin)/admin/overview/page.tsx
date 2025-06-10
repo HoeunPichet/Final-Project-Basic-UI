@@ -10,16 +10,8 @@ import Link from 'next/link';
 import Innercard from '@/components/feature/card/inner-card';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
-async function getData(){
-const res = await fetch("http://34.143.146.124:9125/api/v1/visitors/admin");
-// console.log(res)
-const data = await res.json();
-
-// console.log(data.payload)
-}
 export  default function OverviewPage(): JSX.Element {
     const breadcrumbs = ["Home", "Overview"];
-    getData();
     return (
         <>
             <Breadcrumb main="Dashboard" items={breadcrumbs} />
