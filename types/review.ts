@@ -17,6 +17,7 @@ export type ReviewCommentProps = {
     reviewId?: string;
     museumId?: string;
     fullName?: string;
+    profileImageLink?: string;
     comment?: string;
     rating?: number;
     createdAt?: string;

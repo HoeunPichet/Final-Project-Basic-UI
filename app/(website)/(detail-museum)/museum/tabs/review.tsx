@@ -2,8 +2,13 @@ import HeadingTitle from "@/components/feature/label/heading-title";
 import { SubmitReview } from "../_components/submit-review";
 import { ReviewRating } from "../_components/review-rating";
 import { ReviewComment } from "../_components/review-comment";
+import { PageProps } from "@/types/response";
 
-export const ReviewTab: React.FC<{ museumId: string }> = async ({ museumId }) => {
+type ReviewParamProps = PageProps & {
+    museumId: string;
+};
+
+export const ReviewTab: React.FC<ReviewParamProps> = async ({ searchParams, museumId }) => {
 
     return (
         <div className="grid w-full mt-10 gap-12">
@@ -16,7 +21,7 @@ export const ReviewTab: React.FC<{ museumId: string }> = async ({ museumId }) =>
                 {/* Review Detail */}
                 <ReviewRating museumId={museumId} />
                 {/* Review Comment */}
-                <ReviewComment museumId={museumId} />
+                <ReviewComment searchParams={searchParams} museumId={museumId} />
             </div>
         </div>
     );
