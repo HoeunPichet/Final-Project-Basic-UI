@@ -1,5 +1,7 @@
+import { EmptyData } from "@/components/feature/fallback/empty-data";
 import HeadingTitle from "@/components/feature/label/heading-title";
 import { MuseumDetailProps } from "@/types/museum";
+import { Image as ImageIcon } from "iconsax-reactjs";
 import Image from "next/image";
 
 export const Landscape: React.FC<{ payload: MuseumDetailProps | null }> = ({ payload }) => {
@@ -29,6 +31,8 @@ export const Landscape: React.FC<{ payload: MuseumDetailProps | null }> = ({ pay
                     {landscape && landscape.map((item, idx) => (
                         <Image key={idx} src={item} className="basis-[calc(25%_-2rem)] shrink-0 h-86 snap-start object-cover" width={340} height={350} alt="Landscape" />
                     ))}
+
+                    {landscape.length == 0 && <EmptyData title="No landscapes found" description="" icon={<ImageIcon size={40} className="[&>*]:stroke-grey-800" />} />}
                 </div>
             </div>
         </section>

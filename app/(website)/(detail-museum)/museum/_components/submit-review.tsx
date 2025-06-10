@@ -1,20 +1,48 @@
 "use client"
 
+import { reviewMuseum } from "@/action/review/review-action";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Star1 } from "iconsax-reactjs";
+import Image from "next/image";
+import { useParams } from "next/navigation";
 import { FC, useState } from "react";
 
 export const SubmitReview: FC = () => {
+    const { "museum-id": museumId } = useParams();
+
     const [rating, setRating] = useState<number>(0); // 0 to 5
+    const [comment, setComment] = useState<string>("");
+    const [isLoading, setLoading] = useState<boolean>(false);
 
     const handleStarClick = (index: number) => {
         setRating(index + 1); // Since index starts at 0, +1 gives 1-5
     };
 
+    const submitReview = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setLoading(true);
+
+        // Validate form
+        if (rating === 0 || !comment.trim()) return;
+
+        // Create review data
+        const reviewData = {
+            museumId,
+            rating,
+            comment: comment.trim(),
+        };
+
+        await reviewMuseum(reviewData);
+        setLoading(false);
+    }
+
+    // Check if form is valid
+    const isFormValid = rating > 0 && comment.trim().length > 0 && comment.trim().length <= 500;
+
     return (
-        <div className="grid w-full shadow-600 rounded-md p-10 gap-7">
+        <form onSubmit={submitReview} className="grid w-full shadow-600 rounded-md p-10 gap-7">
             <h5 className="text-left text-h5 text-grey-900">Write Your Review</h5>
             <div className="grid gap-2">
                 <Label>Your Rating</Label>
@@ -40,11 +68,27 @@ export const SubmitReview: FC = () => {
             </div>
             <div className="grid gap-2">
                 <Label>Your Feedback</Label>
-                <Textarea placeholder="Share your experience at the museum..."></Textarea>
+                <Textarea
+                    name="comment"
+                    value={comment}
+                    onChange={(e) => setComment(e.target.value)}
+                    placeholder="Share your experience at the museum..."
+                    required
+                />
+                <p className="text-c1 text-grey-600">
+                    {comment.length}/500 characters
+                </p>
             </div>
             <div className="w-fit">
-                <Button>Submit Review</Button>
+                {isFormValid && (
+                    <Button className="cursor-pointer" disabled={isLoading || false}>
+                        {isLoading && <Image src={"/loading/loading.svg"} className="w-7 h-7 object-cover" width={28} height={28} alt="loading" />}
+                        Submit Review</Button>
+                )}
+                {!isFormValid && (
+                    <Button type="button" className="cursor-pointer pointer-events-none" disabled>Submit Review</Button>
+                )}
             </div>
-        </div>
+        </form>
     );
 };
