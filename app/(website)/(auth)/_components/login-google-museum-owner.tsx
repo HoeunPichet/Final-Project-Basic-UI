@@ -21,7 +21,6 @@ const LoginGoogle: FC<LoginGoogleProps> = ({
         setIsGoogleLoading(true);
         try {
             // Use state parameter to pass role (this is the proper way)
-            const state = JSON.stringify({ role });
             await signIn("google", {
                 redirect: true,
                 callbackUrl: `/?role=${role}`,

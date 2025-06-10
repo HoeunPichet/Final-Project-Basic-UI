@@ -39,6 +39,7 @@ export const LoginForm: FC = () => {
     try {
       // Use your existing server action
       const result = await loginAction(data);
+      console.log(result)
       if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_MUSEUM_OWNER" && result?.data?.payload?.user?.isApproved === false) {
         toast.message("Waiting for admin approval...");
         await signOut({
