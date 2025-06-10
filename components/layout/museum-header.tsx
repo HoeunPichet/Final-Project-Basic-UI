@@ -42,7 +42,7 @@ export const MuseumHeader: React.FC<{ payload: MuseumDetailProps | null }> = ({ 
                                 Favorite
                             </div>
                         </label>
-                        <BookingPopup buttonSize="default" buttonVariant="default" buttonText="Booking Tickets" textClassName="text-btn-md" />
+                        <BookingPopup buttonSize="default" buttonVariant="default" buttonText="Booking Tickets" textClassName="text-btn-md rounded-sm" />
                     </div>
                 </div>
             </section>

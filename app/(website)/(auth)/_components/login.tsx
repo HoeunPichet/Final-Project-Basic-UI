@@ -7,15 +7,13 @@ import Link from "next/link";
 import React, { FC, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-
-import Image from "next/image";
 import { loginAction } from "@/action/auth/login-action";
 import { useRouter } from "next/navigation";
-import loadingImage from "../../../../public/loading/loading.svg"
 import { LoginFormData, loginSchema } from "../_lib/validators";
 import LoginGoogle from "./login-google";
 import { toast } from "sonner";
 import { signOut } from "next-auth/react";
+import LoadingForm from "@/components/feature/loading/loading-form";
 
 
 export const LoginForm: FC = () => {
@@ -140,7 +138,7 @@ export const LoginForm: FC = () => {
           className="w-full text-white"
           disabled={isLoading}
         >
-          {isLoading ? <Image src={loadingImage} className="w-7 h-7 object-cover" alt="loading" /> : "Login"}
+          {isLoading ? <LoadingForm title="Logining..."/> : "Login"}
         </Button>
 
         {/* Registration and Google Sign-in */}
