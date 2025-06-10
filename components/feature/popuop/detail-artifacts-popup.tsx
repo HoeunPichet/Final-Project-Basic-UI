@@ -7,13 +7,11 @@ import {
     DialogTrigger
 } from "@/components/ui/dialog";
 
-import { FC } from "react";
 import { XIcon } from "lucide-react"
 import { Play } from "iconsax-reactjs";
 
 
-export const DetailArtifactPop: FC = ({
-}) => {
+export const DetailArtifactPop: React.FC<{ title: string, description: string }> = ({ title, description }) => {
     return (
         <Dialog >
             <DialogTrigger asChild>
@@ -21,11 +19,9 @@ export const DetailArtifactPop: FC = ({
             </DialogTrigger>
             <DialogContent className="w-full p-10 backdrop-blur-xs" closeIcon={<XIcon className="text-white" />}>
                 <DialogHeader>
-                    <DialogTitle className="text-white text-center text-2xl">Naga Buddha</DialogTitle>
+                    <DialogTitle className="text-white text-center text-2xl">{title || ""}</DialogTitle>
                 </DialogHeader>
-                <div className="text-white text-p1 leading-6 text-justify">
-                    The Buddhist naga has the form of a great cobra, usually depicted with a single head but sometimes with many heads. The naga which is seen sheltering the Buddha while meditating is known as Mucilanda. Mucilanda is believed to have protected the Buddha from the elements like rain and storm after he attained enlightenment.
-                </div>
+                <div className="text-white text-p1 leading-6 text-justify">{description || ""}</div>
                 <div className="flex justify-center w-full">
                     <div className="w-4/5 rounded-full border border-white flex items-center gap-3 p-3">
                         <Play className="[&>*]:stroke-white" />

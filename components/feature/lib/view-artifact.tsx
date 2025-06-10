@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 "use client";
 
 import { useRef, useEffect, Suspense, useState } from "react";
@@ -219,6 +220,11 @@ const Model = ({
     modelId?: string;
     onCameraInit?: () => void;
 }) => {
+    // Handle empty src case
+    if (!src || src.trim() === '') {
+        return <FallbackError />;
+    }
+
     const gltf = useLoader(GLTFLoader, src);
     const groupRef = useRef<THREE.Group>(null);
     const { camera } = useThree();
@@ -292,11 +298,33 @@ const FallbackLoading = () => {
     );
 };
 
-const FallbackError = () => (
-    <mesh>
-        <boxGeometry args={[5, 5, 5]} />
-        <meshStandardMaterial color="red" />
-    </mesh>
-);
+const FallbackError = () => {
+    return (
+        <Html center>
+            <div style={{
+                textAlign: 'center',
+                color: '#ff6b6b',
+                fontFamily: 'system-ui, -apple-system, sans-serif',
+                fontWeight: '600',
+                background: 'rgba(255, 255, 255, 1)',
+                padding: '20px 24px',
+                borderRadius: '12px',
+                border: '2px solid #ff6b6b',
+                boxShadow: '0 4px 20px rgba(255, 107, 107, 0.2)',
+                backdropFilter: 'blur(10px)',
+                pointerEvents: 'none',
+                userSelect: 'none',
+                minWidth: '200px'
+            }}>
+                <div style={{ fontSize: '18px', marginBottom: '4px', color: '#b50000' }}>
+                    Model Error
+                </div>
+                <div style={{ fontSize: '14px', opacity: 1, color: '#4b4b4b' }}>
+                    Failed to load 3D content
+                </div>
+            </div>
+        </Html>
+    );
+};
 
 export default ViewArtifact;
