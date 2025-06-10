@@ -5,12 +5,11 @@ import webill from "../../../public/banner/webill365_logo.svg";
 export default function QrCode() {
     return (
         <>
-            <div className="p-2 flex flex-col lg:flex-row gap-8">
-                <Image src={QR} alt="qr" width={300} height={400} className="object-cover  p-3" />
-                <div className="flex-1 space-y-6">
+            <div className="p-2  flex flex-col lg:flex-row gap-8">
+                <div className="flex-1 items-end space-y-6">
                     <div>
-                        <h3 className="text-xl font-semibold text-grey-00 mb-4">Payment Method</h3>
-                        <p className="text-gray-600">Scan to pay with KHQR or transfer to Virtual Account</p>
+                        <h3 className="text-h4 font-semibold text-grey-00 mb-4">Payment Method</h3>
+                        <p className="text-grey-600">Scan to pay with KHQR or transfer to Virtual Account</p>
                     </div>
 
                     <div className="space-y-4">
@@ -29,13 +28,14 @@ export default function QrCode() {
                         </div>
                     </div>
                     <div className="pt-8 border-t border-gray-200">
-                        <div className="flex items-center justify-end gap-2">
+                        <div className="flex items-center  gap-2">
                             <span className="text-gray-500">Powered by :</span>
                             <Image src={webill} alt="qr" width={100} height={100} className="object-cover  p-3" />
 
                         </div>
                     </div>
                 </div>
+                <Image src={QR} alt="qr" width={300} height={400} className="object-cover  p-3" />
             </div>
         </>
     )
