@@ -115,7 +115,7 @@ export const SubmitReview: React.FC<{ visitorId: string | null, payload: ReviewC
                         {payload ? "Update Review" : "Submit Review"}</Button>
                 )}
                 {!isFormValid && (
-                    <Button type="button" className="cursor-pointer pointer-events-none" disabled>Submit Review</Button>
+                    <Button type="button" className="cursor-pointer pointer-events-none" disabled>{payload ? "Update Review" : "Submit Review"}</Button>
                 )}
             </div>
         </form>
