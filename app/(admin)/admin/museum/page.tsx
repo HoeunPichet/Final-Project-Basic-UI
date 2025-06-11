@@ -11,7 +11,8 @@ import Pagination from '@/components/feature/lib/pagination';
 import { Showing } from '@/components/feature/lib/showing';
 import { MuseumCard } from './_components/museum-card';
 import { apiRequest } from '@/utils/api';
-import { PageProps, Museum,MuseumPayload } from '@/types/museum';
+import { Museum,MuseumPayload } from '@/types/museum';
+import { PageProps } from '@/types/response';
 import { ApiResponse } from '@/types/response';
 
 // This tells Next.js that this is a Server Component
