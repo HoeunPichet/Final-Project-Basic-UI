@@ -53,7 +53,6 @@ export type MuseumPayload = {
     lastPage?: number | null;
 };
 
-
 // Museum type for MuseumCard, merging MuseumDetailProps with API response fields
 export type Museum = {
     museumId?: string;
