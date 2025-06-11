@@ -2,6 +2,7 @@ import { SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebarVisitor } from "@/components/ui/app-sidebar-visitor";
 import { VisitorHeader } from "@/components/layout/visitor-header";
 
+
 export default function DashboardVisitorLayout({
     children,
 }: Readonly<{

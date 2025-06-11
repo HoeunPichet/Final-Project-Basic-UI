@@ -3,6 +3,7 @@ import "@/style/globals.css";
 import { satoshi } from "@/lib/font";
 import { Toaster } from "@/components/ui/sonner";
 import SessionWrapper from "@/context/SessionProvider";
+import Providers from "@/components/feature/progress/providers";
 
 const siteUrl = new URL(process.env.SITE_URL || "http://localhost:3000");
 
@@ -125,7 +126,9 @@ export default function RootLayout({
             </head>
             <SessionWrapper>
                 <body className={`text-p1 ${satoshi.className}`}>
-                        {children}
+                  
+                            <Providers>{children}</Providers>
+                        
                         <Toaster />
                 </body>  
             </SessionWrapper>

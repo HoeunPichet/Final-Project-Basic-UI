@@ -106,23 +106,6 @@ export const authService = {
       }; 
     }
   },
-   // Get visitor profile
-  async getProfile(): Promise<ApiResponse<any>> {
-    try {
-      const response = await apiRequest('/profile/visitor', {
-        method: 'GET',
-      });
-      return {
-        success: true,
-        data: response,
-      };
-    } catch (error) {
-      return {
-        success: false,
-        error: error instanceof Error ? error.message : 'Failed to fetch profile',
-      };
-    }
-  },
 
   // Get Verify visitor
   async verifyService(email: string, otp: string): Promise<ApiResponse<any>> {
