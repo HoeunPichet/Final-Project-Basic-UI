@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/dialog";
 
 import { XIcon } from "lucide-react"
-import SimpleAudioReader from "./text-to-speech";
+import TextToSpeech from "./text-to-speech";
 
 export const DetailArtifactPopup: React.FC<{ title: string, description: string }> = ({ title, description }) => {
     return (
@@ -21,10 +21,10 @@ export const DetailArtifactPopup: React.FC<{ title: string, description: string 
                     <DialogTitle className="text-white text-center text-2xl">{title || ""}</DialogTitle>
                 </DialogHeader>
                 <div className="text-white text-p1 leading-6 text-justify">{description || ""}</div>
-                <SimpleAudioReader
+                <TextToSpeech
                     text={description || ""}
                     autoPlay={false} // Set to true for auto-play
-                    voice="nova"
+                    service={"playht"}
                 />
             </DialogContent>
         </Dialog>

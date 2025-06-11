@@ -28,7 +28,6 @@ export async function POST(request: NextRequest) {
             body: JSON.stringify({
                 text,
                 voice,
-                quality: "premium",
                 output_format: "mp3",
                 speed,
                 sample_rate: 44100,
