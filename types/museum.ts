@@ -1,21 +1,8 @@
+import { ReviewStatsProps } from "./review";
+
 export type MuseumCategoryProps = {
     museumCategoryId?: string; // UUID format
     name?: string;
-};
-
-export type ReviewStatsProps = {
-    averageRating?: number;
-    totalReviews?: number;
-    fiveStars?: number;
-    fourStars?: number;
-    threeStars?: number;
-    twoStars?: number;
-    oneStar?: number;
-    fiveStarPercentage?: number;
-    fourStarPercentage?: number;
-    threeStarPercentage?: number;
-    twoStarPercentage?: number;
-    oneStarPercentage?: number;
 };
 
 export type MuseumArtifactProps = {

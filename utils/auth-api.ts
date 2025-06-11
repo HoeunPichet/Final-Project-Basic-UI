@@ -15,5 +15,5 @@ export default async function AuthApiToken() {
     const  session =  await auth();
     const sessionData = session as SessionPops | null;
     console.log("Session data server:", sessionData);
-    return session;
+    return sessionData;
 }

@@ -20,7 +20,7 @@ export const SearchData: FC = () => {
         const search = formData.get("search") as string;
 
         // Navigate with updated query
-        router.push(`${pathname}?tab=${tab}${zoneId ? "&zone-id=" + zoneId : ""}&search=${encodeURIComponent(search)}`);
+        router.push(`${pathname}?tab=${tab}${zoneId ? "&zone-id=" + zoneId : ""}&search=${encodeURIComponent(search)}`, { scroll: false });
     };
 
     return (
