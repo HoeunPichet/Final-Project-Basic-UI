@@ -5,13 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Calendar, Edit, Trash } from "iconsax-reactjs";
 import { MoreHorizontal } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import { formatDate } from "@/utils/format";
 import { AnimatedSection } from "@/components/feature/animation/animation-section";
 import { EmptyEvent } from "@/app/(website)/(content)/events/_components/empty-event";
 import { EventProps } from "@/types/events";
+import { SmartImage } from "../fallback/smart-image";
 
 type EventComponentProps = {
     items: EventProps[];
@@ -89,11 +89,11 @@ const Events: React.FC<EventComponentProps> = ({
                                     {isMuseumOwner ? (
                                         // Museum owner: unclickable card, only 3 dots are clickable
                                         <div
-                                            className={`block overflow-hidden shadow-300 rounded-md cursor-default ${isDeleting === item?.eventId ? "opacity-50" : ""
+                                            className={`block overflow-hidden h-full shadow-300 rounded-md cursor-default ${isDeleting === item?.eventId ? "opacity-50" : ""
                                                 }`}
                                         >
                                             <div className="relative">
-                                                <Image
+                                                <SmartImage
                                                     src={item?.imageLinks?.images[0] || "/placeholder.png"}
                                                     className="w-full h-72 object-cover"
                                                     width={400}
@@ -158,10 +158,10 @@ const Events: React.FC<EventComponentProps> = ({
                                         // Visitor: fully clickable card
                                         <Link
                                             href={`/events/${item?.eventId}`}
-                                            className="block overflow-hidden shadow-300 rounded-md hover:cursor-pointer"
+                                            className="block overflow-hidden shadow-300 bg-white h-full rounded-md hover:cursor-pointer"
                                         >
                                             <div className="relative">
-                                                <Image
+                                                <SmartImage
                                                     src={item?.imageLinks?.images[0] || "/placeholder.png"}
                                                     className="w-full h-72 object-cover"
                                                     width={400}

@@ -10,8 +10,10 @@ import Link from 'next/link';
 import Innercard from '@/components/feature/card/inner-card';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
-export  default function OverviewPage(): JSX.Element {
+
+export default function OverviewPage(): JSX.Element {
     const breadcrumbs = ["Home", "Overview"];
+
     return (
         <>
             <Breadcrumb main="Dashboard" items={breadcrumbs} />
@@ -76,4 +78,3 @@ export  default function OverviewPage(): JSX.Element {
         </>
     )
 }
-

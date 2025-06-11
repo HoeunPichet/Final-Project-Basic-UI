@@ -36,7 +36,7 @@ export const Artifacts: React.FC<{ search: string, zoneId: string }> = async ({ 
                                 </div>
                                 <div className="w-2/6 h-full">
                                     <Suspense fallback={null}>
-                                        <ViewArtifact src={item?.thirdDModelLink || ""} isMove={false} />
+                                        <ViewArtifact src={item?.thirdDModelLink || ""} modelId={"primary"} maxDistance={30} isMove={false} />
                                     </Suspense>
                                 </div>
                             </div>

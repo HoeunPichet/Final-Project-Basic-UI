@@ -4,7 +4,7 @@ export type ApiResponse<T> = {
     success?: boolean;
     message?: string;
     payload?: T;
-    status?: string;
+    status?: string | number;
     timestamp?: string;
 };
 
