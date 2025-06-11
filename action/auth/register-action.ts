@@ -23,6 +23,6 @@ export const registerAction = async ({ fullName , email, password }: RegisterPar
     };
     
   } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Login failed")
+      toast.error(error instanceof Error ? error.message : "Register failed")
     }
 };
