@@ -1,19 +1,24 @@
-// ReviewTab.tsx
-"use client"
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { FC, useState, ReactNode } from "react";
+import { FC, useEffect, useState, ReactNode, useMemo } from "react";
 
 interface ReviewTabProps {
     content: ReactNode;
 }
 
 export const ReviewTab: FC<ReviewTabProps> = ({ content }) => {
-    const [activeTab, setActiveTab] = useState("recent");
     const router = useRouter();
     const pathname = usePathname();
     const searchParams = useSearchParams();
+
+    const typeFromParams = useMemo(() => {
+        return (searchParams.get("type") as string) || "recent";
+    }, [searchParams]);
+
+    const [activeTab, setActiveTab] = useState(typeFromParams);
 
     const tabs = [
         { id: "recent", label: "Most Recently" },
@@ -21,13 +26,19 @@ export const ReviewTab: FC<ReviewTabProps> = ({ content }) => {
         { id: "low", label: "Lowest Rated" },
     ];
 
+    useEffect(() => {
+        // Sync state with URL query param on mount or param change
+        setActiveTab(typeFromParams);
+    }, [typeFromParams]);
+
     const switchTab = (tabId: string) => {
+        if (tabId === activeTab) return;
+
         setActiveTab(tabId);
 
         const params = new URLSearchParams(searchParams.toString());
-        params.set('type', tabId);
+        params.set("type", tabId);
 
-        // Update URL without scrolling
         router.replace(`${pathname}?${params.toString()}`, { scroll: false });
     };
 
@@ -47,7 +58,7 @@ export const ReviewTab: FC<ReviewTabProps> = ({ content }) => {
                 ))}
             </div>
 
-            {/* Display tab content */}
+            {/* Render passed-in tab content */}
             {content}
         </>
     );

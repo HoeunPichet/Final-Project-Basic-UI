@@ -45,6 +45,19 @@ export type AuthResponse = {
   refreshToken?: string;
 }
 
+
+export type registrationData = {
+  name : string;
+  email: string;
+  password: string;
+  logoLink: string;
+  address:string;
+  lat:number;
+  lng:number;
+  description: string;
+}
+
+
 export type ApiResponse<T> = {
   success: boolean;
   data?: T;
@@ -93,23 +106,6 @@ export const authService = {
       }; 
     }
   },
-   // Get visitor profile
-  async getProfile(): Promise<ApiResponse<any>> {
-    try {
-      const response = await apiRequest('/profile/visitor', {
-        method: 'GET',
-      });
-      return {
-        success: true,
-        data: response,
-      };
-    } catch (error) {
-      return {
-        success: false,
-        error: error instanceof Error ? error.message : 'Failed to fetch profile',
-      };
-    }
-  },
 
   // Get Verify visitor
   async verifyService(email: string, otp: string): Promise<ApiResponse<any>> {
@@ -128,8 +124,6 @@ export const authService = {
     };
   }
   },
-  
-
   //Get auths otp-expiration 
   async verifyOtpExpirationService(email: string): Promise<ApiResponse<any>> {
   try {
@@ -223,6 +217,30 @@ export const authService = {
       }; 
     }
   },
+
+   // Registration museum owner
+  async registerMuseumOwnerSevice(credentials: registrationData): Promise<ApiResponse<any>> {  
+    try {
+      const response = await apiRequest('/auths/register/museum-owner', {
+        method: 'POST',
+        body: credentials,
+      });
+      return {
+        success: true,  
+        data: response,
+      };
+      
+    } catch (error) {
+      return {
+        success: false,
+        error: error instanceof Error ? error.message : 'Reset forgotpassword failed',
+      }; 
+    }
+  },
+
+
+
+  
 
 
 };

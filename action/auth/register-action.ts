@@ -11,6 +11,7 @@ interface RegisterParams {
 
 export const registerAction = async ({ fullName , email, password }: RegisterParams) => {
 
+
   try {
     if (!email || !password || !fullName) {
       toast.error("Email and password are required");
@@ -22,6 +23,6 @@ export const registerAction = async ({ fullName , email, password }: RegisterPar
     };
     
   } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Login failed")
+      toast.error(error instanceof Error ? error.message : "Register failed")
     }
 };

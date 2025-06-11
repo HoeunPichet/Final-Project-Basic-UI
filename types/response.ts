@@ -1,8 +1,12 @@
 export type ApiResponse<T> = {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    error?: any;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    errors?: any;
     success?: boolean;
     message?: string;
     payload?: T;
-    status?: string;
+    status?: string | number;
     timestamp?: string;
 };
 
@@ -30,4 +34,4 @@ export type ErrorResponse = {
     message?: unknown;
 };
 
-export type PaginationMode = 'default' | 'ongoing' | 'upcoming';
+export type PaginationMode = "default" | "ongoing" | "upcoming";

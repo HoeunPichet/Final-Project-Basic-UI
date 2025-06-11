@@ -9,6 +9,7 @@ import { SmartImage } from '@/components/feature/fallback/smart-image';
 import { convertTo12Hour } from '@/utils/format';
 import { EmptyMuseum } from './empty-museum';
 import { AnimatedSection } from '@/components/feature/animation/animation-section';
+import { getVisitorId } from '@/utils/session';
 
 export type MuseumAreaProps = {
     museumId: string;
@@ -29,6 +30,8 @@ const MuseumArea: React.FC<PageProps> = async ({ searchParams }) => {
     const lng = resolvedSearchParams?.lng || "";
     const distance = resolvedSearchParams?.distance || "0";
 
+    const visitorId = await getVisitorId();
+
     const responseMuseum = await apiRequest<ApiResponse<MuseumAreaProps[]>>(`/museums/nearby?lat=${lat}&lng=${lng}&distance=${distance}`);
     const museums = responseMuseum?.payload || [];
 
@@ -45,7 +48,7 @@ const MuseumArea: React.FC<PageProps> = async ({ searchParams }) => {
                                 </div>
                                 <div className="basis-full h-full flex flex-col gap-2 xl:gap-2.5 relative py-5 pr-5">
                                     <div className="absolute right-5 top-3">
-                                        <Favorite id={item?.museumId} isFavorite={item.isFavorite} />
+                                        <Favorite id={item?.museumId} isFavorite={item.isFavorite || false} visitorId={visitorId} />
                                     </div>
                                     <h6 className="text-h6 line-clamp-1 pr-12">{item?.name}</h6>
                                     <div className="rounded-full bg-primary-700 h-1 w-16"></div>

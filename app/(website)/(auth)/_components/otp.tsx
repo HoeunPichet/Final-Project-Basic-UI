@@ -7,13 +7,10 @@ import { Button } from "@/components/ui/button"
 import { useForm, Controller } from "react-hook-form"
 import { useRouter } from "next/navigation"
 import { verifyAction } from "@/action/auth/otp-action"
-// Add your resend action import here
-// import { resendOtpAction } from "@/action/auth/resend-otp-action"
 import { toast } from "sonner"
 import { resendOtpAction } from "@/action/auth/resend-otp-action"
 import Image from "next/image"
 import loadingImage from "../../../../public/loading/loading.svg"
-
 
 interface OtpFormData {
   otp: string;
@@ -23,29 +20,33 @@ export const OtpForm: React.FC<{ email: string, expiration: string }> = ({ email
   const [isLoading, setIsLoading] = useState(false);
   const [isResending, setIsResending] = useState(false);
   const [remainingTime, setRemainingTime] = useState<number>(0);
-
+  const [lastResendTime, setLastResendTime] = useState<number>(0);
+  const [currentExpiration, setCurrentExpiration] = useState<string>(expiration);
+  
+  const RESEND_COOLDOWN = 60; // 60 seconds cooldown between resends
+  const DEFAULT_OTP_DURATION = 120; // 2 minutes default for new OTP
   const router = useRouter();
 
-   useEffect(() => {    
+  useEffect(() => {
     // Handle different expiration formats
     let initialTime: number;
-    
-    if (typeof expiration === 'string') {
+
+    if (typeof currentExpiration === 'string') {
       // Try to parse as number first
-      initialTime = parseInt(expiration, 10);
-      
+      initialTime = parseInt(currentExpiration, 10);
+
       // If it's still NaN, it might be a date string
       if (isNaN(initialTime)) {
-        const expirationDate = new Date(expiration);
+        const expirationDate = new Date(currentExpiration);
         const now = new Date();
         initialTime = Math.floor((expirationDate.getTime() - now.getTime()) / 1000);
       }
-    } else if (typeof expiration === 'number') {
-      initialTime = expiration;
+    } else if (typeof currentExpiration === 'number') {
+      initialTime = currentExpiration;
     } else {
       initialTime = 0;
     }
-        
+
     // Ensure we have a valid positive number
     if (isNaN(initialTime) || initialTime < 0) {
       initialTime = 0;
@@ -67,20 +68,18 @@ export const OtpForm: React.FC<{ email: string, expiration: string }> = ({ email
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [expiration]);
+  }, [currentExpiration]); // Listen to currentExpiration changes
 
   const formatTime = (seconds: number): string => {
     // Handle invalid numbers
     if (isNaN(seconds) || seconds < 0) {
       return "0:00";
     }
-    
+
     const m = Math.floor(seconds / 60);
     const s = seconds % 60;
     return `${m}:${s < 10 ? "0" : ""}${s}`;
   };
-
-
 
   const {
     control,
@@ -115,7 +114,7 @@ export const OtpForm: React.FC<{ email: string, expiration: string }> = ({ email
         // Reset the form on error
         reset();
       }
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
       toast.error("Something went wrong. Please try again.");
       reset();
@@ -130,16 +129,27 @@ export const OtpForm: React.FC<{ email: string, expiration: string }> = ({ email
       toast.error("Email not found. Please try again.");
       return;
     }
-    
+
     setIsResending(true);
     try {
-      // Replace this with your actual resend OTP action
-      // const result = await resendOtpAction({ email });
-      const result = await resendOtpAction({email});
-   
-      
-    if (result?.data?.status === "CREATED") {
+      const result = await resendOtpAction({ email });
+
+      if (result?.data?.status === "CREATED") {
+        setLastResendTime(Date.now()); // Set cooldown timer
         toast.success(result?.data?.message);
+        
+        // Reset the form when new OTP is sent
+        reset();
+        
+        // Reset the timer with new expiration
+        // Check if the response contains new expiration time
+        if (result?.data?.expiration) {
+          setCurrentExpiration(result.data.expiration);
+        } else {
+          // If no expiration provided, use default duration (5 minutes)
+          setCurrentExpiration(DEFAULT_OTP_DURATION.toString());
+        }
+        
       } else {
         toast.error(
           result?.data?.errors?.message ||
@@ -157,6 +167,16 @@ export const OtpForm: React.FC<{ email: string, expiration: string }> = ({ email
 
   // Check if OTP has expired
   const isExpired = remainingTime <= 0;
+  
+  // Check if user can resend (cooldown logic)
+  const timeSinceLastResend = Date.now() - lastResendTime;
+  const canResendDueToCooldown = timeSinceLastResend > RESEND_COOLDOWN * 1000;
+  
+  // Allow resend when expired OR when cooldown period has passed
+  const canResend = isExpired || canResendDueToCooldown;
+  
+  // Calculate remaining cooldown time
+  const cooldownRemaining = Math.max(0, RESEND_COOLDOWN - Math.floor(timeSinceLastResend / 1000));
 
   return (
     <form
@@ -228,18 +248,29 @@ export const OtpForm: React.FC<{ email: string, expiration: string }> = ({ email
           type="submit"
           disabled={isLoading || isExpired} // Disable verify button when expired
         >
-          {isLoading ? <Image src={loadingImage} className="w-7 h-7 object-cover" alt="loading" />  : "Verify"}
+          {isLoading ? <Image src={loadingImage} className="w-7 h-7 object-cover" alt="loading" /> : "Verify"}
         </Button>
 
-        {/* Resend button - enabled only when expired and not currently resending */}
+        {/* Resend button with improved logic */}
         <button
           type="button"
           onClick={handleResendOtp}
-          disabled={!isExpired || isResending}
-          className="text-p1 font-normal text-grey-900 underline underline-offset-3 cursor-pointer "
+          disabled={!canResend || isResending}
+          className={`text-p1 font-normal underline underline-offset-3 transition-colors duration-200 ${
+            !canResend || isResending
+              ? 'text-grey-400 cursor-not-allowed'
+              : 'text-grey-600 hover:text-grey-700 cursor-pointer'
+          }`}
         >
           {isResending ? "Resending..." : "Resend OTP"}
         </button>
+
+        {/* Show cooldown message if applicable */}
+        {!canResend && !isExpired && cooldownRemaining > 0 && (
+          <p className="text-sm text-grey-500 text-center">
+            You can resend OTP in {cooldownRemaining} seconds
+          </p>
+        )}
       </div>
     </form>
   )

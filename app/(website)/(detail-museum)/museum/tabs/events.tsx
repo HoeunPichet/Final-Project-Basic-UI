@@ -1,84 +1,29 @@
 import Events from "@/components/feature/card/event";
 import HeadingTitle from "@/components/feature/label/heading-title";
 import Pagination from "@/components/feature/lib/pagination";
-import { FC } from "react"
 import { SearchData } from "../_components/search-data";
+import { apiRequest } from "@/utils/api";
+import { ApiResponse, PageProps, PaginationProps } from "@/types/response";
+import { EventProps } from "@/types/events";
 
-export const EventsTab: FC = () => {
-    const events = [
-        {
-            id: 1,
-            title: "International Museum Day",
-            image: "/card/event-1.jpg",
-            subtitle: "A Global Celebration of Museums and Their Impact",
-            description: "International Museum Day (IMD) is an annual event held on May 18 , organized by the International Council of Museums (ICOM) in cooperation with UNESCO. This special day unites museums, cultural institutions, and communities around the world to highlight the essential role that museums play in preserving heritage, promoting education, fostering intercultural dialogue, and driving sustainable development.",
-            startDate: "June 12, 2025",
-            endDate: "June 13, 2025",
-        },
-        {
-            id: 2,
-            title: "International Museum Day",
-            image: "/card/event-2.jpg",
-            subtitle: "A Global Celebration of Museums and Their Impact",
-            description: "International Museum Day (IMD) is an annual event held on May 18 , organized by the International Council of Museums (ICOM) in cooperation with UNESCO. This special day unites museums, cultural institutions, and communities around the world to highlight the essential role that museums play in preserving heritage, promoting education, fostering intercultural dialogue, and driving sustainable development.",
-            startDate: "June 12, 2025",
-            endDate: "June 13, 2025",
-        },
-        {
-            id: 3,
-            title: "International Museum Day",
-            image: "/card/event-3.jpg",
-            subtitle: "A Global Celebration of Museums and Their Impact",
-            description: "International Museum Day (IMD) is an annual event held on May 18 , organized by the International Council of Museums (ICOM) in cooperation with UNESCO. This special day unites museums, cultural institutions, and communities around the world to highlight the essential role that museums play in preserving heritage, promoting education, fostering intercultural dialogue, and driving sustainable development.",
-            startDate: "June 12, 2025",
-            endDate: "June 13, 2025",
-        },
-        {
-            id: 4,
-            title: "International Museum Day",
-            image: "/card/event-1.jpg",
-            subtitle: "A Global Celebration of Museums and Their Impact",
-            description: "International Museum Day (IMD) is an annual event held on May 18 , organized by the International Council of Museums (ICOM) in cooperation with UNESCO. This special day unites museums, cultural institutions, and communities around the world to highlight the essential role that museums play in preserving heritage, promoting education, fostering intercultural dialogue, and driving sustainable development.",
-            startDate: "June 12, 2025",
-            endDate: "June 13, 2025",
-        },
-        {
-            id: 5,
-            title: "International Museum Day",
-            image: "/card/event-2.jpg",
-            subtitle: "A Global Celebration of Museums and Their Impact",
-            description: "International Museum Day (IMD) is an annual event held on May 18 , organized by the International Council of Museums (ICOM) in cooperation with UNESCO. This special day unites museums, cultural institutions, and communities around the world to highlight the essential role that museums play in preserving heritage, promoting education, fostering intercultural dialogue, and driving sustainable development.",
-            startDate: "June 12, 2025",
-            endDate: "June 13, 2025",
-        },
-        {
-            id: 6,
-            title: "International Museum Day",
-            image: "/card/event-3.jpg",
-            subtitle: "A Global Celebration of Museums and Their Impact",
-            description: "International Museum Day (IMD) is an annual event held on May 18 , organized by the International Council of Museums (ICOM) in cooperation with UNESCO. This special day unites museums, cultural institutions, and communities around the world to highlight the essential role that museums play in preserving heritage, promoting education, fostering intercultural dialogue, and driving sustainable development.",
-            startDate: "June 12, 2025",
-            endDate: "June 13, 2025",
-        },
-        {
-            id: 7,
-            title: "International Museum Day",
-            image: "/card/event-1.jpg",
-            subtitle: "A Global Celebration of Museums and Their Impact",
-            description: "International Museum Day (IMD) is an annual event held on May 18 , organized by the International Council of Museums (ICOM) in cooperation with UNESCO. This special day unites museums, cultural institutions, and communities around the world to highlight the essential role that museums play in preserving heritage, promoting education, fostering intercultural dialogue, and driving sustainable development.",
-            startDate: "June 12, 2025",
-            endDate: "June 13, 2025",
-        },
-        {
-            id: 8,
-            title: "International Museum Day",
-            image: "/card/event-2.jpg",
-            subtitle: "A Global Celebration of Museums and Their Impact",
-            description: "International Museum Day (IMD) is an annual event held on May 18 , organized by the International Council of Museums (ICOM) in cooperation with UNESCO. This special day unites museums, cultural institutions, and communities around the world to highlight the essential role that museums play in preserving heritage, promoting education, fostering intercultural dialogue, and driving sustainable development.",
-            startDate: "June 12, 2025",
-            endDate: "June 13, 2025",
-        },
-    ];
+type EventsComponentProps = {
+    items: EventProps[],
+    pagination: PaginationProps
+}
+
+type EventsParamProps = PageProps & {
+    museumId: string;
+};
+
+export const EventsTab: React.FC<EventsParamProps> = async ({ searchParams, museumId }) => {
+    const resolveSearchParams = await searchParams;
+    const page = resolveSearchParams?.page || '1';
+    const search = resolveSearchParams?.search || '';
+    // const suspenseKey = `${page}-${search}`;
+
+    const response = await apiRequest<ApiResponse<EventsComponentProps>>(`/events/museum/${museumId}/filter?event-status=ALL&page=${page}&size=10&search=${search}`);
+    const events = response?.payload?.items || [];
+    const paging = response?.payload?.pagination;
 
     return (
         <div className="grid w-full mt-10 gap-12">
@@ -89,13 +34,13 @@ export const EventsTab: FC = () => {
             </header>
 
             {/* Events List */}
-            <section className="grid sm:grid-cols-2 lg:grid-cols-3 w-full gap-7 xl:gap-10">
+            <section className="grid w-full">
                 <Events items={events} />
             </section>
 
             {/* Pagination */}
             <div className="grid justify-center">
-                <Pagination />
+                <Pagination paging={paging} scroll={false} />
             </div>
         </div>
     );

@@ -30,7 +30,6 @@ export async function apiRequest<T>(
 ): Promise<T> {
     const session = await auth();
     const sessionData = session as SessionProps | null;
-    console.log("Session data server:", sessionData);
 
     const defaultHeaders: Record<string, string> = {
         Accept: "*/*",
@@ -44,8 +43,6 @@ export async function apiRequest<T>(
             "Authorization"
         ] = `Bearer ${sessionData.user.payload.token}`;
     }
-
-   
 
     const options: RequestInit = {
         method,

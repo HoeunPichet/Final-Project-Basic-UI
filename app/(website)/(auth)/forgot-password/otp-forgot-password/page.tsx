@@ -5,14 +5,15 @@ import authService from "@/service/auth/auth.service";
 import { OtpForgotPasswordForm } from "../../_components/otp-forgot-password";
 
 interface OtpPageProps {
-    searchParams: {
+    searchParams: Promise<{
         email?: string;
         fullName?: string;
-    };
+    }>;
 }
 
 export default async function OtpPage({ searchParams }: OtpPageProps){
-    const email = await (searchParams?.email || "");
+    const resolvedSearchParams = await searchParams;
+    const email = resolvedSearchParams?.email || "";
     console.log(email)
     const otpExpiration = await authService.verifyOtpExpirationService(email);  
     const expiration  = otpExpiration?.data?.payload?.expiration;

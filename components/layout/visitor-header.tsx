@@ -8,10 +8,10 @@ import Link from "next/link";
 import { Button } from "../ui/button";
 import { SearchInput } from "../feature/input/search-input";
 import { VisitorDrawer } from "./visitor-drawer";
-import { Avatar, AvatarImage } from "@radix-ui/react-avatar";
 import { NavbarItems } from "./navbar-items";
 import { auth } from "@/auth";
-
+import { apiRequest } from "@/utils/api";
+import { ApiResponse } from "@/types/response";
 
 interface VisitorHeaderProps {
     sticky?: boolean;
@@ -19,7 +19,40 @@ interface VisitorHeaderProps {
 
 export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) => {
     const session = await auth();
-     console.log(session?.user?.image)  
+    console.log("session server:", session);
+    
+    // Initialize profileData as null
+    let profileData = null;
+    
+    // Only fetch profile if user is logged in
+    if (session?.user) {
+        try {
+            const profileResponse = await apiRequest<ApiResponse<any>>(
+                `/profile/visitor`,
+                {
+                    method: "GET",
+                    headers: {
+                        'Content-Type': 'application/json',
+                        // Add authorization header if your API requires it
+                        // 'Authorization': `Bearer ${session.accessToken || ''}`,
+                    },
+                }
+            );
+            
+            console.log("Profile API response:", profileResponse);
+            
+            // Extract profile data from the response
+            if (profileResponse?.success && profileResponse?.payload) {
+                profileData = profileResponse.payload;
+                console.log("Profile data extracted:", profileData);
+                console.log("DOB from profile:", profileData.dob); // This should show "2001-06-10"
+            }
+        } catch (error) {
+            console.error("Error fetching profile:", error);
+            // Continue with session data as fallback
+        }
+    }
+    
     return (
         <>
             <header className={`bg-primary-700 ${sticky ? "sticky top-0 z-50" : ""}`}>
@@ -29,7 +62,6 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
                         <SmsTracking color="#ffffff" size={24} />
                     </div>
                     <div className="flex items-center gap-4">
-
                         <SwitchLanguage color={"text-white"} />
                     </div>
                 </article>
@@ -47,7 +79,7 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
                             <SearchInput />
                             <NavbarItems />
                             {
-                                session ? (
+                                (session?.user as any)?.status === "OK" || session?.user?.image ? (
                                     <>
                                         <div className="flex gap-8 items-center">
                                             <div className="relative w-fit pt-1">
@@ -56,27 +88,32 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
 
                                             <div className="relative group">
                                                 <Link href={"/profile"}>
-                                                    <div className="flex items-center gap-2 rounded-full pr-3  bg-[#F3F3F3] hover:bg-gray-200 transition-colors">
-                                                        {
-                                                           
-                                                            session?.user?.image ? <Avatar>
-                                                                <AvatarImage
-                                                                    src={session?.user?.image}
-                                                                    alt={session?.user.name || "@shadcn"}
-                                                                    className="w-10 h-10 object-cover rounded-full"
-                                                                />
-                                                            </Avatar> : <Avatar>
-                                                                <AvatarImage
-                                                                    src="https://github.com/shadcn.png"
-                                                                    alt="@shadcn"
-                                                                    className="w-10 h-10 object-cover rounded-full"
-                                                                />
-                                                            </Avatar>
-                                                            
-                                                        }
-
-                                                        <h6 className="text-btn-sm">{(session?.user as any)?.payload?.user?.fullName ||
-                                                            session?.user?.name }</h6>
+                                                    <div className="flex items-center gap-2 rounded-full pr-3 bg-[#F3F3F3] hover:bg-gray-200 transition-colors">
+                                                        <div className="relative w-10 h-10">
+                                                            <Image
+                                                                src={
+                                                                    profileData?.profileImageLink || 
+                                                                    session?.user?.image || 
+                                                                    "https://github.com/shadcn.png"
+                                                                }
+                                                                alt={
+                                                                    profileData?.fullName || 
+                                                                    session?.user?.name || 
+                                                                    "User"
+                                                                }
+                                                                fill
+                                                                className="rounded-full object-cover"
+                                                            />
+                                                        </div>
+                                                        <h6 className="text-btn-sm">
+                                                            {
+                                                                // Priority order: API profile data > Session payload > Session name
+                                                                profileData?.fullName ||
+                                                                (session?.user as any)?.payload?.user?.fullName ||
+                                                                session?.user?.name ||
+                                                                "User"
+                                                            }
+                                                        </h6>
                                                     </div>
                                                 </Link>
                                             </div>
