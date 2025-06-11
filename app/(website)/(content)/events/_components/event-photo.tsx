@@ -7,17 +7,6 @@ import {
     useKeenSlider
 } from "keen-slider/react"
 
-// const eventImages = [
-//     { id: 1, image: "/card/event-1.jpg" },
-//     { id: 2, image: "/card/event-2.jpg" },
-//     { id: 3, image: "/card/event-3.jpg" },
-//     { id: 4, image: "/card/event-1.jpg" },
-//     { id: 5, image: "/card/event-2.jpg" },
-//     { id: 6, image: "/card/event-3.jpg" },
-//     { id: 7, image: "/card/event-1.jpg" },
-//     { id: 8, image: "/card/event-2.jpg" },
-// ];
-
 interface EventPhotoProps {
     images?: string[]; // or string if it's a single image
 }

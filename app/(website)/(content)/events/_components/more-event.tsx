@@ -1,61 +1,33 @@
 import Link from "next/link";
 import { MoreEventCard } from "./more-event-card";
 import {apiRequest} from "@/utils/api";
-import {ApiResponse} from "@/types/response";
-
-const events = [
-    {
-        id: 1,
-        title: "Long Night of Museums",
-        subtitle: "A single night where dozens (or hundreds) of museums open.",
-        image: "/card/event-3.jpg",
-        soon: false
-    },
-    {
-        id: 2,
-        title: "Long Night of Museums",
-        subtitle: "A single night where dozens (or hundreds) of museums open.",
-        image: "/card/event-2.jpg",
-        soon: false
-    },
-    {
-        id: 3,
-        title: "Long Night of Museums",
-        subtitle: "A single night where dozens (or hundreds) of museums open.",
-        image: "/card/event-1.jpg",
-        soon: false
-    },
-    {
-        id: 4,
-        title: "Long Night of Museums",
-        subtitle: "A single night where dozens (or hundreds) of museums open.",
-        image: "/card/event-3.jpg",
-        soon: true
-    },
-];
+import {ApiResponse, PaginationProps} from "@/types/response";
 
 type EventPros = {
     eventId: string;
     title: string;
     subTitle: string;
     content: string;
-    startDate: string;
-    endDate: string;
+    status: string;
     imageLinks: { images: string[] };
-    curator: string;
-    accessibilityNote: string;
-    museum: {
-        museumId: string;
-        name: string;
-    };
+};
+
+type EventComponentProps = {
+    items: EventPros[];
+    pagination: PaginationProps;
 };
 
 export const MoreEvent: React.FC<{ eventId: string }> = async ({ eventId }) => {
     console.log("Event ID: ", eventId);
 
-    const responseEvent = await apiRequest<ApiResponse<EventPros>>(
-        `/events/${eventId}`);
-    const event = responseEvent?.payload;
+    const responseLatestEvent = await apiRequest<ApiResponse<EventComponentProps>>(
+        `/events/filter?page=1&size=4&event-status=LATEST`);
+    const latestEvent = responseLatestEvent?.payload?.items;
+
+    const responseEndingSoonEvent = await apiRequest<ApiResponse<EventComponentProps>>(
+        `/events/filter?page=1&size=4&event-status=NEARLY_EXPIRED`
+    );
+    const endingSoonEvent = responseEndingSoonEvent?.payload?.items;
 
     return (
         <aside className="mt-7 grid w-full gap-12 content-start">
@@ -66,7 +38,7 @@ export const MoreEvent: React.FC<{ eventId: string }> = async ({ eventId }) => {
                     <h6 className="text-s1 text-grey-900">Popular Events</h6>
                     <Link href="/events" className="text-p1 underline text-primary-700 hover:text-primary-800">View all</Link>
                 </div>
-                <MoreEventCard items={events} />
+                <MoreEventCard items={latestEvent ?? []} />
             </section>
 
             {/* Latest Events */}
@@ -76,7 +48,7 @@ export const MoreEvent: React.FC<{ eventId: string }> = async ({ eventId }) => {
                     <h6 className="text-s1 text-grey-900">Latest Events</h6>
                     <Link href="/events" className="text-p1 underline text-primary-700 hover:text-primary-800">View all</Link>
                 </div>
-                <MoreEventCard items={events} />
+                <MoreEventCard items={endingSoonEvent ?? []} />
             </section>
         </aside>
     );
