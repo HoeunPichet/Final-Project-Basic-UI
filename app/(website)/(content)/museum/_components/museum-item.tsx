@@ -10,6 +10,7 @@ import Link from "next/link";
 import { EmptyMuseum } from "./empty-museum";
 import { SortMuseum } from "./sort-museum";
 import { AnimatedSection } from "@/components/feature/animation/animation-section";
+import { getVisitorId } from "@/utils/session";
 
 type MuseumProps = {
     museumId: number;
@@ -38,6 +39,8 @@ export const MuseumItem: React.FC<PageProps> = async ({ searchParams }) => {
     const search = resolvedSearchParams?.search || "";
     const sort = resolvedSearchParams?.sort || "latest";
 
+    const visitorId = await getVisitorId();
+
     const responseMuseum = await apiRequest<ApiResponse<MuseumComponentProps>>(`/museums/filter?page=${page}&size=10&search=${search}&museumCategoryId=${category}&status=APPROVED&museumSort=${sort}`);
     const museums = responseMuseum?.payload?.items || [];
     const paging = responseMuseum?.payload?.pagination;
@@ -60,7 +63,7 @@ export const MuseumItem: React.FC<PageProps> = async ({ searchParams }) => {
                                         <SmartImage src={item?.logoLink} className="w-full h-full object-cover" width={400} height={200} alt={item?.name} />
                                     </div>
                                     <div className="absolute right-3 top-3">
-                                        <Favorite id={item?.museumId} isFavorite={item?.isFavorite || false} />
+                                        <Favorite id={item?.museumId} isFavorite={item?.isFavorite || false} visitorId={visitorId} />
                                     </div>
                                     <div className="flex flex-col gap-2 p-5">
                                         <h6 className="text-h6 line-clamp-1 pr-12">{item?.name}</h6>
