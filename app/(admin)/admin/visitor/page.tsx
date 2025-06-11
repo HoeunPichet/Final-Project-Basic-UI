@@ -2,15 +2,28 @@ import Innercard from "@/components/feature/card/inner-card";
 import Maincard from "@/components/feature/card/main-card";
 import TrendCard from "@/components/feature/card/trend-card";
 import { SearchTable } from "@/components/feature/input/search-table";
-import Pagination from "@/components/feature/lib/pagination";
 import { Showing } from "@/components/feature/lib/showing";
 import { Breadcrumb } from "@/components/layout/breadcrumb";
 import { InfoCircle, Profile2User, Ticket } from "iconsax-reactjs";
 import Image from "next/image";
 import Link from "next/link";
-import React, { JSX } from "react";
-export default function VisitorPage(): JSX.Element {
+import React from "react";
+
+type VisitorStatisticProps = {
+    id: string;
+    name: string;
+}
+
+// type HHProps = {
+//     items: VisitorStatisticProps,
+//     pagination: PaginationProps
+// }
+
+export default async function VisitorPage() {
     const breadcrumbs = ["Home", "Visitor"];
+    // const response = await apiRequest<ApiResponse<HHProps>>("/visitors");
+    // console.log(process.env.NEXT_PUBLIC_API_URL, response.payload?.items.name);
+
     return (
         <>
             <Breadcrumb main="User Management" items={breadcrumbs} />

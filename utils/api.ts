@@ -1,6 +1,5 @@
 import { auth } from "@/auth";
 import { ErrorResponse } from "@/types/response";
-
 const API_BASE_URL = `${process.env.NEXT_PUBLIC_API_URL}`;
 
 interface ApiRequestOptions {
@@ -44,8 +43,6 @@ export async function apiRequest<T>(
             "Authorization"
         ] = `Bearer ${sessionData.user.payload.token}`;
     }
-
-   
 
     const options: RequestInit = {
         method,

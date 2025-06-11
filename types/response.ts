@@ -1,5 +1,5 @@
+// @/types/response.ts
 export type ApiResponse<T> = {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     error?: any;
     success?: boolean;
     message?: string;
@@ -8,7 +8,6 @@ export type ApiResponse<T> = {
     timestamp?: string;
 };
 
-// Pagination Type
 export type PaginationProps = {
     totalItems: number;
     totalPages: number;
