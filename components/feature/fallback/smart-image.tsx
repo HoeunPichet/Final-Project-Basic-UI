@@ -64,7 +64,7 @@ export const SmartImage: React.FC<SmartImageProps> = ({
                     {...props}
                     src={fallbackSrc}
                     alt={alt}
-                    className={className}
+                    className={`${className} bg-white`}
                 />
             )}
 
@@ -75,7 +75,7 @@ export const SmartImage: React.FC<SmartImageProps> = ({
                 priority={priority}
                 onLoad={handleLoad}
                 onError={handleError}
-                className={`${className} ${isLoading ? 'opacity-0' : 'opacity-100'}`}
+                className={`${className} bg-white ${isLoading ? 'opacity-0' : 'opacity-100'}`}
             />
         </div>
     );

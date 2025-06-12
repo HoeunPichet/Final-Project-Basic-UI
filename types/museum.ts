@@ -33,6 +33,7 @@ export type MuseumDetailProps = {
     description?: string;
     museumArtifact?: MuseumArtifactProps;
     isApproved?: boolean;
+    isFavorite?: boolean;
     schedule?: []; // Assuming it's an array, content type not specified
     createdAt?: string; // ISO date-time string
     updatedAt?: string | null;
