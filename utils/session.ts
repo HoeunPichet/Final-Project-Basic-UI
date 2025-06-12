@@ -13,3 +13,10 @@ export const getVisitorId = async () => {
 
     return visitorId;
 };
+
+export const getMuseumId = async () => {
+    const session = (await getSession()) as SessionResponse;
+    const museumId = session?.payload?.user?.museumId || null;
+
+    return museumId;
+};

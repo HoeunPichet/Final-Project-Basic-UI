@@ -91,7 +91,7 @@ export const VisitorDrawer: FC = () => {
                     <span className="absolute -top-0.5 -right-4 text-xs rounded-full px-1 text-white bg-primary-700">99+</span>
                 </div>
             </SheetTrigger>
-            <SheetContent className="py-5 sm:max-w-md w-full [&>button]:hidden rounded-tl-md rounded-bl-md">
+            <SheetContent className="py-5 max-w-9/10 min-[450px]:max-w-sm sm:max-w-md w-full [&>button]:hidden rounded-tl-md rounded-bl-md">
                 <SheetHeader className="p-0">
                     <div className="flex justify-between w-full items-center px-5">
                         <SheetTitle className="text-xl text-grey-900">Notifications</SheetTitle>
