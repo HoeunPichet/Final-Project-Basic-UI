@@ -1,11 +1,11 @@
 import HeadingTitle from "@/components/feature/label/heading-title";
 import { Artifacts } from "../_components/artifacts";
 import { SearchData } from "../_components/search-data";
-import { ApiResponse } from "@/types/response";
+import { ApiResponse, PageProps } from "@/types/response";
 import { apiRequest } from "@/utils/api";
 import { ZoneProps } from "@/types/zone";
 
-export const DetailZone: React.FC<{ search: string, zoneId: string }> = async ({ search, zoneId }) => {
+export const DetailZone: React.FC<PageProps & { zoneId: string }> = async ({ searchParams, zoneId }) => {
     const response = await apiRequest<ApiResponse<ZoneProps>>(`/zones/${zoneId}`);
     const zones = response?.payload || null;
 
@@ -33,7 +33,7 @@ export const DetailZone: React.FC<{ search: string, zoneId: string }> = async ({
             </article>
 
             {/* Artifact List */}
-            <Artifacts search={search} zoneId={zoneId} />
+            <Artifacts searchParams={searchParams} zoneId={zoneId} />
         </div>
     );
 }

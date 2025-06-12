@@ -68,9 +68,10 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
                     </div>
                 </article>
                 <div className="bg-white w-full">
-                    <div className="container h-24 flex items-center justify-between pd-screen gap-5">
+                    <div className="container h-20 sm:h-24 flex items-center justify-between pd-screen gap-5">
                         <Link href={"/"} className="cursor-pointer shrink-0">
                             <Image
+                                className="h-[60px] w-auto sm:w-[70px] sm:h-[68px]"
                                 src={"/logo.svg"}
                                 width={70}
                                 height={68}
@@ -126,12 +127,12 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
                                         <>
                                             <div className="flex gap-5">
                                                 <Link href={"/register"}>
-                                                    <Button size={"md"} className="w-26" variant={"outline"}>
+                                                    <Button size={"md"} className="w-22 sm:w-26" variant={"outline"}>
                                                         Sign up
                                                     </Button>
                                                 </Link>
                                                 <Link href={"/login"}>
-                                                    <Button size={"md"} className="w-26">
+                                                    <Button size={"md"} className="w-22 sm:w-26">
                                                         Login
                                                     </Button>
                                                 </Link>
