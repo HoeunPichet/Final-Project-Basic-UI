@@ -19,6 +19,7 @@ const Favorite: React.FC<FavoriteProps> = ({ id, isFavorite, visitorId }) => {
 
         await updateFavorite({ museumId, status, visitorId });
     }
+    
 
     return (
         <label htmlFor={`favorite-${uniqueId}`} className="cursor-pointer flex h-10 w-10 rounded-full items-center justify-center bg-white hadow-100">
