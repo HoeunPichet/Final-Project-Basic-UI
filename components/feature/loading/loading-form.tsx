@@ -1,5 +1,5 @@
 import Image, { StaticImageData } from "next/image";
-import defaultLogo from "../../../public/logo.png";
+import defaultLogo from "../../../public/loading/loading.svg";
 
 interface LoadingFormProps {
   title: string;

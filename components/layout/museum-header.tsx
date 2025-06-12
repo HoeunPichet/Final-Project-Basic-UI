@@ -1,12 +1,15 @@
 import React from "react";
-import { ArrowLeft2, Heart } from "iconsax-reactjs";
+import { ArrowLeft2 } from "iconsax-reactjs";
 import Link from "next/link";
 import { BookingPopup } from "../feature/dialog/booking-popup";
 import { MuseumDetailProps } from "@/types/museum";
 import StarRating from "../feature/lib/star-rating";
 import { SmartImage } from "../feature/fallback/smart-image";
+import Favorite from "../feature/button/favorite";
 
-export const MuseumHeader: React.FC<{ payload: MuseumDetailProps | null }> = ({ payload }) => {
+export const MuseumHeader: React.FC<{ visitorId: string | null, payload: MuseumDetailProps | null }> = ({ visitorId, payload }) => {
+    const museumId = payload?.museumId || "";
+
     return (
         <header className="grid w-full relative mb-20">
             <div className="w-full h-105">
@@ -35,13 +38,7 @@ export const MuseumHeader: React.FC<{ payload: MuseumDetailProps | null }> = ({ 
                         </h6>
                     </div>
                     <div className="flex gap-5">
-                        <label htmlFor="favorite" className="group cursor-pointer">
-                            <input type="checkbox" className="sr-only peer" name="favorite" id="favorite" value={"false"} defaultChecked={false} />
-                            <div className="peer-checked:[&>svg]:fill-primary-700 hover:peer-checked:[&>svg]:fill-white flex items-center gap-3 text-btn-md border-2 border-primary-700 bg-white text-primary-700 hover:text-white hover:bg-primary-700 h-12 rounded-sm px-4">
-                                <Heart className="group-hover:[&>*]:stroke-white" />
-                                Favorite
-                            </div>
-                        </label>
+                        <Favorite id={museumId} isFavorite={payload?.isFavorite || false} visitorId={visitorId} isButton={true} />
                         <BookingPopup buttonSize="default" buttonVariant="default" buttonText="Booking Tickets" textClassName="text-btn-md rounded-sm" />
                     </div>
                 </div>

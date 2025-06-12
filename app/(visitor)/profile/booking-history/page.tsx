@@ -6,7 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { SearchNormal } from 'iconsax-reactjs';
 import React from 'react'
 
-export default function DashboardPage() {
+export default function BookingHistorydPage() {
     //Mork data for booking history
     const mockBookingHistory = [
         {

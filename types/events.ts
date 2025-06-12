@@ -7,3 +7,5 @@ export type EventProps = {
     endDate: string;
     imageLinks: { images: string[] };
 };
+
+

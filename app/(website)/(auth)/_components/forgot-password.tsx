@@ -33,13 +33,21 @@ export const ForgotPasswordForm: FC = () => {
         try {
             // Use your existing server action
             const result = await forgotPasswordAction(data);
-            toast.success(result?.data?.message);
+            console.log("result forgot" , result)
+            
             const queryParams = new URLSearchParams({
                 email: data.email,
                 ...(result?.data?.userId && { userId: result.data.userId.toString() }),
                 ...(result?.data?.token && { token: result.data.token })
             });
-            router.push(`forgot-password/otp-forgot-password?${queryParams.toString()}`);
+            if(result?.data?.status === 400)
+            {
+                toast.success(result?.data?.errors?.message);
+            }else{
+                toast.success(result?.data?.message);
+                router.push(`forgot-password/otp-forgot-password?${queryParams.toString()}`);
+            }
+            
             // eslint-disable-next-line @typescript-eslint/no-unused-vars
         } catch (error) {
         } finally {
