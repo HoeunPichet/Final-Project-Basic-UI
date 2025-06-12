@@ -1,17 +1,20 @@
-import Image from "next/image";
 import { BookingPopup } from "../dialog/booking-popup";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
+import { SmartImage } from "../fallback/smart-image";
+
 
 export type BookingHistoryProps = {
-    id: number;
-    museumName: string;
-    description: string;
-    image: string;
-    ticketPrice: number;
-    ticketStatus: string;
-    bookingType: string;
+    bookingId: string;
+    museum: { 
+        name: string;
+        bannerLink:string;
+        description?: string;
+    }
+    ticketStatus:string;
+    bookingType:string;
+    ticketPrice: string;
 }
 type BookingHistoryComponentProps = {
     items: BookingHistoryProps[];
@@ -22,28 +25,29 @@ const BookingHistory: React.FC<BookingHistoryComponentProps> = ({ items }) => {
         <>
         <div className="grid lg:grid-cols-1 w-full gap-4 xl:gap-10">
             {items && items.map(item => (
-                <div key={item.id} className="mx-auto max-w-full flex items-center bg-white rounded-[10px] shadow-sm overflow-hidden">
+                <div key={item.bookingId} className="mx-auto max-w-full flex items-center bg-white rounded-[10px] shadow-sm overflow-hidden">
                     {/* Image Section */}
-                    <div className="relative">
-                        <Image
-                            src={item?.image}
-                            alt={item?.museumName}
-                            className="max-w-64 h-45 object-cover"
-                            width={500}
-                            height={300}
+                 
+                          <SmartImage   
+                            src={item?.museum?.bannerLink || ""}
+                            alt={item?.museum?.name || ""}
+                            className="object-cover rounded-t-lg w-full"
+                            width={700}
+                            height={700}
+                            
                         />
-                    </div>
+                    
                     {/* Content Section */}
                     
                     <div className="p-5">
                         {/* Dynamic Title */}
                         <div className="">
-                            <h2 className="text-h5 text-grey-900 mb-2" >{item.museumName}</h2>
+                            <h2 className="text-h5 text-grey-900 mb-2" >{item?.museum?.name}</h2>
                             {/* Description */}
-                            <p className="text-p3 text-grey-700 mb-6 line-clamp-2 w-1/2">{item.description}</p>
+                            <p className="text-p3 text-grey-700 mb-6 line-clamp-2 w-1/2">{item?.museum?.description}</p>
                         </div>
                         <div className="flex gap-4">
-                            <Link href={`/profile/booking-history/${item.id}`} className="text-primary-700 hover:text-primary-800 transition-colors">
+                            <Link href={`/profile/booking-history/${item?.bookingId}`} className="text-primary-700 hover:text-primary-800 transition-colors">
                             <Button size={"md"}>
                                 Booking Details
                             </Button>
@@ -54,7 +58,7 @@ const BookingHistory: React.FC<BookingHistoryComponentProps> = ({ items }) => {
                     <div className="flex flex-col items-end p-5 ">
                         {/* Ticket Price */}
                         <div className="text-h5 text-grey-900 mb-4">
-                            ${item.ticketPrice.toFixed(2)}
+                            ${item?.ticketPrice}
                         </div>
                         <div className="flex flex-col gap-2">
                             {/* Ticket Status */}
