@@ -19,11 +19,10 @@ interface VisitorHeaderProps {
 
 export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) => {
     const session = await auth();
-    console.log("session server:", session);
-    
+
     // Initialize profileData as null
     let profileData = null;
-    
+
     // Only fetch profile if user is logged in
     if (session?.user) {
         try {
@@ -36,11 +35,15 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
                         // Add authorization header if your API requires it
                         // 'Authorization': `Bearer ${session.accessToken || ''}`,
                     },
+                    fetchOptions: {
+                        cache: "force-cache",
+                        next: {
+                            tags: ["profile"],
+                        }
+                    }
                 }
             );
-            
-            console.log("Profile API response:", profileResponse);
-            
+
             // Extract profile data from the response
             if (profileResponse?.success && profileResponse?.payload) {
                 profileData = profileResponse.payload;
@@ -48,11 +51,10 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
                 console.log("DOB from profile:", profileData.dob); // This should show "2001-06-10"
             }
         } catch (error) {
-            console.error("Error fetching profile:", error);
-            // Continue with session data as fallback
+            console.log("Error fetching profile:", error);
         }
     }
-    
+
     return (
         <>
             <header className={`bg-primary-700 ${sticky ? "sticky top-0 z-50" : ""}`}>
@@ -66,8 +68,8 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
                     </div>
                 </article>
                 <div className="bg-white w-full">
-                    <div className="container h-24 flex items-center justify-between pd-screen">
-                        <Link href={"/"} className="cursor-pointer">
+                    <div className="container h-24 flex items-center justify-between pd-screen gap-5">
+                        <Link href={"/"} className="cursor-pointer shrink-0">
                             <Image
                                 src={"/logo.svg"}
                                 width={70}
@@ -75,67 +77,71 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
                                 alt="Logo"
                             />
                         </Link>
-                        <section className="flex items-center gap-20">
+                        <section className="flex items-center gap-5 md:gap-10 xl:gap-20">
                             <SearchInput />
                             <NavbarItems />
-                            {
-                                (session?.user as any)?.status === "OK" || session?.user?.image ? (
-                                    <>
-                                        <div className="flex gap-8 items-center">
-                                            <div className="relative w-fit pt-1">
-                                                <VisitorDrawer />
-                                            </div>
+                            <div className="flex items-center gap-5">
+                                {
+                                    (session?.user as any)?.status === "OK" || session?.user?.image ? (
+                                        <>
+                                            <div className="flex gap-8 items-center">
+                                                <div className="relative w-fit pt-1">
+                                                    <VisitorDrawer />
+                                                </div>
 
-                                            <div className="relative group">
-                                                <Link href={"/profile"}>
-                                                    <div className="flex items-center gap-2 rounded-full pr-3 bg-[#F3F3F3] hover:bg-gray-200 transition-colors">
-                                                        <div className="relative w-10 h-10">
-                                                            <Image
-                                                                src={
-                                                                    profileData?.profileImageLink || 
-                                                                    session?.user?.image || 
-                                                                    "https://github.com/shadcn.png"
-                                                                }
-                                                                alt={
-                                                                    profileData?.fullName || 
-                                                                    session?.user?.name || 
+                                                <div className="relative group">
+                                                    <Link href={"/profile"}>
+                                                        <div className="flex items-center gap-2 rounded-full lg:pr-3 bg-[#F3F3F3] hover:bg-gray-200 transition-colors">
+                                                            <div className="relative w-10 h-10 shrink-0">
+                                                                <Image
+                                                                    src={
+                                                                        profileData?.profileImageLink ||
+                                                                        session?.user?.image ||
+                                                                        "https://github.com/shadcn.png"
+                                                                    }
+                                                                    alt={
+                                                                        profileData?.fullName ||
+                                                                        session?.user?.name ||
+                                                                        "User"
+                                                                    }
+                                                                    fill
+                                                                    className="rounded-full object-cover"
+                                                                />
+                                                            </div>
+                                                            <h6 className="shrink-0 hidden xl:block text-btn-sm w-full max-w-28 line-clamp-1">
+                                                                {
+                                                                    // Priority order: API profile data > Session payload > Session name
+                                                                    profileData?.fullName ||
+                                                                    (session?.user as any)?.payload?.user?.fullName ||
+                                                                    session?.user?.name ||
                                                                     "User"
                                                                 }
-                                                                fill
-                                                                className="rounded-full object-cover"
-                                                            />
+                                                            </h6>
                                                         </div>
-                                                        <h6 className="text-btn-sm">
-                                                            {
-                                                                // Priority order: API profile data > Session payload > Session name
-                                                                profileData?.fullName ||
-                                                                (session?.user as any)?.payload?.user?.fullName ||
-                                                                session?.user?.name ||
-                                                                "User"
-                                                            }
-                                                        </h6>
-                                                    </div>
+                                                    </Link>
+                                                </div>
+                                            </div>
+                                        </>
+                                    ) : (
+                                        <>
+                                            <div className="flex gap-5">
+                                                <Link href={"/register"}>
+                                                    <Button size={"md"} className="w-26" variant={"outline"}>
+                                                        Sign up
+                                                    </Button>
+                                                </Link>
+                                                <Link href={"/login"}>
+                                                    <Button size={"md"} className="w-26">
+                                                        Login
+                                                    </Button>
                                                 </Link>
                                             </div>
-                                        </div>
-                                    </>
-                                ) : (
-                                    <>
-                                        <div className="flex gap-5">
-                                            <Link href={"/register"}>
-                                                <Button size={"md"} className="w-26" variant={"outline"}>
-                                                    Sign up
-                                                </Button>
-                                            </Link>
-                                            <Link href={"/login"}>
-                                                <Button size={"md"} className="w-26">
-                                                    Login
-                                                </Button>
-                                            </Link>
-                                        </div>
-                                    </>
-                                )
-                            }
+                                        </>
+                                    )
+                                }
+
+                                <NavbarItems mobile={true} />
+                            </div>
                         </section>
                     </div>
                 </div>
