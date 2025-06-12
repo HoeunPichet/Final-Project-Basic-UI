@@ -1,5 +1,5 @@
 export type EventProps = {
-    eventId: number;
+    eventId: string;
     title: string;
     subTitle: string;
     content: string;
@@ -7,5 +7,3 @@ export type EventProps = {
     endDate: string;
     imageLinks: { images: string[] };
 };
-
-
