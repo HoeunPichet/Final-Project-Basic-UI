@@ -7,19 +7,11 @@ import {
     useKeenSlider
 } from "keen-slider/react"
 
-const eventImages = [
-    { id: 1, image: "/card/event-1.jpg" },
-    { id: 2, image: "/card/event-2.jpg" },
-    { id: 3, image: "/card/event-3.jpg" },
-    { id: 4, image: "/card/event-1.jpg" },
-    { id: 5, image: "/card/event-2.jpg" },
-    { id: 6, image: "/card/event-3.jpg" },
-    { id: 7, image: "/card/event-1.jpg" },
-    { id: 8, image: "/card/event-2.jpg" },
-];
+interface EventPhotoProps {
+    images?: string[]; // or string if it's a single image
+}
 
-
-export const EventPhoto: FC = () => {
+export const EventPhoto: FC<EventPhotoProps> = ({images}) => {
     const [currentSlide, setCurrentSlide] = React.useState(0)
     // const [loaded, setLoaded] = useState(false)
 
@@ -50,8 +42,8 @@ export const EventPhoto: FC = () => {
     return (
         <section className="grid w-full gap-10">
             <div ref={sliderRef} className="keen-slider flex w-full overflow-hidden">
-                {eventImages && eventImages.map((img) => (
-                    <Image key={img.id} src={img.image} className="keen-slider__slide rounded-md object-cover w-full h-[31rem]" width={900} height={540} alt="Event" />
+                {images && images.map((img, index) => (
+                    <Image key={index} src={img} className="keen-slider__slide rounded-md object-cover w-full h-[31rem]" width={900} height={540} alt="Event" />
                 ))}
             </div>
             <div className="w-full relative">
@@ -60,12 +52,12 @@ export const EventPhoto: FC = () => {
                 </button>
                 <div className="grid overflow-hidden w-full">
                     <div className="hidden-scroll keen-slider thumbnail snap-x touch-pan-x relative flex overflow-auto w-full gap-5">
-                        {eventImages && eventImages.map((img, idx) => (
+                        {images && images.map((img, index) => (
                             <Image
-                                key={img.id}
-                                onClick={() => { instanceRef.current?.moveToIdx(idx) }}
-                                src={img.image}
-                                className={`keen-slider__slide snap-start w-[6.875rem] h-[6.875rem] rounded-md object-cover border-2 ${currentSlide === idx ? "border-primary-700" : ""}`}
+                                key={index}
+                                onClick={() => { instanceRef.current?.moveToIdx(index) }}
+                                src={img}
+                                className={`keen-slider__slide snap-start w-[6.875rem] h-[6.875rem] rounded-md object-cover border-2 ${currentSlide === index ? "border-primary-700" : ""}`}
                                 width={110}
                                 height={110}
                                 alt="Event"
@@ -73,7 +65,7 @@ export const EventPhoto: FC = () => {
                         ))}
                     </div>
                 </div>
-                <button type="button" onClick={nextSlide} disabled={currentSlide === eventImages.length - 1} className="absolute -right-3 top-1/2 z-10 -translate-y-1/2 bg-white disabled:[&>svg>*]:stroke-grey-400 shadow-600 w-6 h-6 rounded-full flex items-center justify-center">
+                <button type="button" onClick={nextSlide} disabled={currentSlide === (images?.length ?? 0 )- 1} className="absolute -right-3 top-1/2 z-10 -translate-y-1/2 bg-white disabled:[&>svg>*]:stroke-grey-400 shadow-600 w-6 h-6 rounded-full flex items-center justify-center">
                     <ArrowRight2 size={20} className="[&>*]:stroke-grey-900 stroke-2" />
                 </button>
             </div>

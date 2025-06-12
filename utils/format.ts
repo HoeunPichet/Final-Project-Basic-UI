@@ -18,7 +18,7 @@ export const formatDate = (isoDateTime: string | number | Date): string => {
             return "Invalid date";
         }
 
-        const day = date.getDate();
+        const day = date.getDate().toString().padStart(2, "0");
         const monthNames = [
             "January",
             "February",
