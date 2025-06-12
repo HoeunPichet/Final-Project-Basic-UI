@@ -532,15 +532,15 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
     }
 
     return (
-        <div style={{ width: "100%", height: "500px" }}>
+        <div style={{ width: "100%", height: "100%" }}>
             <div className="grid gap-5">
                 {locationError && (
                     <div className="bg-yellow-50 border border-yellow-200 text-yellow-800 px-4 py-2 rounded-md text-sm">
                         {locationError}
                     </div>
                 )}
-                <fieldset className="flex w-full items-center justify-between gap-5">
-                    <div className="basis-1/2 flex items-center gap-5">
+                <fieldset className="flex flex-wrap sm:flex-nowrap w-full items-center justify-between gap-5">
+                    <div className="grow-1 sm:basis-1/2 flex items-center gap-5">
                         <div className="flex-1 relative" ref={inputRef}>
                             <Input
                                 type="text"
@@ -556,7 +556,6 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
                                 onFocus={handleInputFocus}
                                 onBlur={handleInputBlur}
                                 disabled={isLoadingAddress}
-                                className="pr-16"
                             />
                             {showSuggestions && addressSuggestions.length > 0 && (
                                 <div className="absolute top-full left-0 right-0 z-50 w-full bg-white border border-grey-200 rounded-md shadow-lg max-h-60 overflow-y-auto">

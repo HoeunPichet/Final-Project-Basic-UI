@@ -1,7 +1,7 @@
 import HeadingTitle from "@/components/feature/label/heading-title";
 import ViewArtifact from "@/components/feature/lib/view-artifact";
 import { MuseumDetailProps } from "@/types/museum";
-import { Play } from "iconsax-reactjs";
+import TextToSpeech from "./text-to-speech";
 
 export const MuseumFeature: React.FC<{ payload: MuseumDetailProps | null }> = ({ payload }) => {
 
@@ -23,14 +23,11 @@ export const MuseumFeature: React.FC<{ payload: MuseumDetailProps | null }> = ({
                         <div className="absolute bottom-0 right-0 w-10 h-10 rounded-br-lg border-r-2 border-b-2 border-yellow"></div>
                         <p className="text-p1 text-white">{payload?.museumArtifact?.description || ""}</p>
                     </div>
-                    <div className="flex justify-center w-full">
-                        <div className="w-4/5 rounded-full border border-yellow flex items-center gap-3 p-5">
-                            <Play className="[&>*]:stroke-yellow" />
-                            <div className="grow-1 h-px bg-yellow relative">
-                                <div className="absolute left-1/2 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-yellow"></div>
-                            </div>
-                            <p className="text-p1 text-yellow">2:30</p>
-                        </div>
+                    <div className="flex justify-center w-4/5 mx-auto">
+                        <TextToSpeech
+                            text={payload?.museumArtifact?.description || ""}
+                            autoPlay={false}
+                        />
                     </div>
                     <div className="relative py-3 px-8 w-fit self-center">
                         <div className="absolute top-0 left-0 w-8 h-4 rounded-tl-lg border-l-2 border-t-2 border-yellow"></div>

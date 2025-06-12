@@ -9,6 +9,7 @@ interface TextToSpeechProps {
     service?: 'browser' | 'playht';
     voice?: string;
     speed?: number;
+    color?: string;
 }
 
 export default function TextToSpeech({
