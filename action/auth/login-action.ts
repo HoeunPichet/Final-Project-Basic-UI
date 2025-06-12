@@ -14,20 +14,20 @@ export const loginAction = async ({ email, password }: LoginParams) => {
     if (!email || !password) {
       toast.error("Email and password are required");
     }
-   
+
     const result = await authService.loginService({ email, password });
-     await signIn("credentials", {
+    await signIn("credentials", {
       email,
       password,
-      redirect: false, 
+      redirect: false,
     });
-    
+
     return {
       success: true,
       data: result.data,
     };
-    
+
   } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Login failed")
-    }
+    toast.error(error instanceof Error ? error.message : "Login failed")
+  }
 };

@@ -5,18 +5,6 @@ import { Image as ImageIcon } from "iconsax-reactjs";
 import Image from "next/image";
 
 export const Landscape: React.FC<{ payload: MuseumDetailProps | null }> = ({ payload }) => {
-    console.log(payload);
-
-    // const landscapes = [
-    //     { image: "/card/event-1.jpg" },
-    //     { image: "/card/event-2.jpg" },
-    //     { image: "/card/event-3.jpg" },
-    //     { image: "/card/event-2.jpg" },
-    //     { image: "/card/event-1.jpg" },
-    //     { image: "/card/event-3.jpg" },
-    //     { image: "/card/event-1.jpg" },
-    // ];
-
     const landscape = payload?.landscapeLink?.images || [];
 
     return (

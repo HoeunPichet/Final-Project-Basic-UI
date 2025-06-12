@@ -13,7 +13,7 @@ import { toast } from "sonner";
 
 export const SubmitReview: React.FC<{ visitorId: string | null, payload: ReviewCommentProps | null }> = ({ visitorId, payload }) => {
     const { "museum-id": museumId } = useParams();
-    const reviewId = payload?.reviewId || ""
+    const reviewId = payload?.reviewId || "";
 
     const [rating, setRating] = useState<number>(payload?.rating || 0); // 0 to 5
     const [comment, setComment] = useState<string>(payload?.comment || "");
@@ -47,7 +47,7 @@ export const SubmitReview: React.FC<{ visitorId: string | null, payload: ReviewC
             if (response?.status === 400 || response?.status === 500) {
                 toast.error("Updating review failed!");
             } else {
-                toast.error("Updating review successfully!");
+                toast.success("Updating review successfully!");
             }
         } else {
             // Create review data
@@ -61,7 +61,7 @@ export const SubmitReview: React.FC<{ visitorId: string | null, payload: ReviewC
             if (response?.status === 400 || response?.status === 500) {
                 toast.error("Submitting review failed!");
             } else {
-                toast.error("Submitting review successfully!");
+                toast.success("Submitting review successfully!");
             }
         }
         setLoading(false);

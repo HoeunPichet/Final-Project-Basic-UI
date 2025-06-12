@@ -1,5 +1,5 @@
 import ViewArtifact from "@/components/feature/lib/view-artifact";
-import { DetailArtifactPop } from "@/components/feature/popuop/detail-artifacts-popup";
+import { DetailArtifactPopup } from "@/app/(website)/(detail-museum)/artifact/_components/detail-artifacts-popup";
 import { ApiResponse, PageProps } from "@/types/response";
 import { Home2, Maximize4 } from "iconsax-reactjs";
 import Image from "next/image";
@@ -23,7 +23,7 @@ export default async function ViewArtifactPage({ params }: PageProps) {
                     <ViewArtifact src={artifact?.thirdDModelLink || ""} isMove={true} minDistance={10} maxDistance={45} isZoom={true} showCircle={true} />
                     <button type="button" className="absolute top-10 left-1/2 -translate-x-1/2 cursor-pointer transition-all flex gap-3 px-4 py-2.5 bg-white/10 hover:bg-white/50 rounded-full">
                         <Maximize4 size={22} className="[&>*]:stroke-white" />
-                        <DetailArtifactPop title={artifact?.title || ""} description={artifact?.description || ""} />
+                        <DetailArtifactPopup title={artifact?.title || ""} description={artifact?.description || ""} />
                     </button>
                     <Link href={"/"} className="absolute bottom-10 left-1/2 -translate-x-1/2 transition-all px-4 py-2.5 bg-white/10 hover:bg-white/50 rounded-full">
                         <Home2 size={24} className="[&>*]:stroke-white" />
