@@ -3,7 +3,7 @@
 import { ApiResponse } from "@/types/response";
 import { apiRequest } from "@/utils/api";
 import { revalidatePath } from "next/cache";
-import { toast } from "sonner";
+// import { toast } from "sonner";
 
 type FavoriteProps = {
     museumId: number | string;
@@ -17,7 +17,7 @@ export const updateFavorite = async ({
     visitorId,
 }: FavoriteProps) => {
     if (!visitorId) {
-        toast.error("Please login first.");
+        // toast.error("Please login first.");
         return;
     }
 
