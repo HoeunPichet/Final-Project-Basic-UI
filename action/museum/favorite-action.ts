@@ -2,6 +2,7 @@
 
 import { ApiResponse } from "@/types/response";
 import { apiRequest } from "@/utils/api";
+import { revalidatePath } from "next/cache";
 // import { toast } from "sonner";
 
 type FavoriteProps = {
@@ -26,6 +27,7 @@ export const updateFavorite = async ({
             method: "POST",
         }
     );
+     revalidatePath("/profile/favorite-museum");
 
     return response;
 };

@@ -20,6 +20,7 @@ const Favorite: React.FC<FavoriteProps> = ({ id, isFavorite, visitorId, isButton
 
         await updateFavorite({ museumId, status, visitorId });
     }
+    
 
     return (
         <>
