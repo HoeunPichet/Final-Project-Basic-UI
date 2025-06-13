@@ -31,8 +31,8 @@ export default function UpdateEventPage(): JSX.Element {
     const [eventData, setEventData] = useState({
         title: "International Museum Day",
         subtitle: "A Global Celebration of Museums and Their Impact",
-        startDate: new Date("2025-06-12"),
-        endDate: new Date("2025-06-13"),
+        startDate: "2025-06-12",
+        endDate: "2025-06-13",
         content:
             "International Museum Day (IMD) is an annual event held on May 18 , organized by the International Council of Museums (ICOM) in cooperation with UNESCO. This special day unites museums, cultural institutions, and communities around the world to highlight the essential role that museums play in preserving heritage, promoting education, fostering intercultural dialogue, and driving sustainable development.",
         accessibilityNote:

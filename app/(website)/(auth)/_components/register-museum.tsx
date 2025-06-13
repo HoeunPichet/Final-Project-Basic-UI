@@ -11,7 +11,7 @@ import { useForm, SubmitHandler, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { InputLocation } from "./input-location";
 import { toast } from "sonner";
-   
+
 import {
     museumRegistrationStep1Schema,
     museumRegistrationStep2Schema,
@@ -26,10 +26,10 @@ import LoginGoogleMuseumOwner from "./login-google-museum-owner";
 import LoadingForm from "@/components/feature/loading/loading-form";
 
 interface RoleProps {
-  role: string;
+    role: "visitor" | "museum-owner" | "";
 }
 
-export const RegisterMuseumOwnerForm: FC<RoleProps> = ({role}) => {
+export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
     const [currentStep, setCurrentStep] = useState(1);
     const [uploadedImageUrl, setUploadedImageUrl] = useState<string>("");
     const [isUploading, setIsUploading] = useState(false);
@@ -150,7 +150,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({role}) => {
                     // Optional: Redirect to success page or dashboard
                     // You can add redirect logic here
 
-                }else{
+                } else {
                     toast.error(result?.data?.errors?.email)
                 }
 
@@ -329,7 +329,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({role}) => {
                         <p className="text-s2 text-grey-900">
                             Or continue with
                         </p>
-                        <LoginGoogleMuseumOwner role={role}/>
+                        <LoginGoogleMuseumOwner role={role} />
                     </div>
                 </div>
             </fieldset>
@@ -429,7 +429,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({role}) => {
                         className="w-full"
                         disabled={!step2Form.formState.isValid || isUploading || isPending}
                     >
-                        <span>{isPending ? <LoadingForm title="Registering..."/> : "Register Museum"}</span>
+                        <span>{isPending ? <LoadingForm title="Registering..." /> : "Register Museum"}</span>
                     </Button>
                 </fieldset>
             </form>

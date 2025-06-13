@@ -16,7 +16,7 @@ import { SmartImage } from "../fallback/smart-image";
 type EventComponentProps = {
     items: EventProps[];
     isMuseumOwner?: boolean;
-    onDelete?: (id: string) => void;
+    onDelete?: (id: string | number) => void;
 };
 
 const Events: React.FC<EventComponentProps> = ({

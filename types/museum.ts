@@ -38,3 +38,13 @@ export type MuseumDetailProps = {
     createdAt?: string; // ISO date-time string
     updatedAt?: string | null;
 };
+
+export type FavoriteMuseumProps = {
+    museumId: string;
+    museumEmail: string;
+    museumName: string;
+    logoLink: string;
+    museumAddress: string | null;
+    isFavorite: boolean;
+    favoriteMuseumSchedule: [];
+};

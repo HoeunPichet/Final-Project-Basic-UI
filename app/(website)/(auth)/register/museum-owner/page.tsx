@@ -2,12 +2,12 @@ import { AuthHeader } from "@/components/layout/auth-header";
 import Image from "next/image";
 import { RegisterMuseumOwnerForm } from "../../_components/register-museum";
 
-interface  RoleProps{
+interface RoleProps {
     searchParams: Promise<{
-        role?: string;
+        role?: "visitor" | "museum-owner";
     }>;
 }
-export default async function RegisterMuseumOwnerPage({ searchParams }: RoleProps){
+export default async function RegisterMuseumOwnerPage({ searchParams }: RoleProps) {
     const resolvedSearchParams = await searchParams;
     const roles = resolvedSearchParams?.role || "";
     return (
