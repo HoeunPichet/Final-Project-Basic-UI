@@ -5,13 +5,13 @@ import { SearchTable } from '@/components/feature/input/search-table';
 import { Breadcrumb } from '@/components/layout/breadcrumb'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Bank } from 'iconsax-reactjs';
-import React, { JSX } from 'react'
+import { JSX } from 'react'
 import { MuseumTabbar } from './_components/museum-tabbar';
 import Pagination from '@/components/feature/lib/pagination';
 import { Showing } from '@/components/feature/lib/showing';
 import { MuseumCard } from './_components/museum-card';
 
-export default function MusuemPage(): JSX.Element {
+export default function MusuemAdminPage(): JSX.Element {
     const breadcrumbs = ["Home", "Museum"];
 
     return (
