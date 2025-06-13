@@ -7,7 +7,7 @@ interface InnercardProps extends PropsWithChildren {
     [key: string]: any; // for spreading additional props
 }
 
-const Innercard: FC<InnercardProps> = ({ children, className, ...props }) => {
+export const Innercard: FC<InnercardProps> = ({ children, className, ...props }) => {
     return (
         <div className={cn("grid w-full p-5 bg-white shadow-600 rounded-md", className)} {...props}>
             {children}

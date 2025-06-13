@@ -7,7 +7,7 @@ interface RoleProps {
         role?: "visitor" | "museum-owner";
     }>;
 }
-export default async function RegisterMuseumOwnerPage({ searchParams }: RoleProps) {
+export default async function MuseumOwnerRegisterPage({ searchParams }: RoleProps) {
     const resolvedSearchParams = await searchParams;
     const roles = resolvedSearchParams?.role || "";
     return (

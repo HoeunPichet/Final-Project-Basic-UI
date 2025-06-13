@@ -2,7 +2,7 @@ import { JSX } from "react";
 import { AuthHeader } from "@/components/layout/auth-header";
 import Image from "next/image";
 import { RegisterMuseumOwnerGoogleForm } from "../../_components/museum-details";
-export default function RegisterMuseumOwnerGoooglePage(): JSX.Element {
+export default async function RegisterMuseumOwnerGoooglePage(): Promise<JSX.Element> {
     return (
         <>
             <AuthHeader />

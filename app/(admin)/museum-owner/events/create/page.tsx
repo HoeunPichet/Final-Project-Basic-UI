@@ -10,7 +10,7 @@ import Link from "next/link";
 import { JSX } from "react";
 import { DatePicker } from "@/components/ui/date-picker";
 
-export default function CreateEventPage(): JSX.Element {
+export default async function CreateEventPage(): Promise<JSX.Element> {
     const breadcrumbs = ["Home", "Events", "Create"];
 
     return (
