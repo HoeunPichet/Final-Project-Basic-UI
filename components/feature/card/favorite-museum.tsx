@@ -60,14 +60,6 @@ const FavoriteMuseum: React.FC<FavoriteMuseumComponentProps> = async ({ items })
         return `${openTime} - ${closeTime}`;
     };
 
-    // If no favorites, show a message
-    if (!favoriteItems || favoriteItems.length === 0) {
-        return (
-            <div className="text-center py-8">
-                <p className="text-grey-500 text-p2">No favorite museums found.</p>
-            </div>
-        );
-    }
 
     return (
         <>

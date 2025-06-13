@@ -369,12 +369,9 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
                             <Controller
                                 name="dob"
                                 control={profileForm.control}
-
-
                                 render={({ field, fieldState: { error } }) => (
                                     <>
                                         <DatePicker
-                                            value={field.value ? new Date(field.value) : undefined}
                                             disabled={!isEditingProfile}
                                             onChange={(date) => {
                                                 if (date) {

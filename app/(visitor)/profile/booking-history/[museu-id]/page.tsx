@@ -1,6 +1,7 @@
+import { PageProps } from "@/types/response";
 import { DetailsBooking } from "../../_components/detail-museum";
 
-export default function BookingHistoryDetailPage() {
+export default function BookingHistoryDetailPage({ searchParams }: PageProps) {
     return (
         <>
               <DetailsBooking/>
