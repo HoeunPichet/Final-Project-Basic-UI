@@ -40,7 +40,7 @@ export default async function ExplorePage() {
                                 </Link>
                             </AnimatedSection>
                         </div>
-                        <div className="absolute top-1/2 right-1/2 min-[880px]:right-1/10 -translate-y-1/2 translate-x-1/2 min-[880px]:translate-x-0 opacity-80 min-[880px]:opacity-100">
+                        <div className="absolute top-1/2 right-1/2 min-[880px]:right-1/10 -translate-y-1/2 translate-x-1/2 min-[880px]:translate-x-0 opacity-60 min-[880px]:opacity-100">
                             <div className="w-96 h-[32rem]">
                                 <ViewArtifact src="/artifact/buddha-naga.glb" />
                             </div>

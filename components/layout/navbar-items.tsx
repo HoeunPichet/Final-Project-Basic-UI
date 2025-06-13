@@ -76,7 +76,7 @@ export const NavbarItems: React.FC<{ mobile?: boolean }> = ({ mobile = false }) 
                         <TextalignRight />
                     </button>
 
-                    <nav ref={contentRef} className={`transition-all absolute z-50 h-0 border-t top-34 left-0 w-full overflow-hidden bg-white shadow rounded-ee-xl rounded-es-xl`}>
+                    <nav ref={contentRef} className={`transition-all absolute z-50 h-0 border-t top-30 sm:top-34 left-0 w-full overflow-hidden bg-white shadow rounded-ee-xl rounded-es-xl`}>
                         <div className="flex flex-col gap-1 p-5">
                             {navigationItems.map((item) => {
                                 const isActive =

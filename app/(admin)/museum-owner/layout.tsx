@@ -26,7 +26,7 @@ export default function DashboardLayout({
                         </div>
                     </div>
                 </div>
-                <Suspense fallback={<div>Loading...</div>}>
+                <Suspense fallback={null}>
                     {children}
                 </Suspense>
             </main>
