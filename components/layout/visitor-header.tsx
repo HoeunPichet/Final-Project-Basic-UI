@@ -19,7 +19,6 @@ interface VisitorHeaderProps {
 
 export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) => {
     const session = await auth();
-
     // Initialize profileData as null
     let profileData = null;
 
