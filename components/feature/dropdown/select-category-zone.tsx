@@ -1,14 +1,10 @@
 "use client"
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ZoneCategoryProps } from "@/types/zone";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
-type CategoryProps = {
-    zoneCategoryId: string;
-    name: string;
-}
-
-export const SelectCategoryZone: React.FC<{ items: CategoryProps[] }> = ({ items }) => {
+export const SelectCategoryZone: React.FC<{ items: ZoneCategoryProps[] }> = ({ items }) => {
     const router = useRouter();
     const pathname = usePathname();
     const searchParams = useSearchParams();
@@ -32,7 +28,7 @@ export const SelectCategoryZone: React.FC<{ items: CategoryProps[] }> = ({ items
         <>
             <Select name="category" value={currentCategory} onValueChange={(value) => handleChange(value)}>
                 <SelectTrigger className="w-full">
-                    <SelectValue placeholder="All catetories" />
+                    <SelectValue placeholder="All categories" />
                 </SelectTrigger>
                 <SelectContent>
                     <SelectItem value="all">All catetories</SelectItem>

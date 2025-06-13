@@ -1,6 +1,7 @@
 export type ZoneProps = {
     zoneId?: string;
     museumId?: string;
+    zoneCategoryId?: string;
     zoneCategoryName?: string;
     zoneName?: string;
     description?: string;
@@ -9,4 +10,9 @@ export type ZoneProps = {
     countArtifact?: number;
     createdAt?: string;
     updatedAt?: string;
+};
+
+export type ZoneCategoryProps = {
+    zoneCategoryId: string;
+    name: string;
 };
