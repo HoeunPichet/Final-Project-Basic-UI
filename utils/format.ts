@@ -48,3 +48,25 @@ export const formatRiel = (value: number): string => {
     const formatted: string = new Intl.NumberFormat("en-US").format(amount);
     return formatted;
 };
+
+export const formatDateRange = (start: string, end: string): string => {
+    const startDate = new Date(start);
+    const endDate = new Date(end);
+
+    const sameYear = startDate.getFullYear() === endDate.getFullYear();
+    const sameMonth = startDate.getMonth() === endDate.getMonth();
+
+    const startFormat = startDate.toLocaleDateString('en-US', {
+        month: 'long',
+        day: 'numeric',
+        ...(sameYear ? {} : { year: 'numeric' }),
+    });
+
+    const endFormat = endDate.toLocaleDateString('en-US', {
+        ...(sameMonth ? {} : { month: 'long' }),
+        day: 'numeric',
+        year: 'numeric',
+    });
+
+    return `${startFormat} – ${endFormat}`;
+};

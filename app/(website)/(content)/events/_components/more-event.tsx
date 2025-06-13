@@ -35,20 +35,20 @@ export const MoreEvent: React.FC<{ eventId: string }> = async ({ eventId }) => {
             {/*Ending Soon*/}
             <section className="grid gap-7">
                 <div className="flex items-center justify-between gap-3 w-full">
-                    <h6 className="text-s1 text-grey-900">Popular Events</h6>
+                    <h6 className="text-s1 text-grey-900">Closing Soon</h6>
                     <Link href="/events" className="text-p1 underline text-primary-700 hover:text-primary-800">View all</Link>
                 </div>
-                <MoreEventCard items={latestEvent ?? []} />
+                <MoreEventCard items={endingSoonEvent ?? []} />
             </section>
 
             {/* Latest Events */}
             {/*New & Upcoming Events*/}
             <section className="grid gap-7">
                 <div className="flex items-center justify-between gap-3 w-full">
-                    <h6 className="text-s1 text-grey-900">Latest Events</h6>
+                    <h6 className="text-s1 text-grey-900">What’s New</h6>
                     <Link href="/events" className="text-p1 underline text-primary-700 hover:text-primary-800">View all</Link>
                 </div>
-                <MoreEventCard items={endingSoonEvent ?? []} />
+                <MoreEventCard items={latestEvent ?? []} />
             </section>
         </aside>
     );

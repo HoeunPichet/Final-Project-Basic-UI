@@ -16,7 +16,7 @@ import { SmartImage } from "../fallback/smart-image";
 type EventComponentProps = {
     items: EventProps[];
     isMuseumOwner?: boolean;
-    onDelete?: (id: number) => void;
+    onDelete?: (id: string) => void;
 };
 
 const Events: React.FC<EventComponentProps> = ({
@@ -24,9 +24,9 @@ const Events: React.FC<EventComponentProps> = ({
     isMuseumOwner = false,
     onDelete = () => { },
 }) => {
-    const [openMenuId, setOpenMenuId] = useState<number | null>(null);
-    const [isDeleting, setIsDeleting] = useState<number | null>(null);
-    const menuRefs = useRef<{ [key: number]: HTMLDivElement | null }>({});
+    const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+    const [isDeleting, setIsDeleting] = useState<string | null>(null);
+    const menuRefs = useRef<{ [key: string]: HTMLDivElement | null }>({});
 
     // Close menu when clicking outside
     useEffect(() => {
@@ -58,7 +58,7 @@ const Events: React.FC<EventComponentProps> = ({
         };
     }, [openMenuId]);
 
-    const handleMenuToggle = (id: number, e: React.MouseEvent) => {
+    const handleMenuToggle = (id: string, e: React.MouseEvent) => {
         e.preventDefault();
         e.stopPropagation();
         setOpenMenuId(openMenuId === id ? null : id);
