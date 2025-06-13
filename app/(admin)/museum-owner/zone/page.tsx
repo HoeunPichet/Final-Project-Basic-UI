@@ -9,10 +9,13 @@ import { PageProps } from '@/types/response';
 import { LocationTick } from 'iconsax-reactjs';
 import { Plus } from 'lucide-react';
 import Link from 'next/link';
-import React, { JSX } from 'react'
+import React, { JSX, Suspense } from 'react'
+import { ZoneSkeleton } from './_components/zone-skeleton';
 
 export default async function ZonePage({ searchParams }: PageProps): Promise<JSX.Element> {
     const breadcrumbs = ["Home", "Zone"];
+    const param = await searchParams;
+    const suspenseKey = `${param?.category || ''}-${param?.page || '1'}-${param?.search || ''}`;
 
     return (
         <>
@@ -41,7 +44,9 @@ export default async function ZonePage({ searchParams }: PageProps): Promise<JSX
                         <SearchTable />
                     </div>
                     <div className="mt-8 grid w-full">
-                        <ZoneMusuem searchParams={searchParams} />
+                        <Suspense key={suspenseKey} fallback={<ZoneSkeleton />}>
+                            <ZoneMusuem searchParams={searchParams} />
+                        </Suspense>
                     </div>
                 </Innercard>
             </Maincard>
