@@ -16,3 +16,12 @@ export type ZoneCategoryProps = {
     zoneCategoryId: string;
     name: string;
 };
+
+export type UpdateZoneProps = {
+    name?: string;
+    categoryId?: string;
+    pictureLink?: string | undefined;
+    videoLink?: string | undefined;
+    description?: string | undefined;
+    file?: File | undefined;
+};
