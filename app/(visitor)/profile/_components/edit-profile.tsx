@@ -48,7 +48,7 @@ export const EditProfileForm = async () => {
             email: profileData.email || userEmail,
             contactNumber: profileData.contactNumber || "",
             gender: profileData.gender || "",
-            dob: profileData.dob || null, // This should now work if your API returns the DOB
+            dob: profileData.dob || null, 
             profileImageLink: profileData.profileImageLink || session?.user?.image || ""
         };
 
@@ -70,7 +70,6 @@ export const EditProfileForm = async () => {
         // Fallback to session data when API fails
         const fallbackUserData = {
             fullName: session?.user?.name || "",
-            email: userEmail,
             contactNumber: "",
             gender: "",
             dob: null,

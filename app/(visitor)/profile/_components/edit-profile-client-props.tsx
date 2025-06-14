@@ -373,6 +373,7 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
                                     <>
                                         <DatePicker
                                             disabled={!isEditingProfile}
+                                            value={field.value}
                                             onChange={(date) => {
                                                 if (date) {
                                                     // Create local date string without timezone conversion
