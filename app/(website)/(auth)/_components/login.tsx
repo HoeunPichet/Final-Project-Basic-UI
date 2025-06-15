@@ -39,6 +39,7 @@ export const LoginForm: FC = () => {
     try {
       // Use your existing server action
       const result = await loginAction(data);
+      console.log("result" ,result)
       console.log(result)
       if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_MUSEUM_OWNER" && result?.data?.payload?.user?.isApproved === false) {
         toast.message("Waiting for admin approval...");
@@ -46,8 +47,11 @@ export const LoginForm: FC = () => {
               redirect: false, // Prevent automatic redirect
             });
         router.push("/");
+
       } else if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_MUSEUM_OWNER" && result?.data?.payload?.user?.isApproved === true) {
-        router.push("/museum-owner/overview");
+      router.push("/museum-owner/overview");
+       toast.success(result?.data?.message);
+
       }  else if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_VISITOR") {
         toast.success(result?.data?.message);
         router.push("/");

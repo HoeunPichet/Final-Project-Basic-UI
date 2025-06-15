@@ -5,6 +5,40 @@ import GoogleProvider from "next-auth/providers/google";
 import type { NextAuthConfig, User } from "next-auth";
 import authService, { LoginCredentials } from "./service/auth/auth.service";
 
+// Helper function to refresh access token
+async function refreshAccessToken(token: any) {
+  try {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auths/refresh`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        refreshToken: token.refreshToken,
+      }),
+    });
+
+    if (!response.ok) {
+      throw new Error('Failed to refresh token');
+    }
+
+    const refreshedTokens = await response.json();
+    
+    return {
+      ...token,
+      accessToken: refreshedTokens.accessToken,
+      accessTokenExpires: Date.now() + refreshedTokens.expiresIn * 1000,
+      refreshToken: refreshedTokens.refreshToken ?? token.refreshToken,
+    };
+  } catch (error) {
+    console.error("❌ Error refreshing access token:", error);
+    return {
+      ...token,
+      error: "RefreshAccessTokenError",
+    };
+  }
+}
+
 const config: NextAuthConfig = {
   providers: [
     Credentials({
@@ -13,8 +47,8 @@ const config: NextAuthConfig = {
         password: { label: "Password", type: "password" },
       },
       authorize: async (credentials): Promise<User | null> => {
+
         if (!credentials?.email || !credentials?.password) {
-          console.warn("❌ Missing email or password");
           return null;
         }
 
@@ -24,20 +58,18 @@ const config: NextAuthConfig = {
         };
         
         try {
-          const response = await authService.loginService(loginCredentials);
-          
-          // Check if response exists and has the expected structure
-          if (response?.data?.status === "OK") {
-            console.log("✅ Credentials login successful");
+          const response = await authService.loginService(loginCredentials); 
+           
+          if (response?.data.status === "OK") {
+            // Return user data with token information
             return {
-              id: response.data.id || response.data.userId,
-              email: response.data.email,
-              name: response.data.name,
-              ...response.data
+              ...response.data,
+              accessToken: response.data.accessToken,
+              refreshToken: response.data.refreshToken,
+              accessTokenExpires: response.data.expiresIn ? Date.now() + response.data.expiresIn * 1000 : Date.now() + 60 * 60 * 1000, // Default 1 hour
             };
           } else {
-            console.warn("❌ Invalid credentials or server response:", response?.data);
-            return null;
+            return response?.data || null; 
           }
         } catch (error) {
           console.error("❌ Error during credentials authorization:", error);
@@ -51,49 +83,37 @@ const config: NextAuthConfig = {
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
       authorization: {
         params: {
-          scope: 'openid email profile',
-          access_type: "offline", // For refresh tokens
-          prompt: "consent"
+          scope: 'openid email profile'
         }
       }
     }),
   ],
   secret: process.env.NEXTAUTH_SECRET,
-  session: {
-    strategy: "jwt",
-    maxAge: 30 * 24 * 60 * 60, // 30 days
-  },
   callbacks: {
-    async signIn({ user, account }) {
-      console.log("🔍 SignIn callback:", { provider: account?.provider, user: user?.email });
+    async signIn({ account, user }) {
       
       if (account?.provider === "google" && account?.id_token) {
         try {
-          const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auths/google/sign-in/visitor`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              idToken: account.id_token
-            })
-          });
+          // Use your auth service instead of direct fetch
+          const googleCredentials = {
+            idToken: account.id_token
+          };
           
-          if (response.ok) {
-            const userData = await response.json();
-            console.log("✅ Google auth successful:", userData);
+          const response = await authService.loginGoogleSevice(googleCredentials);
+          
+          if (response?.data.status === "OK") {
+            console.log("✅ Google auth successful:", response.data);
             
-            // Merge Google profile data with your backend response
-            Object.assign(user, {
-              id: userData.id || user.id,
-              backendData: userData,
-              provider: 'google'
-            });
+            // Store the API response data in the user object for JWT callback
+            (user as any).apiData = response.data;
+            (user as any).accessToken = response.data.payload.token;
+            // Add refresh token if your API provides it
+            // (user as any).refreshToken = response.data.payload.refreshToken;
+            // (user as any).accessTokenExpires = response.data.payload.expiresIn ? Date.now() + response.data.payload.expiresIn * 1000 : Date.now() + 60 * 60 * 1000;
             
-            return true;
+            return true; // signIn callback should return boolean
           } else {
-            const errorData = await response.text();
-            console.error("❌ Google auth failed:", response.status, errorData);
+            console.error("❌ Google auth failed:", response.error || "Unknown error");
             return false;
           }
         } catch (error) {
@@ -105,132 +125,135 @@ const config: NextAuthConfig = {
       return true;
     },
 
-    async jwt({ token, user, account, trigger }) {
-      console.log("🔍 JWT callback:", { trigger, hasUser: !!user, provider: account?.provider });
+    async jwt({ token, user, account }) {
       
       // Initial sign in
-      if (user) {
-        token.user = user;
-        token.provider = account?.provider;
-      }
-      
-      // Handle Google tokens for refresh capability
-      if (account?.provider === "google") {
-        token.access_token = account.access_token;
-        token.expires_at = account.expires_at;
-        token.refresh_token = account.refresh_token;
-        token.id_token = account.id_token;
-      }
-      
-      // Check if access token needs refresh (for Google)
-      if (token.provider === "google" && token.expires_at && token.refresh_token) {
-        if (Date.now() < (token.expires_at as number) * 1000) {
-          // Token is still valid
-          return token;
-        } else {
-          // Token expired, try to refresh
-          console.log("🔄 Refreshing Google access token...");
-          return await refreshGoogleToken(token);
+      if (account && user) {
+        // For Google provider, use the API data we stored in signIn callback
+        if (account.provider === "google" && (user as any).apiData) {
+          const apiData = (user as any).apiData;
+          return {
+            ...token,
+            accessToken: apiData.payload.token,
+            accessTokenExpires: Date.now() + 24 * 60 * 60 * 1000, // 24 hours
+            // Structure exactly as you specified
+            user: {
+              success: apiData.status === "OK",
+              message: apiData.message,
+              payload: apiData.payload,
+              status: apiData.status,
+              timestamp: apiData.timestamp
+            },
+            provider: "google"
+          };
         }
+        
+        // For credentials provider
+        return {
+          ...token,
+          accessToken: (user as any).accessToken || account.access_token,
+          refreshToken: (user as any).refreshToken || account.refresh_token,
+          accessTokenExpires: (user as any).accessTokenExpires || (account.expires_at ? account.expires_at * 1000 : Date.now() + 60 * 60 * 1000),
+          user: {
+            ...(user as any).payload?.user || user,
+            // Mark as credentials user
+            isGoogleUser: false,
+            provider: "credentials",
+            // Add API response data
+            payload: (user as any).payload,
+            status: (user as any).status,
+            message: (user as any).message,
+            timestamp: (user as any).timestamp
+          }
+        };
       }
-      
-      return token;
+
+      // Return previous token if the access token has not expired yet
+      if (token.accessTokenExpires && Date.now() < (token.accessTokenExpires as number)) {
+        return token;
+      }
+
+      // Access token has expired, try to update it
+      if (token.refreshToken) {
+        console.log("🔄 Access token expired, attempting to refresh...");
+        return refreshAccessToken(token);
+      }
+
+      // For Google login without refresh token, don't set error immediately
+      // Google tokens might have longer validity
+      if (token.provider === "google") {
+        console.log("⚠️ Google token expired, user may need to re-authenticate");
+        return {
+          ...token,
+          // Don't set error for Google tokens, let them continue
+        };
+      }
+
+      // If no refresh token, return token with error
+      return {
+        ...token,
+        error: "RefreshAccessTokenError",
+      };
     },
 
     async session({ session, token }) {
-      console.log("🔍 Session callback:", { hasToken: !!token, hasUser: !!token.user });
       
+      // Send properties to the client
       if (token.user) {
         session.user = {
           ...session.user,
-          ...(token.user as any),
+          ...token.user as any,
         };
       }
       
-      if (token.id_token) {
-        (session as any).idToken = token.id_token;
+      // For Google users, preserve the original Google image URL for detection
+      if (token.provider === "google" && session.user) {
+        // Keep both the API profile image and Google image for detection
+        (session as any).user.image = session.user.image; // Preserve Google image URL
       }
       
-      if (token.access_token) {
-        (session as any).accessToken = token.access_token;
-      }
+      // Add access token to session
+      (session as any).accessToken = token.accessToken;
+      (session as any).error = token.error;
       
-      if (token.error) {
-        (session as any).error = token.error;
-      }
+      // Add token expiration info
+      (session as any).accessTokenExpires = token.accessTokenExpires;
       
+      if (token.idToken) {
+        (session as any).idToken = token.idToken;
+      }
+
       return session;
     },
   },
+  session: {
+    strategy: "jwt",
+    maxAge: 30 * 24 * 60 * 60, // 30 days
+  },
   pages: {
     signIn: "/login",
-    error: "/auth/error", // Custom error page
   },
-  debug: process.env.NODE_ENV === "development",
+  events: {
+    async signOut(event) {
+      // Optional: Call your API to invalidate the refresh token
+      const token = (event as { token?: any }).token;
+      if (token?.refreshToken) {
+        try {
+          await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auths/logout`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              refreshToken: token.refreshToken,
+            }),
+          });
+        } catch (error) {
+          console.error("❌ Error during logout:", error);
+        }
+      }
+    },
+  },
 };
 
-// Helper function to refresh Google tokens
-async function refreshGoogleToken(token: any) {
-  try {
-    const response = await fetch("https://oauth2.googleapis.com/token", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-      body: new URLSearchParams({
-        client_id: process.env.GOOGLE_CLIENT_ID!,
-        client_secret: process.env.GOOGLE_CLIENT_SECRET!,
-        grant_type: "refresh_token",
-        refresh_token: token.refresh_token,
-      }),
-    });
-
-    const refreshedTokens = await response.json();
-
-    if (!response.ok) {
-      console.error("❌ Token refresh failed:", refreshedTokens);
-      throw refreshedTokens;
-    }
-
-    console.log("✅ Token refreshed successfully");
-    
-    return {
-      ...token,
-      access_token: refreshedTokens.access_token,
-      expires_at: Math.floor(Date.now() / 1000 + refreshedTokens.expires_in),
-      refresh_token: refreshedTokens.refresh_token ?? token.refresh_token,
-    };
-  } catch (error) {
-    console.error("❌ Error refreshing access token:", error);
-    return {
-      ...token,
-      error: "RefreshTokenError",
-    };
-  }
-}
-
 export const { auth, signIn, signOut, handlers } = NextAuth(config);
-
-// Type declarations for better TypeScript support
-declare module "next-auth" {
-  interface Session {
-    error?: "RefreshTokenError";
-    idToken?: string;
-    accessToken?: string;
-  }
-  
-  interface User {
-    backendData?: any;
-    provider?: string;
-  }
-
-  interface JWT {
-    access_token?: string;
-    expires_at?: number;
-    refresh_token?: string;
-    id_token?: string;
-    error?: "RefreshTokenError";
-    user?: any;
-    provider?: string;
-  }
-}
