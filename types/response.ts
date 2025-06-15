@@ -32,5 +32,8 @@ export type ErrorResponse = {
     status: number;
     message?: unknown;
 };
-
+export type PaginatedPayload<T> = {
+    items: T[];
+    pagination: PaginationProps;
+};
 export type PaginationMode = "default" | "ongoing" | "upcoming";
