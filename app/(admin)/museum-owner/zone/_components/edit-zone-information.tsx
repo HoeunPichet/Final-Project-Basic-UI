@@ -21,8 +21,9 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { TextValidation } from "@/components/feature/fallback/text-validation"
 import { SelectCategoryZone } from "./select-category-zone"
+import { updateZoneInformation } from "@/action/zone/zone-action"
 
-export const EditZoneInformation: React.FC<{ payload: ZoneProps | null, items: ZoneCategoryProps[] }> = ({ payload, items }) => {
+export const EditZoneInformation: React.FC<{ zoneId: string, payload: ZoneProps | null, items: ZoneCategoryProps[] }> = ({ zoneId, payload, items }) => {
     const [isSubmit, setIsSubmit] = useState(false);
     const [open, setOpen] = useState(false);
     const images = payload?.pictureLink ? [{ url: payload.pictureLink }] : [];
@@ -42,10 +43,8 @@ export const EditZoneInformation: React.FC<{ payload: ZoneProps | null, items: Z
     const submitZone = async (data: EditZone) => {
         setIsSubmit(true);
 
-        console.log("ZZZZZZZZZZZZZZZZZ", data);
+        await updateZoneInformation(zoneId, data);
 
-        // Simulate a save operation
-        await new Promise((resolve) => setTimeout(resolve, 2000));
         setIsSubmit(false);
         setOpen(false);
     }
@@ -63,7 +62,7 @@ export const EditZoneInformation: React.FC<{ payload: ZoneProps | null, items: Z
                 name: payload?.zoneName || "",
                 videoLink: payload?.videoLink || "",
                 description: payload?.description || "",
-                categoryId: payload?.zoneCategoryName || "",
+                categoryId: payload?.zoneCategoryId || "",
                 pictureLink: payload?.pictureLink || "",
                 file: undefined,
             });

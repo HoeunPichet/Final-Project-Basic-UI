@@ -127,6 +127,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
 
                 // Call server action that uses your registration service
                 const result = await registerMuseumAction(registrationData);
+                console.log("result" , result)
                 if (result?.data?.status === "CREATED") {
                     toast.success('message' in result && result.message ? result.message : "Museum registration completed successfully!");
 
