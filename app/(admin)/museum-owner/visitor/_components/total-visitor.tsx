@@ -1,12 +1,44 @@
-import { JSX } from "react";
 import { VisitorChart } from "./visitor-chart";
 import { Profile2User } from "iconsax-reactjs";
 import { SearchTable } from "@/components/feature/input/search-table";
 import Pagination from "@/components/feature/lib/pagination";
 import { Showing } from "@/components/feature/lib/showing";
 import Image from "next/image";
+import {apiRequest} from "@/utils/api";
+import {ApiResponse, PageProps, PaginationProps} from "@/types/response";
 
-export default function TotalVisitor(): JSX.Element {
+type VisitorProps = {
+    visitorId: string;
+    "appUserRegister": {
+        "userId": string;
+        "email": string;
+    };
+    "fullName": string;
+    "contactNumber": string;
+    "gender": string;
+    "profileImageLink": string;
+};
+
+type VisitorComponentProps = {
+    items: VisitorProps[];
+    pagination: PaginationProps;
+};
+
+export default async function TotalVisitor({searchParams}: PageProps) {
+
+    const resolvedParams = await searchParams;
+    const page = resolvedParams?.page || 1;
+    const size = resolvedParams?.size || 10;
+
+    const responseVisitors = await apiRequest<ApiResponse<VisitorComponentProps>>(
+        `/visitors/museum/filter?page=${page}&size=${size}`
+    );
+
+    console.log("visitors: ", responseVisitors);
+
+    const visitors = responseVisitors?.payload?.items;
+    const paging = responseVisitors?.payload?.pagination;
+
     return (
         <>
             <VisitorChart />
@@ -31,30 +63,31 @@ export default function TotalVisitor(): JSX.Element {
                     </tr>
                 </thead>
                 <tbody>
-                    {Array.from({ length: 10 }, (_, index) => (
-                        <tr key={index}>
-                            <td>{index + 1}</td>
+
+                    { visitors?.map(visitor => (
+                        <tr key={visitor.visitorId}>
+                            <td>{visitor.visitorId}</td>
                             <td className="inline-flex h-full items-center gap-2">
                                 <Image
-                                    src={"/profile/man.webp"}
+                                    src={visitor.profileImageLink}
                                     className="w-8 h-8 rounded-full object-cover border-2 border-grey-100"
                                     width={25}
                                     height={25}
-                                    alt="Picture"
+                                    alt="Profile Picture"
                                 />
-                                <span className="text-p1">Pheng Bunath</span>
+                                <span className="text-p1">{visitor.fullName}</span>
                             </td>
                             <td className="text-center">
-                                pheng.bunath{index + 1}@gmail.com
+                                {visitor.appUserRegister.email}
                             </td>
-                            <td className="text-center">Female</td>
-                            <td className="text-center">088 711 5088</td>
+                            <td className="text-center">{visitor.gender}</td>
+                            <td className="text-center">{visitor.contactNumber}</td>
                         </tr>
-                    ))}
+                    )) }
                 </tbody>
             </table>
             <div className="flex w-full justify-between items-center gap-5 pt-5 border-t border-grey-100">
-                <Pagination />
+                <Pagination paging={paging} scroll={false} />
                 <Showing />
             </div>
         </>
