@@ -6,9 +6,15 @@ import { getSession } from "./utils/session"
 type UserRole = "ROLE_VISITOR" | "ROLE_MUSEUM_OWNER" | "ROLE_ADMIN" 
 
 export default async function middleware(req: NextRequest) {
+  const { pathname } = req.nextUrl;
+  
+  // IMPORTANT: Skip NextAuth API routes to prevent redirect loops
+  if (pathname.startsWith('/api/auth')) {
+    return NextResponse.next();
+  }
+  
   const session = await getSession();
   // Access your custom data
-  const { pathname } = req.nextUrl;
   const isLoggedIn = !!session;
   const userRole = session?.payload?.user?.appUserRegister?.role as UserRole;
   
@@ -29,6 +35,7 @@ export default async function middleware(req: NextRequest) {
     
     // Visitor routes (can make bookings)
     visitor: [
+      "/",
       "/events",
       "/profile", 
       "/museum",
@@ -162,10 +169,16 @@ function redirectToLogin(nextUrl: URL): NextResponse {
   )
 }
 
-// NextAuth.js recommended matcher
+// NextAuth.js recommended matcher - Updated to exclude NextAuth API routes
 export const config = {
   matcher: [
-    '/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)',
-    '/(api|trpc)(.*)',
+    /*
+     * Match all request paths except for the ones starting with:
+     * - api/auth (NextAuth API routes)
+     * - _next/static (static files)
+     * - _next/image (image optimization files)
+     * - favicon.ico (favicon file)
+     */
+    '/((?!api/auth|_next/static|_next/image|favicon.ico).*)',
   ],
 }
