@@ -93,7 +93,7 @@ export const DetailsBooking: FC<BookingDetailsComponentProps> = ({ bookingData }
                         <div className="flex flex-col gap-4">
                             <BookingInfoItem
                                 label="Museum"
-                                value={bookingData.museum?.name || 'N/A'}
+                                value={bookingData.museumName || 'N/A'}
                             />
                             <BookingInfoItem
                                 label="Booking Date"
@@ -107,6 +107,10 @@ export const DetailsBooking: FC<BookingDetailsComponentProps> = ({ bookingData }
                                 label="Slot Amount"
                                 value={bookingData.slotAmount || 'N/A'}
                             />
+                             <BookingInfoItem
+                                label="Total price"
+                                value={bookingData.totalPrice || 'N/A'}
+                            />
                         </div>
                     </div>
                 </div>
@@ -119,7 +123,7 @@ export const DetailsBooking: FC<BookingDetailsComponentProps> = ({ bookingData }
                 <div className="w-full h-64 flex items-center justify-center rounded-lg">
                     {bookingData.qrCode ? (
                         <Image
-                            src={QR} 
+                            src={bookingData.qrCodeData.dataUrl} 
                             alt="QR Code" 
                             width={200} 
                             height={200}
