@@ -38,7 +38,7 @@ export default async function DeatailsZonePage({ params }: PageProps): Promise<J
                                 Zone Information
                             </h2>
                             <div className="flex w-full justify-end">
-                                <EditZoneInformation payload={zone} items={category} />
+                                <EditZoneInformation zoneId={zoneId} payload={zone} items={category} />
                             </div>
 
                         </div>

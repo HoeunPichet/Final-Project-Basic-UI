@@ -94,8 +94,8 @@ const Events: React.FC<EventComponentProps> = ({
                                         >
                                             <div className="relative">
                                                 <SmartImage
-                                                    src={item?.imageLinks?.images[0] || "/placeholder.png"}
-                                                    className="w-full h-72 object-cover"
+                                                    src={item?.imageLinks?.images[0] || ""}
+                                                    className="w-full h-72 object-cover !bg-grey-50"
                                                     width={400}
                                                     height={280}
                                                     alt={item?.title}
@@ -142,7 +142,6 @@ const Events: React.FC<EventComponentProps> = ({
                                                         <dd className="text-s2 text-primary-700">
                                                             {formatDate(item?.startDate)}
                                                         </dd>
-                                                        <dd>{formatDate("2025-07-11T08:35:13")}</dd>
                                                         <dd className="text-s2 text-grey-900">
                                                             -
                                                         </dd>
@@ -162,8 +161,8 @@ const Events: React.FC<EventComponentProps> = ({
                                         >
                                             <div className="relative">
                                                 <SmartImage
-                                                    src={item?.imageLinks?.images[0] || "/placeholder.png"}
-                                                    className="w-full h-72 object-cover"
+                                                    src={item?.imageLinks?.images[0] || ""}
+                                                    className="w-full h-72 object-cover !bg-grey-50"
                                                     width={400}
                                                     height={280}
                                                     alt={item?.title}

@@ -5,12 +5,20 @@ import { Breadcrumb } from "@/components/layout/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "iconsax-reactjs";
 import { Plus } from "lucide-react";
-import React, { JSX } from "react";
+import React, { JSX, Suspense } from "react";
 import Link from "next/link";
 import { GroupEvents } from "./_components/group-events";
+import { PageProps } from "@/types/response";
+import { EventSkeleton } from "./_components/event-skeleton";
 
-export default async function EventsPage(): Promise<JSX.Element> {
+export default async function EventsPage({ searchParams }: PageProps): Promise<JSX.Element> {
     const breadcrumbs = ["Home", "Events"];
+
+    const resolveSearchParams = await searchParams;
+    const page = resolveSearchParams?.page || '1';
+    const search = resolveSearchParams?.search || '';
+    const show = resolveSearchParams?.show || '10';
+    const suspenseKey = `${page}-${search}-${show}`;
 
     return (
         <>
@@ -37,7 +45,9 @@ export default async function EventsPage(): Promise<JSX.Element> {
                     </div>
 
                     <div className="w-full grid mt-12 gap-12">
-                        <GroupEvents />
+                        <Suspense key={suspenseKey} fallback={<EventSkeleton />}>
+                            <GroupEvents searchParams={searchParams} />
+                        </Suspense>
                     </div>
                 </Innercard>
             </Maincard>
