@@ -1,6 +1,6 @@
 import Image from "next/image"
 import QR from "../../../public/qr/qr-1.png";
-import bank from "../../../public/qr/ppcbank.svg"
+import bank from "../../../public/qr/kb.svg"
 import webill from "../../../public/banner/webill365_logo.svg";
 export default function QrCode() {
     return (
@@ -13,12 +13,12 @@ export default function QrCode() {
                     </div>
 
                     <div className="space-y-4">
-                        <Image src={bank} alt="ppcbank" className="object-cover" width={200} height={200} />
+                        <Image src={bank} alt="KB Prasac Bank" className="object-cover" width={200} height={200} />
 
                         <div className="space-y-3">
                             <div>
                                 <h4 className="text-gray-500 font-medium">Bank Name</h4>
-                                <p className="text-gray-800 font-medium">Phnom Penh Commercial Bank</p>
+                                <p className="text-gray-800 font-medium">KB Prasac Bank</p>
                             </div>
 
                             <div>
