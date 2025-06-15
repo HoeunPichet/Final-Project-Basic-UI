@@ -1,7 +1,6 @@
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { AppSidebarOwer } from "@/components/ui/app-sidebar-owner";
-import { Suspense } from "react";
 import { RightDrawer } from "@/components/layout/right-drawer";
 
 export default function DashboardLayout({
@@ -26,9 +25,7 @@ export default function DashboardLayout({
                         </div>
                     </div>
                 </div>
-                <Suspense fallback={<p>Loading...</p>}>
-                    {children}
-                </Suspense>
+                {children}
             </main>
         </SidebarProvider>
     )
