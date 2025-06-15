@@ -15,6 +15,7 @@ export type SessionResponse = {
             profileImageLink?: string;
             createdAt?: string;
             updatedAt?: string | null;
+            role:string 
         };
     };
     status?: string;

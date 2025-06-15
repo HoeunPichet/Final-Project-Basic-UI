@@ -12,7 +12,7 @@ import { NavbarItems } from "./navbar-items";
 import { auth } from "@/auth";
 import { apiRequest } from "@/utils/api";
 import { ApiResponse } from "@/types/response";
-
+import defaultimage  from "../../public/profile/default.jpg";
 interface VisitorHeaderProps {
     sticky?: boolean;
 }
@@ -91,13 +91,13 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
 
                                                 <div className="relative group">
                                                     <Link href={"/profile"}>
-                                                        <div className="flex items-center gap-2 rounded-full lg:pr-3 bg-[#F3F3F3] hover:bg-gray-200 transition-colors">
+                                                        <div className="rounded-full lg:pr-3 transition-colors">
                                                             <div className="relative w-10 h-10 shrink-0">
                                                                 <Image
                                                                     src={
                                                                         profileData?.profileImageLink ||
                                                                         session?.user?.image ||
-                                                                        "https://github.com/shadcn.png"
+                                                                        defaultimage
                                                                     }
                                                                     alt={
                                                                         profileData?.fullName ||
@@ -108,15 +108,6 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
                                                                     className="rounded-full object-cover"
                                                                 />
                                                             </div>
-                                                            <h6 className="shrink-0 hidden xl:block text-btn-sm w-full max-w-28 line-clamp-1">
-                                                                {
-                                                                    // Priority order: API profile data > Session payload > Session name
-                                                                    profileData?.fullName ||
-                                                                    (session?.user as any)?.payload?.user?.fullName ||
-                                                                    session?.user?.name ||
-                                                                    "User"
-                                                                }
-                                                            </h6>
                                                         </div>
                                                     </Link>
                                                 </div>

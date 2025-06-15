@@ -14,7 +14,7 @@ import { toast } from "sonner"; // or your preferred toast library
 import { PasswordChangeFormData, passwordChangeSchema, ProfileFormData, profileSchema } from "../_lib/validations-profile";
 import { uploadMuseumImageAction } from "@/action/auth/logo-museum-action";
 import { updatePasswordAction, updateProfileAction } from "@/action/profile/update-profile-action";
-
+import  defaultprofile  from "../../../../public/profile/default.jpg";
 
 
 interface UserData {
@@ -41,7 +41,7 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
     const [isPasswordPending, startPasswordTransition] = useTransition();
     const [isImageUploading, setIsImageUploading] = useState(false);
 
-    const defaultImage = "https://github.com/shadcn.png";
+    const defaultImage = defaultprofile;
 
     // Profile form
     const profileForm = useForm<ProfileFormData>({
@@ -373,6 +373,7 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
                                     <>
                                         <DatePicker
                                             disabled={!isEditingProfile}
+                                            value={field.value}
                                             onChange={(date) => {
                                                 if (date) {
                                                     // Create local date string without timezone conversion

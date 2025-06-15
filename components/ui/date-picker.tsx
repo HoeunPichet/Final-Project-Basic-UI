@@ -17,7 +17,7 @@ interface DatePickerProps {
   onChange?: (date: Date | null) => void;
   placeholder?: string;
   className?: string;
-  value?: string; // for controlled component
+  value?: string | null; // for controlled component
   defaultValue?: string; // for initial value
 }
 
