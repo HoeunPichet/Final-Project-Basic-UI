@@ -1,5 +1,5 @@
 import Image from "next/image"
-import QR from "../../../public/qr/qr-1.png";
+import QR from "../../../public/qr/qr-2.png";
 import bank from "../../../public/qr/kb.svg"
 import webill from "../../../public/banner/webill365_logo.svg";
 export default function QrCode() {
@@ -23,7 +23,7 @@ export default function QrCode() {
 
                             <div>
                                 <h4 className="text-gray-500 font-medium">Bill account no.</h4>
-                                <p className="text-gray-800 font-medium">9700000075405(PHENG BUNATH)</p>
+                                <p className="text-gray-800 font-medium">9700000075405(DEAP SOKREAKSMEY)</p>
                             </div>
                         </div>
                     </div>
