@@ -52,7 +52,7 @@ const Pagination: React.FC<{
         };
 
         const currentPage = paging.currentPage;
-        const totalPages = paging.totalPages;
+        const totalPages = paging.totalPages == 0 ? 1 : paging.totalPages;
 
         const generatePageNumbers = () => {
             const pages = [];
