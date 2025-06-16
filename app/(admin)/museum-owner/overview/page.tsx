@@ -3,25 +3,31 @@ import Maincard from '@/components/feature/card/main-card';
 import TrendCard from '@/components/feature/card/trend-card';
 import { Breadcrumb } from '@/components/layout/breadcrumb'
 import { Profile2User, Ticket } from 'iconsax-reactjs';
-import React, { JSX } from 'react'
+import React from 'react'
 import { ChartOverview } from './_components/chart-overview';
 import { ChartArea } from 'lucide-react';
 import Link from 'next/link';
 import Innercard from '@/components/feature/card/inner-card';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
+import { apiRequest } from '@/utils/api';
+import { ApiResponse } from '@/types/response';
+import { OverviewProps } from '@/types/overview';
 
-export default function OverviewPage(): JSX.Element {
+
+export default async function OverviewPage() {
     const breadcrumbs = ["Home", "Overview"];
-
+    const response = await apiRequest<ApiResponse<OverviewProps>>(`/favorites/stat`);
+    const overviews = response?.payload || null;
+    console.log("overview" , overviews)
     return (
         <>
             <Breadcrumb main="Dashboard" items={breadcrumbs} />
             <Maincard>
                 <div className="grid w-full grid-cols-3 gap-7">
-                    <TrendCard title="Total Followers" amount={1563} icon={<Profile2User />} percent={15} />
-                    <TrendCard title="New Followers" amount={48} icon={<Profile2User />} percent={-10} />
-                    <TrendCard title="New Bookings" amount={15} icon={<Ticket />} percent={23.5} />
+                    <TrendCard title="Total Followers" amount={overviews?.totalFollowers?.value || 0} icon={<Profile2User />} percent={overviews?.totalFollowers?.percentageChange || 0} />
+                    <TrendCard title="New Followers" amount={overviews?.newFollowers?.value || 0} icon={<Profile2User />} percent={overviews?.newFollowers?.percentageChange || 0} />
+                    <TrendCard title="New Bookings" amount={overviews?.newBooking?.value || 0} icon={<Ticket />} percent={overviews?.newBooking?.percentageChange || 0} />
                 </div>
 
                 {/* Chart */}

@@ -3,9 +3,9 @@ import { ArrowDown, ArrowUp, Icon } from "iconsax-reactjs";
 
 type TrendCardProps = {
     title: string;
-    amount: number;
+    amount: number | 0 ;
     icon: ReactElement<Icon>;
-    percent: number;
+    percent: number | 0;
 };
 
 const TrendCard: React.FC<TrendCardProps> = ({ title, amount, icon, percent }) => {

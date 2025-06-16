@@ -39,6 +39,16 @@ export type MuseumDetailProps = {
     updatedAt?: string | null;
 };
 
+export type FavoriteMuseumProps = {
+    museumId: string;
+    museumEmail: string;
+    museumName: string;
+    logoLink: string;
+    museumAddress: string | null;
+    isFavorite: boolean;
+    favoriteMuseumSchedule: [];
+};
+
 // Type for the museum payload structure from API
 export type MuseumPayload = {
     items: Museum[];

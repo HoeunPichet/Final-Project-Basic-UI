@@ -8,7 +8,7 @@ import LoadingForm from "@/components/feature/loading/loading-form";
 import loadingImageGrey from "../../../../public/loading/loading-grey.svg";
 
 interface LoginGoogleProps {
-    role: 'visitor' | 'museum-owner';
+    role: "visitor" | "museum-owner" | "";
     isLoading?: boolean;
 }
 
@@ -41,9 +41,9 @@ const LoginGoogle: FC<LoginGoogleProps> = ({
             className="flex items-center justify-center cursor-pointer gap-2 bg-white rounded-md border border-grey-400 px-4 py-2.5 hover:bg-grey-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
             {isGoogleLoading ? (
-                <LoadingForm 
-                    title="Signing in..." 
-                    imageSrc={loadingImageGrey} 
+                <LoadingForm
+                    title="Signing in..."
+                    imageSrc={loadingImageGrey}
                     titleColor="text-grey-200"
                 />
             ) : (

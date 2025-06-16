@@ -1,5 +1,3 @@
-"use client";
-
 import Innercard from "@/components/feature/card/inner-card";
 import Maincard from "@/components/feature/card/main-card";
 import { Breadcrumb } from "@/components/layout/breadcrumb";
@@ -10,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import FileUpload from "@/components/ui/upload-file";
 import Link from "next/link";
-import { JSX, useState } from "react";
+import { JSX } from "react";
 
 const defaultImages = [
     {
@@ -28,25 +26,15 @@ const defaultImages = [
 export default function UpdateEventPage(): JSX.Element {
     const breadcrumbs = ["Home", "Events", "Update"];
 
-    const [eventData, setEventData] = useState({
+    const eventData = {
         title: "International Museum Day",
         subtitle: "A Global Celebration of Museums and Their Impact",
-        startDate: new Date("2025-06-12"),
-        endDate: new Date("2025-06-13"),
+        startDate: "2025-06-12",
+        endDate: "2025-06-13",
         content:
             "International Museum Day (IMD) is an annual event held on May 18 , organized by the International Council of Museums (ICOM) in cooperation with UNESCO. This special day unites museums, cultural institutions, and communities around the world to highlight the essential role that museums play in preserving heritage, promoting education, fostering intercultural dialogue, and driving sustainable development.",
         accessibilityNote:
             "♿ Wheelchair Access All entrances, galleries, elevators, and restrooms are wheelchair accessible. Ramps and wide doorways ensure smooth navigation throughout the museum.",
-    });
-
-    const handleInputChange = (
-        field: string,
-        value: string | Date | undefined
-    ) => {
-        setEventData((prev) => ({
-            ...prev,
-            [field]: value,
-        }));
     };
 
     return (
@@ -64,12 +52,6 @@ export default function UpdateEventPage(): JSX.Element {
                                 <Input
                                     placeholder="Name"
                                     value={eventData.title}
-                                    onChange={(e) =>
-                                        handleInputChange(
-                                            "title",
-                                            e.target.value
-                                        )
-                                    }
                                 />
                             </div>
                             <div>
@@ -77,12 +59,6 @@ export default function UpdateEventPage(): JSX.Element {
                                 <Input
                                     placeholder="Subtitle"
                                     value={eventData.title}
-                                    onChange={(e) =>
-                                        handleInputChange(
-                                            "title",
-                                            e.target.value
-                                        )
-                                    }
                                 />
                             </div>
                             <div className="flex flex-col">
@@ -99,12 +75,6 @@ export default function UpdateEventPage(): JSX.Element {
                                     placeholder="Write your Content"
                                     className="h-27 border-grey-400"
                                     value={eventData.content}
-                                    onChange={(e) =>
-                                        handleInputChange(
-                                            "title",
-                                            e.target.value
-                                        )
-                                    }
                                 />
                             </div>
                             <div>
@@ -115,12 +85,6 @@ export default function UpdateEventPage(): JSX.Element {
                                     placeholder="Write your Accessibility Note"
                                     className="h-27 border-grey-400 text-p1"
                                     value={eventData.accessibilityNote}
-                                    onChange={(e) =>
-                                        handleInputChange(
-                                            "title",
-                                            e.target.value
-                                        )
-                                    }
                                 />
                             </div>
                         </div>

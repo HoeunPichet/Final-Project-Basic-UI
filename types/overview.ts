@@ -1,6 +1,15 @@
-//Define the expected data structure
-export type OverviewState = {
-    totalFollowers?:number;
-    newFollowers?:number;
-    newBookings?:number;
-}
+export type OverviewProps = {
+    totalFollowers: {
+        value : number | 0;
+        percentageChange : number | 0 ;
+    },
+    newFollowers:{
+        value : number | 0;
+        percentageChange : number | 0  ;
+    },
+    newBooking:{
+        value : number | 0;
+        percentageChange : number | 0 ;
+    }
+
+};

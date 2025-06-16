@@ -4,22 +4,25 @@ import { TextalignRight } from "iconsax-reactjs";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 
 type NavItem = {
     name: string;
     href: string;
+    translationKey: string;
 };
 
 const navigationItems: NavItem[] = [
-    { name: "Explore", href: "/" },
-    { name: "Museum", href: "/museum" },
-    { name: "Events", href: "/events" },
-    { name: "About us", href: "/about-us" },
-    { name: "FAQ", href: "/faq" },
+    { name: "Explore", href: "/", translationKey: "explore" },
+    { name: "Museum", href: "/museum", translationKey: "museum" },
+    { name: "Events", href: "/events", translationKey: "event" },
+    { name: "About us", href: "/about-us", translationKey: "about us" },
+    { name: "FAQ", href: "/faq", translationKey: "faq" },
 ];
 
 export const NavbarItems: React.FC<{ mobile?: boolean }> = ({ mobile = false }) => {
     const pathname = usePathname();
+    const t = useTranslations('navigation');
     const [isOpen, setIsOpen] = useState<boolean>(false);
     const contentRef = useRef<HTMLDivElement>(null);
 
@@ -60,7 +63,7 @@ export const NavbarItems: React.FC<{ mobile?: boolean }> = ({ mobile = false }) 
                                     : "text-p1 text-black"
                                     }`}
                             >
-                                {item.name}
+                                {t(item.translationKey)}
                             </Link>
                         );
                     })}
@@ -93,7 +96,7 @@ export const NavbarItems: React.FC<{ mobile?: boolean }> = ({ mobile = false }) 
                                             : "text-p1 text-black"
                                             }`}
                                     >
-                                        {item.name}
+                                        {t(item.translationKey)}
                                     </Link>
                                 );
                             })}
