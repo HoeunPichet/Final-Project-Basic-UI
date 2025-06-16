@@ -8,7 +8,7 @@ import { Searching } from "./searching";
 import { Suspense } from "react";
 import { ColectionSkeleton } from "./collection-skeleton";
 
-type CategoryProps = {
+export type CategoryProps = {
     museumCategoryId: string;
     name: string;
 }
