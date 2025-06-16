@@ -9,7 +9,7 @@ import Link from "next/link";
 import { useCallback, useState } from "react";
 import { DatePicker } from "@/components/ui/date-picker";
 import { RequiredStar } from "@/components/feature/label/required-star";
-import { CreateEvent, createEventSchema } from "@/schema/event-schema";
+import { UpdateEventZod, updateEventSchema } from "@/schema/event-schema";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { TextValidation } from "@/components/feature/fallback/text-validation";
@@ -35,8 +35,9 @@ export const EditEventForm: React.FC<{ event: EventProps | null }> = ({ event })
         handleSubmit,
         control,
         formState: { errors },
-    } = useForm<CreateEvent>({
-        resolver: zodResolver(createEventSchema),
+        setError
+    } = useForm<UpdateEventZod>({
+        resolver: zodResolver(updateEventSchema),
         mode: "onChange"
     });
 
@@ -45,10 +46,27 @@ export const EditEventForm: React.FC<{ event: EventProps | null }> = ({ event })
         console.log(defaultImage);
     }, [defaultImage]);
 
-    const submitEvent = async (data: CreateEvent) => {
+    const submitEvent = async (data: UpdateEventZod) => {
+        if (new Date(data.startDate) > new Date(data.endDate)) {
+            setError("endDate", {
+                type: "manual",
+                message: "End date must be equal or greater than start date"
+            });
+            return;
+        }
+
+        // Check if there are no images at all
+        if (remainImage.length === 0 && (!data.imageLinks || data.imageLinks.length === 0)) {
+            setError("imageLinks", {
+                type: "manual",
+                message: "At least one image is required"
+            });
+            return;
+        }
+
         setIsSubmit(true);
         const uploadedFiles = await Promise.all(
-            data.imageLinks.map(async (file) => {
+            (data.imageLinks ?? []).map(async (file) => {
                 return await uploadFile({ file: file, type: "IMAGE" });
             })
         );

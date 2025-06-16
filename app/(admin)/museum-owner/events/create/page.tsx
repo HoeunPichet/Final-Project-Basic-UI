@@ -12,7 +12,7 @@ import Link from "next/link";
 import { JSX, useState } from "react";
 import { DatePicker } from "@/components/ui/date-picker";
 import { RequiredStar } from "@/components/feature/label/required-star";
-import { CreateEvent, createEventSchema } from "@/schema/event-schema";
+import { CreateEventZod, createEventSchema } from "@/schema/event-schema";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { TextValidation } from "@/components/feature/fallback/text-validation";
@@ -31,12 +31,21 @@ export default function CreateEventPage(): JSX.Element {
         handleSubmit,
         control,
         formState: { errors },
-    } = useForm<CreateEvent>({
+        setError
+    } = useForm<CreateEventZod>({
         resolver: zodResolver(createEventSchema),
         mode: "onChange"
     });
 
-    const submitEvent = async (data: CreateEvent) => {
+    const submitEvent = async (data: CreateEventZod) => {
+        if (new Date(data.startDate) > new Date(data.endDate)) {
+            setError("endDate", {
+                type: "manual",
+                message: "End date must be equal or greater than start date"
+            });
+            return;
+        }
+
         setIsSubmit(true);
         const uploadedFiles = await Promise.all(
             data.imageLinks.map(async (file) => {

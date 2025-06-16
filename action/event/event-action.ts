@@ -3,6 +3,7 @@
 import { CreateEventProps } from "@/types/events";
 import { ApiResponse } from "@/types/response";
 import { apiRequest } from "@/utils/api";
+import { addOneDay } from "@/utils/format";
 
 type CreateEventComponentProps = {
     data: CreateEventProps;
@@ -25,8 +26,8 @@ export const createEvent = async ({
             title: data?.title || "",
             subTitle: data?.subTitle || "",
             content: data?.content || "",
-            startDate: new Date(data?.startDate) || "",
-            endDate: new Date(data?.endDate) || "",
+            startDate: addOneDay(data?.startDate) || "",
+            endDate: addOneDay(data?.endDate) || "",
             curator: data?.curator || "",
             accessibilityNote: data?.accessibilityNote || "",
             imageLinks: imageLinks,
@@ -47,8 +48,8 @@ export const updateEvent = async ({
             title: data?.title || "",
             subTitle: data?.subTitle || "",
             content: data?.content || "",
-            startDate: new Date(data?.startDate) || "",
-            endDate: new Date(data?.endDate) || "",
+            startDate: addOneDay(data?.startDate) || "",
+            endDate: addOneDay(data?.endDate) || "",
             curator: data?.curator || "",
             accessibilityNote: data?.accessibilityNote || "",
             imageLinks: imageLinks,
