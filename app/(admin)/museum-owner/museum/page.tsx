@@ -1,10 +1,9 @@
 import Innercard from '@/components/feature/card/inner-card';
 import Maincard from '@/components/feature/card/main-card';
 import { Breadcrumb } from '@/components/layout/breadcrumb'
-import FileUpload from '@/components/ui/upload-file';
 import { Call, Category2, I3Dcube, Layer, Location, Message } from 'iconsax-reactjs';
 import Image from 'next/image';
-import React, { JSX } from 'react'
+import React from 'react'
 import { UploadBanner } from './_components/upload-banner';
 import { EditMuseum } from './_components/edit-museum';
 import { EditTicket } from './_components/edit-ticket';
@@ -12,23 +11,26 @@ import { EditContact } from './_components/edit-contact';
 import { EditLocation } from './_components/edit-location';
 import { EditSchedule } from './_components/edit-schedule';
 import { WebillForm } from './_components/webill-form';
+import { EditLandscape } from './_components/edit-landscape';
+import { TicketInfoProps } from '@/types/ticket';
+import { ApiResponse } from '@/types/response';
+import { apiRequest } from '@/utils/api';
+import { ProfileMuseumProps } from '@/types/profile-museum';
 
-const defaultImages = [
-    {
-        url: "https://image-tc.galaxy.tf/wijpeg-87c83dri3kglj836kubeiybcf/the-national-museum-3.jpg",
-        name: "Landscape 1",
-        size: "543 KB"
-    },
-    {
-        url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0c/71/83/bc/photo1jpg.jpg?w=900&h=500&s=1",
-        name: "Landscape 2",
-        size: "788 KB"
-    },
-];
-
-export default function MusuemPage(): JSX.Element {
+export default async function MusuemPage(){
     const breadcrumbs = ["Home", "Musuem"];
-
+    const response = await apiRequest<ApiResponse<TicketInfoProps>>(`/tickets`);
+     const responseProfile = await apiRequest<ApiResponse<ProfileMuseumProps>>(`/profile/museum-owner`, {
+            fetchOptions: {
+                next: {
+                    tags: ["profile-museum"]
+                }
+            }
+        });
+    console.log("response" ,response)
+    const profile = responseProfile?.payload || null;
+    console.log("profile " ,profile)
+    const tickets = response?.payload || null;
     return (
         <>
             <Breadcrumb main="Musuem Management" items={breadcrumbs} />
@@ -36,7 +38,7 @@ export default function MusuemPage(): JSX.Element {
                 {/* Museum Banner */}
                 <div className="grid w-full bg-white shadow-600 relative overflow-hidden rounded-md">
                     <div className="absolute top-0 left-0 w-full h-full bg-black/30 flex items-center justify-center drop-shadow-600">
-                        <h3 className="text-h3 text-white">National Museum of Cambodia</h3>
+                        <h3 className="text-h3 text-white">{profile?.name}</h3>
                     </div>
                     <div className="absolute right-5 bottom-5">
                         <UploadBanner />
@@ -90,13 +92,19 @@ export default function MusuemPage(): JSX.Element {
                         </div>
 
                         {/* Upload Landscape */}
-                        <Innercard>
-                            <FileUpload
-                                className="upload-landscape"
-                                multiple={true}
-                                maxFiles={10}
-                                defaultImages={defaultImages}
-                            />
+                        <Innercard className="gap-5">
+                            <h5 className="text-h5 text-grey-900">Upload Landscape</h5>
+                            <div className="px-3 py-3 rounded-md border border-grey-400 grid grid-cols-3 gap-2 w-full">
+                                <Image alt={"Museum"} className='w-55 h-50 object-cover rounded-md border-1 border-grey-100' src={"https://i.pinimg.com/474x/bb/2c/db/bb2cdb6d8c3fe02df4c42a96b998dda5.jpg"} width={900} height={900} />
+                                <Image alt={"Museum"} className='w-55 h-50 object-cover rounded-md border-1 border-grey-100' src={"https://i.pinimg.com/474x/bb/2c/db/bb2cdb6d8c3fe02df4c42a96b998dda5.jpg"} width={900} height={900} />
+                                <Image alt={"Museum"} className='w-55 h-50 object-cover rounded-md border-1 border-grey-100' src={"https://i.pinimg.com/474x/bb/2c/db/bb2cdb6d8c3fe02df4c42a96b998dda5.jpg"} width={900} height={900} />
+                                <Image alt={"Museum"} className='w-55 h-50 object-cover rounded-md border-1 border-grey-100' src={"https://i.pinimg.com/474x/bb/2c/db/bb2cdb6d8c3fe02df4c42a96b998dda5.jpg"} width={900} height={900} />
+                                <Image alt={"Museum"} className='w-55 h-50 object-cover rounded-md border-1 border-grey-100' src={"https://i.pinimg.com/474x/bb/2c/db/bb2cdb6d8c3fe02df4c42a96b998dda5.jpg"} width={900} height={900} />
+                                <Image alt={"Museum"} className='w-55 h-50 object-cover rounded-md border-1 border-grey-100' src={"https://i.pinimg.com/474x/bb/2c/db/bb2cdb6d8c3fe02df4c42a96b998dda5.jpg"} width={900} height={900} />
+                            </div>
+                            <div className="flex w-full justify-end">
+                                <EditLandscape/>
+                            </div>
                         </Innercard>
                     </div>
                     <div className="col-span-2 grid gap-7 content-start">
@@ -124,16 +132,20 @@ export default function MusuemPage(): JSX.Element {
                             <h5 className="text-h5 text-grey-900">Ticket Prices</h5>
                             <div className="px-5 py-3 rounded-md border border-grey-400 grid gap-2">
                                 <div className="flex w-full items-center justify-between">
-                                    <p className="text-p1 text-grey-900">20,000 riels / $5.00</p>
+                                    <p className="text-p1 text-grey-900">{(tickets?.foreignPrice || 0)*4000} riels / ${tickets?.foreignPrice}</p>
                                     <p className="text-p1 text-grey-900">Foreigner</p>
                                 </div>
                                 <div className="flex w-full items-center justify-between">
-                                    <p className="text-p1 text-grey-900">4,000 riels / $1.00</p>
+                                    <p className="text-p1 text-grey-900">{(tickets?.localPrice || 0)*4000} riels / ${tickets?.localPrice}</p>
                                     <p className="text-p1 text-grey-900">Local</p>
+                                </div>
+                                <div className="flex w-full items-center justify-between">
+                                    <p className="text-p1 text-grey-900">TotalSlot</p>
+                                    <p className="text-p1 text-grey-900">{tickets?.totalSlot || "N/A"}</p>
                                 </div>
                             </div>
                             <div className="flex w-full justify-end">
-                                <EditTicket />
+                                <EditTicket foreignPrice={tickets?.foreignPrice || 0} localPrice={tickets?.localPrice || 0} totalSlot={tickets?.totalSlot || 0}/>
                             </div>
                         </Innercard>
 
@@ -142,18 +154,18 @@ export default function MusuemPage(): JSX.Element {
                             <h6 className="text-s1 text-grey-900">Contact Information</h6>
                             <div className="flex items-center gap-3">
                                 <Call size={16} className="[&>*]:stroke-primary-700" />
-                                <p className="text-p1 text-grey-900">(+855) 12 345 678</p>
+                                <p className="text-p1 text-grey-900">{profile?.contactNumber || "N/A"}</p>
                             </div>
                             <div className="flex items-center gap-3">
                                 <Message size={16} className="[&>*]:stroke-primary-700" />
-                                <p className="text-p1 text-grey-900">nmcinfo@museum.com</p>
+                                <p className="text-p1 text-grey-900">{profile?.appUserRegister?.email}</p>
                             </div>
                             <div className="flex items-center gap-3">
                                 <Location size={16} className="[&>*]:stroke-primary-700" />
-                                <p className="text-p1 text-grey-900">STREET 123, PHNOM PENH</p>
+                                <p className="text-p1 text-grey-900">{profile?.address || "N/A"}</p>
                             </div>
                             <div className="flex w-full justify-end">
-                                <EditContact />
+                                <EditContact currentContactNumber={profile?.contactNumber || ""} />
                             </div>
                         </Innercard>
                     </div>

@@ -32,7 +32,6 @@ export default async function OverviewPage({ searchParams }: PageProps) {
     const followers = responseChart?.payload || [];
     const bookings = responseChartBooking?.payload || [];
     const topVisitors = responseTopVisitor?.payload || [];
-    console.log("TopVisitors", topVisitors)
     return (
         <>
             <Breadcrumb main="Dashboard" items={breadcrumbs} />
