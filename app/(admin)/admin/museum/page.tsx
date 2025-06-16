@@ -14,7 +14,9 @@ import { apiRequest } from "@/utils/api";
 import { Museum, MuseumCategoryProps } from "@/types/museum";
 import { ApiResponse, PageProps, PaginatedPayload } from "@/types/response";
 
-export default async function MuseumPage({ searchParams }: PageProps): Promise<JSX.Element> {
+export default async function MuseumPage({
+    searchParams,
+}: PageProps): Promise<JSX.Element> {
     const breadcrumbs = ["Home", "Museum"];
 
     // Resolve search params
@@ -32,7 +34,9 @@ export default async function MuseumPage({ searchParams }: PageProps): Promise<J
     // });
 
     // Fetch categories
-    const responseCategory = await apiRequest<ApiResponse<MuseumCategoryProps[]>>("/museum/categories/museum-category");
+    const responseCategory = await apiRequest<
+        ApiResponse<MuseumCategoryProps[]>
+    >("/museum/categories/museum-category");
     const categories = responseCategory?.payload || [];
     // console.log("MuseumPage categories:", JSON.stringify(categories, null, 2));
 
@@ -40,22 +44,24 @@ export default async function MuseumPage({ searchParams }: PageProps): Promise<J
     let tabCounts = { all: 0, request: 0, approve: 0 };
     try {
         // Get total count (all museums)
-        const allResponse = await apiRequest<ApiResponse<PaginatedPayload<Museum>>>(
-            `/museums/filter?page=1&size=1&status=ALL`
-        );
+        const allResponse = await apiRequest<
+            ApiResponse<PaginatedPayload<Museum>>
+        >(`/museums/filter?page=1&size=1&status=ALL`);
         tabCounts.all = allResponse?.payload?.pagination?.totalItems || 0;
 
         // Get request count
-        const requestResponse = await apiRequest<ApiResponse<PaginatedPayload<Museum>>>(
-            `/museums/filter?page=1&size=1&status=REQUEST`
-        );
-        tabCounts.request = requestResponse?.payload?.pagination?.totalItems || 0;
+        const requestResponse = await apiRequest<
+            ApiResponse<PaginatedPayload<Museum>>
+        >(`/museums/filter?page=1&size=1&status=REQUEST`);
+        tabCounts.request =
+            requestResponse?.payload?.pagination?.totalItems || 0;
 
         // Get approved count
-        const approvedResponse = await apiRequest<ApiResponse<PaginatedPayload<Museum>>>(
-            `/museums/filter?page=1&size=1&status=APPROVED`
-        );
-        tabCounts.approve = approvedResponse?.payload?.pagination?.totalItems || 0;
+        const approvedResponse = await apiRequest<
+            ApiResponse<PaginatedPayload<Museum>>
+        >(`/museums/filter?page=1&size=1&status=APPROVED`);
+        tabCounts.approve =
+            approvedResponse?.payload?.pagination?.totalItems || 0;
 
         // console.log("Tab counts:", tabCounts);
     } catch (error) {
@@ -64,8 +70,13 @@ export default async function MuseumPage({ searchParams }: PageProps): Promise<J
 
     // Fetch museum data
     let museums: Museum[] = [];
-    let pagination = { totalItems: 0, totalPages: 1, currentPage: 1, pageSize: 10 };
-    
+    let pagination = {
+        totalItems: 0,
+        totalPages: 1,
+        currentPage: 1,
+        pageSize: 10,
+    };
+
     try {
         // Fixed status mapping - the API expects specific status values
         const statusMap: { [key: string]: string } = {
@@ -73,10 +84,10 @@ export default async function MuseumPage({ searchParams }: PageProps): Promise<J
             request: "REQUEST", // For pending museums
             approve: "APPROVED", // For approved museums
         };
-        
+
         const status = statusMap[currentTab] || "ALL";
         const categoryParam = category === "-1" ? "" : category;
-        
+
         // console.log("API Parameters:", {
         //     page,
         //     size: 10,
@@ -86,12 +97,16 @@ export default async function MuseumPage({ searchParams }: PageProps): Promise<J
         //     museumSort: "popular"
         // });
 
-        const apiUrl = `/museums/filter?page=${page}&size=10&search=${encodeURIComponent(search)}&museumCategoryId=${categoryParam}&status=${status}&museumSort=popular`;
+        const apiUrl = `/museums/filter?page=${page}&size=10&search=${encodeURIComponent(
+            search
+        )}&museumCategoryId=${categoryParam}&status=${status}&museumSort=popular`;
         // console.log("API URL:", apiUrl);
-        
-        const response = await apiRequest<ApiResponse<PaginatedPayload<Museum>>>(apiUrl);
+
+        const response = await apiRequest<
+            ApiResponse<PaginatedPayload<Museum>>
+        >(apiUrl);
         // console.log("MuseumPage API response:", JSON.stringify(response, null, 2));
-        
+
         if (response?.payload?.items) {
             museums = response.payload.items.map((museum) => ({
                 ...museum,
@@ -107,21 +122,50 @@ export default async function MuseumPage({ searchParams }: PageProps): Promise<J
 
     // console.log("Final museums data:", museums);
     // console.log("Current tab:", currentTab);
-    console.log("Museums after status mapping:", museums.map(m => ({ name: m.name, isApproved: m.isApproved, status: m.status })));
+    console.log(
+        "Museums after status mapping:",
+        museums.map((m) => ({
+            name: m.name,
+            isApproved: m.isApproved,
+            status: m.status,
+        }))
+    );
 
+    // Fetch museum statistics
+    const statsResponse = await apiRequest<
+        ApiResponse<{
+            totalMuseum: { value: number; percentageChange: number };
+            newMuseum: { value: number; percentageChange: number };
+        }>
+    >("/museums/stat");
+    const museumStats: any = statsResponse?.payload || {
+        totalMuseum: { value: 0, percentageChange: 0 },
+        newMuseum: { value: 0, percentageChange: 0 },
+    };
+    console.log("museum state", museumStats.totalMuseum.value);
     return (
         <>
             <Breadcrumb main="User Management" items={breadcrumbs} />
             <Maincard>
                 <div className="grid grid-cols-3 w-full gap-7">
-                    <TrendCard title="Total Museums" amount={tabCounts.all} icon={<Bank />} percent={5.5} />
-                    <TrendCard title="New Museums" amount={tabCounts.approve} icon={<Bank />} percent={10} />
+                    <TrendCard
+                        title="Total Museums"
+                        amount={museumStats.totalMuseum.value}
+                        icon={<Bank />}
+                        percent={museumStats.totalMuseum.percentageChange}
+                    />
+                    <TrendCard
+                        title="New Museums"
+                        amount={museumStats.newMuseum.value}
+                        icon={<Bank />}
+                        percent={museumStats.newMuseum.percentageChange}
+                    />
                 </div>
                 <Innercard>
                     <MuseumTabbar tabCounts={tabCounts} />
                     <div className="flex w-full justify-between gap-5 mt-7">
-                        <CategorySelect 
-                            categories={categories} 
+                        <CategorySelect
+                            categories={categories}
                             currentCategory={category}
                         />
                         <SearchTable />
