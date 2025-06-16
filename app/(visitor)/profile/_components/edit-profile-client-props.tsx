@@ -203,7 +203,7 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
                     setIsEditingPassword(false);
                     passwordForm.reset();
                 } else {
-                    toast.error(result?.response?.errors?.message);
+                    toast.error(result?.response?.errors?.message || result?.response?.errors?.dob);
                 }
             } catch (error) {
                 toast.error('An unexpected error occurred');
@@ -374,13 +374,13 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
                                         <DatePicker
                                             disabled={!isEditingProfile}
                                             value={field.value}
-                                            onChange={(date) => {
+                                            onChange={(date: Date | null) => {
                                                 if (date) {
                                                     // Create local date string without timezone conversion
-                                                    const year = date.getFullYear();
-                                                    const month = String(date.getMonth() + 1).padStart(2, '0');
-                                                    const day = String(date.getDate()).padStart(2, '0');
-                                                    const localDateString = `${year}-${month}-${day}`;
+                                                    const year: number = date.getFullYear();
+                                                    const month: string = String(date.getMonth() + 1).padStart(2, '0');
+                                                    const day: string = String(date.getDate()).padStart(2, '0');
+                                                    const localDateString: string = `${year}-${month}-${day}`;
                                                     field.onChange(localDateString);
                                                 } else {
                                                     field.onChange(null);
