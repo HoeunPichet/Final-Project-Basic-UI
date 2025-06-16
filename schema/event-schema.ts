@@ -64,8 +64,8 @@ export const createEventSchema = z.object({
         .optional()
         .refine((value) => {
             if (!value || value.length === 0) return true;
-            return value.length >= 100;
-        }, "Accessibility note must be at least 100 characters")
+            return value.length >= 50;
+        }, "Accessibility note must be at least 50 characters")
         .refine((value) => {
             if (!value || value.length === 0) return true;
             return value.length <= 5000;

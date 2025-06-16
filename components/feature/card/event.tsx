@@ -215,7 +215,7 @@ const Events: React.FC<EventComponentProps> = ({
                                             className="absolute top-16 right-4 bg-white rounded-lg shadow-lg border z-20 min-w-[140px]"
                                         >
                                             <div className="">
-                                                <Link href={"/museum-owner/events/update"}>
+                                                <Link href={`/museum-owner/events/update/${item.eventId}`}>
                                                     <button className="w-full px-4 py-2 text-s2 text-grey-900 hover:bg-grey-50 transition-colors hover:cursor-pointer rounded-tl-md rounded-tr-md flex gap-x-2 items-center">
                                                         <Edit size={20} className="[&>*]:stroke-2 [&>*]:stroke-grey-900" />
                                                         Edit
