@@ -27,4 +27,16 @@ export const editTicketSchema = z.object({
     .max(10000, "Total slot cannot exceed 10,000"),
 })
 
+// Contact Number Validation Schema
+export const contactNumberSchema = z.object({
+  contactNumber: z
+    .string()
+    .min(1, "Contact number is required")
+    .regex(/^\d+$/, "Contact number must contain only digits")
+    .min(10, "Contact number must be at least 10 digits")
+    .max(15, "Contact number must not exceed 15 digits")
+});
+
+
 export type EditTicketFormData = z.infer<typeof editTicketSchema>
+export type ContactNumberFormData = z.infer<typeof contactNumberSchema>;

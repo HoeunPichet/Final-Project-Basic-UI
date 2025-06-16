@@ -15,16 +15,21 @@ import { EditLandscape } from './_components/edit-landscape';
 import { TicketInfoProps } from '@/types/ticket';
 import { ApiResponse } from '@/types/response';
 import { apiRequest } from '@/utils/api';
+import { ProfileMuseumProps } from '@/types/profile-museum';
 
 export default async function MusuemPage(){
     const breadcrumbs = ["Home", "Musuem"];
-    const response = await apiRequest<ApiResponse<TicketInfoProps>>(`/tickets`, {
-        fetchOptions:{
-            next : {
-                tags : ["profile-museum"]
+    const response = await apiRequest<ApiResponse<TicketInfoProps>>(`/tickets`);
+     const responseProfile = await apiRequest<ApiResponse<ProfileMuseumProps>>(`/profile/museum-owner`, {
+            fetchOptions: {
+                next: {
+                    tags: ["profile-museum"]
+                }
             }
-        }
-    });
+        });
+    console.log("response" ,response)
+    const profile = responseProfile?.payload || null;
+    console.log("profile " ,profile)
     const tickets = response?.payload || null;
     return (
         <>
@@ -33,7 +38,7 @@ export default async function MusuemPage(){
                 {/* Museum Banner */}
                 <div className="grid w-full bg-white shadow-600 relative overflow-hidden rounded-md">
                     <div className="absolute top-0 left-0 w-full h-full bg-black/30 flex items-center justify-center drop-shadow-600">
-                        <h3 className="text-h3 text-white">National Museum of Cambodia</h3>
+                        <h3 className="text-h3 text-white">{profile?.name}</h3>
                     </div>
                     <div className="absolute right-5 bottom-5">
                         <UploadBanner />
@@ -149,18 +154,18 @@ export default async function MusuemPage(){
                             <h6 className="text-s1 text-grey-900">Contact Information</h6>
                             <div className="flex items-center gap-3">
                                 <Call size={16} className="[&>*]:stroke-primary-700" />
-                                <p className="text-p1 text-grey-900">(+855) 12 345 678</p>
+                                <p className="text-p1 text-grey-900">{profile?.contactNumber || "N/A"}</p>
                             </div>
                             <div className="flex items-center gap-3">
                                 <Message size={16} className="[&>*]:stroke-primary-700" />
-                                <p className="text-p1 text-grey-900">nmcinfo@museum.com</p>
+                                <p className="text-p1 text-grey-900">{profile?.appUserRegister?.email}</p>
                             </div>
                             <div className="flex items-center gap-3">
                                 <Location size={16} className="[&>*]:stroke-primary-700" />
-                                <p className="text-p1 text-grey-900">STREET 123, PHNOM PENH</p>
+                                <p className="text-p1 text-grey-900">{profile?.address || "N/A"}</p>
                             </div>
                             <div className="flex w-full justify-end">
-                                <EditContact />
+                                <EditContact currentContactNumber={profile?.contactNumber || ""} />
                             </div>
                         </Innercard>
                     </div>

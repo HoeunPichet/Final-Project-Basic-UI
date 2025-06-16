@@ -16,7 +16,7 @@ import { Edit } from "iconsax-reactjs"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useEffect, useState, useTransition } from "react"
-import { toast } from "sonner" // or your preferred toast library
+import { toast } from "sonner"
 import { editTicketAction } from "@/action/tickets/ticket-museum-action"
 import { EditTicketFormData, editTicketSchema } from "../_lib/validators"
 import { revalidateMuseumProfile } from "@/action/tickets/revalidate-museum-profile"
@@ -28,19 +28,16 @@ interface EditTicketProps {
 }
 
 export function EditTicket({ foreignPrice, localPrice, totalSlot }: EditTicketProps) {
-    console.log(" foreignPrice", foreignPrice)
-    console.log(" localPrice", localPrice)
-    console.log(" totalSlot", totalSlot)
-
     const [open, setOpen] = useState(false)
-    const [isPending, startTransition] = useTransition()    
+    const [isPending, startTransition] = useTransition()
 
     const form = useForm<EditTicketFormData>({
         resolver: zodResolver(editTicketSchema),
+        mode: "onChange", 
         defaultValues: {
-            foreignPrice: Number(foreignPrice),
-            localPrice: Number(localPrice),
-            totalSlot: Number(totalSlot),
+            foreignPrice: Number(foreignPrice) || 0,
+            localPrice: Number(localPrice) || 0,
+            totalSlot: Number(totalSlot) || 1,
         },
     })
 
@@ -49,18 +46,34 @@ export function EditTicket({ foreignPrice, localPrice, totalSlot }: EditTicketPr
         handleSubmit,
         formState: { errors },
         reset,
+        setValue,
+        trigger
     } = form
 
     // Sync form values with props when they change
     useEffect(() => {
-        reset({
-            foreignPrice: Number(foreignPrice),
-            localPrice: Number(localPrice),
-            totalSlot: Number(totalSlot),
-        });
-    }, [foreignPrice, localPrice, totalSlot, reset]);
+        if (open) { // Only reset when dialog is open
+            setValue("foreignPrice", Number(foreignPrice) || 0)
+            setValue("localPrice", Number(localPrice) || 0)
+            setValue("totalSlot", Number(totalSlot) || 1)
+            // Trigger validation after setting values
+            trigger()
+        }
+    }, [foreignPrice, localPrice, totalSlot, open, setValue, trigger])
 
     const onSubmit = async (data: EditTicketFormData) => {
+        console.log("Form data being submitted:", data)
+
+        // Manual validation check
+        const validationResult = editTicketSchema.safeParse(data)
+        if (!validationResult.success) {
+            console.log("Validation errors:", validationResult.error.errors)
+            validationResult.error.errors.forEach(error => {
+                toast.error(`${error.path.join('.')}: ${error.message}`)
+            })
+            return
+        }
+
         startTransition(async () => {
             try {
                 const result = await editTicketAction(data)
@@ -69,11 +82,6 @@ export function EditTicket({ foreignPrice, localPrice, totalSlot }: EditTicketPr
                     await revalidateMuseumProfile()
                     toast.success(result?.message)
                     setOpen(false)
-                    reset({
-                        foreignPrice: Number(foreignPrice),
-                        localPrice: Number(localPrice),
-                        totalSlot: Number(totalSlot),
-                    });
                 } else {
                     toast.error(result?.message)
                 }
@@ -82,18 +90,18 @@ export function EditTicket({ foreignPrice, localPrice, totalSlot }: EditTicketPr
                 console.error("Error updating ticket:", error)
             }
         })
-
     }
 
     const handleOpenChange = (newOpen: boolean) => {
         if (!isPending) {
             setOpen(newOpen)
-            if (!newOpen) {
+            if (newOpen) {
+                // Reset form when opening dialog
                 reset({
-                    foreignPrice: Number(foreignPrice),
-                    localPrice: Number(localPrice),
-                    totalSlot: Number(totalSlot),
-                });
+                    foreignPrice: Number(foreignPrice) || 0,
+                    localPrice: Number(localPrice) || 0,
+                    totalSlot: Number(totalSlot) || 1,
+                })
             }
         }
     }
@@ -118,12 +126,18 @@ export function EditTicket({ foreignPrice, localPrice, totalSlot }: EditTicketPr
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
                     <div className="grid w-full gap-5">
                         <div className="grid gap-3">
-                            <Label htmlFor="foreignerPrice">Foreigner Price ($)</Label>
+                            <Label htmlFor="foreignPrice">Foreigner Price ($)</Label>
                             <Input
-                                id="foreignerPrice"
+                                id="foreignPrice"
                                 placeholder="Enter Price"
                                 validationMode="float"
-                                {...register("foreignPrice")}
+                                type="text"
+                                step="0.01"
+                                min="0"
+                                {...register("foreignPrice", {
+                                    valueAsNumber: true,
+                                    setValueAs: (v) => v === "" ? undefined : Number(v)
+                                })}
                                 disabled={isPending}
                             />
                             {errors.foreignPrice && (
@@ -135,9 +149,15 @@ export function EditTicket({ foreignPrice, localPrice, totalSlot }: EditTicketPr
                             <Label htmlFor="localPrice">Local Price ($)</Label>
                             <Input
                                 id="localPrice"
-                                placeholder="Enter Price"
                                 validationMode="float"
-                                {...register("localPrice")}
+                                placeholder="Enter Price"
+                                type="text"
+                                step="0.01"
+                                min="0"
+                                {...register("localPrice", {
+                                    valueAsNumber: true,
+                                    setValueAs: (v) => v === "" ? undefined : Number(v)
+                                })}
                                 disabled={isPending}
                             />
                             {errors.localPrice && (
@@ -150,8 +170,15 @@ export function EditTicket({ foreignPrice, localPrice, totalSlot }: EditTicketPr
                             <Input
                                 id="totalSlot"
                                 placeholder="Enter Slot"
-                                validationMode="number"
-                                {...register("totalSlot")}
+                                type="text"
+                                validationMode="float"
+
+                                min="1"
+                                step="1"
+                                {...register("totalSlot", {
+                                    valueAsNumber: true,
+                                    setValueAs: (v) => v === "" ? undefined : Number(v)
+                                })}
                                 disabled={isPending}
                             />
                             {errors.totalSlot && (
@@ -167,6 +194,7 @@ export function EditTicket({ foreignPrice, localPrice, totalSlot }: EditTicketPr
                                 size={"md"}
                                 variant={"outline"}
                                 disabled={isPending}
+
                             >
                                 Cancel
                             </Button>

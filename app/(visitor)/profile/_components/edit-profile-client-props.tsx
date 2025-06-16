@@ -374,14 +374,21 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
                                         <DatePicker
                                             disabled={!isEditingProfile}
                                             value={field.value}
-                                            onChange={(date: Date | null) => {
-                                                if (date) {
-                                                    // Create local date string without timezone conversion
-                                                    const year: number = date.getFullYear();
-                                                    const month: string = String(date.getMonth() + 1).padStart(2, '0');
-                                                    const day: string = String(date.getDate()).padStart(2, '0');
-                                                    const localDateString: string = `${year}-${month}-${day}`;
-                                                    field.onChange(localDateString);
+                                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                                                const dateString = e.target.value;
+                                                if (dateString) {
+                                                    // Parse the formatted date string back to get the date
+                                                    const parsedDate = new Date(dateString);
+                                                    if (!isNaN(parsedDate.getTime())) {
+                                                        // Create local date string without timezone conversion
+                                                        const year: number = parsedDate.getFullYear();
+                                                        const month: string = String(parsedDate.getMonth() + 1).padStart(2, '0');
+                                                        const day: string = String(parsedDate.getDate()).padStart(2, '0');
+                                                        const localDateString: string = `${year}-${month}-${day}`;
+                                                        field.onChange(localDateString);
+                                                    } else {
+                                                        field.onChange(null);
+                                                    }
                                                 } else {
                                                     field.onChange(null);
                                                 }
