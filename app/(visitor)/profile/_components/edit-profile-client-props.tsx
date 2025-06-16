@@ -14,7 +14,7 @@ import { toast } from "sonner"; // or your preferred toast library
 import { PasswordChangeFormData, passwordChangeSchema, ProfileFormData, profileSchema } from "../_lib/validations-profile";
 import { uploadMuseumImageAction } from "@/action/auth/logo-museum-action";
 import { updatePasswordAction, updateProfileAction } from "@/action/profile/update-profile-action";
-import  defaultprofile  from "../../../../public/profile/default.jpg";
+import defaultprofile from "../../../../public/profile/default.jpg";
 
 
 interface UserData {
