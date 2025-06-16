@@ -16,6 +16,10 @@ import { CreateEvent, createEventSchema } from "@/schema/event-schema";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { TextValidation } from "@/components/feature/fallback/text-validation";
+import { uploadFile } from "@/action/upload/file-action";
+import { createEvent } from "@/action/event/event-action";
+import { toast } from "sonner";
+import { redirect } from "next/navigation";
 
 export default function CreateEventPage(): JSX.Element {
     const breadcrumbs = ["Home", "Events", "Create"];
@@ -34,9 +38,30 @@ export default function CreateEventPage(): JSX.Element {
 
     const submitEvent = async (data: CreateEvent) => {
         setIsSubmit(true);
-        console.log(data);
+        const uploadedFiles = await Promise.all(
+            data.imageLinks.map(async (file) => {
+                return await uploadFile({ file: file, type: "IMAGE" });
+            })
+        );
 
-        // await updateZoneInformation(zoneId, data);
+        // Extract URLs from upload responses and convert to JSONB format
+        const imageUrls = uploadedFiles.map(file => {
+            return file.payload?.fileUrl;
+        });
+
+        // Create JSONB object
+        const imageLinksJsonb = {
+            images: imageUrls
+        };
+
+        const response = await createEvent({ data, imageLinks: imageLinksJsonb });
+
+        if (response?.status === "CREATED") {
+            toast.success("Event created successfully!");
+            redirect("/museum-owner/events");
+        } else {
+            toast.error(response?.message || "Failed to create event.");
+        }
 
         setIsSubmit(false);
     }
@@ -46,11 +71,11 @@ export default function CreateEventPage(): JSX.Element {
             <Breadcrumb main="Musuem Management" items={breadcrumbs} />
             <Maincard>
                 <Innercard>
-                    <form onSubmit={handleSubmit(submitEvent)} className="px-3">
+                    <form onSubmit={handleSubmit(submitEvent)} encType="multipart/form-data">
                         <h2 className="text-s1 font-bold text-primary-700 border-b-[2px] pb-3 mb-7">
                             Create Event
                         </h2>
-                        <div className="grid grid-cols-2 gap-x-15 gap-y-7 mb-7 ">
+                        <div className="grid grid-cols-2 gap-7 mb-7">
                             <div className="flex flex-col gap-2">
                                 <Label>Title <RequiredStar /></Label>
                                 <Input {...register("title")} placeholder="Title" />
@@ -108,7 +133,7 @@ export default function CreateEventPage(): JSX.Element {
                             />
                             <TextValidation text={errors?.imageLinks?.message || ""} />
                         </div>
-                        <div className="mb-3 border-t-[2px] pt-3">
+                        <div className="border-t-[2px] pt-5">
                             <div className="flex gap-5 justify-end">
                                 <Link href="/museum-owner/events">
                                     <Button
