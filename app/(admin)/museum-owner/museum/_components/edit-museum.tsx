@@ -22,7 +22,6 @@ interface EditMuseumProps {
 }
 
 export function EditMuseum({ categories, name, description, categoryId }: EditMuseumProps) {
-    console.log("categories", categories)
     const [open, setOpen] = useState(false)
     const [isPending, startTransition] = useTransition()
 
@@ -61,16 +60,14 @@ export function EditMuseum({ categories, name, description, categoryId }: EditMu
     }, [name, description, categoryId, open, setValue, trigger])
 
     const onSubmit = async (data: EditMuseumFormData) => {
-        console.log("Form data being submitted:", data)
         startTransition(async () => {
             try {
                 const result = await editAboutMuseumAction(data)
-                console.log("result", result)
-                if (result?.success) {
+                if (result?.status === "OK") {
                     toast.success(result?.message || "Museum updated successfully")
                     setOpen(false)
                 } else {
-                    toast.error(result?.message || "Failed to update museum")
+                    toast.error(result?.errors?.message || "Failed to update museum")
                 }
             } catch (error) {
                 toast.error("An unexpected error occurred")
