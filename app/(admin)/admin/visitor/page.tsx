@@ -10,7 +10,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import React, { JSX } from 'react'
 
-export default async function VisitorAdminPage(): Promise<JSX.Element> {
 export default function VisitorPage(): JSX.Element {
     const breadcrumbs = ["Home", "Visitor"];
 
