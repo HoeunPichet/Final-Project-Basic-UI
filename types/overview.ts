@@ -11,5 +11,4 @@ export type OverviewProps = {
         value : number | 0;
         percentageChange : number | 0 ;
     }
-
 };

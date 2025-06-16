@@ -22,6 +22,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { TextValidation } from "@/components/feature/fallback/text-validation"
 import { SelectCategoryZone } from "./select-category-zone"
 import { updateZoneInformation } from "@/action/zone/zone-action"
+import { RequiredStar } from "@/components/feature/label/required-star"
 
 export const EditZoneInformation: React.FC<{ zoneId: string, payload: ZoneProps | null, items: ZoneCategoryProps[] }> = ({ zoneId, payload, items }) => {
     const [isSubmit, setIsSubmit] = useState(false);
@@ -87,12 +88,12 @@ export const EditZoneInformation: React.FC<{ zoneId: string, payload: ZoneProps 
                 </DialogHeader >
                 <form onSubmit={handleSubmit(submitZone)} encType="multipart/form-data" className="grid gap-5 grid-cols-2 content-start">
                     <div className="flex flex-col gap-2" >
-                        <Label>Title <span className="text-red-700">*</span></Label>
+                        <Label>Title <RequiredStar /></Label>
                         <Input placeholder="Title" {...register("name")} defaultValue={payload?.zoneName || ""} className="text-grey-900" />
                         <TextValidation text={errors?.name?.message || ""} />
                     </div>
                     <div className="flex flex-col gap-2">
-                        <Label>Category <span className="text-red-700">*</span></Label>
+                        <Label>Category <RequiredStar /></Label>
                         <SelectCategoryZone defaultValue={payload?.zoneCategoryId || ""} items={items} />
                     </div>
                     <div className="flex flex-col gap-2 col-span-2">

@@ -2,43 +2,19 @@
 "use client"
 
 import Innercard from '@/components/feature/card/inner-card';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ChartArea } from 'lucide-react';
 import React from 'react';
 import { XAxis, YAxis, ResponsiveContainer, Area, AreaChart, Tooltip, BarChart, Bar, CartesianGrid } from 'recharts';
-
-// Sample data that matches the trend pattern from your image
-const followersData = [
-    { month: "Jan", followers: 600 },
-    { month: "Feb", followers: 720 },
-    { month: "Mar", followers: 250 },
-    { month: "Apr", followers: 620 },
-    { month: "May", followers: 140 },
-    { month: "Jun", followers: 180 },
-    { month: "Jul", followers: 350 },
-    { month: "Aug", followers: 420 },
-    { month: "Sep", followers: 480 },
-    { month: "Oct", followers: 520 },
-    { month: "Nov", followers: 320 },
-    { month: "Dec", followers: 150 }
-];
+import { SortTypeChatFollower } from './sort-type-chat-follower';
+import { FollowerProps } from '@/types/follower-chart';
+import { SortTypeChatBooking } from './sort-type-chat-booking';
+import { BookingProps } from '@/types/booking-chart';
 
 
-
-const bookingData = [
-    { month: 'Jan', tour: 320, individual: 180 },
-    { month: 'Feb', tour: 240, individual: 330 },
-    { month: 'Mar', tour: 160, individual: 80 },
-    { month: 'Apr', tour: 320, individual: 410 },
-    { month: 'May', tour: 80, individual: 400 },
-    { month: 'Jun', tour: 320, individual: 330 },
-    { month: 'Jul', tour: 320, individual: 180 },
-    { month: 'Aug', tour: 240, individual: 330 },
-    { month: 'Sep', tour: 160, individual: 80 },
-    { month: 'Oct', tour: 320, individual: 410 },
-    { month: 'Nov', tour: 80, individual: 400 },
-    { month: 'Dec', tour: 320, individual: 330 }
-];
+type ChartOverviewProps = {
+    followerData: FollowerProps[] | [];
+    bookingData: BookingProps[] | [];
+}
 
 
 interface TooltipProps {
@@ -62,7 +38,8 @@ const CustomTooltip = ({ active, payload, label }: TooltipProps) => {
     return null;
 };
 
-export const ChartOverview = () => {
+export const ChartOverview = ({followerData , bookingData} : ChartOverviewProps) => {
+    console.log("bookingData" ,bookingData)
     return (
         <div className="grid grid-cols-2 gap-7">
             {/* Area Chart */}
@@ -73,21 +50,13 @@ export const ChartOverview = () => {
                         <h6 className="text-s2 text-grey-900">Followers Trend</h6>
                     </div>
                     <div className="">
-                        <Select name="follower">
-                            <SelectTrigger className="w-full !h-10">
-                                <SelectValue placeholder="This Year" />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="1">This Year</SelectItem>
-                                <SelectItem value="2">Last Year</SelectItem>
-                            </SelectContent>
-                        </Select>
+                        <SortTypeChatFollower/>
                     </div>
                 </div>
 
                 <div className="h-80 w-full">
                     <ResponsiveContainer width="100%" height="100%">
-                        <AreaChart data={followersData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+                        <AreaChart data={followerData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                             <defs>
                                 <linearGradient id="followersGradient" x1="0" y1="0" x2="0" y2="1">
                                     <stop offset="5%" stopColor="#FFB0B0" stopOpacity={0.8} />
@@ -129,15 +98,7 @@ export const ChartOverview = () => {
                         <h6 className="text-s2 text-grey-900">Booking Analytics</h6>
                     </div>
                     <div className="">
-                        <Select name="booking">
-                            <SelectTrigger className="w-full !h-10">
-                                <SelectValue placeholder="This Year" />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="1">This Year</SelectItem>
-                                <SelectItem value="2">Last Year</SelectItem>
-                            </SelectContent>
-                        </Select>
+                    <SortTypeChatBooking/>
                     </div>
                 </div>
 
@@ -175,7 +136,7 @@ export const ChartOverview = () => {
                                                             style={{ backgroundColor: entry.color }}
                                                         />
                                                         <span className="text-sm text-gray-600">
-                                                            {entry.dataKey === 'tour' ? 'Tour' : 'Individual'}:
+                                                            {entry.dataKey === 'tours' ? 'Tour' : 'Individual'}:
                                                             <span className="font-medium ml-1">{(entry.value || 0).toLocaleString()}</span>
                                                         </span>
                                                     </div>
@@ -192,12 +153,12 @@ export const ChartOverview = () => {
                                 }}
                             />
                             <Bar
-                                dataKey="tour"
+                                dataKey="tours"
                                 stackId="a"
                                 fill="#B50000"
                             />
                             <Bar
-                                dataKey="individual"
+                                dataKey="individuals"
                                 stackId="a"
                                 fill="#FFE6E6"
                             />
