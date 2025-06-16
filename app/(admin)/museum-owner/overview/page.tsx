@@ -11,15 +11,28 @@ import Innercard from '@/components/feature/card/inner-card';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import { apiRequest } from '@/utils/api';
-import { ApiResponse } from '@/types/response';
+import { ApiResponse, PageProps } from '@/types/response';
 import { OverviewProps } from '@/types/overview';
+import { FollowerProps } from '@/types/follower-chart';
+import { BookingProps } from '@/types/booking-chart';
+import { TopvisitorsProps } from '@/types/topvisitor';
+import imageDefault from "../../../../public/profile/default.jpg";
 
-
-export default async function OverviewPage() {
+export default async function OverviewPage({ searchParams }: PageProps) {
     const breadcrumbs = ["Home", "Overview"];
+    const resolvedSearchParams = await searchParams;
+    // const suspenseKey = `${resolvedSearchParams?.sort || 'all'}`;
+    const year = resolvedSearchParams?.sort || "";
+    const yearBooking = resolvedSearchParams?.booking || "";
     const response = await apiRequest<ApiResponse<OverviewProps>>(`/favorites/stat`);
+    const responseChart = await apiRequest<ApiResponse<FollowerProps[]>>(`/chart/follower?yearFilter=${year}`);
+    const responseChartBooking = await apiRequest<ApiResponse<BookingProps[]>>(`/chart/booking?yearFilter=${yearBooking}`);
+    const responseTopVisitor = await apiRequest<ApiResponse<TopvisitorsProps[]>>(`/visitors/museum/top-visitor`);
     const overviews = response?.payload || null;
-    console.log("overview" , overviews)
+    const followers = responseChart?.payload || [];
+    const bookings = responseChartBooking?.payload || [];
+    const topVisitors = responseTopVisitor?.payload || [];
+    console.log("TopVisitors", topVisitors)
     return (
         <>
             <Breadcrumb main="Dashboard" items={breadcrumbs} />
@@ -31,7 +44,7 @@ export default async function OverviewPage() {
                 </div>
 
                 {/* Chart */}
-                <ChartOverview />
+                <ChartOverview followerData={followers || []} bookingData={bookings || []} />
 
                 {/* Top Visitor Table */}
                 <Innercard>
@@ -55,24 +68,26 @@ export default async function OverviewPage() {
                             </tr>
                         </thead>
                         <tbody>
-                            {Array.from({ length: 5 }, (_, index) => (
+                            {topVisitors.map((item, index) => (
                                 <tr key={index}>
                                     <td>{index + 1}</td>
                                     <td className="inline-flex h-full items-center gap-2">
                                         <Image
-                                            src={"/profile/man.webp"}
+                                            src={item?.profileImageLink || imageDefault}
                                             className="w-8 h-8 rounded-full object-cover border-2 border-grey-100"
                                             width={25}
                                             height={25}
                                             alt="Picture"
                                         />
-                                        <span className="text-p1">Bunath</span>
+                                        <span className="text-p1">{item?.fullName}</span>
                                     </td>
-                                    <td>bunnath{index + 1}@gmail.com</td>
-                                    <td className="text-center">Male</td>
-                                    <td className="text-center">097 435 2334</td>
+                                    <td>{item?.appUserRegister?.email}</td>
+                                    <td className="text-center">{item?.gender || "N/A"}</td>
+                                    <td className="text-center">{item?.contactNumber || "N/A"}</td>
                                 </tr>
+
                             ))}
+
                         </tbody>
                     </table>
                 </Innercard>

@@ -34,7 +34,7 @@ export default async function BookingHistoryContainer({ searchParams }: PageProp
                 <EmptyData description="No booking history found" />
             </div>
         );
-    }   
+    }
 
     return (
         <>
