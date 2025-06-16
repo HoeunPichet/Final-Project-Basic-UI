@@ -96,6 +96,11 @@ export default function CreateEventPage(): JSX.Element {
                                 <DatePicker {...register("endDate")} placeholder="Select End Date" />
                                 <TextValidation text={errors?.endDate?.message || ""} />
                             </div>
+                            <div className="flex flex-col gap-2 col-span-full">
+                                <Label>Curator</Label>
+                                <Input {...register("curator")} placeholder="Curator" />
+                                <TextValidation text={errors?.curator?.message || ""} />
+                            </div>
                             <div className="flex flex-col gap-2">
                                 <Label>Content<RequiredStar /></Label>
                                 <Textarea

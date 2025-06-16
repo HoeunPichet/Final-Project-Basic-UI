@@ -16,10 +16,16 @@ export const createEventSchema = z.object({
         .trim(),
     curator: z
         .string()
-        .min(3, "Curator must be at least 3 characters")
-        .max(250, "Curator must not exceed 250 characters")
         .trim()
-        .optional(),
+        .optional()
+        .refine((value) => {
+            if (!value || value.length === 0) return true;
+            return value.length >= 3;
+        }, "Curator must be at least 3 characters")
+        .refine((value) => {
+            if (!value || value.length === 0) return true;
+            return value.length <= 100;
+        }, "Curator must not exceed 100 characters"),
     startDate: z
         .string()
         .min(1, "Start date is required")
