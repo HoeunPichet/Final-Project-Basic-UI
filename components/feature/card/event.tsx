@@ -16,7 +16,7 @@ import { SmartImage } from "../fallback/smart-image";
 type EventComponentProps = {
     items: EventProps[];
     isMuseumOwner?: boolean;
-    onDelete?: (id: string | number) => void;
+    onDelete?: (id: string | number, fileName: string[]) => void;
 };
 
 const Events: React.FC<EventComponentProps> = ({
@@ -266,7 +266,7 @@ const Events: React.FC<EventComponentProps> = ({
                                                                 <Button
                                                                     size={"md"}
                                                                     className="px-6 w-full"
-                                                                    onClick={() => onDelete(item.eventId)}
+                                                                    onClick={() => onDelete(item.eventId, item.imageLinks?.images || [])}
                                                                 >
                                                                     Yes
                                                                 </Button>

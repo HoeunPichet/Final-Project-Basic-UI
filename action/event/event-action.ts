@@ -29,3 +29,11 @@ export const createEvent = async ({
 
     return response;
 };
+
+export const deleteEvent = async (id: string | number) => {
+    const response = await apiRequest<ApiResponse<null>>(`/events/${id}`, {
+        method: "DELETE",
+    });
+
+    return response;
+};

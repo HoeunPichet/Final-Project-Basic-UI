@@ -102,7 +102,7 @@ export default function CreateEventPage(): JSX.Element {
                                 <TextValidation text={errors?.curator?.message || ""} />
                             </div>
                             <div className="flex flex-col gap-2">
-                                <Label>Content<RequiredStar /></Label>
+                                <Label>Content <RequiredStar /></Label>
                                 <Textarea
                                     {...register("content")}
                                     placeholder="Write your Content"

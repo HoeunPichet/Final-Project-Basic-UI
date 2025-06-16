@@ -2,6 +2,7 @@
 
 import { FileProps } from "@/types/file";
 import { ApiResponse, ErrorResponse } from "@/types/response";
+import { apiRequest } from "@/utils/api";
 
 type FileComponentProps = {
     file: File;
@@ -42,4 +43,23 @@ export const uploadFile = async ({ file, type }: FileComponentProps) => {
         };
         return errorResponse as unknown as ApiResponse<FileProps>; // Cast to satisfy return type
     }
+};
+
+export const deleteFile = async (fileName: string) => {
+    const name = removeFileUrl(fileName);
+    const response = await apiRequest<ApiResponse<null>>(
+        `/file/delete/{fileName}?fileName=${name}`,
+        {
+            method: "DELETE",
+        }
+    );
+
+    return response;
+};
+
+const removeFileUrl = (fileName: string): string => {
+    return fileName.replace(
+        `${process.env.NEXT_PUBLIC_API_URL}/file/view/`,
+        ""
+    );
 };
