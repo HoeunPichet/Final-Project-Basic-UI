@@ -119,7 +119,7 @@ export default async function RootLayout({
     // Get the current locale
     const locale = await getLocale();
     const messages = await getMessages();
-    
+
     // Get the appropriate font class based on locale
     const fontClassName = getFontClassName(locale);
 
@@ -152,8 +152,11 @@ export default async function RootLayout({
                             {children}
                         </Providers>
                     </NextIntlClientProvider>
-                    <Toaster />
-                </body>  
+                    <Toaster position="top-right"  // Position options
+                        expand={true}         // Expand on hover
+                        richColors={true}     // Enable rich colors
+                    />
+                </body>
             </SessionWrapper>
         </html>
     );
