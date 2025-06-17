@@ -87,7 +87,6 @@ export const EditEventForm: React.FC<{ event: EventProps | null }> = ({ event })
         };
 
         const response = await updateEvent({ eventId: event?.eventId, data, imageLinks: imageLinksJsonb });
-        console.log("GGGGGGGGGGGGGGGG", response);
 
         if (response?.status === "OK") {
             await Promise.all(

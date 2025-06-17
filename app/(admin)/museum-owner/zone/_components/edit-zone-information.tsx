@@ -91,6 +91,7 @@ export const EditZoneInformation: React.FC<{ zoneId: string, payload: ZoneProps 
             reset();
             setIsSubmit(false);
         } else {
+            setDefaultImage(payload?.pictureLink ? [{ url: payload.pictureLink }] : []);
             // Reset form with current payload values when dialog opens
             reset({
                 name: payload?.zoneName || "",
@@ -103,7 +104,7 @@ export const EditZoneInformation: React.FC<{ zoneId: string, payload: ZoneProps 
 
     return (
         <Dialog open={open} onOpenChange={handleOpenChange}>
-            <DialogTrigger asChild >
+            <DialogTrigger id="edit-zone-information" asChild >
                 <Button size={'sm'} className="px-3 font-normal">
                     <Edit size={16} color="#fff" className="[&>*]:stroke-2 text-p4" />
                     Edit

@@ -11,7 +11,6 @@ export default async function ProfileMuseum() {
             }
         }
     });
-    console.log("response", response)
     const profile = response?.payload || null;
     return (
         <>

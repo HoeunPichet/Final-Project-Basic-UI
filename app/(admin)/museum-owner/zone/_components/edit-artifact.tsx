@@ -17,7 +17,7 @@ import FileUpload from "@/components/ui/upload-file"
 import { ArtifactProps } from "@/types/artifact"
 
 export const EditArtifacts: React.FC<{ artifact: ArtifactProps }> = ({ artifact }) => {
-    console.log(artifact);
+    console.log("EDIT", artifact);
 
     return (
         <Dialog>

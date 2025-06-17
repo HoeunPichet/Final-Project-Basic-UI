@@ -30,7 +30,6 @@ interface FileUploadProps {
     onBlur?: () => void; // For react-hook-form
     value?: FileList | null; // For react-hook-form
     onDefaultImagesChange?: (remainingImages: DefaultImage[]) => void; // New callback for default image changes
-    allowedTypes?: string[]; // Custom allowed MIME types
 }
 
 const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(({
@@ -48,8 +47,7 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(({
     onChange,
     onBlur,
     value,
-    onDefaultImagesChange,
-    allowedTypes = ["image/png", "image/jpg", "image/jpeg", "image/webp"] // Default allowed types
+    onDefaultImagesChange
 }, ref) => {
     const generatedId = useId();
     const componentId = customId || generatedId;
@@ -75,9 +73,15 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(({
                 }" exceeds maximum size of ${formatFileSize(maxFileSizeBytes)}`;
         }
 
-        // Check file type using custom allowedTypes
+        // Check file type
+        const allowedTypes = [
+            "image/png",
+            "image/jpg",
+            "image/jpeg",
+            "image/webp",
+        ];
         if (!allowedTypes.includes(file.type)) {
-            return `File "${file.name}" is not a supported file type`;
+            return `File "${file.name}" is not a supported image type`;
         }
 
         return null;
@@ -100,16 +104,6 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(({
         const dt = new DataTransfer();
         filesArray.forEach(file => dt.items.add(file));
         return dt.files;
-    };
-
-    // Generate accept attribute for input based on allowedTypes
-    const getAcceptAttribute = (): string => {
-        return allowedTypes.join(',');
-    };
-
-    // Check if file type is image for preview generation
-    const isImageType = (fileType: string): boolean => {
-        return fileType.startsWith('image/');
     };
 
     // Initialize default images on component mount
@@ -200,14 +194,12 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(({
             }
         }
 
-        // Create previews for new files (only for image types)
+        // Create previews for new files
         const newPreviews: { [key: string]: string } = {};
         for (const file of newFiles) {
             const fileKey = generateFileKey(file, componentId);
-            if (isImageType(file.type)) {
-                const preview = await createPreview(file);
-                newPreviews[fileKey] = preview;
-            }
+            const preview = await createPreview(file);
+            newPreviews[fileKey] = preview;
         }
 
         let finalFiles: File[];
@@ -295,13 +287,13 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(({
         if (isUploading) return;
 
         const droppedFiles = Array.from(e.dataTransfer.files);
-        // Filter for allowed file types
-        const allowedFiles = droppedFiles.filter(file => allowedTypes.includes(file.type));
+        // Filter for image files only
+        const imageFiles = droppedFiles.filter(file => file.type.startsWith('image/'));
 
-        if (allowedFiles.length > 0) {
-            await processFiles(allowedFiles);
+        if (imageFiles.length > 0) {
+            await processFiles(imageFiles);
         } else if (droppedFiles.length > 0) {
-            setError("Please drop only supported file types");
+            setError("Please drop only image files");
         }
     };
 
@@ -402,7 +394,7 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(({
         previewsRef.current = {};
         setError("");
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [multiple, maxFiles, maxFileSizeBytes, inputId, allowedTypes]);
+    }, [multiple, maxFiles, maxFileSizeBytes, inputId]);
 
     return (
         <div className={className}>
@@ -456,7 +448,7 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(({
                         onChange={handleFileChange}
                         onBlur={onBlur}
                         disabled={isUploading}
-                        accept={getAcceptAttribute()}
+                        accept="image/*"
                         multiple={multiple}
                     />
                 </label>
@@ -543,7 +535,6 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(({
                         {files.map((file, index) => {
                             const fileKey = generateFileKey(file, componentId);
                             const previewUrl = previews[fileKey];
-                            const isImage = isImageType(file.type);
 
                             return (
                                 <div
@@ -552,9 +543,9 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(({
                                 >
                                     <div className="flex items-center justify-between">
                                         <div className="flex items-center gap-3 flex-1 min-w-0">
-                                            {/* File Preview */}
+                                            {/* Image Preview */}
                                             <div className="w-12 h-12 rounded-md overflow-hidden bg-grey-200 flex-shrink-0">
-                                                {previewUrl && isImage ? (
+                                                {previewUrl ? (
                                                     <Image
                                                         src={previewUrl}
                                                         width={48}

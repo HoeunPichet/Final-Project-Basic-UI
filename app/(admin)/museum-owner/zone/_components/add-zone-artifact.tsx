@@ -17,7 +17,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import FileUpload from "@/components/ui/upload-file"
+import FileUploadArtifact from "@/components/ui/upload-artifact"
 import { addArtifactScheme, AddArtifactZod } from "@/schema/zone-schema"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Plus } from "lucide-react"
@@ -44,6 +44,8 @@ export const AddZoneArtifact: React.FC<{ zoneId: string }> = ({ zoneId }) => {
     });
 
     const submitArtifact = async (data: AddArtifactZod) => {
+        setIsSubmit(true);
+
         // Check if there are no artifact at all
         if (!data.artifactFile || data.artifactFile.length === 0) {
             setError("artifactFile", {
@@ -52,10 +54,10 @@ export const AddZoneArtifact: React.FC<{ zoneId: string }> = ({ zoneId }) => {
             });
             return;
         }
-        setIsSubmit(true);
 
         const fileToUpload = Array.isArray(data.artifactFile) ? data.artifactFile[0] : data.artifactFile;
         const artifactLink = await uploadFile({ file: fileToUpload, type: "ARTIFACT3D" });
+        console.log("DDDDDDDDDDD", artifactLink);
 
         const response = await addArtifact(zoneId, data, artifactLink?.payload?.fileUrl || "");
 
@@ -88,7 +90,7 @@ export const AddZoneArtifact: React.FC<{ zoneId: string }> = ({ zoneId }) => {
 
     return (
         <Dialog open={open} onOpenChange={handleOpenChange}>
-            <DialogTrigger asChild>
+            <DialogTrigger id="add-artifact" asChild>
                 <div className="flex w-full justify-end">
                     <Button size={'md'} className="px-3 font-bold">
                         <Plus size={24} />
@@ -105,28 +107,25 @@ export const AddZoneArtifact: React.FC<{ zoneId: string }> = ({ zoneId }) => {
                     <DialogTitle className="border-b-1 border-b-grey-200 text-grey-900 pb-3">Add Zone Artifact</DialogTitle>
                 </DialogHeader>
                 <form onSubmit={handleSubmit(submitArtifact)} className="grid gap-5">
-                    <div className="grid gap-3">
+                    <div className="flex flex-col gap-2">
                         <Label>Title <RequiredStar /></Label>
                         <Input {...register("title")} placeholder="Title" />
                         <TextValidation text={errors?.title?.message || ""} />
                     </div>
-                    <div className="grid gap-3">
+                    <div className="flex flex-col gap-2">
                         <Label>Description <RequiredStar /></Label>
                         <Textarea {...register("description")} placeholder="Write description" className="border-1 border-grey-400" />
                         <TextValidation text={errors?.description?.message || ""} />
                     </div>
-                    <div className="grid gap-3">
+                    <div className="flex flex-col gap-2">
                         <Controller
                             name="artifactFile"
                             control={control}
                             render={({ field: { onChange } }) => (
-                                <FileUpload
+                                <FileUploadArtifact
                                     title="Upload 3D Artifact"
                                     multiple={false}
                                     maxFiles={1}
-                                    maxFileSizeBytes={100 * 1024 * 1024}
-                                    acceptedFileTypes="OBJ, USDZ, GLTF, and GBL"
-                                    allowedTypes={[".obj", ".usdz", ".gltf", ".glb"]}
                                     required
                                     onFileUpload={(files) => {
                                         onChange(files);
