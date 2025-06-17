@@ -8,14 +8,13 @@ import { Showing } from '@/components/feature/lib/showing';
 import { TourTabbar } from './_components/tour-tabbar';
 import { UserTag } from 'iconsax-reactjs';
 import { TourTable } from './_components/tour-table';
+import { PageProps } from '@/types/response';
 
 export default async function TourPage({
     searchParams,
-}: {
-    searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
-}) {
+}: PageProps) {
     const params = await searchParams;
-    const currentTab = (params.tab as string) || "all";
+    const currentTab = (params?.tab as string) || "all";
 
     const breadcrumbs = ["Home", "Tour"];
 

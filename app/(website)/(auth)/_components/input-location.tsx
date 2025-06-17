@@ -58,6 +58,7 @@ export function InputLocation({
         };
         setSelectedLocation(locationData);
     };
+    
 
     // Handle save button click
     const handleSave = () => {
@@ -80,7 +81,7 @@ export function InputLocation({
         }
         setIsOpen(false);
     };
-
+   
     return (
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
             <DialogTrigger asChild>

@@ -13,12 +13,96 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import FileUpload from "@/components/ui/upload-file"
 import { Edit } from "iconsax-reactjs"
-import SelectZoneEdit from "./select-zone-edit"
 import { Textarea } from "@/components/ui/textarea"
+import { ZoneCategoryProps, ZoneProps } from "@/types/zone"
+import { useCallback, useState } from "react"
+import { EditZoneZod, editZoneSchema } from "@/schema/zone-schema"
+import { Controller, useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { TextValidation } from "@/components/feature/fallback/text-validation"
+import { SelectCategoryZone } from "./select-category-zone"
+import { updateZoneInformation } from "@/action/zone/zone-action"
+import { RequiredStar } from "@/components/feature/label/required-star"
+import { deleteFile, uploadFile } from "@/action/upload/file-action"
+import { toast } from "sonner"
 
-export function EditZoneInformation() {
+export const EditZoneInformation: React.FC<{ zoneId: string, payload: ZoneProps | null, items: ZoneCategoryProps[] }> = ({ zoneId, payload, items }) => {
+    const [isSubmit, setIsSubmit] = useState<boolean>(false);
+    const [open, setOpen] = useState<boolean>(false);
+    const [defaultImage, setDefaultImage] = useState<{ url: string }[]>(payload?.pictureLink ? [{ url: payload.pictureLink }] : []);
+    const [uploadImage, setUploadImage] = useState<string>(payload?.pictureLink || "");
+
+    const {
+        register,
+        handleSubmit,
+        formState: { errors },
+        reset,
+        control,
+        setError
+    } = useForm<EditZoneZod>({
+        resolver: zodResolver(editZoneSchema),
+        mode: "onChange"
+    });
+
+
+    const handleDefaultImagesChange = useCallback((remainingImages: { url: string }[]) => {
+        setDefaultImage(remainingImages);
+    }, []);
+
+    const submitZone = async (data: EditZoneZod) => {
+        // Check if there are no images at all
+        if (defaultImage.length === 0 && (!data.pictureLink || data.pictureLink.length === 0)) {
+            setError("pictureLink", {
+                type: "manual",
+                message: "Image is required"
+            });
+            return;
+        }
+
+        setIsSubmit(true);
+
+        const fileToUpload = Array.isArray(data.pictureLink) ? data.pictureLink[0] : data.pictureLink;
+
+        if (fileToUpload) {
+            const imageLink = await uploadFile({ file: fileToUpload, type: "IMAGE" });
+            setUploadImage(imageLink?.payload?.fileUrl || "");
+        }
+
+        const response = await updateZoneInformation(zoneId, data, uploadImage);
+
+        if (response?.status === "CREATED") {
+            if (payload?.pictureLink != uploadImage) {
+                await deleteFile(payload?.pictureLink || "");
+            }
+
+            toast.success("Zone updated successfully!");
+            setOpen(false);
+        } else {
+            toast.error(response?.errors?.message || "Failed to update zone.");
+        }
+        setIsSubmit(false);
+    }
+
+    const handleOpenChange = (newOpen: boolean) => {
+        setOpen(newOpen);
+
+        if (!newOpen) {
+            // Reset form when dialog closes
+            reset();
+            setIsSubmit(false);
+        } else {
+            // Reset form with current payload values when dialog opens
+            reset({
+                name: payload?.zoneName || "",
+                videoLink: payload?.videoLink || "",
+                description: payload?.description || "",
+                categoryId: payload?.zoneCategoryId || "",
+            });
+        }
+    };
+
     return (
-        <Dialog>
+        <Dialog open={open} onOpenChange={handleOpenChange}>
             <DialogTrigger asChild >
                 <Button size={'sm'} className="px-3 font-normal">
                     <Edit size={16} color="#fff" className="[&>*]:stroke-2 text-p4" />
@@ -26,41 +110,66 @@ export function EditZoneInformation() {
                 </Button>
             </DialogTrigger>
             <DialogContent
-                className="sm:max-w-2xl bg-white [&>button]:hidden"
+                className="sm:max-w-2xl max-h-screen overflow-auto bg-white [&>button]:hidden"
                 onPointerDownOutside={(e) => e.preventDefault()}
                 onEscapeKeyDown={(e) => e.preventDefault()}
             >
                 <DialogHeader>
                     <DialogTitle className="text-grey-900 pb-3 border-b-1 border-grey-200">Edit Zone Information</DialogTitle>
                 </DialogHeader >
-                <div className="grid gap-5 grid-cols-2">
-                    <div className="grid gap-3" >
-                        <Label>Title</Label>
-                        <Input placeholder="Title" defaultValue={"Production Zone"} className="text-grey-900" />
+                <form onSubmit={handleSubmit(submitZone)} encType="multipart/form-data" className="grid gap-5 grid-cols-2 content-start">
+                    <div className="flex flex-col gap-2" >
+                        <Label>Title <RequiredStar /></Label>
+                        <Input placeholder="Title" {...register("name")} defaultValue={payload?.zoneName || ""} className="text-grey-900" />
+                        <TextValidation text={errors?.name?.message || ""} />
                     </div>
-                    <div className="grid gap-3">
-                        <Label>Category</Label>
-                        <SelectZoneEdit />
+                    <div className="flex flex-col gap-2">
+                        <Label>Category <RequiredStar /></Label>
+                        <SelectCategoryZone defaultValue={payload?.zoneCategoryId || ""} items={items} />
                     </div>
-                    <div className="grid gap-3 col-span-2">
+                    <div className="flex flex-col gap-2 col-span-2">
                         <Label>Video Link</Label>
-                        <Input placeholder="Video Link" defaultValue={"https://youtu.be/Zq5fmkH0T78?si=4f54IyLZ0rPgsPlJ"} className="text-grey-900" />
+                        <Input placeholder="Video Link" {...register("videoLink")} defaultValue={payload?.videoLink || ""} className="text-grey-900" />
+                        <TextValidation text={errors?.videoLink?.message || ""} />
                     </div>
-                    <div className="grid gap-3 col-span-2">
+                    <div className="flex flex-col gap-2 col-span-2">
                         <Label>Description</Label>
-                        <Textarea placeholder="Write description" defaultValue={"Main production area with high-priority equipment monitoring"} className="border-1 border-grey-400" />
+                        <Textarea placeholder="Write description" {...register("description")} defaultValue={payload?.description || ""} className="border-1 border-grey-400" />
+                        <TextValidation text={errors?.description?.message || ""} />
                     </div>
-                    <div className="grid gap-3 col-span-2 mb-3">
-                        <FileUpload title="Update Zone" acceptedFileTypes="PNG, JPG, JPEG, and WEBP" />
+                    <div className="flex flex-col gap-2 col-span-2 mb-3">
+                        <Controller
+                            name="pictureLink"
+                            control={control}
+                            render={({ field: { onChange } }) => (
+                                <FileUpload
+                                    title="Upload Images"
+                                    multiple={false}
+                                    defaultImages={defaultImage}
+                                    maxFiles={1}
+                                    required
+                                    onFileUpload={(files) => {
+                                        onChange(files);
+                                    }}
+                                    onDefaultImagesChange={handleDefaultImagesChange}
+                                />
+                            )}
+                        />
+                        <TextValidation text={errors?.pictureLink?.message || ""} />
                     </div>
-                </div>
+                </form>
                 <DialogFooter className="space-x-3 mt-3">
                     <DialogClose asChild>
                         <Button size={"md"} variant={"outline"}>Cancel</Button>
                     </DialogClose>
-                    <DialogClose asChild>
-                        <Button size={"md"} className="px-6">Save</Button>
-                    </DialogClose>
+                    <Button
+                        size={"md"}
+                        disabled={isSubmit}
+                        onClick={handleSubmit(submitZone)}
+                        className="px-6"
+                    >
+                        {isSubmit ? "Save..." : "Save"}
+                    </Button>
                 </DialogFooter>
             </DialogContent>
         </Dialog>

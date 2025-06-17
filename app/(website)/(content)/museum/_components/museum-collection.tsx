@@ -8,7 +8,7 @@ import { Searching } from "./searching";
 import { Suspense } from "react";
 import { ColectionSkeleton } from "./collection-skeleton";
 
-type CategoryProps = {
+export type CategoryProps = {
     museumCategoryId: string;
     name: string;
 }
@@ -39,7 +39,6 @@ export const MuseumCollection: React.FC<PageProps> = async ({ searchParams }) =>
                         </div>
                     </div>
                 </div>
-
                 {/* Museum Items */}
                 <Suspense key={suspenseKey} name="MuseumCollection" fallback={<ColectionSkeleton />}>
                     <MuseumItem searchParams={searchParams} />

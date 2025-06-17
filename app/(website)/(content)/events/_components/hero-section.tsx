@@ -1,29 +1,34 @@
 import Image from "next/image";
-const HeroSection = () => {
+import { formatDateRange } from "@/utils/format";
+import { EventPros } from "@/app/(website)/(content)/events/page";
+
+type HeroSectionProps = {
+    event: EventPros;
+}
+
+const HeroSection: React.FC<HeroSectionProps> = ({ event }) => {
     return (
         <>
-            <div className="relative bg-gradient-to-r from-purple-600 to-blue-600 h-screen text-white overflow-hidden">
+            <div className="relative bg-gradient-to-r from-grey-300 to-grey-200 h-96 sm:h-130 max-h-screen text-white overflow-hidden">
                 <div className="absolute inset-0">
                     <Image
                         width={500} height={500}
-                        src="https://images.adsttc.com/media/images/6358/360b/acba/9b1c/93ec/8d10/large_jpg/good-design-for-a-museum-display-case-pushing-the-limits-of-minimalism-and-functionality_4.jpg?1666725412"
-                        alt="Background Image"
+                        src={`${event.imageLinks.images[0]}`}
+                        alt={event.title}
                         className="object-cover object-center w-full h-full"
                     />
                     <div className="absolute inset-0 bg-black opacity-50" />
                 </div>
                 <div className="relative z-10 flex flex-col justify-center items-center h-full text-center">
-                    <h1 className="text-5xl font-bold leading-tight mb-10">
-                        StoryTime at The Met Exploring AAPI Art
+                    <h1 className="text-5xl font-bold leading-tight mb-10 drop-shadow-600">
+                        “{event.title}”
                     </h1>
-                    <div className="text-justify">
+                    <div className="text-center flex flex-col justify-center items-center drop-shadow-600">
                         <p className="text-lg font-semibold">
-                            Look, listen, sing, and have fun with StoryTime!
-                            Join us every Tuesday and Thurday for picture-
+                            Come and join us for {event.subTitle}
                         </p>
                         <p className="text-lg font-semibold ">
-                            book readings connected to objects in The Met
-                            collection.
+                            at {event.museum.name} | {formatDateRange(event.startDate, event.endDate)}
                         </p>
                     </div>
                 </div>

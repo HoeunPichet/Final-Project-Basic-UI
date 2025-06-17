@@ -22,11 +22,18 @@ export type ForgetpasswordCredentials = {
 }
 
 
-export type RegisterData = {
+interface RegisterData {
   fullName: string;
   email: string;
   password: string;
 }
+
+
+interface RegisterDataGoogle{
+   idToken: string
+
+}
+
 
 export type ResetPasswordData = {
   token : string;
@@ -91,6 +98,26 @@ export const authService = {
   async registerSevice(credentials: RegisterData): Promise<ApiResponse<any>> {  
     try {
       const response = await apiRequest('/auths/register/visitor', {
+        method: 'POST',
+        body: credentials,
+      });
+      return {
+        success: true,  
+        data: response,
+      };
+      
+    } catch (error) {
+      return {
+        success: false,
+        error: error instanceof Error ? error.message : 'Register failed',
+      }; 
+    }
+  },
+
+  // login user goole
+  async loginGoogleSevice(credentials: RegisterDataGoogle): Promise<ApiResponse<any>> {  
+    try {
+      const response = await apiRequest('/auths/google/sign-in/visitor', {
         method: 'POST',
         body: credentials,
       });

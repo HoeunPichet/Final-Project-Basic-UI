@@ -35,7 +35,7 @@ export default async function MusuemDetailPage({ searchParams, params }: PagePro
                 <MuseumTabbar />
                 {currentTab === "overview" && <OverviewTab payload={museums} />}
                 {currentTab === "zones" && !zoneId && <ZoneTab search={search} museumId={museumId} />}
-                {currentTab === "zones" && zoneId && <DetailZone search={search} zoneId={zoneId} />}
+                {currentTab === "zones" && zoneId && <DetailZone searchParams={searchParams} zoneId={zoneId} />}
                 {currentTab === "events" && <EventsTab searchParams={searchParams} museumId={museumId} />}
                 {currentTab === "reviews" && <ReviewTab searchParams={searchParams} museumId={museumId} />}
             </main>

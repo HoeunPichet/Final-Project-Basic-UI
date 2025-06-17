@@ -12,14 +12,13 @@ import { NavbarItems } from "./navbar-items";
 import { auth } from "@/auth";
 import { apiRequest } from "@/utils/api";
 import { ApiResponse } from "@/types/response";
-
+import defaultimage  from "../../public/profile/default.jpg";
 interface VisitorHeaderProps {
     sticky?: boolean;
 }
 
 export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) => {
     const session = await auth();
-
     // Initialize profileData as null
     let profileData = null;
 
@@ -68,9 +67,10 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
                     </div>
                 </article>
                 <div className="bg-white w-full">
-                    <div className="container h-24 flex items-center justify-between pd-screen gap-5">
+                    <div className="container h-20 sm:h-24 flex items-center justify-between pd-screen gap-5">
                         <Link href={"/"} className="cursor-pointer shrink-0">
                             <Image
+                                className="h-[60px] w-auto sm:w-[70px] sm:h-[68px]"
                                 src={"/logo.svg"}
                                 width={70}
                                 height={68}
@@ -91,13 +91,13 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
 
                                                 <div className="relative group">
                                                     <Link href={"/profile"}>
-                                                        <div className="flex items-center gap-2 rounded-full lg:pr-3 bg-[#F3F3F3] hover:bg-gray-200 transition-colors">
+                                                        <div className="rounded-full lg:pr-3 transition-colors">
                                                             <div className="relative w-10 h-10 shrink-0">
                                                                 <Image
                                                                     src={
                                                                         profileData?.profileImageLink ||
                                                                         session?.user?.image ||
-                                                                        "https://github.com/shadcn.png"
+                                                                        defaultimage
                                                                     }
                                                                     alt={
                                                                         profileData?.fullName ||
@@ -108,15 +108,6 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
                                                                     className="rounded-full object-cover"
                                                                 />
                                                             </div>
-                                                            <h6 className="shrink-0 hidden xl:block text-btn-sm w-full max-w-28 line-clamp-1">
-                                                                {
-                                                                    // Priority order: API profile data > Session payload > Session name
-                                                                    profileData?.fullName ||
-                                                                    (session?.user as any)?.payload?.user?.fullName ||
-                                                                    session?.user?.name ||
-                                                                    "User"
-                                                                }
-                                                            </h6>
                                                         </div>
                                                     </Link>
                                                 </div>
@@ -126,12 +117,12 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
                                         <>
                                             <div className="flex gap-5">
                                                 <Link href={"/register"}>
-                                                    <Button size={"md"} className="w-26" variant={"outline"}>
+                                                    <Button size={"md"} className="w-22 sm:w-26" variant={"outline"}>
                                                         Sign up
                                                     </Button>
                                                 </Link>
                                                 <Link href={"/login"}>
-                                                    <Button size={"md"} className="w-26">
+                                                    <Button size={"md"} className="w-22 sm:w-26">
                                                         Login
                                                     </Button>
                                                 </Link>

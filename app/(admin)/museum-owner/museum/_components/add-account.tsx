@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client"
 
 import { useState } from "react"
@@ -88,7 +89,6 @@ export function AddAccount({ onConnect }: AddAccountProps) {
             await new Promise(resolve => setTimeout(resolve, 500))
 
             // Here you would make your actual API call
-            console.log('Form submitted:', formData)
 
             // Set localStorage
             localStorage.setItem("connect-webill", "true")
@@ -112,7 +112,6 @@ export function AddAccount({ onConnect }: AddAccountProps) {
             setOpen(false)
 
         } catch (error) {
-            console.error('Submission failed:', error)
             // Handle error (you could set a general error state here)
         } finally {
             setIsSubmitting(false)

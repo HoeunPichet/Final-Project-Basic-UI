@@ -55,10 +55,6 @@ export interface UpdatePasswordProps {
 }
 
 export const updatePasswordAction = async (data: UpdatePasswordProps) => {
-    console.log("oldPassword" ,data.oldPassword)
-        console.log("oldPassword" ,data.newPassword)
-
-
     try {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const response = await apiRequest<ApiResponse<any>>(

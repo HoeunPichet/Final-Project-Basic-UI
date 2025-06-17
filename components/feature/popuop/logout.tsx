@@ -11,15 +11,13 @@ import {
     DialogTrigger,
 } from "@/components/ui/dialog"
 import { LogoutCurve } from "iconsax-reactjs"
-import { useRouter } from "next/navigation";
 export function Logout() {
-     const router = useRouter();
 
   const handleLogout = async () => {
-    await signOut({
-      redirect: false, // Prevent automatic redirect
-    });
-    router.push("/login"); // Manually redirect to login
+    await signOut({ 
+        callbackUrl: '/',
+        redirect: true 
+      })
   };
     return (
         <Dialog>

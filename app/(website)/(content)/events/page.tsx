@@ -14,13 +14,17 @@ const getStringParam = (param: string | string[] | undefined): string => {
 };
 
 export type EventPros = {
-    eventId: number;
+    eventId: string;
     title: string;
     subTitle: string;
     content: string;
     startDate: string;
     endDate: string;
     imageLinks: { images: string[] };
+    museum: {
+        museumId: string;
+        name: string;
+    };
 };
 
 type EventComponentProps = {
@@ -46,16 +50,21 @@ async function EventDataLoader({
         `/events/filter?page=${upcomingPage || "1"}&size=10&date-filter=${upcomingDate}&event-status=UPCOMING`
     );
 
+    const responseAvailableEvents = await apiRequest<ApiResponse<EventComponentProps>>(
+        `/events/filter?page=1&size=3&event-status=AVAILABLE`
+    );
+
     const ongoingEvents = responseOngoingEvents?.payload?.items || [];
     const ongoingPaging = responseOngoingEvents?.payload?.pagination;
     const upcomingEvents = responseUpcomingEvents?.payload?.items || [];
     const upcomingPaging = responseUpcomingEvents?.payload?.pagination;
+    const availableEvents = responseAvailableEvents?.payload?.items || [];
 
     const suspenseKey = `${ongoingPage}-${upcomingPage}-${ongoingDate}-${upcomingDate}`;
 
     return (
         <>
-            <HeroSlide />
+            <HeroSlide events={availableEvents} />
             <div className="pd-screen container grid mt-12 gap-12">
                 <EventSection
                     title="Events"
