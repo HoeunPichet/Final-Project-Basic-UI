@@ -1,7 +1,7 @@
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { AppSidebarOwer } from "@/components/ui/app-sidebar-owner";
 import { RightDrawer } from "@/components/layout/right-drawer";
+import ProfileMuseum from "./museum/_components/profile-museum";
 
 export default function DashboardLayout({
     children,
@@ -16,13 +16,7 @@ export default function DashboardLayout({
                     <SidebarTrigger />
                     <div className="flex gap-8">
                         <RightDrawer isAdmin={false} />
-                        <div className="inline-flex items-center gap-2">
-                            <Avatar>
-                                <AvatarImage src="https://github.com/shadcn.png" />
-                                <AvatarFallback>CN</AvatarFallback>
-                            </Avatar>
-                            <h6 className="text-btn-sm">Museum Owner</h6>
-                        </div>
+                        <ProfileMuseum/>
                     </div>
                 </div>
                 {children}
