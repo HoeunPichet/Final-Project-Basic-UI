@@ -257,7 +257,7 @@ const Model = ({
         // Only set camera position for the primary model or first model
         if (shouldSetCamera.current && !cameraSet) {
             const distance = 40; // Fixed distance instead of based on model size
-            camera.position.set(distance * 0, distance * 0.5, distance);
+            camera.position.set(distance * 0, distance * 0.1, distance);
             camera.lookAt(0, 0, 0);
             camera.updateProjectionMatrix();
             setCameraSet(true);

@@ -1,28 +1,36 @@
 import Innercard from "@/components/feature/card/inner-card";
 import Maincard from "@/components/feature/card/main-card";
 import { Breadcrumb } from "@/components/layout/breadcrumb";
-import { JSX } from "react";
+import { JSX, Suspense } from "react";
 import { EditZoneInformation } from "../_components/edit-zone-information";
 import { AddZoneArtifact } from "../_components/add-zone-artifact";
-import ArtifactZone from "../_components/artifact-zone";
+import { ArtifactZone } from "../_components/artifact-zone";
 import { ApiResponse, PageProps } from "@/types/response";
 import { apiRequest } from "@/utils/api";
 import { ZoneCategoryProps, ZoneProps } from "@/types/zone";
 import { SmartImage } from "@/components/feature/fallback/smart-image";
+import { ArtifactSkeleton } from "../_components/artifact-skeleton";
 
 
 
-export default async function DeatailsZonePage({ params }: PageProps): Promise<JSX.Element> {
+export default async function DeatailsZonePage({ params, searchParams }: PageProps): Promise<JSX.Element> {
     const breadcrumbs = ["Home", "Zone", "Details"];
 
     const param = await params;
     const zoneId = param?.["zone-id"] ?? "";
+
+    const resolveSearchParams = await searchParams;
+    const search = resolveSearchParams?.search || "";
+    const page = resolveSearchParams?.page || "1";
+    const show = resolveSearchParams?.show || "10";
 
     const response = await apiRequest<ApiResponse<ZoneProps>>(`/zones/${zoneId}`);
     const zone = response?.payload || null;
 
     const responseCategory = await apiRequest<ApiResponse<ZoneCategoryProps[]>>("/zones/zone-category");
     const category = responseCategory?.payload || [];
+
+    const suspenseKey = `${search}-${page}-${show}`
 
     return (
         <>
@@ -74,8 +82,9 @@ export default async function DeatailsZonePage({ params }: PageProps): Promise<J
                             <h1 className="text-s1 shrink-0">Artifact Information</h1>
                             <AddZoneArtifact />
                         </div>
-                        <ArtifactZone />
-                        <ArtifactZone />
+                        <Suspense key={suspenseKey} fallback={<ArtifactSkeleton />}>
+                            <ArtifactZone zoneId={zoneId} searchParams={searchParams} />
+                        </Suspense>
                     </div>
                 </Innercard>
             </Maincard >
