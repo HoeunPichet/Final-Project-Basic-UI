@@ -1,0 +1,58 @@
+"use server";
+
+import { AddArtifactProps, UpdateZoneProps } from "@/types/zone";
+import { ApiResponse } from "@/types/response";
+import { apiRequest } from "@/utils/api";
+
+// Update Zone Information
+export const updateZoneInformation = async (
+    zoneId: string,
+    data: UpdateZoneProps,
+    uploadImage: string
+) => {
+    const response = await apiRequest<ApiResponse<null>>(`/zones/${zoneId}`, {
+        method: "PUT",
+        body: {
+            name: data?.name || "",
+            categoryId: data?.categoryId || "",
+            videoLink: data?.videoLink || "",
+            description: data?.description || "",
+            pictureLink: uploadImage || "",
+        },
+    });
+
+    return response;
+};
+
+// Create artifact into zone
+export const addArtifact = async (
+    zoneId: string,
+    data: AddArtifactProps,
+    uploadImage: string
+) => {
+    const response = await apiRequest<ApiResponse<null>>(
+        `/artifacts/${zoneId}`,
+        {
+            method: "POST",
+            body: {
+                title: data?.title || "",
+                description: data?.description || "",
+                thirdDModelLink: uploadImage || "",
+            },
+        }
+    );
+
+    return response;
+};
+
+// Delete Artifact
+export const deleteArtifact = async (artifactId: string) => {
+    const response = await apiRequest<ApiResponse<null>>(
+        `/artifacts/${artifactId}`,
+        {
+            method: "PATCH",
+        }
+    );
+
+    return response;
+};
