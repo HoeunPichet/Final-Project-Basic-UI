@@ -8,7 +8,10 @@ export type ProfileMuseumProps = {
       createdAt: string,
       updatedAt : string
     },
-    museumCategory: string | null,
+    museumCategory: {
+      museumCategoryId: string,
+      name: string
+    }
     name: string,
     address: string,
     contactNumber: string | null,
@@ -20,6 +23,8 @@ export type ProfileMuseumProps = {
     description: string,
     isApproved: boolean,
     schedule: [],
+    totalArtifact:string | null;
+    totalZone:string | null
     createdAt:  string,
     updatedAt: string
 };

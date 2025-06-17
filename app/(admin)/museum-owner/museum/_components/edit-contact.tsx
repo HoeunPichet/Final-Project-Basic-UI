@@ -55,12 +55,10 @@ export function EditContact({ currentContactNumber }: EditContactProps) {
     }, [currentContactNumber, open, setValue, trigger])
 
     const onSubmit = async (data: ContactNumberFormData) => {
-        console.log("Form data being submitted:", data)
 
         startTransition(async () => {
             try { 
                 const result = await contactNumberAction(data)
-                console.log("result", result)
                 
                 if (result?.success) {
                     toast.success(result?.message || "Contact number updated successfully")

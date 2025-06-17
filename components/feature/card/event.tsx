@@ -122,14 +122,14 @@ const Events: React.FC<EventComponentProps> = ({
                                                         {item?.title}
                                                     </h4>
                                                     <div className="w-2/5 h-px bg-gradient-to-r from-transparent via-yellow to-transparent"></div>
-                                                    <p className="text-p5 drop-shadow-500 text-white line-clamp-1">
+                                                    <p className="text-p1 drop-shadow-500 text-white line-clamp-1">
                                                         {item?.subTitle}
                                                     </p>
                                                 </div>
                                             </div>
                                             <div className="grid w-full p-7 gap-5">
                                                 <div className="w-full h-px bg-gradient-to-r from-transparent via-primary-700 to-transparent"></div>
-                                                <p className="text-grey-800 text-p1 line-clamp-3">
+                                                <p className="text-grey-800 h-18 text-p1 line-clamp-3">
                                                     {item?.content}
                                                 </p>
                                                 <div className="flex gap-2 items-center">
@@ -174,14 +174,14 @@ const Events: React.FC<EventComponentProps> = ({
                                                         {item?.title}
                                                     </h4>
                                                     <div className="w-2/5 h-px bg-gradient-to-r from-transparent via-yellow to-transparent"></div>
-                                                    <p className="text-p5 drop-shadow-500 text-white line-clamp-1">
+                                                    <p className="text-p1 drop-shadow-500 text-white line-clamp-1">
                                                         {item?.subTitle}
                                                     </p>
                                                 </div>
                                             </div>
                                             <div className="grid w-full p-7 gap-5">
                                                 <div className="w-full h-px bg-gradient-to-r from-transparent via-primary-700 to-transparent"></div>
-                                                <p className="text-grey-800 text-p1 line-clamp-3">
+                                                <p className="text-grey-800 h-18 text-p1 line-clamp-3">
                                                     {item?.content}
                                                 </p>
                                                 <div className="flex gap-2 items-center">

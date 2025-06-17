@@ -70,28 +70,25 @@ export const createEventSchema = z.object({
             if (!value || value.length === 0) return true;
             return value.length <= 5000;
         }, "Accessibility note must not exceed 5000 characters"),
-    imageLinks: z
-        .array(
-            z
-                .any()
-                .refine((file) => file instanceof File, "Must be a valid file")
-                .refine(
-                    (file) => file.size <= 5000000,
-                    "File size must be less than 5MB"
-                )
-                .refine(
-                    (file) =>
-                        [
-                            "image/jpeg",
-                            "image/jpg",
-                            "image/png",
-                            "image/webp",
-                        ].includes(file.type),
-                    "Only JPEG, PNG, and WebP files are allowed"
-                )
-        )
-        .min(1, "At least one image is required")
-        .max(10, "Maximum 10 images allowed"),
+    imageLinks: z.array(
+        z
+            .any()
+            .refine((file) => file instanceof File, "Must be a valid file")
+            .refine(
+                (file) => file.size <= 5000000,
+                "File size must be less than 5MB"
+            )
+            .refine(
+                (file) =>
+                    [
+                        "image/jpeg",
+                        "image/jpg",
+                        "image/png",
+                        "image/webp",
+                    ].includes(file.type),
+                "Only JPEG, PNG, and WebP files are allowed"
+            )
+    ),
 });
 
 // Schema for updating an event

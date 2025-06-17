@@ -1,20 +1,41 @@
 "use server";
 
-import { UpdateZoneProps } from "@/types/zone";
-// import { ApiResponse } from "@/types/response";
-// import { apiRequest } from "@/utils/api";
+import { AddArtifactProps, UpdateZoneProps } from "@/types/zone";
+import { ApiResponse } from "@/types/response";
+import { apiRequest } from "@/utils/api";
 
 
-export const updateZoneInformation = async (zoneId: string, data: UpdateZoneProps) => {
-    console.log(zoneId, data);
+export const updateZoneInformation = async (zoneId: string, data: UpdateZoneProps, uploadImage: string) => {
+    const response = await apiRequest<ApiResponse<null>>(
+        `/zones/${zoneId}`,
+        {
+            method: "PUT",
+            body: {
+                name: data?.name || "",
+                categoryId: data?.categoryId || "",
+                videoLink: data?.videoLink || "",
+                description: data?.description || "",
+                pictureLink: uploadImage || "",
+            },
+        }
+    );
 
-    // const response = await apiRequest<ApiResponse<null>>(
-    //     `/reviews/${reviewId}`,
-    //     {
-    //         method: "PUT",
-    //         body: { rating: rating, comment: comment },
-    //     }
-    // );
+    return response;
+};
 
-    // return response;
+
+export const addArtifact = async (zoneId: string, data: AddArtifactProps, uploadImage: string) => {
+    const response = await apiRequest<ApiResponse<null>>(
+        `/artifacts/${zoneId}`,
+        {
+            method: "POST",
+            body: {
+                title: data?.title || "",
+                description: data?.description || "",
+                thirdDModelLink: uploadImage || "",
+            },
+        }
+    );
+
+    return response;
 };

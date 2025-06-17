@@ -20,8 +20,13 @@ export type ZoneCategoryProps = {
 export type UpdateZoneProps = {
     name?: string;
     categoryId?: string;
-    pictureLink?: string | undefined;
+    pictureLink?: File[] | undefined;
     videoLink?: string | undefined;
     description?: string | undefined;
-    file?: File | undefined;
+};
+
+export type AddArtifactProps = {
+    title?: string;
+    description?: string | null;
+    thirdDModelLink?: string | null;
 };
