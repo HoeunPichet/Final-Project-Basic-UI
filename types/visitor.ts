@@ -34,4 +34,12 @@ export type PaginatedPayload<T> = {
     firstPage?: number | null;
     lastPage?: number | null;
 };
+export type appUserRegister = {
+    userId: string;
+    email: string;
+    role: string;
+    isVerified: boolean;
+    createdAt: string;
+    updatedAt: string | null;
+}
 
