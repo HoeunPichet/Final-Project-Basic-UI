@@ -87,8 +87,9 @@ export const EditEventForm: React.FC<{ event: EventProps | null }> = ({ event })
         };
 
         const response = await updateEvent({ eventId: event?.eventId, data, imageLinks: imageLinksJsonb });
+        console.log("GGGGGGGGGGGGGGGG", response);
 
-        if (response?.status === "CREATED") {
+        if (response?.status === "OK") {
             await Promise.all(
                 defaultImage.map(async (item) => {
                     remainImage.map(async (it) => {
@@ -102,7 +103,7 @@ export const EditEventForm: React.FC<{ event: EventProps | null }> = ({ event })
             toast.success("Event updated successfully!");
             redirect("/museum-owner/events");
         } else {
-            toast.error(response?.errors?.message || "Failed to update event.");
+            toast.error(response?.errors[0] || response?.errors?.message || "Failed to update event.");
         }
 
         setIsSubmit(false);
