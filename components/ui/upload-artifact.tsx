@@ -341,7 +341,6 @@ const FileUploadArtifact = forwardRef<HTMLInputElement, FileUploadProps>(({
         <div className={className}>
             {/* Label */}
             <label
-                htmlFor={inputId + "1"}
                 className="block text-s2 font-medium text-grey-900 mb-3"
             >
                 {title} <span className="text-red-500">{required ? "*" : ""}</span>
@@ -514,7 +513,7 @@ const FileUploadArtifact = forwardRef<HTMLInputElement, FileUploadProps>(({
     );
 });
 
-FileUploadArtifact.displayName = "FileUploadArtifact";
+FileUploadArtifact.displayName = "FileUpload";
 
 function UploadIcon(props: React.SVGProps<SVGSVGElement>) {
     return (

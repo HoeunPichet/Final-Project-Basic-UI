@@ -61,14 +61,18 @@ export const addArtifactScheme = z.object({
                     (file) => file.size <= 100000000,
                     "File size must be less than 100MB"
                 )
-                .refine(
-                    (file) =>
-                        [".obj", ".usdz", ".gltf", ".glb"].includes(file.type),
-                    "Only OBJ, USDZ, GLTF, and GBL files are allowed"
-                )
+                .refine((file) => {
+                    // Check file extension instead of file.type for 3D models
+                    const fileName = file.name.toLowerCase();
+                    return (
+                        fileName.endsWith(".obj") ||
+                        fileName.endsWith(".usdz") ||
+                        fileName.endsWith(".gltf") ||
+                        fileName.endsWith(".glb")
+                    );
+                }, "Only OBJ, USDZ, GLTF, and GLB files are allowed")
         )
-        .max(1, "Maximum 1 artifact allowed")
-        .optional(),
+        .max(1, "Maximum 1 artifact allowed"),
 });
 
 export type EditZoneZod = z.infer<typeof editZoneSchema>;

@@ -57,11 +57,10 @@ export const AddZoneArtifact: React.FC<{ zoneId: string }> = ({ zoneId }) => {
 
         const fileToUpload = Array.isArray(data.artifactFile) ? data.artifactFile[0] : data.artifactFile;
         const artifactLink = await uploadFile({ file: fileToUpload, type: "ARTIFACT3D" });
-        console.log("DDDDDDDDDDD", artifactLink);
 
         const response = await addArtifact(zoneId, data, artifactLink?.payload?.fileUrl || "");
 
-        if (response?.status === "CREATED") {
+        if (response?.status === "OK") {
             toast.success("Artifact added successfully!");
             router.refresh();
             setOpen(false);

@@ -39,7 +39,7 @@ export const ArtifactZone: React.FC<PageProps & { zoneId: string }> = async ({ s
                                 </p>
                             </div>
                             <div className="bg-[#F4F6F8] rounded-lg flex justify-center">
-                                <div className="w-40 h-40">
+                                <div className="w-40 h-40 shrink-0">
                                     <ViewArtifact src={artifact?.thirdDModelLink || ""} maxDistance={35} isMove={false} />
                                 </div>
                             </div>
