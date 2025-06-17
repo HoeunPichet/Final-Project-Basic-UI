@@ -13,7 +13,7 @@ import { CategorySelect } from "./_components/category-select";
 import { apiRequest } from "@/utils/api";
 import { Museum, MuseumCategoryProps } from "@/types/museum";
 import { ApiResponse, PageProps, PaginatedPayload } from "@/types/response";
-
+import { auth } from "@/auth";
 export default async function MuseumPage({
     searchParams,
 }: PageProps): Promise<JSX.Element> {
@@ -32,6 +32,10 @@ export default async function MuseumPage({
     //     hasSession: !!session,
     //     hasToken: !!(session as any)?.user?.payload?.token,
     // });
+    const session = await auth();
+    // console.log("All session are:",session)
+    const token = session?.user?.payload?.token;
+    // console.log("All the token are :",token)
 
     // Fetch categories
     const responseCategory = await apiRequest<
@@ -130,7 +134,17 @@ export default async function MuseumPage({
             status: m.status,
         }))
     );
-
+        // fetch trendcard data
+        const res = await fetch("http://34.143.146.124:9125/api/v1/museums/stat",{
+            headers:{
+                'Authorization':`Bearer ${token}`,
+                'Content-Type':"Application/json"
+            }
+        })
+        const data = await res.json();
+        console.log("All the data is:",data)
+        const totalMuseum = data.payload.totalMuseum;
+        const newMuseum = data.payload.newMuseum;
 
 return (
     <>
@@ -139,15 +153,15 @@ return (
             <div className="grid grid-cols-3 w-full gap-7">
                 <TrendCard
                     title="Total Museums"
-                    amount={tabCounts.all}
+                    amount={totalMuseum.value}
                     icon={<Bank />}
-                    percent={10}
+                    percent={totalMuseum.percentageChange}
                 />
                 <TrendCard
                     title="New Museums"
-                    amount={tabCounts.request}
+                    amount={newMuseum.value}
                     icon={<Bank />}
-                    percent={30.5}
+                    percent={newMuseum.percentageChange}
                 />
             </div>
                 <Innercard>
