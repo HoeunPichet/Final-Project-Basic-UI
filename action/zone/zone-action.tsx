@@ -5,7 +5,7 @@ import { ApiResponse } from "@/types/response";
 import { apiRequest } from "@/utils/api";
 
 
-export const updateZoneInformation = async (zoneId: string, data: UpdateZoneProps, imageLink: string) => {
+export const updateZoneInformation = async (zoneId: string, data: UpdateZoneProps, uploadImage: string) => {
     const response = await apiRequest<ApiResponse<null>>(
         `/zones/${zoneId}`,
         {
@@ -15,7 +15,7 @@ export const updateZoneInformation = async (zoneId: string, data: UpdateZoneProp
                 categoryId: data?.categoryId || "",
                 videoLink: data?.videoLink || "",
                 description: data?.description || "",
-                pictureLink: imageLink || "",
+                pictureLink: uploadImage || "",
             },
         }
     );

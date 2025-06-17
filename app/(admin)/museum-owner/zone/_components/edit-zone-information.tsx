@@ -25,12 +25,14 @@ import { updateZoneInformation } from "@/action/zone/zone-action"
 import { RequiredStar } from "@/components/feature/label/required-star"
 import { deleteFile, uploadFile } from "@/action/upload/file-action"
 import { toast } from "sonner"
+import { useRouter } from "next/navigation"
 
 export const EditZoneInformation: React.FC<{ zoneId: string, payload: ZoneProps | null, items: ZoneCategoryProps[] }> = ({ zoneId, payload, items }) => {
+    const router = useRouter();
     const [isSubmit, setIsSubmit] = useState<boolean>(false);
     const [open, setOpen] = useState<boolean>(false);
     const [defaultImage, setDefaultImage] = useState<{ url: string }[]>(payload?.pictureLink ? [{ url: payload.pictureLink }] : []);
-    const [uploadImage, setUploadImage] = useState<string>(payload?.pictureLink || "");
+    const uploadImage = payload?.pictureLink || "";
 
     const {
         register,
@@ -63,19 +65,17 @@ export const EditZoneInformation: React.FC<{ zoneId: string, payload: ZoneProps 
 
         const fileToUpload = Array.isArray(data.pictureLink) ? data.pictureLink[0] : data.pictureLink;
 
-        if (fileToUpload) {
-            const imageLink = await uploadFile({ file: fileToUpload, type: "IMAGE" });
-            setUploadImage(imageLink?.payload?.fileUrl || "");
-        }
+        const imageLink = await uploadFile({ file: fileToUpload, type: "IMAGE" });
 
-        const response = await updateZoneInformation(zoneId, data, uploadImage);
+        const response = await updateZoneInformation(zoneId, data, imageLink?.payload?.fileUrl || uploadImage);
 
-        if (response?.status === "CREATED") {
+        if (response?.status === "OK") {
             if (payload?.pictureLink != uploadImage) {
                 await deleteFile(payload?.pictureLink || "");
             }
 
             toast.success("Zone updated successfully!");
+            router.refresh();
             setOpen(false);
         } else {
             toast.error(response?.errors?.message || "Failed to update zone.");
@@ -125,7 +125,19 @@ export const EditZoneInformation: React.FC<{ zoneId: string, payload: ZoneProps 
                     </div>
                     <div className="flex flex-col gap-2">
                         <Label>Category <RequiredStar /></Label>
-                        <SelectCategoryZone defaultValue={payload?.zoneCategoryId || ""} items={items} />
+                        <Controller
+                            name="categoryId"
+                            control={control}
+                            defaultValue={payload?.zoneCategoryId || ""}
+                            render={({ field }) => (
+                                <SelectCategoryZone
+                                    items={items}
+                                    value={field.value}
+                                    onValueChange={field.onChange}
+                                />
+                            )}
+                        />
+                        <TextValidation text={errors?.categoryId?.message || ""} />
                     </div>
                     <div className="flex flex-col gap-2 col-span-2">
                         <Label>Video Link</Label>

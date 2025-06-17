@@ -49,7 +49,7 @@ export const ArtifactZone: React.FC<PageProps & { zoneId: string }> = async ({ s
                             <DeleteArtifact
                                 artifactId={artifact.artifactId}
                             />
-                            <EditArtifacts />
+                            <EditArtifacts artifact={artifact} />
                         </div>
                     </section>
                 ))

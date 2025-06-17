@@ -5,14 +5,14 @@ import { ApiResponse, ErrorResponse } from "@/types/response";
 import { apiRequest } from "@/utils/api";
 
 type FileComponentProps = {
-    file: File;
+    file: File | undefined;
     type: "LOGO" | "IMAGE" | "ARTIFACT3D";
 };
 
 export const uploadFile = async ({ file, type }: FileComponentProps) => {
     try {
         const formData = new FormData();
-        formData.append("file", file);
+        if (file) formData.append("file", file);
 
         const headers: Record<string, string> = {
             Accept: "*/*",

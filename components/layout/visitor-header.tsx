@@ -12,7 +12,7 @@ import { NavbarItems } from "./navbar-items";
 import { auth } from "@/auth";
 import { apiRequest } from "@/utils/api";
 import { ApiResponse } from "@/types/response";
-import defaultimage  from "../../public/profile/default.jpg";
+import defaultimage from "../../public/profile/default.jpg";
 interface VisitorHeaderProps {
     sticky?: boolean;
 }
@@ -91,7 +91,7 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
 
                                                 <div className="relative group">
                                                     <Link href={"/profile"}>
-                                                        <div className="rounded-full lg:pr-3 transition-colors">
+                                                        <div className="rounded-full transition-colors">
                                                             <div className="relative w-10 h-10 shrink-0">
                                                                 <Image
                                                                     src={
