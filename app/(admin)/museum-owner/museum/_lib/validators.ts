@@ -38,5 +38,24 @@ export const contactNumberSchema = z.object({
 });
 
 
+export const editMuseumSchema = z.object({
+  name: z
+    .string()
+    .min(1, "Museum name is required")
+    .min(2, "Museum name must be at least 2 characters")
+    .max(100, "Museum name must be less than 100 characters"),
+  
+  categoryId: z
+    .string()
+    .min(1, "Category is required"),
+  
+  description: z
+    .string()
+    .min(1, "Description is required")
+    .min(10, "Description must be at least 10 characters")
+    .max(10000, "Description must be less than 500 characters")
+})
+
+export type EditMuseumFormData = z.infer<typeof editMuseumSchema>
 export type EditTicketFormData = z.infer<typeof editTicketSchema>
 export type ContactNumberFormData = z.infer<typeof contactNumberSchema>;

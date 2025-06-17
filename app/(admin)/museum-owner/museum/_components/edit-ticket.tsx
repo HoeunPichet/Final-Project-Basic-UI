@@ -83,7 +83,7 @@ export function EditTicket({ foreignPrice, localPrice, totalSlot }: EditTicketPr
                     toast.success(result?.message)
                     setOpen(false)
                 } else {
-                    toast.error(result?.message)
+                    toast.error(result?.errors?.message)
                 }
             } catch (error) {
                 toast.error("An unexpected error occurred")

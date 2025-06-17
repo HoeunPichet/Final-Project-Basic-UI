@@ -16,6 +16,8 @@ import { TicketInfoProps } from '@/types/ticket';
 import { ApiResponse } from '@/types/response';
 import { apiRequest } from '@/utils/api';
 import { ProfileMuseumProps } from '@/types/profile-museum';
+import { formatDate } from '@/utils/format';
+import { CategoryProps } from '@/app/(website)/(content)/museum/_components/museum-collection';
 
 export default async function MusuemPage(){
     const breadcrumbs = ["Home", "Musuem"];
@@ -27,7 +29,8 @@ export default async function MusuemPage(){
                 }
             }
         });
-    console.log("response" ,response)
+    const responseCategory = await apiRequest<ApiResponse<CategoryProps[]>>("/museum/categories/museum-category");
+    const categories = responseCategory?.payload || [];
     const profile = responseProfile?.payload || null;
     console.log("profile " ,profile)
     const tickets = response?.payload || null;
@@ -51,43 +54,42 @@ export default async function MusuemPage(){
                         {/* About the Museum */}
                         <Innercard className="gap-5">
                             <h6 className="text-s1 text-grey-900">About the Museum</h6>
-                            <p className="text-p1 text-grey-800">Founded in 1897, the National Museum of Art & History houses over 200,000 artifacts spanning five millennia of human history. Our carefully curated exhibits showcase artistic achievements, technological innovations, and cultural treasures from civilizations around the world.</p>
+                            <p className="text-p1 text-grey-800">{profile?.description || ""}</p>
                             <div className="flex gap-7 w-full">
                                 <dl className="flex gap-2">
                                     <dt className="text-s2 text-grey-900">Created:</dt>
-                                    <dd className="text-p2 text-primary-700">June 12, 2025</dd>
+                                    <dd className="text-p2 text-primary-700">{formatDate(profile?.createdAt || "N/A")}</dd>
                                 </dl>
                                 <dl className="flex gap-2">
                                     <dt className="text-s2 text-grey-900">Last Updated:</dt>
-                                    <dd className="text-p2 text-primary-700">June 14, 2025</dd>
+                                    <dd className="text-p2 text-primary-700">{formatDate(profile?.updatedAt || "N/A")}</dd>
                                 </dl>
                             </div>
                             <div className="flex w-full justify-end">
-                                <EditMuseum />
+                                <EditMuseum categories={categories} description={profile?.description || ""} name={profile?.name || ""} categoryId={profile?.museumCategory.museumCategoryId}/>
                             </div>
                         </Innercard>
-
                         <div className="grid grid-cols-3 gap-7">
                             <Innercard className="gap-3">
                                 <div className="flex items-center justify-center gap-2">
                                     <Category2 size={20} className="[&>*]:stroke-primary-700" />
                                     <p className="text-s1 text-grey-600">Category</p>
                                 </div>
-                                <p className="text-s1 text-grey-900 text-center">History</p>
+                                <p className="text-s1 text-grey-900 text-center">{profile?.museumCategory?.name || "No category"}</p>
                             </Innercard>
                             <Innercard className="gap-3">
                                 <div className="flex items-center justify-center gap-2">
                                     <Layer size={20} className="[&>*]:stroke-primary-700" />
                                     <p className="text-s1 text-grey-600">Total Artifacts</p>
                                 </div>
-                                <p className="text-s1 text-grey-900 text-center">12,454</p>
+                                <p className="text-s1 text-grey-900 text-center">{profile?.totalArtifact || "0"}</p>
                             </Innercard>
                             <Innercard className="gap-3">
                                 <div className="flex items-center justify-center gap-2">
                                     <I3Dcube size={20} className="[&>*]:stroke-primary-700" />
-                                    <p className="text-s1 text-grey-600">Total Zones</p>
+                                    <p className="text-s1 text-grey-600">Total Zones </p>
                                 </div>
-                                <p className="text-s1 text-grey-900 text-center">12</p>
+                                <p className="text-s1 text-grey-900 text-center">{profile?.totalZone || "0"}</p>
                             </Innercard>
                         </div>
 
