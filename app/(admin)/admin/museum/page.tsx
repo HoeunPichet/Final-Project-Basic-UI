@@ -131,36 +131,25 @@ export default async function MuseumPage({
         }))
     );
 
-    // Fetch museum statistics
-    const statsResponse = await apiRequest<
-        ApiResponse<{
-            totalMuseum: { value: number; percentageChange: number };
-            newMuseum: { value: number; percentageChange: number };
-        }>
-    >("/museums/stat");
-    const museumStats: any = statsResponse?.payload || {
-        totalMuseum: { value: 0, percentageChange: 0 },
-        newMuseum: { value: 0, percentageChange: 0 },
-    };
-    console.log("museum state", museumStats.totalMuseum.value);
-    return (
-        <>
-            <Breadcrumb main="User Management" items={breadcrumbs} />
-            <Maincard>
-                <div className="grid grid-cols-3 w-full gap-7">
-                    <TrendCard
-                        title="Total Museums"
-                        amount={museumStats.totalMuseum.value}
-                        icon={<Bank />}
-                        percent={museumStats.totalMuseum.percentageChange}
-                    />
-                    <TrendCard
-                        title="New Museums"
-                        amount={museumStats.newMuseum.value}
-                        icon={<Bank />}
-                        percent={museumStats.newMuseum.percentageChange}
-                    />
-                </div>
+
+return (
+    <>
+        <Breadcrumb main="User Management" items={breadcrumbs} />
+        <Maincard>
+            <div className="grid grid-cols-3 w-full gap-7">
+                <TrendCard
+                    title="Total Museums"
+                    amount={tabCounts.all}
+                    icon={<Bank />}
+                    percent={10}
+                />
+                <TrendCard
+                    title="New Museums"
+                    amount={tabCounts.request}
+                    icon={<Bank />}
+                    percent={30.5}
+                />
+            </div>
                 <Innercard>
                     <MuseumTabbar tabCounts={tabCounts} />
                     <div className="flex w-full justify-between gap-5 mt-7">
