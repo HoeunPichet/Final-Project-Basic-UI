@@ -45,6 +45,30 @@ export const addArtifact = async (
     return response;
 };
 
+// Update artifact into zone
+export const updateArtifact = async (
+    artifactId: string,
+    data: AddArtifactProps,
+    uploadImage: string
+) => {
+    const response = await apiRequest<ApiResponse<null>>(
+        `/artifacts/${artifactId}`,
+        {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: {
+                title: data?.title || "",
+                description: data?.description || "",
+                thirdDModelLink: uploadImage || "",
+            },
+        }
+    );
+
+    return response;
+};
+
 // Delete Artifact
 export const deleteArtifact = async (artifactId: string) => {
     const response = await apiRequest<ApiResponse<null>>(

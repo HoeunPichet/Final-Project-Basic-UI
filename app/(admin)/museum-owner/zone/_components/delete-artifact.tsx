@@ -33,7 +33,7 @@ export const DeleteArtifactForm: React.FC<DeleteArtifactProps> = ({ artifactId }
             router.refresh();
             setIsOpen(true);
         } else {
-            toast.error(response?.message || "Failed to delete artifact.");
+            toast.error(response?.errors?.message || "Failed to delete artifact.");
             setIsDelete(false);
         }
     };
