@@ -102,7 +102,7 @@ export const EditEventForm: React.FC<{ event: EventProps | null }> = ({ event })
             toast.success("Event updated successfully!");
             redirect("/museum-owner/events");
         } else {
-            toast.error(response?.message || "Failed to update event.");
+            toast.error(response?.errors?.message || "Failed to update event.");
         }
 
         setIsSubmit(false);
@@ -173,8 +173,6 @@ export const EditEventForm: React.FC<{ event: EventProps | null }> = ({ event })
                                 defaultImages={defaultImage}
                                 required
                                 onFileUpload={(files) => {
-                                    console.log(defaultImage);
-
                                     onChange(files);
                                 }}
                                 onDefaultImagesChange={handleDefaultImagesChange}

@@ -1,20 +1,24 @@
 "use server";
 
 import { UpdateZoneProps } from "@/types/zone";
-// import { ApiResponse } from "@/types/response";
-// import { apiRequest } from "@/utils/api";
+import { ApiResponse } from "@/types/response";
+import { apiRequest } from "@/utils/api";
 
 
-export const updateZoneInformation = async (zoneId: string, data: UpdateZoneProps) => {
-    console.log(zoneId, data);
+export const updateZoneInformation = async (zoneId: string, data: UpdateZoneProps, imageLink: string) => {
+    const response = await apiRequest<ApiResponse<null>>(
+        `/zones/${zoneId}`,
+        {
+            method: "PUT",
+            body: {
+                name: data?.name || "",
+                categoryId: data?.categoryId || "",
+                videoLink: data?.videoLink || "",
+                description: data?.description || "",
+                pictureLink: imageLink || "",
+            },
+        }
+    );
 
-    // const response = await apiRequest<ApiResponse<null>>(
-    //     `/reviews/${reviewId}`,
-    //     {
-    //         method: "PUT",
-    //         body: { rating: rating, comment: comment },
-    //     }
-    // );
-
-    // return response;
+    return response;
 };

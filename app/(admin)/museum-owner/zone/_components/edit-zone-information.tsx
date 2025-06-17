@@ -15,39 +15,72 @@ import FileUpload from "@/components/ui/upload-file"
 import { Edit } from "iconsax-reactjs"
 import { Textarea } from "@/components/ui/textarea"
 import { ZoneCategoryProps, ZoneProps } from "@/types/zone"
-import { useState } from "react"
-import { EditZone, editZoneSchema } from "@/schema/zone-schema"
-import { useForm } from "react-hook-form"
+import { useCallback, useState } from "react"
+import { EditZoneZod, editZoneSchema } from "@/schema/zone-schema"
+import { Controller, useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { TextValidation } from "@/components/feature/fallback/text-validation"
 import { SelectCategoryZone } from "./select-category-zone"
 import { updateZoneInformation } from "@/action/zone/zone-action"
 import { RequiredStar } from "@/components/feature/label/required-star"
+import { deleteFile, uploadFile } from "@/action/upload/file-action"
+import { toast } from "sonner"
 
 export const EditZoneInformation: React.FC<{ zoneId: string, payload: ZoneProps | null, items: ZoneCategoryProps[] }> = ({ zoneId, payload, items }) => {
-    const [isSubmit, setIsSubmit] = useState(false);
-    const [open, setOpen] = useState(false);
-    const images = payload?.pictureLink ? [{ url: payload.pictureLink }] : [];
-    const [defaultImage, setDefaultImage] = useState<{ url: string }[]>(images);
+    const [isSubmit, setIsSubmit] = useState<boolean>(false);
+    const [open, setOpen] = useState<boolean>(false);
+    const [defaultImage, setDefaultImage] = useState<{ url: string }[]>(payload?.pictureLink ? [{ url: payload.pictureLink }] : []);
+    const [uploadImage, setUploadImage] = useState<string>(payload?.pictureLink || "");
 
     const {
         register,
         handleSubmit,
         formState: { errors },
         reset,
-        setValue
-    } = useForm<EditZone>({
+        control,
+        setError
+    } = useForm<EditZoneZod>({
         resolver: zodResolver(editZoneSchema),
         mode: "onChange"
     });
 
-    const submitZone = async (data: EditZone) => {
+
+    const handleDefaultImagesChange = useCallback((remainingImages: { url: string }[]) => {
+        setDefaultImage(remainingImages);
+    }, []);
+
+    const submitZone = async (data: EditZoneZod) => {
+        // Check if there are no images at all
+        if (defaultImage.length === 0 && (!data.pictureLink || data.pictureLink.length === 0)) {
+            setError("pictureLink", {
+                type: "manual",
+                message: "Image is required"
+            });
+            return;
+        }
+
         setIsSubmit(true);
 
-        await updateZoneInformation(zoneId, data);
+        const fileToUpload = Array.isArray(data.pictureLink) ? data.pictureLink[0] : data.pictureLink;
 
+        if (fileToUpload) {
+            const imageLink = await uploadFile({ file: fileToUpload, type: "IMAGE" });
+            setUploadImage(imageLink?.payload?.fileUrl || "");
+        }
+
+        const response = await updateZoneInformation(zoneId, data, uploadImage);
+
+        if (response?.status === "CREATED") {
+            if (payload?.pictureLink != uploadImage) {
+                await deleteFile(payload?.pictureLink || "");
+            }
+
+            toast.success("Zone updated successfully!");
+            setOpen(false);
+        } else {
+            toast.error(response?.errors?.message || "Failed to update zone.");
+        }
         setIsSubmit(false);
-        setOpen(false);
     }
 
     const handleOpenChange = (newOpen: boolean) => {
@@ -64,8 +97,6 @@ export const EditZoneInformation: React.FC<{ zoneId: string, payload: ZoneProps 
                 videoLink: payload?.videoLink || "",
                 description: payload?.description || "",
                 categoryId: payload?.zoneCategoryId || "",
-                pictureLink: payload?.pictureLink || "",
-                file: undefined,
             });
         }
     };
@@ -107,15 +138,22 @@ export const EditZoneInformation: React.FC<{ zoneId: string, payload: ZoneProps 
                         <TextValidation text={errors?.description?.message || ""} />
                     </div>
                     <div className="flex flex-col gap-2 col-span-2 mb-3">
-                        <FileUpload
-                            title="Update Zone"
-                            defaultImages={defaultImage}
-                            acceptedFileTypes="PNG, JPG, JPEG, and WEBP"
-                            required
-                            onChange={(files) => {
-                                setValue("file", files?.[0]);
-                                setDefaultImage([]);
-                            }}
+                        <Controller
+                            name="pictureLink"
+                            control={control}
+                            render={({ field: { onChange } }) => (
+                                <FileUpload
+                                    title="Upload Images"
+                                    multiple={false}
+                                    defaultImages={defaultImage}
+                                    maxFiles={1}
+                                    required
+                                    onFileUpload={(files) => {
+                                        onChange(files);
+                                    }}
+                                    onDefaultImagesChange={handleDefaultImagesChange}
+                                />
+                            )}
                         />
                         <TextValidation text={errors?.pictureLink?.message || ""} />
                     </div>

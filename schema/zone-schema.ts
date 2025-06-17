@@ -15,23 +15,28 @@ export const editZoneSchema = z.object({
         .optional()
         .or(z.literal("")),
     description: z.string().optional(),
-    pictureLink: z.string().url("Invalid image URL").optional(),
-    file: z
-        .instanceof(File)
-        .optional()
-        .refine((file) => !file || file.size <= 5 * 1024 * 1024, {
-            message: "File size must be less than 5MB",
-        })
-        .refine(
-            (file) =>
-                !file ||
-                ["image/jpeg", "image/png", "image/jpg", "image/webp"].includes(
-                    file.type
-                ),
-            {
-                message: "File type must be JPG, JPEG, PNG, or WEBP",
-            }
-        ),
+    pictureLink: z
+        .array(
+            z
+                .any()
+                .refine((file) => file instanceof File, "Must be a valid file")
+                .refine(
+                    (file) => file.size <= 5000000,
+                    "File size must be less than 5MB"
+                )
+                .refine(
+                    (file) =>
+                        [
+                            "image/jpeg",
+                            "image/jpg",
+                            "image/png",
+                            "image/webp",
+                        ].includes(file.type),
+                    "Only JPEG, PNG, and WebP files are allowed"
+                )
+        )
+        .max(1, "Maximum 1 images allowed")
+        .optional(),
 });
 
-export type EditZone = z.infer<typeof editZoneSchema>;
+export type EditZoneZod = z.infer<typeof editZoneSchema>;
