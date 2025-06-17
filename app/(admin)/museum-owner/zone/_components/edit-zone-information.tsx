@@ -78,7 +78,7 @@ export const EditZoneInformation: React.FC<{ zoneId: string, payload: ZoneProps 
             router.refresh();
             setOpen(false);
         } else {
-            toast.error(response?.errors?.message || "Failed to update zone.");
+            toast.error(response?.errors[0] || response?.errors?.message || "Failed to update zone.");
         }
         setIsSubmit(false);
     }
@@ -155,7 +155,7 @@ export const EditZoneInformation: React.FC<{ zoneId: string, payload: ZoneProps 
                             control={control}
                             render={({ field: { onChange } }) => (
                                 <FileUpload
-                                    title="Upload Images"
+                                    title="Upload Image"
                                     multiple={false}
                                     defaultImages={defaultImage}
                                     maxFiles={1}

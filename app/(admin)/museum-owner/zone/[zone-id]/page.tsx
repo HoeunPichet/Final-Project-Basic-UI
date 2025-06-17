@@ -80,7 +80,7 @@ export default async function DeatailsZonePage({ params, searchParams }: PagePro
                     <div className="grid grid-cols-1 gap-5 ">
                         <div className="flex justify-between items-center gap-2">
                             <h1 className="text-s1 shrink-0">Artifact Information</h1>
-                            <AddZoneArtifact />
+                            <AddZoneArtifact zoneId={zoneId} />
                         </div>
                         <Suspense key={suspenseKey} fallback={<ArtifactSkeleton />}>
                             <ArtifactZone zoneId={zoneId} searchParams={searchParams} />

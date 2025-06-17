@@ -24,3 +24,9 @@ export type UpdateZoneProps = {
     videoLink?: string | undefined;
     description?: string | undefined;
 };
+
+export type AddArtifactProps = {
+    title?: string;
+    description?: string | null;
+    thirdDModelLink?: string | null;
+};

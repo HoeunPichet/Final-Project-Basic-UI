@@ -1,6 +1,6 @@
 "use server";
 
-import { UpdateZoneProps } from "@/types/zone";
+import { AddArtifactProps, UpdateZoneProps } from "@/types/zone";
 import { ApiResponse } from "@/types/response";
 import { apiRequest } from "@/utils/api";
 
@@ -16,6 +16,23 @@ export const updateZoneInformation = async (zoneId: string, data: UpdateZoneProp
                 videoLink: data?.videoLink || "",
                 description: data?.description || "",
                 pictureLink: uploadImage || "",
+            },
+        }
+    );
+
+    return response;
+};
+
+
+export const addArtifact = async (zoneId: string, data: AddArtifactProps, uploadImage: string) => {
+    const response = await apiRequest<ApiResponse<null>>(
+        `/artifacts/${zoneId}`,
+        {
+            method: "POST",
+            body: {
+                title: data?.title || "",
+                description: data?.description || "",
+                thirdDModelLink: uploadImage || "",
             },
         }
     );
