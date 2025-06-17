@@ -1,5 +1,7 @@
 "use client"
-import { FC, useState } from "react";
+import { FC, useState, useTransition } from "react";
+import { useForm, Controller } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -8,174 +10,246 @@ import Image from "next/image";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
 import { SelectValue } from "@radix-ui/react-select";
+import { toast } from "sonner"; // or your preferred toast library
+import { PasswordChangeFormData, passwordChangeSchema, ProfileFormData, profileSchema } from "../_lib/validations-profile";
+import { uploadMuseumImageAction } from "@/action/auth/logo-museum-action";
+import { updatePasswordAction, updateProfileAction } from "@/action/profile/update-profile-action";
+import defaultprofile from "../../../../public/profile/default.jpg";
+
 
 interface UserData {
     fullName: string;
-    email: string;
     contactNumber: string;
     gender: string;
     dob: string | null;
-    profileImage: string;
+    profileImageLink: string;
 }
-
 interface EditProfileClientProps {
     userData: UserData;
     isGoogleUser: boolean;
     userEmail: string;
 }
 
-export const EditProfileClient: FC<EditProfileClientProps> = ({ 
-    userData, 
-    isGoogleUser, 
+export const EditProfileClient: FC<EditProfileClientProps> = ({
+    userData,
+    isGoogleUser,
 }) => {
-    const [profileImage, setProfileImage] = useState<string>(userData.profileImage);
+    const [profileImageLink, setProfileImageLink] = useState<string>(userData.profileImageLink);
     const [isEditingProfile, setIsEditingProfile] = useState(false);
     const [isEditingPassword, setIsEditingPassword] = useState(false);
+    const [isProfilePending, startProfileTransition] = useTransition();
+    const [isPasswordPending, startPasswordTransition] = useTransition();
+    const [isImageUploading, setIsImageUploading] = useState(false);
 
-    const defaultImage = "https://github.com/shadcn.png";
+    const defaultImage = defaultprofile;
 
-    const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    // Profile form
+    const profileForm = useForm<ProfileFormData>({
+        resolver: zodResolver(profileSchema),
+        defaultValues: {
+            fullName: userData.fullName,
+            contactNumber: userData.contactNumber,
+            gender: userData.gender as "Male" | "Female",
+            dob: userData.dob,
+            profileImage: userData.profileImageLink,
+        },
+    });
+
+    // Password form
+    const passwordForm = useForm<PasswordChangeFormData>({
+        resolver: zodResolver(passwordChangeSchema),
+        defaultValues: {
+            oldPassword: "",
+            newPassword: "",
+            confirmPassword: "",
+        },
+    });
+
+    const handleImageUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.[0];
-        if (file) {
-            if (file.type.startsWith('image/')) {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    const result = e.target?.result as string;
-                    setProfileImage(result);
-                };
-                reader.readAsDataURL(file);
+        if (!file) return;
+
+        if (!file.type.startsWith('image/')) {
+            toast.error('Please select a valid image file');
+            return;
+        }
+
+        // Check file size (e.g., max 5MB)
+        const maxSize = 5 * 1024 * 1024; // 5MB
+        if (file.size > maxSize) {
+            toast.error('Image size must be less than 5MB');
+            return;
+        }
+
+        setIsImageUploading(true);
+
+        try {
+            // Create a preview URL for immediate feedback
+            const previewUrl = URL.createObjectURL(file);
+            setProfileImageLink(previewUrl);
+
+            // Create FormData for server action
+            const formData = new FormData();
+            formData.append('file', file);
+
+            // Upload using server action
+            const uploadResult = await uploadMuseumImageAction(formData);
+
+            if (uploadResult.success && uploadResult.data?.fileUrl) {
+                // Update with the actual uploaded URL
+                const uploadedUrl = uploadResult.data.fileUrl;
+                setProfileImageLink(uploadedUrl);
+                profileForm.setValue('profileImage', uploadedUrl);
+
+                // Clean up the preview URL
+                URL.revokeObjectURL(previewUrl);
+
+                toast.success('Image uploaded successfully');
             } else {
-                alert('Please select a valid image file');
+                // Revert to original image on upload failure
+                setProfileImageLink(userData.profileImageLink);
+                profileForm.setValue('profileImage', userData.profileImageLink);
+                URL.revokeObjectURL(previewUrl);
+
+                toast.error(uploadResult.error || 'Failed to upload image');
+            }
+        } catch (error) {
+            // Revert to original image on error
+            setProfileImageLink(userData.profileImageLink);
+            profileForm.setValue('profileImage', userData.profileImageLink);
+
+            console.error('Image upload error:', error);
+            toast.error('Failed to upload image');
+        } finally {
+            setIsImageUploading(false);
+
+            // Clear the file input
+            const fileInput = event.target;
+            if (fileInput) {
+                fileInput.value = '';
             }
         }
     };
 
-    const handleImageDelete = () => {
-        // Don't allow deleting Google profile image, revert to Google image
-        if (isGoogleUser && userData.profileImage) {
-            setProfileImage(userData.profileImage);
-        } else {
-            setProfileImage("");
+    const isCustomImage = () => {
+        // Don't show delete button if not in editing mode
+        if (!isEditingProfile) return false;
+
+        // For Google users: show delete button if current image is different from original Google image
+        if (isGoogleUser) {
+            return profileImageLink !== userData.profileImageLink && profileImageLink !== "";
         }
+
+        // For regular users: show delete button if there's any image (custom upload or default)
+        return profileImageLink !== "" && profileImageLink !== null;
+    };
+
+    // Updated handleImageDelete function:
+    const handleImageDelete = () => {
+        if (isGoogleUser && userData.profileImageLink) {
+            // For Google users: revert to original Google image
+            setProfileImageLink(userData.profileImageLink);
+            profileForm.setValue('profileImage', userData.profileImageLink);
+        } else {
+            // For regular users: set to empty (which will show default image in UI)
+            setProfileImageLink("");
+            profileForm.setValue('profileImage', "");
+        }
+
+        // Clear the file input
         const fileInput = document.getElementById('avatar-upload') as HTMLInputElement;
         if (fileInput) {
             fileInput.value = '';
         }
     };
 
-    const handleProfileSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
-        const formData = new FormData(event.currentTarget);
-        
-        try {
-            // Handle profile update logic here
-            const updateData = {
-                fullName: formData.get('fullName'),
-                contactNumber: formData.get('contactNumber'),
-                gender: formData.get('gender'),
-                profileImage: profileImage,
-                // Add date handling if needed
-            };
-
-            console.log('Profile update:', updateData);
-            
-            // Call your API endpoint to update profile
-            const response = await fetch('/api/profile/update', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(updateData),
-            });
-
-            if (response.ok) {
-                alert('Profile updated successfully!');
-                setIsEditingProfile(false);
-                // Optionally refresh the page or update local state
-                window.location.reload();
-            } else {
-                alert('Failed to update profile');
+    const handleProfileSubmit = async (data: ProfileFormData) => {
+        startProfileTransition(async () => {
+            try {
+                const result = await updateProfileAction({
+                    ...data,
+                    profileImageLink: profileImageLink, // Use the current profile image state
+                });
+                console.log(result)
+                if (result?.data?.status === "OK") {
+                    toast.success(result.message);
+                    setIsEditingProfile(false);
+                } else {
+                    toast.error(result?.data?.errors?.message || result?.data?.errors?.message);
+                }
+            } catch (error) {
+                toast.error('An unexpected error occurred');
+                console.error('Profile update error:', error);
             }
-        } catch (error) {
-            console.error('Error updating profile:', error);
-            alert('Error updating profile');
-        }
+        });
     };
 
-    const handlePasswordSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
-        
+    const handlePasswordSubmit = async (data: PasswordChangeFormData) => {
         // Don't allow password change for Google users
         if (isGoogleUser) {
-            alert('Password changes are not available for Google accounts. Please manage your password through Google.');
-            return;
-        }
-        
-        const formData = new FormData(event.currentTarget);
-        const currentPassword = formData.get('currentpassword');
-        const newPassword = formData.get('newpassword');
-        const confirmPassword = formData.get('confirmpassword');
-        
-        if (newPassword !== confirmPassword) {
-            alert('New passwords do not match');
+            toast.error('Password changes are not available for Google accounts. Please manage your password through Google.');
             return;
         }
 
-        try {
-            // Call your API endpoint to update password
-            const response = await fetch('/api/profile/update-password', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    currentPassword,
-                    newPassword,
-                }),
-            });
-
-            if (response.ok) {
-                alert('Password updated successfully!');
-                setIsEditingPassword(false);
-                // Clear form
-                event.currentTarget.reset();
-            } else {
-                const error = await response.json();
-                alert(error.message || 'Failed to update password');
+        startPasswordTransition(async () => {
+            try {
+                const result = await updatePasswordAction({
+                    oldPassword: data.oldPassword,
+                    newPassword: data.newPassword,
+                });
+                console.log("result", result)
+                if (result?.response?.status === "OK") {
+                    toast.success(result?.response?.message);
+                    setIsEditingPassword(false);
+                    passwordForm.reset();
+                } else {
+                    toast.error(result?.response?.errors?.message || result?.response?.errors?.dob);
+                }
+            } catch (error) {
+                toast.error('An unexpected error occurred');
+                console.error('Password update error:', error);
             }
-        } catch (error) {
-            console.error('Error updating password:', error);
-            alert('Error updating password');
-        }
+        });
     };
 
-    const isCustomImage = profileImage !== defaultImage && profileImage !== "" && 
-                         (!isGoogleUser || profileImage !== userData.profileImage);
+    const handleProfileCancel = () => {
+        setIsEditingProfile(false);
+        profileForm.reset();
+        setProfileImageLink(userData.profileImageLink);
+    };
+
+    const handlePasswordCancel = () => {
+        setIsEditingPassword(false);
+        passwordForm.reset();
+    };
 
     return (
         <>
             {/* Profile Form */}
-            <form onSubmit={handleProfileSubmit}>
+            <form onSubmit={profileForm.handleSubmit(handleProfileSubmit)}>
                 <h1 className="text-p2 text-primary-700 border-b-2 border-b-primary-700 w-fit mb-6">
                     Edit Profile
+                    {isGoogleUser && (
+                        <span className="text-sm text-blue-600 ml-2">(Google Account)</span>
+                    )}
                 </h1>
-                
+
                 <div className="flex justify-between items-start">
                     <div className="relative group">
                         <Image
-                            src={profileImage || defaultImage}
+                            src={profileImageLink || defaultImage}
                             width={200}
                             height={200}
                             alt="profile"
                             className="rounded-full w-36 h-36 object-cover"
                         />
 
-                        {isCustomImage && (
+                        {isCustomImage() && (
                             <div className="absolute inset-0 bg-grey-900 bg-opacity-1 rounded-full opacity-0 group-hover:opacity-50 transition-opacity duration-200 flex items-center justify-center">
                                 <button
                                     type="button"
                                     onClick={handleImageDelete}
-                                    className="bg-red-600 text-white rounded-full p-3 cursor-pointer hover:bg-red-700 transition-colors"
+                                    className="bg-red-600 text-white rounded-full p-2 cursor-pointer hover:bg-red-700 transition-colors"
                                     title={isGoogleUser ? "Reset to Google image" : "Remove image"}
                                 >
                                     <Trash className="w-4 h-4" />
@@ -186,9 +260,17 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
                         <div className="p-2 w-fit rounded-full absolute bottom-3 right-0">
                             <label
                                 htmlFor="avatar-upload"
-                                className="absolute bottom-0 right-0 bg-primary-700 text-primary-foreground rounded-full p-2 cursor-pointer hover:bg-primary-800 transition-colors"
+                                className={`absolute bottom-0 right-0 rounded-full p-2 transition-colors
+                                  ${isImageUploading || !isEditingProfile
+                                        ? 'bg-primary-700  cursor-not-allowed opacity-50 text-white'
+                                        : 'bg-primary-700 text-primary-foreground hover:bg-primary-800 cursor-pointer'
+                                    }`}
                             >
-                                <Camera className="w-4 h-4" />
+                                {isImageUploading ? (
+                                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                                ) : (
+                                    <Camera className="w-4 h-4" />
+                                )}
                             </label>
                         </div>
 
@@ -198,34 +280,58 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
                             accept="image/*"
                             className="hidden"
                             onChange={handleImageUpload}
-                            disabled={!isEditingProfile}
+                            disabled={!isEditingProfile || isImageUploading}
                         />
+
                     </div>
 
                     <div className="flex flex-col justify-center gap-5 w-[40%]">
                         <div className="flex flex-col gap-2">
                             <Label htmlFor="fullName">Full Name</Label>
-                            <Input
-                                id="fullName"
+                            <Controller
                                 name="fullName"
-                                type="text"
-                                defaultValue={userData.fullName}
-                                startIcon={<User className="h-4 w-4 text-grey-400" />}
-                                placeholder="Full Name"
-                                disabled={!isEditingProfile}
+                                control={profileForm.control}
+                                render={({ field, fieldState: { error } }) => (
+                                    <>
+                                        <Input
+                                            {...field}
+                                            id="fullName"
+                                            type="text"
+                                            startIcon={<User className="h-4 w-4 text-grey-400" />}
+                                            placeholder="Full Name"
+                                            disabled={!isEditingProfile}
+                                            className={error ? "border-red-500" : ""}
+                                        />
+                                        {error && (
+                                            <span className="text-red-500 text-sm">{error.message}</span>
+                                        )}
+                                    </>
+                                )}
                             />
                         </div>
                         <div className="flex flex-col gap-2">
                             <Label htmlFor="contactNumber">Phone Number</Label>
-                            <Input
-                                id="contactNumber"
+                            <Controller
                                 name="contactNumber"
-                                validationMode="number"
-                                defaultValue={userData.contactNumber}
-                                type="tel"
-                                startIcon={<Call className="h-4 w-4 text-grey-400" />}
-                                placeholder="Phone Number"
-                                disabled={!isEditingProfile}
+                                control={profileForm.control}
+                                render={({ field, fieldState: { error } }) => (
+                                    <>
+                                        <Input
+                                            {...field}
+                                            id="contactNumber"
+                                            validationMode="number"
+                                            type="tel"
+                                            startIcon={<Call className="h-4 w-4 text-grey-400" />}
+                                            placeholder="Phone Number"
+                                            disabled={!isEditingProfile}
+                                            accept=""
+                                            className={error ? "border-red-500" : ""}
+                                        />
+                                        {error && (
+                                            <span className="text-red-500 text-sm">{error.message}</span>
+                                        )}
+                                    </>
+                                )}
                             />
                         </div>
                     </div>
@@ -233,27 +339,72 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
                     <div className="justify-center flex-col gap-5 flex w-[40%]">
                         <div className="flex flex-col gap-2">
                             <Label htmlFor="gender">Gender</Label>
-                            <Select name="gender" disabled={!isEditingProfile} defaultValue={userData.gender}>
-                                <SelectTrigger className="w-full">
-                                    <SelectValue placeholder="Select Gender" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="male">Male</SelectItem>
-                                    <SelectItem value="female">Female</SelectItem>
-                                    <SelectItem value="other">Other</SelectItem>
-                                </SelectContent>
-                            </Select>
+                            <Controller
+                                name="gender"
+                                control={profileForm.control}
+                                render={({ field, fieldState: { error } }) => (
+                                    <>
+                                        <Select
+                                            disabled={!isEditingProfile}
+                                            value={field.value}
+                                            onValueChange={field.onChange}
+                                        >
+                                            <SelectTrigger className={`w-full ${error ? "border-red-500" : ""}`}>
+                                                <SelectValue placeholder="Select Gender" />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                <SelectItem value="Male">Male</SelectItem>
+                                                <SelectItem value="Female">Female</SelectItem>
+                                            </SelectContent>
+                                        </Select>
+                                        {error && (
+                                            <span className="text-red-500 text-sm">{error.message}</span>
+                                        )}
+                                    </>
+                                )}
+                            />
                         </div>
                         <div className="flex flex-col gap-2">
                             <Label htmlFor="dob">Date of Birth</Label>
-                            <DatePicker
-                                // disabled={!isEditingProfile}
-                                // defaultValue={userData.dob ? new Date(userData.dob) : undefined}
+                            <Controller
+                                name="dob"
+                                control={profileForm.control}
+                                render={({ field, fieldState: { error } }) => (
+                                    <>
+                                        <DatePicker
+                                            disabled={!isEditingProfile}
+                                            value={field.value}
+                                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                                                const dateString = e.target.value;
+                                                if (dateString) {
+                                                    // Parse the formatted date string back to get the date
+                                                    const parsedDate = new Date(dateString);
+                                                    if (!isNaN(parsedDate.getTime())) {
+                                                        // Create local date string without timezone conversion
+                                                        const year: number = parsedDate.getFullYear();
+                                                        const month: string = String(parsedDate.getMonth() + 1).padStart(2, '0');
+                                                        const day: string = String(parsedDate.getDate()).padStart(2, '0');
+                                                        const localDateString: string = `${year}-${month}-${day}`;
+                                                        field.onChange(localDateString);
+                                                    } else {
+                                                        field.onChange(null);
+                                                    }
+                                                } else {
+                                                    field.onChange(null);
+                                                }
+                                            }}
+                                            placeholder="Select Date of Birth"
+                                            className={error ? "border-red-500" : ""}
+                                        />
+                                        {error && (
+                                            <span className="text-red-500 text-sm">{error.message}</span>
+                                        )}
+                                    </>
+                                )}
                             />
                         </div>
                     </div>
                 </div>
-
                 <div className="flex justify-end gap-4 mt-6">
                     {!isEditingProfile ? (
                         <Button type="button" variant="outline" size="md" onClick={() => setIsEditingProfile(true)}>
@@ -261,11 +412,11 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
                         </Button>
                     ) : (
                         <>
-                            <Button type="button" variant="outline" size="md" onClick={() => setIsEditingProfile(false)}>
+                            <Button type="button" variant="outline" size="md" onClick={handleProfileCancel}>
                                 Cancel
                             </Button>
-                            <Button type="submit" size="md">
-                                Save Changes
+                            <Button type="submit" size="md" disabled={isProfilePending}>
+                                {isProfilePending ? "Saving..." : "Save Changes"}
                             </Button>
                         </>
                     )}
@@ -273,7 +424,7 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
             </form>
 
             {/* Security Form */}
-            <form className="bg-white rounded-[10px] mt-6" onSubmit={handlePasswordSubmit}>
+            <form className="bg-white rounded-[10px] mt-6" onSubmit={passwordForm.handleSubmit(handlePasswordSubmit)}>
                 <h1 className="text-p2 text-primary-700 border-b-2 border-b-primary-700 w-fit mb-6">Security</h1>
                 <h2 className="text-s1 text-grey-900 mb-4">Change Password</h2>
 
@@ -288,15 +439,27 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
                 <div className="flex flex-col gap-4 justify-between items-start">
                     <div className="flex flex-col justify-center gap-5 w-full">
                         <div className="flex flex-col w-full gap-2">
-                            <Label htmlFor="currentpassword">Current Password</Label>
-                            <Input
-                                id="currentpassword"
-                                name="currentpassword"
-                                type="password"
-                                placeholder="Current Password"
-                                startIcon={<Key className="h-4 w-4 text-grey-400" />}
-                                togglePassword={true}
-                                disabled={!isEditingPassword || isGoogleUser}
+                            <Label htmlFor="oldPassword">Current Password</Label>
+                            <Controller
+                                name="oldPassword"
+                                control={passwordForm.control}
+                                render={({ field, fieldState: { error } }) => (
+                                    <>
+                                        <Input
+                                            {...field}
+                                            id="oldPassword"
+                                            type="password"
+                                            placeholder="Current Password"
+                                            startIcon={<Key className="h-4 w-4 text-grey-400" />}
+                                            togglePassword={true}
+                                            disabled={!isEditingPassword || isGoogleUser}
+                                            className={error ? "border-red-500" : ""}
+                                        />
+                                        {error && (
+                                            <span className="text-red-500 text-sm">{error.message}</span>
+                                        )}
+                                    </>
+                                )}
                             />
                         </div>
                     </div>
@@ -304,14 +467,26 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
                     <div className="flex flex-col justify-center gap-6 w-full">
                         <div className="flex flex-col w-full gap-2">
                             <Label htmlFor="newpassword">New Password</Label>
-                            <Input
-                                id="newpassword"
-                                name="newpassword"
-                                type="password"
-                                placeholder="New Password"
-                                startIcon={<Key className="h-4 w-4 text-grey-400" />}
-                                togglePassword={true}
-                                disabled={!isEditingPassword || isGoogleUser}
+                            <Controller
+                                name="newPassword"
+                                control={passwordForm.control}
+                                render={({ field, fieldState: { error } }) => (
+                                    <>
+                                        <Input
+                                            {...field}
+                                            id="newpassword"
+                                            type="password"
+                                            placeholder="New Password"
+                                            startIcon={<Key className="h-4 w-4 text-grey-400" />}
+                                            togglePassword={true}
+                                            disabled={!isEditingPassword || isGoogleUser}
+                                            className={error ? "border-red-500" : ""}
+                                        />
+                                        {error && (
+                                            <span className="text-red-500 text-sm">{error.message}</span>
+                                        )}
+                                    </>
+                                )}
                             />
                         </div>
                     </div>
@@ -319,14 +494,26 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
                     <div className="flex flex-col justify-center gap-6 w-full">
                         <div className="flex flex-col w-full gap-2">
                             <Label htmlFor="confirmpassword">Confirm New Password</Label>
-                            <Input
-                                id="confirmpassword"
-                                name="confirmpassword"
-                                type="password"
-                                placeholder="Confirm Password"
-                                startIcon={<Key className="h-4 w-4 text-grey-400" />}
-                                togglePassword={true}
-                                disabled={!isEditingPassword || isGoogleUser}
+                            <Controller
+                                name="confirmPassword"
+                                control={passwordForm.control}
+                                render={({ field, fieldState: { error } }) => (
+                                    <>
+                                        <Input
+                                            {...field}
+                                            id="confirmpassword"
+                                            type="password"
+                                            placeholder="Confirm Password"
+                                            startIcon={<Key className="h-4 w-4 text-grey-400" />}
+                                            togglePassword={true}
+                                            disabled={!isEditingPassword || isGoogleUser}
+                                            className={error ? "border-red-500" : ""}
+                                        />
+                                        {error && (
+                                            <span className="text-red-500 text-sm">{error.message}</span>
+                                        )}
+                                    </>
+                                )}
                             />
                         </div>
                     </div>
@@ -334,10 +521,10 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
 
                 <div className="flex justify-end mt-6 gap-4">
                     {!isEditingPassword ? (
-                        <Button 
-                            type="button" 
-                            variant="outline" 
-                            size="md" 
+                        <Button
+                            type="button"
+                            variant="outline"
+                            size="md"
                             onClick={() => setIsEditingPassword(true)}
                             disabled={isGoogleUser}
                         >
@@ -345,11 +532,11 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
                         </Button>
                     ) : (
                         <>
-                            <Button type="button" variant="outline" size="md" onClick={() => setIsEditingPassword(false)}>
+                            <Button type="button" variant="outline" size="md" onClick={handlePasswordCancel}>
                                 Cancel
                             </Button>
-                            <Button type="submit" size="md" disabled={isGoogleUser}>
-                                Save Changes
+                            <Button type="submit" size="md" disabled={isGoogleUser || isPasswordPending}>
+                                {isPasswordPending ? "Saving..." : "Save Changes"}
                             </Button>
                         </>
                     )}

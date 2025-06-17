@@ -44,7 +44,7 @@ export default function CreateZonePage(): JSX.Element {
                         <h2 className="text-s1 text-grey-900 pb-6">
                             Zone Information
                         </h2>
-                        <div className="grid grid-cols-2 gap-x-15 gap-y-7 mb-1">
+                        <div className="grid grid-cols-2 gap-7 mb-1">
                             <div>
                                 <Label className="mb-3">Name</Label>
                                 <Input placeholder="Name" className="font-normal" />
@@ -96,7 +96,7 @@ export default function CreateZonePage(): JSX.Element {
                         </div>
 
                         {/* Form Actions */}
-                        <div className=" border-t-[2px] pt-3">
+                        <div className=" border-t-[2px] pt-5">
                             <div className="flex gap-5 justify-end">
                                 <Link href="/museum-owner/events">
                                     <Button size={"md"}>Save</Button>

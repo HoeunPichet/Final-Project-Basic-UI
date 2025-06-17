@@ -1,52 +1,26 @@
-"use client"
-
-import { ArrowRight2 } from "iconsax-reactjs";
-import Image from "next/image";
-import { FC } from "react";
+// DetailsBooking component - Updated to handle the data structure
+import { FC } from 'react';
+import { BookingDetailsComponentProps } from "@/types/booking";
+import Image from 'next/image';
 import QR from "../../../../public/banner/image 20.png";
+import { ArrowRight2 } from 'iconsax-reactjs';
+import { formatDate } from '@/utils/format';
 
-// Sample booking data - replace with actual data from props or API
-const bookingData = {
-    bookingId: "BK2025-001",
-    museum: "National Museum of Cambodia",
-    bookingType: "Individual",
-    bookingDate: "May 29, 2025",
-    ticketType: "Local",
-    purchasedDate: "May 10, 2025",
-    ticketPrice: 1000,
-    slotAmount: 2,
-    ticketStatus: "Valid"
-};
-
-// Define TypeScript types for type safety
-type BookingData = {
-    bookingId: string;
-    museum: string;
-    bookingType: string;
-    bookingDate: string;
-    ticketType: string;
-    purchasedDate: string;
-    ticketPrice: number;
-    slotAmount: number;
-    ticketStatus: 'Valid' | 'Invalid' | 'Expired';
-};
 
 type BookingInfoItemProps = {
     label: string;
     value: string | number;
     isStatus?: boolean;
 };
-
-// Component for individual booking information items
 const BookingInfoItem: FC<BookingInfoItemProps> = ({ label, value, isStatus = false }) => {
     const getStatusColor = (status: string) => {
         switch (status.toLowerCase()) {
             case 'valid':
-                return 'text-green-600 text-center bg-green-50 px-2  rounded-md';
-            case 'invalid':
-                return 'text-red-600 text-center bg-red-50 px-2  rounded-md';
+                return 'text-green-600 text-center bg-green-50 px-2 rounded-md';
+            case 'use':
+                return 'text-red-600 text-center bg-red-50 px-2 rounded-md';
             case 'expired':
-                return 'text-orange-600 text-center bg-orange-50 px-2  rounded-md';
+                return 'text-orange-600 text-center bg-orange-50 px-2 rounded-md';
             default:
                 return 'text-gray-900';
         }
@@ -57,7 +31,7 @@ const BookingInfoItem: FC<BookingInfoItemProps> = ({ label, value, isStatus = fa
             <div className="">
                 <div className="flex flex-col text-start">
                     <span className="text-grey-500">{label}</span>
-                    <span className={`font-semibold ${isStatus ? getStatusColor(value.toString()) : 'text-grey-900'}`}>
+                    <span className={`text-p2 ${isStatus ? getStatusColor(value.toString()) : 'text-grey-900'}`}>
                         {value}
                     </span>
                 </div>
@@ -65,22 +39,28 @@ const BookingInfoItem: FC<BookingInfoItemProps> = ({ label, value, isStatus = fa
         </div>
     );
 };
-export const DetailsBooking: FC = () => {
+
+export const DetailsBooking: FC<BookingDetailsComponentProps> = ({ bookingData }) => {
+    
+    if (!bookingData) {
+        return <div>No booking data available</div>;
+    }
+
     return (
         <>
             {/* Breadcrumb Navigation */}
             <div className="flex items-center gap-2 pb-6 text-s1 border-b border-gray-200">
-                <h1 className="text-grey-900 ">My Booking</h1>
+                <h1 className="text-grey-900">My Booking</h1>
                 <ArrowRight2 size={20} color="#a1a1a1" />
                 <h1 className="text-grey-400">Booking Details</h1>
             </div>
 
             {/* Booking Information Card */}
             <div className="mt-8">
-                <h2 className="text-h4 text-h4 text-grey-900 mg-2">Booking Details</h2>
+                <h2 className="text-h4 text-grey-900 mb-2">Booking Details</h2>
                 <p className="text-p1 text-grey-400 mb-6">Detailed view of your museum booking</p>
 
-                <div className="border-1 boder-grey-400 rounded-[10px] p-4">
+                <div className="border border-grey-200 rounded-[10px] p-4">
                     <h1 className="text-s1 text-grey-900 mb-6">Booking information</h1>
                     {/* Left and Right Column Layout */}
                     <div className="flex gap-96">
@@ -88,24 +68,23 @@ export const DetailsBooking: FC = () => {
                         <div className="flex flex-col gap-4">
                             <BookingInfoItem
                                 label="Booking ID"
-                                value={bookingData.bookingId}
-
+                                value={bookingData?.bookingId}
                             />
                             <BookingInfoItem
                                 label="Booking Type"
-                                value={bookingData.bookingType}
+                                value={bookingData?.bookingType}
                             />
                             <BookingInfoItem
                                 label="Ticket Type"
-                                value={bookingData.ticketType}
+                                value={bookingData?.ticketType || 'N/A'}
                             />
                             <BookingInfoItem
                                 label="Ticket Price"
-                                value={`${bookingData.ticketPrice} riels`}
+                                value={`${bookingData?.ticketPrice || '0'} dollar`}
                             />
                             <BookingInfoItem
                                 label="Ticket Status"
-                                value={bookingData.ticketStatus}
+                                value={bookingData?.ticketStatus || 'Unknown'}
                                 isStatus={true}
                             />
                         </div>
@@ -114,35 +93,49 @@ export const DetailsBooking: FC = () => {
                         <div className="flex flex-col gap-4">
                             <BookingInfoItem
                                 label="Museum"
-                                value={bookingData.museum}
+                                value={bookingData.museumName || 'N/A'}
                             />
                             <BookingInfoItem
                                 label="Booking Date"
-                                value={bookingData.bookingDate}
+                                value={formatDate(bookingData?.bookingDate)}
                             />
                             <BookingInfoItem
-                                label="Purchased Date"
-                                value={bookingData.purchasedDate}
+                                label="Created Date"
+                                value={formatDate(bookingData?.createAt)}
                             />
                             <BookingInfoItem
                                 label="Slot Amount"
-                                value={bookingData.slotAmount}
+                                value={bookingData.slotAmount || 'N/A'}
+                            />
+                             <BookingInfoItem
+                                label="Total price"
+                                value={bookingData.totalPrice || 'N/A'}
                             />
                         </div>
                     </div>
                 </div>
             </div>
             {/* QR */}
-            <div className="mt-8 border-1 boder-grey-400 rounded-[10px] p-4">
+            <div className="mt-8 border border-grey-200 rounded-[10px] p-4">
                 <h2 className="text-s1 text-grey-900 mb-3">QR Code</h2>
                 <p className="text-p1 text-grey-400 mb-6">Scan this QR Ticket</p>
                 {/* Placeholder for QR Code */}
-                <div className="w-full h-64  flex items-center justify-center rounded-lg">
-                    <Image src={QR}
-                    alt="QR Code"
-                     width={200}
-                        height={200}
-                    ></Image>
+                <div className="w-full h-64 flex items-center justify-center rounded-lg">
+                    {bookingData.qrCode ? (
+                        <Image
+                            src={bookingData.qrCodeData.dataUrl} 
+                            alt="QR Code" 
+                            width={200} 
+                            height={200}
+                        />
+                    ) : (
+                        <Image 
+                            src={QR} 
+                            alt="Default QR Code" 
+                            width={200} 
+                            height={200}
+                        />
+                    )}
                 </div>
             </div>
         </>
@@ -150,4 +143,4 @@ export const DetailsBooking: FC = () => {
 };
 
 // Export type definitions for use in other components
-export type { BookingData, BookingInfoItemProps };
+export type { BookingInfoItemProps };

@@ -14,8 +14,11 @@ import { Label } from "@/components/ui/label"
 import { Edit } from "iconsax-reactjs"
 import { Textarea } from "@/components/ui/textarea"
 import FileUpload from "@/components/ui/upload-file"
+import { ArtifactProps } from "@/types/artifact"
 
-export function EditArtifacts() {
+export const EditArtifacts: React.FC<{ artifact: ArtifactProps }> = ({ artifact }) => {
+    console.log("EDIT", artifact);
+
     return (
         <Dialog>
             <DialogTrigger asChild >

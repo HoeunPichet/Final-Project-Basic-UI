@@ -29,6 +29,19 @@ type MapPickerProps = {
 
 const libraries: ("places")[] = ["places"];
 
+// Helper function to round coordinates to 8 decimal places
+const roundToEightDecimals = (coord: number): number => {
+    return Math.round(coord * 100000000) / 100000000;
+};
+
+// Helper function to format LatLng with 8 decimal places
+const formatLatLng = (position: LatLng): LatLng => {
+    return {
+        lat: roundToEightDecimals(position.lat),
+        lng: roundToEightDecimals(position.lng)
+    };
+};
+
 export const MapPickerMuseumRegister: React.FC<MapPickerProps> = ({ 
     onLocationSelect, 
     initialLocation 
@@ -41,13 +54,16 @@ export const MapPickerMuseumRegister: React.FC<MapPickerProps> = ({
     });
 
     const [selectedPosition, setSelectedPosition] = useState<LatLng | null>(
-        initialLocation || null
+        initialLocation ? formatLatLng(initialLocation) : null
     );
+
+    console.log("selectedPosition", selectedPosition);
+
     const [selectedAddress, setSelectedAddress] = useState<string>("");
     const [mapCenter, setMapCenter] = useState<LatLng>(
-        initialLocation || {
-            lat: 11.5658595,
-            lng: 104.9265715
+        initialLocation ? formatLatLng(initialLocation) : {
+            lat: roundToEightDecimals(11.5658595),
+            lng: roundToEightDecimals(104.9265715)
         }
     );
     const [isLoadingAddress, setIsLoadingAddress] = useState(false);
@@ -68,18 +84,19 @@ export const MapPickerMuseumRegister: React.FC<MapPickerProps> = ({
         mapTypeControl: true,
         fullscreenControl: true,
     };
-
+    
     // Handle initial location prop changes
     useEffect(() => {
         if (initialLocation && (!selectedPosition || 
             selectedPosition.lat !== initialLocation.lat || 
             selectedPosition.lng !== initialLocation.lng)) {
-            setSelectedPosition(initialLocation);
-            setMapCenter(initialLocation);
+            const formattedLocation = formatLatLng(initialLocation);
+            setSelectedPosition(formattedLocation);
+            setMapCenter(formattedLocation);
             
             // Get address for initial location if geocoder is available
             if (geocoderRef.current) {
-                getAddressFromCoords(initialLocation).then(address => {
+                getAddressFromCoords(formattedLocation).then(address => {
                     setSelectedAddress(address);
                 });
             }
@@ -115,9 +132,10 @@ export const MapPickerMuseumRegister: React.FC<MapPickerProps> = ({
 
         // If we have an initial location, use it and get its address
         if (initialLocation) {
-            const address = await getAddressFromCoords(initialLocation);
+            const formattedLocation = formatLatLng(initialLocation);
+            const address = await getAddressFromCoords(formattedLocation);
             setSelectedAddress(address);
-            onLocationSelect?.(initialLocation, address);
+            onLocationSelect?.(formattedLocation, address);
             setHasInitialized(true);
             return;
         }
@@ -129,10 +147,10 @@ export const MapPickerMuseumRegister: React.FC<MapPickerProps> = ({
         if (navigator.geolocation) {
             navigator.geolocation.getCurrentPosition(
                 async (position) => {
-                    const pos = {
+                    const pos = formatLatLng({
                         lat: position.coords.latitude,
                         lng: position.coords.longitude,
-                    };
+                    });
 
                     setMapCenter(pos);
                     setSelectedPosition(pos);
@@ -147,10 +165,10 @@ export const MapPickerMuseumRegister: React.FC<MapPickerProps> = ({
                 },
                 async () => {
                     // Geolocation denied or failed - use fallback location
-                    const fallbackPos = {
+                    const fallbackPos = formatLatLng({
                         lat: 11.5658595,
                         lng: 104.9265715
-                    };
+                    });
 
                     setMapCenter(fallbackPos);
                     setSelectedPosition(fallbackPos);
@@ -171,10 +189,10 @@ export const MapPickerMuseumRegister: React.FC<MapPickerProps> = ({
             );
         } else {
             // Geolocation not supported - use fallback location
-            const fallbackPos = {
+            const fallbackPos = formatLatLng({
                 lat: 11.5658595,
                 lng: 104.9265715
-            };
+            });
 
             setMapCenter(fallbackPos);
             setSelectedPosition(fallbackPos);
@@ -260,10 +278,10 @@ export const MapPickerMuseumRegister: React.FC<MapPickerProps> = ({
             (place, status) => {
                 setIsLoadingAddress(false);
                 if (status === google.maps.places.PlacesServiceStatus.OK && place?.geometry?.location) {
-                    const position = {
+                    const position = formatLatLng({
                         lat: place.geometry.location.lat(),
                         lng: place.geometry.location.lng(),
-                    };
+                    });
 
                     setSelectedPosition(position);
                     setMapCenter(position);
@@ -287,10 +305,10 @@ export const MapPickerMuseumRegister: React.FC<MapPickerProps> = ({
             (results, status) => {
                 setIsLoadingAddress(false);
                 if (status === "OK" && results && results[0]) {
-                    const position = {
+                    const position = formatLatLng({
                         lat: results[0].geometry.location.lat(),
                         lng: results[0].geometry.location.lng(),
-                    };
+                    });
 
                     setSelectedPosition(position);
                     setMapCenter(position);
@@ -311,10 +329,10 @@ export const MapPickerMuseumRegister: React.FC<MapPickerProps> = ({
     const handleMapClick = useCallback(
         async (event: google.maps.MapMouseEvent) => {
             if (!event.latLng) return;
-            const position = {
+            const position = formatLatLng({
                 lat: event.latLng.lat(),
                 lng: event.latLng.lng(),
-            };
+            });
 
             setSelectedPosition(position);
             setShowSuggestions(false);
@@ -332,10 +350,10 @@ export const MapPickerMuseumRegister: React.FC<MapPickerProps> = ({
     const handleMarkerDragEnd = useCallback(
         async (event: google.maps.MapMouseEvent) => {
             if (!event.latLng) return;
-            const position = {
+            const position = formatLatLng({
                 lat: event.latLng.lat(),
                 lng: event.latLng.lng(),
-            };
+            });
 
             setSelectedPosition(position);
 
@@ -354,10 +372,10 @@ export const MapPickerMuseumRegister: React.FC<MapPickerProps> = ({
             setIsLoadingAddress(true);
             navigator.geolocation.getCurrentPosition(
                 async (position) => {
-                    const pos = {
+                    const pos = formatLatLng({
                         lat: position.coords.latitude,
                         lng: position.coords.longitude,
-                    };
+                    });
                     setMapCenter(pos);
                     setSelectedPosition(pos);
                     setShowSuggestions(false);

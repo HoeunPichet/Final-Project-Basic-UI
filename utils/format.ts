@@ -18,7 +18,7 @@ export const formatDate = (isoDateTime: string | number | Date): string => {
             return "Invalid date";
         }
 
-        const day = date.getDate();
+        const day = date.getDate().toString().padStart(2, "0");
         const monthNames = [
             "January",
             "February",
@@ -47,4 +47,33 @@ export const formatRiel = (value: number): string => {
     const amount: number = isNaN(value) ? 0 : value;
     const formatted: string = new Intl.NumberFormat("en-US").format(amount);
     return formatted;
+};
+
+export const formatDateRange = (start: string, end: string): string => {
+    const startDate = new Date(start);
+    const endDate = new Date(end);
+
+    const sameYear = startDate.getFullYear() === endDate.getFullYear();
+    const sameMonth = startDate.getMonth() === endDate.getMonth();
+
+    const startFormat = startDate.toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+        ...(sameYear ? {} : { year: "numeric" }),
+    });
+
+    const endFormat = endDate.toLocaleDateString("en-US", {
+        ...(sameMonth ? {} : { month: "long" }),
+        day: "numeric",
+        year: "numeric",
+    });
+
+    return `${startFormat} – ${endFormat}`;
+};
+
+export const addOneDay = (dateString: string | undefined): Date | "" => {
+    if (!dateString) return "";
+    const date = new Date(dateString);
+    date.setDate(date.getDate() + 1);
+    return date;
 };

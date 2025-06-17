@@ -22,11 +22,18 @@ export type ForgetpasswordCredentials = {
 }
 
 
-export type RegisterData = {
+interface RegisterData {
   fullName: string;
   email: string;
   password: string;
 }
+
+
+interface RegisterDataGoogle{
+   idToken: string
+
+}
+
 
 export type ResetPasswordData = {
   token : string;
@@ -106,21 +113,24 @@ export const authService = {
       }; 
     }
   },
-   // Get visitor profile
-  async getProfile(): Promise<ApiResponse<any>> {
+
+  // login user goole
+  async loginGoogleSevice(credentials: RegisterDataGoogle): Promise<ApiResponse<any>> {  
     try {
-      const response = await apiRequest('/profile/visitor', {
-        method: 'GET',
+      const response = await apiRequest('/auths/google/sign-in/visitor', {
+        method: 'POST',
+        body: credentials,
       });
       return {
-        success: true,
+        success: true,  
         data: response,
       };
+      
     } catch (error) {
       return {
         success: false,
-        error: error instanceof Error ? error.message : 'Failed to fetch profile',
-      };
+        error: error instanceof Error ? error.message : 'Register failed',
+      }; 
     }
   },
 

@@ -10,16 +10,50 @@ import { SearchInput } from "../feature/input/search-input";
 import { VisitorDrawer } from "./visitor-drawer";
 import { NavbarItems } from "./navbar-items";
 import { auth } from "@/auth";
-
-
+import { apiRequest } from "@/utils/api";
+import { ApiResponse } from "@/types/response";
+import defaultimage from "../../public/profile/default.jpg";
 interface VisitorHeaderProps {
     sticky?: boolean;
 }
 
 export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) => {
     const session = await auth();
-    console.log("session server:", session);
-    console.log(session?.user?.image)
+    // Initialize profileData as null
+    let profileData = null;
+
+    // Only fetch profile if user is logged in
+    if (session?.user) {
+        try {
+            const profileResponse = await apiRequest<ApiResponse<any>>(
+                `/profile/visitor`,
+                {
+                    method: "GET",
+                    headers: {
+                        'Content-Type': 'application/json',
+                        // Add authorization header if your API requires it
+                        // 'Authorization': `Bearer ${session.accessToken || ''}`,
+                    },
+                    fetchOptions: {
+                        cache: "force-cache",
+                        next: {
+                            tags: ["profile"],
+                        }
+                    }
+                }
+            );
+
+            // Extract profile data from the response
+            if (profileResponse?.success && profileResponse?.payload) {
+                profileData = profileResponse.payload;
+                console.log("Profile data extracted:", profileData);
+                console.log("DOB from profile:", profileData.dob); // This should show "2001-06-10"
+            }
+        } catch (error) {
+            console.log("Error fetching profile:", error);
+        }
+    }
+
     return (
         <>
             <header className={`bg-primary-700 ${sticky ? "sticky top-0 z-50" : ""}`}>
@@ -29,68 +63,76 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
                         <SmsTracking color="#ffffff" size={24} />
                     </div>
                     <div className="flex items-center gap-4">
-
                         <SwitchLanguage color={"text-white"} />
                     </div>
                 </article>
                 <div className="bg-white w-full">
-                    <div className="container h-24 flex items-center justify-between pd-screen">
-                        <Link href={"/"} className="cursor-pointer">
+                    <div className="container h-20 sm:h-24 flex items-center justify-between pd-screen gap-5">
+                        <Link href={"/"} className="cursor-pointer shrink-0">
                             <Image
+                                className="h-[60px] w-auto sm:w-[70px] sm:h-[68px]"
                                 src={"/logo.svg"}
                                 width={70}
                                 height={68}
                                 alt="Logo"
                             />
                         </Link>
-                        <section className="flex items-center gap-20">
+                        <section className="flex items-center gap-5 md:gap-10 xl:gap-20">
                             <SearchInput />
                             <NavbarItems />
-                            {
-                                (session?.user as any)?.status === "OK" || session?.user?.image ? (
-                                    <>
-                                        <div className="flex gap-8 items-center">
-                                            <div className="relative w-fit pt-1">
-                                                <VisitorDrawer />
-                                            </div>
+                            <div className="flex items-center gap-5">
+                                {
+                                    (session?.user as any)?.status === "OK" || session?.user?.image ? (
+                                        <>
+                                            <div className="flex gap-8 items-center">
+                                                <div className="relative w-fit pt-1">
+                                                    <VisitorDrawer />
+                                                </div>
 
-                                            <div className="relative group">
-                                                <Link href={"/profile"}>
-                                                    <div className="flex items-center gap-2 rounded-full pr-3  bg-[#F3F3F3] hover:bg-gray-200 transition-colors">
-                                                        {
-                                                            <div className="relative w-10 h-10">
+                                                <div className="relative group">
+                                                    <Link href={"/profile"}>
+                                                        <div className="rounded-full transition-colors">
+                                                            <div className="relative w-10 h-10 shrink-0">
                                                                 <Image
-                                                                    src={session?.user?.image || "https://github.com/shadcn.png"}
-                                                                    alt={session?.user?.name || "User"}
+                                                                    src={
+                                                                        profileData?.profileImageLink ||
+                                                                        session?.user?.image ||
+                                                                        defaultimage
+                                                                    }
+                                                                    alt={
+                                                                        profileData?.fullName ||
+                                                                        session?.user?.name ||
+                                                                        "User"
+                                                                    }
                                                                     fill
                                                                     className="rounded-full object-cover"
                                                                 />
                                                             </div>
-                                                        }
-                                                        <h6 className="text-btn-sm">{(session?.user as any)?.payload?.user?.fullName ||
-                                                            session?.user?.name}</h6>
-                                                    </div>
+                                                        </div>
+                                                    </Link>
+                                                </div>
+                                            </div>
+                                        </>
+                                    ) : (
+                                        <>
+                                            <div className="flex gap-5">
+                                                <Link href={"/register"}>
+                                                    <Button size={"md"} className="w-22 sm:w-26" variant={"outline"}>
+                                                        Sign up
+                                                    </Button>
+                                                </Link>
+                                                <Link href={"/login"}>
+                                                    <Button size={"md"} className="w-22 sm:w-26">
+                                                        Login
+                                                    </Button>
                                                 </Link>
                                             </div>
-                                        </div>
-                                    </>
-                                ) : (
-                                    <>
-                                        <div className="flex gap-5">
-                                            <Link href={"/register"}>
-                                                <Button size={"md"} className="w-26" variant={"outline"}>
-                                                    Sign up
-                                                </Button>
-                                            </Link>
-                                            <Link href={"/login"}>
-                                                <Button size={"md"} className="w-26">
-                                                    Login
-                                                </Button>
-                                            </Link>
-                                        </div>
-                                    </>
-                                )
-                            }
+                                        </>
+                                    )
+                                }
+
+                                <NavbarItems mobile={true} />
+                            </div>
                         </section>
                     </div>
                 </div>

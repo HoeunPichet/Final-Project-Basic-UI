@@ -8,7 +8,7 @@ import { Searching } from "./searching";
 import { Suspense } from "react";
 import { ColectionSkeleton } from "./collection-skeleton";
 
-type CategoryProps = {
+export type CategoryProps = {
     museumCategoryId: string;
     name: string;
 }
@@ -27,11 +27,11 @@ export const MuseumCollection: React.FC<PageProps> = async ({ searchParams }) =>
             <section className="grid gap-10">
                 <HeadingTitle title="Museum" highlight="Collections" />
                 <div className="flex flex-col gap-8">
-                    <div className="flex gap-8">
-                        <div className="flex flex-col w-3/5 gap-2">
+                    <div className="flex flex-wrap md:flex-nowrap gap-8">
+                        <div className="flex flex-col w-full md::w-3/5 gap-2">
                             <Searching />
                         </div>
-                        <div className="w-2/5 flex flex-col gap-2">
+                        <div className="w-full md::w-2/5 flex flex-col gap-2">
                             <Label htmlFor="category">
                                 Category
                             </Label>
@@ -39,7 +39,6 @@ export const MuseumCollection: React.FC<PageProps> = async ({ searchParams }) =>
                         </div>
                     </div>
                 </div>
-
                 {/* Museum Items */}
                 <Suspense key={suspenseKey} name="MuseumCollection" fallback={<ColectionSkeleton />}>
                     <MuseumItem searchParams={searchParams} />

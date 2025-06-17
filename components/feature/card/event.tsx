@@ -16,7 +16,7 @@ import { SmartImage } from "../fallback/smart-image";
 type EventComponentProps = {
     items: EventProps[];
     isMuseumOwner?: boolean;
-    onDelete?: (id: number) => void;
+    onDelete?: (id: string | number, fileName: string[]) => void;
 };
 
 const Events: React.FC<EventComponentProps> = ({
@@ -24,9 +24,9 @@ const Events: React.FC<EventComponentProps> = ({
     isMuseumOwner = false,
     onDelete = () => { },
 }) => {
-    const [openMenuId, setOpenMenuId] = useState<number | null>(null);
-    const [isDeleting, setIsDeleting] = useState<number | null>(null);
-    const menuRefs = useRef<{ [key: number]: HTMLDivElement | null }>({});
+    const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+    const [isDeleting, setIsDeleting] = useState<string | null>(null);
+    const menuRefs = useRef<{ [key: string]: HTMLDivElement | null }>({});
 
     // Close menu when clicking outside
     useEffect(() => {
@@ -58,7 +58,7 @@ const Events: React.FC<EventComponentProps> = ({
         };
     }, [openMenuId]);
 
-    const handleMenuToggle = (id: number, e: React.MouseEvent) => {
+    const handleMenuToggle = (id: string, e: React.MouseEvent) => {
         e.preventDefault();
         e.stopPropagation();
         setOpenMenuId(openMenuId === id ? null : id);
@@ -94,8 +94,8 @@ const Events: React.FC<EventComponentProps> = ({
                                         >
                                             <div className="relative">
                                                 <SmartImage
-                                                    src={item?.imageLinks?.images[0] || "/placeholder.png"}
-                                                    className="w-full h-72 object-cover"
+                                                    src={item?.imageLinks?.images[0] || ""}
+                                                    className="w-full h-72 object-cover !bg-grey-50"
                                                     width={400}
                                                     height={280}
                                                     alt={item?.title}
@@ -122,14 +122,14 @@ const Events: React.FC<EventComponentProps> = ({
                                                         {item?.title}
                                                     </h4>
                                                     <div className="w-2/5 h-px bg-gradient-to-r from-transparent via-yellow to-transparent"></div>
-                                                    <p className="text-p5 drop-shadow-500 text-white line-clamp-1">
+                                                    <p className="text-p1 drop-shadow-500 text-white line-clamp-1">
                                                         {item?.subTitle}
                                                     </p>
                                                 </div>
                                             </div>
                                             <div className="grid w-full p-7 gap-5">
                                                 <div className="w-full h-px bg-gradient-to-r from-transparent via-primary-700 to-transparent"></div>
-                                                <p className="text-grey-800 text-p1 line-clamp-3">
+                                                <p className="text-grey-800 h-18 text-p1 line-clamp-3">
                                                     {item?.content}
                                                 </p>
                                                 <div className="flex gap-2 items-center">
@@ -142,7 +142,6 @@ const Events: React.FC<EventComponentProps> = ({
                                                         <dd className="text-s2 text-primary-700">
                                                             {formatDate(item?.startDate)}
                                                         </dd>
-                                                        <dd>{formatDate("2025-07-11T08:35:13")}</dd>
                                                         <dd className="text-s2 text-grey-900">
                                                             -
                                                         </dd>
@@ -162,8 +161,8 @@ const Events: React.FC<EventComponentProps> = ({
                                         >
                                             <div className="relative">
                                                 <SmartImage
-                                                    src={item?.imageLinks?.images[0] || "/placeholder.png"}
-                                                    className="w-full h-72 object-cover"
+                                                    src={item?.imageLinks?.images[0] || ""}
+                                                    className="w-full h-72 object-cover !bg-grey-50"
                                                     width={400}
                                                     height={280}
                                                     alt={item?.title}
@@ -175,14 +174,14 @@ const Events: React.FC<EventComponentProps> = ({
                                                         {item?.title}
                                                     </h4>
                                                     <div className="w-2/5 h-px bg-gradient-to-r from-transparent via-yellow to-transparent"></div>
-                                                    <p className="text-p5 drop-shadow-500 text-white line-clamp-1">
+                                                    <p className="text-p1 drop-shadow-500 text-white line-clamp-1">
                                                         {item?.subTitle}
                                                     </p>
                                                 </div>
                                             </div>
                                             <div className="grid w-full p-7 gap-5">
                                                 <div className="w-full h-px bg-gradient-to-r from-transparent via-primary-700 to-transparent"></div>
-                                                <p className="text-grey-800 text-p1 line-clamp-3">
+                                                <p className="text-grey-800 h-18 text-p1 line-clamp-3">
                                                     {item?.content}
                                                 </p>
                                                 <div className="flex gap-2 items-center">
@@ -216,7 +215,7 @@ const Events: React.FC<EventComponentProps> = ({
                                             className="absolute top-16 right-4 bg-white rounded-lg shadow-lg border z-20 min-w-[140px]"
                                         >
                                             <div className="">
-                                                <Link href={"/museum-owner/events/update"}>
+                                                <Link href={`/museum-owner/events/update/${item.eventId}`}>
                                                     <button className="w-full px-4 py-2 text-s2 text-grey-900 hover:bg-grey-50 transition-colors hover:cursor-pointer rounded-tl-md rounded-tr-md flex gap-x-2 items-center">
                                                         <Edit size={20} className="[&>*]:stroke-2 [&>*]:stroke-grey-900" />
                                                         Edit
@@ -267,7 +266,7 @@ const Events: React.FC<EventComponentProps> = ({
                                                                 <Button
                                                                     size={"md"}
                                                                     className="px-6 w-full"
-                                                                    onClick={() => onDelete(item.eventId)}
+                                                                    onClick={() => onDelete(item.eventId, item.imageLinks?.images || [])}
                                                                 >
                                                                     Yes
                                                                 </Button>

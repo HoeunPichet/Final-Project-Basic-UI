@@ -1,64 +1,94 @@
-// Server Component - handles session and initial data
+// Server Component - handles session and fetches profile data from API
 import { auth } from "@/auth";
-import { redirect } from "next/navigation";
 import { EditProfileClient } from "./edit-profile-client-props";
+import { ApiResponse } from "@/types/response";
+import { apiRequest } from "@/utils/api";
+import { toast } from "sonner";
 
 export const EditProfileForm = async () => {
     const session = await auth();
+    console.log("Session data:", session);
 
-    // Redirect to login if not authenticated
-    if (!session) {
-        redirect("/login");
-    }
+    const userEmail = session?.user?.email || "";
 
-    // Determine if user is Google user
-    const isGoogleUser = !!(session.user?.email && session.user?.image && 
-                        session.user.image.includes('googleusercontent.com'));
-
-    // Get user data from session
-    const getUserData = () => {
-        if (!session?.user) return { fullName: "", email: "", contactNumber: "", gender: "", dob: null, profileImage: "" };
-        
-        // For Google users
-        if (isGoogleUser) {
-            return {
-                fullName: session.user.name || "",
-                email: session.user.email || "",
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                contactNumber: (session.user as any)?.payload?.user?.contactNumber || "",
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                gender: (session.user as any)?.payload?.user?.gender || "",
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                dob: (session.user as any)?.payload?.user?.dob || null,
-                profileImage: session.user.image || ""
-            };
-        }
-        
-        // For regular users - try different possible paths
+    try {
+        // Fetch user profile data from your API endpoint
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const user = (typeof (session.user as any).payload !== "undefined" && (session.user as any).payload?.user)
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            ? (session.user as any).payload.user
-            : session.user;
-        
-        return {
-            fullName: user.fullName || user.name || "",
-            email: user.email || session.user.email || "",
-            contactNumber: user.contactNumber || "",
-            gender: user.gender || "",
-            dob: user.dob || null,
-            profileImage: user.profileImageLink || ""
-        };
-    };
-    
-    const userData = getUserData();
+        const profileResponse = await apiRequest<ApiResponse<any>>(
+            `/profile/visitor`,
+            {
+                method: "GET",
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            }
+            
+        );
+        console.log("Profile API response:", profileResponse);
 
-    // Pass data to client component
-    return (
-        <EditProfileClient
-            userData={userData}
-            isGoogleUser={isGoogleUser}
-            userEmail={session.user?.email || ""}
-        />
-    );
+        
+
+        // Extract the actual user data from the API response
+        // Adjust this based on your actual API response structure
+        const profileData = profileResponse.payload || profileResponse;
+        
+        if (!profileData) {
+            toast.error("No profile data returned from API");
+        }
+
+        // Determine if user is Google user based on session
+        const isGoogleUser = !!(
+            session?.user?.image && 
+            session?.user.image.includes('googleusercontent.com')
+        );
+
+        // Structure the user data for the client component
+        const userData = {
+            fullName: profileData.fullName || session?.user?.name || "",
+            email: profileData.email || userEmail,
+            contactNumber: profileData.contactNumber || "",
+            gender: profileData.gender || "",
+            dob: profileData.dob || null, 
+            profileImageLink: profileData.profileImageLink || session?.user?.image || ""
+        };
+
+        console.log("Structured userData:", userData);
+
+
+        // Pass data to client component
+        return (
+            <EditProfileClient
+                userData={userData}
+                isGoogleUser={isGoogleUser}
+                userEmail={userEmail}
+            />
+        );
+
+    } catch (error) {
+        console.error("Error fetching profile data:", error);
+        
+        // Fallback to session data when API fails
+        const fallbackUserData = {
+            fullName: session?.user?.name || "",
+            contactNumber: "",
+            gender: "",
+            dob: null,
+            profileImageLink: session?.user?.image || ""
+        };
+
+        const isGoogleUser = !!(
+            session?.user?.image && 
+            session?.user.image.includes('googleusercontent.com')
+        );
+
+        console.log("Using fallback data due to API error");
+
+        return (
+            <EditProfileClient
+                userData={fallbackUserData}
+                isGoogleUser={isGoogleUser}
+                userEmail={userEmail}
+            />
+        );
+    }
 };

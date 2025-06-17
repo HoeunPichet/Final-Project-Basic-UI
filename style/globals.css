@@ -195,6 +195,7 @@
 
 @layer components {
     @import "./table.css";
+    @import "./progress.css";
 }
 
 @layer utilities {

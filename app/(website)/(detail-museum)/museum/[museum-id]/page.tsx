@@ -9,6 +9,7 @@ import { MuseumDetailProps } from "@/types/museum";
 import { MuseumHeader } from "@/components/layout/museum-header";
 import { MuseumTabbar } from "../_components/museum-tabbar";
 import { MuseumFooter } from "@/components/layout/museum-footer";
+import { getVisitorId } from "@/utils/session";
 
 // This tells Next.js that this is a Server Component
 export default async function MusuemDetailPage({ searchParams, params }: PageProps) {
@@ -20,6 +21,8 @@ export default async function MusuemDetailPage({ searchParams, params }: PagePro
     const currentTab = (resolveSearchParams?.tab as string) || "overview";
     const zoneId = (resolveSearchParams?.["zone-id"] as string) || "";
 
+    const visitorId = await getVisitorId();
+
     const search = (resolveSearchParams?.search as string) || "";
 
     const response = await apiRequest<ApiResponse<MuseumDetailProps>>(`/museums/${museumId}`);
@@ -27,12 +30,12 @@ export default async function MusuemDetailPage({ searchParams, params }: PagePro
 
     return (
         <>
-            <MuseumHeader payload={museums} />
+            <MuseumHeader visitorId={visitorId} payload={museums} />
             <main className="grid w-full pd-screen container">
                 <MuseumTabbar />
                 {currentTab === "overview" && <OverviewTab payload={museums} />}
                 {currentTab === "zones" && !zoneId && <ZoneTab search={search} museumId={museumId} />}
-                {currentTab === "zones" && zoneId && <DetailZone search={search} zoneId={zoneId} />}
+                {currentTab === "zones" && zoneId && <DetailZone searchParams={searchParams} zoneId={zoneId} />}
                 {currentTab === "events" && <EventsTab searchParams={searchParams} museumId={museumId} />}
                 {currentTab === "reviews" && <ReviewTab searchParams={searchParams} museumId={museumId} />}
             </main>
