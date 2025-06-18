@@ -3,7 +3,7 @@ import Maincard from '@/components/feature/card/main-card';
 import TrendCard from '@/components/feature/card/trend-card';
 import { Breadcrumb } from '@/components/layout/breadcrumb'
 import { InfoCircle, Profile2User, Ticket } from 'iconsax-reactjs';
-import React, { JSX } from 'react'
+import React from 'react'
 import { ChartOverview } from './_components/chart-overview';
 import { ChartArea } from 'lucide-react';
 import Link from 'next/link';
@@ -11,34 +11,40 @@ import Innercard from '@/components/feature/card/inner-card';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import { apiRequest } from '@/utils/api';
-import { ApiResponse } from '@/types/response';
+import { ApiResponse, PageProps } from '@/types/response';
 import { OverviewAdminMuseum, OverviewAdminProps } from "@/types/overview";
+import { VisitorProps } from '@/types/visitor-chart';
+import { MuseumProps } from '@/types/museum-chart';
 
-export default async function OverviewPage(): Promise<JSX.Element> {
+export default async function OverviewPage({ searchParams }: PageProps) {
     const breadcrumbs = ["Home", "Overview"];
 
-    const response = await apiRequest<ApiResponse<OverviewAdminProps>>("/visitors/admin/stat");
-    const response1 = await apiRequest<ApiResponse<OverviewAdminMuseum>>("/museums/stat");
-    const statis = response.payload || {
-        newVisitors: { value: 0, percentageChange: 0 },
-        newBooking: { value: 0, percentageChange: 0 },
-    };
-    const statis1 = response1.payload || {
-        newMuseum: { value: 0, percentageChange: 0 },
-    };
+    const resolvedSearchParams = await searchParams;
+
+    const yearVisitor = resolvedSearchParams?.sort || "";
+    const yearMuseum = resolvedSearchParams?.booking || "";
+
+    const responseVisitor = await apiRequest<ApiResponse<OverviewAdminProps>>("/visitors/admin/stat");
+    const responseChartVisitor = await apiRequest<ApiResponse<VisitorProps[]>>(`/chart/visitor?yearFilter=${yearVisitor}`);
+    const responseChartMuseum = await apiRequest<ApiResponse<MuseumProps>>(`/chart/museum?yearFilter=${yearMuseum}`);
+    const responseMusuem = await apiRequest<ApiResponse<OverviewAdminMuseum>>("/museums/stat");
+    const statisVisitor = responseVisitor?.payload || null;
+    const statisMuseum = responseMusuem?.payload || null;
+    const visitors = responseChartVisitor?.payload || [];
+    const museums = responseChartMuseum?.payload || null;
 
     return (
         <>
             <Breadcrumb main="Dashboard" items={breadcrumbs} />
             <Maincard>
                 <div className="grid w-full grid-cols-3 gap-7">
-                    <TrendCard title="New Visitor" amount={statis.newVisitors.value} icon={<Profile2User />} percent={parseFloat(statis.newVisitors.percentageChange.toFixed(1))} />
-                    <TrendCard title="New Museums" amount={statis1.newMuseum.value} icon={<Profile2User />} percent={parseFloat(statis1.newMuseum.percentageChange.toFixed(1))} />
-                    <TrendCard title="New Bookings" amount={statis.newBooking.value} icon={<Ticket />} percent={parseFloat(statis.newBooking.percentageChange.toFixed(1))} />
+                    <TrendCard title="New Visitor" amount={statisVisitor?.newVisitors?.value || 0} icon={<Profile2User />} percent={statisVisitor?.newVisitors?.percentageChange || 0} />
+                    <TrendCard title="New Museums" amount={statisMuseum?.newMuseum?.value || 0} icon={<Profile2User />} percent={statisMuseum?.newMuseum?.percentageChange || 0} />
+                    <TrendCard title="New Bookings" amount={statisVisitor?.newBooking?.value || 0} icon={<Ticket />} percent={statisVisitor?.newBooking?.percentageChange || 0} />
                 </div>
 
                 {/* Chart */}
-                <ChartOverview />
+                <ChartOverview visitorData={visitors || []} museumData={museums} />
 
                 {/* Top Visitor Table */}
                 <Innercard>

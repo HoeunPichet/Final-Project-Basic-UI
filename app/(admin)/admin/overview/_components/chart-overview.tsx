@@ -7,27 +7,13 @@ import { ChartArea } from 'lucide-react';
 import React from 'react';
 import { PieChart, Pie, Cell, XAxis, YAxis, ResponsiveContainer, Area, AreaChart, Tooltip, CartesianGrid } from 'recharts';
 import { ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
+import { VisitorProps } from '@/types/visitor-chart';
+import { MuseumProps } from '@/types/museum-chart';
 
-// Sample data that matches the trend pattern from your image
-const followersData = [
-    { month: "Jan", followers: 600 },
-    { month: "Feb", followers: 720 },
-    { month: "Mar", followers: 250 },
-    { month: "Apr", followers: 620 },
-    { month: "May", followers: 140 },
-    { month: "Jun", followers: 180 },
-    { month: "Jul", followers: 350 },
-    { month: "Aug", followers: 420 },
-    { month: "Sep", followers: 480 },
-    { month: "Oct", followers: 520 },
-    { month: "Nov", followers: 320 },
-    { month: "Dec", followers: 150 }
-];
-
-const chartData = [
-    { name: "Pending", value: 1500, fill: "#b50000" }, // Dark red
-    { name: "Approved", value: 500, fill: "#ffe6e6" }, // Light red/pink
-];
+type ChartOverviewProps = {
+    visitorData: VisitorProps[] | [];
+    museumData: MuseumProps | null;
+};
 
 const chartConfig = {
     value: {
@@ -42,8 +28,6 @@ const chartConfig = {
         color: "#ffe6e6",
     },
 } satisfies ChartConfig;
-
-const totalMuseums = chartData.reduce((acc, curr) => acc + curr.value, 0);
 
 interface TooltipProps {
     active?: boolean;
@@ -66,15 +50,51 @@ const CustomTooltip = ({ active, payload, label }: TooltipProps) => {
     return null;
 };
 
-export const ChartOverview = () => {
+export const ChartOverview = ({visitorData, museumData }: ChartOverviewProps) => {
+    
+    const transformedMuseumData = React.useMemo(() => {
+        if (!museumData) {
+            return [
+                { name: "Pending", value: 0, fill: "#b50000" },
+                { name: "Approved", value: 0, fill: "#ffe6e6" },
+            ];
+        }
+
+        return [
+            {
+                name: "Pending",
+                value: museumData.pendingMuseum,
+                fill: "#b50000",
+            },
+            {
+                name: "Approved",
+                value: museumData.approvedMuseum,
+                fill: "#ffe6e6",
+            },
+        ];
+    }, [museumData]);
+
+    const totalMuseums = museumData?.totalMuseum || 0;
+    const pendingCount = museumData?.pendingMuseum || 0;
+    const approvedCount = museumData?.approvedMuseum || 0;
+    const pendingPercentage =
+        totalMuseums > 0 ? Math.round((pendingCount / totalMuseums) * 100) : 0;
+    const approvedPercentage =
+        totalMuseums > 0 ? Math.round((approvedCount / totalMuseums) * 100) : 0;
+
     return (
         <div className="grid grid-cols-5 gap-7">
             {/* Area Chart */}
             <Innercard className="col-span-3">
                 <div className="mb-5 flex items-center justify-between">
                     <div className="flex gap-2">
-                        <ChartArea size={20} className="stroke-grey-200 stroke-2" />
-                        <h6 className="text-s2 text-grey-900">Followers Trend</h6>
+                        <ChartArea
+                            size={20}
+                            className="stroke-grey-200 stroke-2"
+                        />
+                        <h6 className="text-s2 text-grey-900">
+                            Visitors Trend
+                        </h6>
                     </div>
                     <div className="">
                         <Select name="follower">
@@ -91,31 +111,48 @@ export const ChartOverview = () => {
 
                 <div className="h-80 w-full">
                     <ResponsiveContainer width="100%" height="100%">
-                        <AreaChart data={followersData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+                        <AreaChart
+                            data={visitorData}
+                            margin={{ top: 10, right: 10, left: 0, bottom: 0 }}
+                        >
                             <defs>
-                                <linearGradient id="followersGradient" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="5%" stopColor="#FFB0B0" stopOpacity={0.8} />
-                                    <stop offset="95%" stopColor="#FFB0B0" stopOpacity={0} />
+                                <linearGradient
+                                    id="followersGradient"
+                                    x1="0"
+                                    y1="0"
+                                    x2="0"
+                                    y2="1"
+                                >
+                                    <stop
+                                        offset="5%"
+                                        stopColor="#FFB0B0"
+                                        stopOpacity={0.8}
+                                    />
+                                    <stop
+                                        offset="95%"
+                                        stopColor="#FFB0B0"
+                                        stopOpacity={0}
+                                    />
                                 </linearGradient>
                             </defs>
-                            <CartesianGrid vertical={false} stroke='#dadada' />
+                            <CartesianGrid vertical={false} stroke="#dadada" />
                             <XAxis
                                 dataKey="month"
                                 axisLine={false}
                                 tickLine={false}
-                                tick={{ fontSize: 12, fill: '#6b7280' }}
+                                tick={{ fontSize: 12, fill: "#6b7280" }}
                                 dy={10}
                             />
                             <YAxis
                                 axisLine={false}
                                 tickLine={false}
-                                tick={{ fontSize: 12, fill: '#6b7280' }}
+                                tick={{ fontSize: 12, fill: "#6b7280" }}
                                 dx={-15}
                             />
                             <Tooltip content={<CustomTooltip />} />
                             <Area
                                 type="linear"
-                                dataKey="followers"
+                                dataKey="visitors"
                                 stroke="#B50000"
                                 strokeWidth={2}
                                 fill="url(#followersGradient)"
@@ -129,8 +166,13 @@ export const ChartOverview = () => {
             <Innercard className="col-span-2">
                 <div className="flex items-center justify-between">
                     <div className="flex gap-2">
-                        <ChartArea size={20} className="stroke-grey-200 stroke-2" />
-                        <h6 className="text-s2 text-grey-900">Museum Registration</h6>
+                        <ChartArea
+                            size={20}
+                            className="stroke-grey-200 stroke-2"
+                        />
+                        <h6 className="text-s2 text-grey-900">
+                            Museum Registration
+                        </h6>
                     </div>
                     <div className="">
                         <Select name="follower">
@@ -154,10 +196,12 @@ export const ChartOverview = () => {
                                 <PieChart>
                                     <ChartTooltip
                                         cursor={false}
-                                        content={<ChartTooltipContent hideLabel />}
+                                        content={
+                                            <ChartTooltipContent hideLabel />
+                                        }
                                     />
                                     <Pie
-                                        data={chartData}
+                                        data={transformedMuseumData}
                                         cx="50%"
                                         cy="50%"
                                         innerRadius={80}
@@ -168,8 +212,11 @@ export const ChartOverview = () => {
                                         startAngle={90}
                                         endAngle={-270}
                                     >
-                                        {chartData.map((entry, index) => (
-                                            <Cell key={`cell-${index}`} fill={entry.fill} />
+                                        {transformedMuseumData.map((entry, index) => (
+                                            <Cell
+                                                key={`cell-${index}`}
+                                                fill={entry.fill}
+                                            />
                                         ))}
                                     </Pie>
                                 </PieChart>
@@ -190,19 +237,19 @@ export const ChartOverview = () => {
                     <div className="py-2 pl-5 border-l-4 border-primary-50 flex w-full justify-between">
                         <p className="text-p1 text-grey-900">Pending</p>
                         <div className="flex items-center gap-2">
-                            <p className="text-p1 text-grey-900">500</p>
-                            <span className="text-p3 text-grey-400">(25%)</span>
+                            <p className="text-p1 text-grey-900">{pendingCount.toLocaleString()}</p>
+                            <span className="text-p3 text-grey-400">({pendingPercentage}%)</span>
                         </div>
                     </div>
                     <div className="py-2 pl-5 border-l-4 border-primary-700 flex w-full justify-between">
                         <p className="text-p1 text-grey-900">Approved</p>
                         <div className="flex items-center gap-2">
-                            <p className="text-p1 text-grey-900">1500</p>
-                            <span className="text-p3 text-grey-400">(75%)</span>
+                            <p className="text-p1 text-grey-900">{approvedCount.toLocaleString()}</p>
+                            <span className="text-p3 text-grey-400">({approvedPercentage}%)</span>
                         </div>
                     </div>
                 </div>
             </Innercard>
-        </div >
+        </div>
     );
-}
+};
