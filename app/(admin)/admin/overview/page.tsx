@@ -10,18 +10,28 @@ import Link from 'next/link';
 import Innercard from '@/components/feature/card/inner-card';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
+import { apiRequest } from '@/utils/api';
+import { ApiResponse } from '@/types/response';
+import { OverviewAdminProps } from "@/types/overview";
 
-export default function OverviewPage(): JSX.Element {
+export default async function OverviewPage(): Promise<JSX.Element> {
     const breadcrumbs = ["Home", "Overview"];
+
+    const response = await apiRequest<ApiResponse<OverviewAdminProps>>("/visitors/admin/stat");
+    const statis = response.payload || {
+        totalVisitors: { value: 0, percentageChange: 0 },
+        newVisitors: { value: 0, percentageChange: 0 },
+        newBooking: { value: 0, percentageChange: 0 },
+    };
 
     return (
         <>
             <Breadcrumb main="Dashboard" items={breadcrumbs} />
             <Maincard>
                 <div className="grid w-full grid-cols-3 gap-7">
-                    <TrendCard title="Total Followers" amount={1563} icon={<Profile2User />} percent={15} />
-                    <TrendCard title="New Followers" amount={48} icon={<Profile2User />} percent={-10} />
-                    <TrendCard title="New Bookings" amount={15} icon={<Ticket />} percent={23.5} />
+                    <TrendCard title="New Visitor" amount={statis.newVisitors.value} icon={<Profile2User />} percent={parseFloat(statis.newVisitors.percentageChange.toFixed(1))} />
+                    <TrendCard title="New Museums" amount={48} icon={<Profile2User />} percent={-10} />
+                    <TrendCard title="New Bookings" amount={statis.newBooking.value} icon={<Ticket />} percent={parseFloat(statis.newBooking.percentageChange.toFixed(1))} />
                 </div>
 
                 {/* Chart */}

@@ -12,3 +12,18 @@ export type OverviewProps = {
         percentageChange : number | 0 ;
     }
 };
+
+export type OverviewAdminProps = {
+    newVisitors: {
+        value: number | 0;
+        percentageChange: number | 0;
+    };
+    newMuseums: {
+        value: number | 0;
+        percentageChange: number | 0;
+    };
+    newBooking: {
+        value: number | 0;
+        percentageChange: number | 0;
+    };
+};
