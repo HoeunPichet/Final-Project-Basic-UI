@@ -2,40 +2,40 @@
 
 import { SearchNormal } from "iconsax-reactjs";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import React, { FC, FormEvent } from "react";
+import React, { FC, useEffect, useState } from "react";
 
 export const SearchTable: FC = () => {
     const pathname = usePathname();
     const searchParams = useSearchParams();
     const router = useRouter();
-    const params = new URLSearchParams(searchParams.toString());
-    const search = params.get("search") || "";
+    const [query, setQuery] = useState(searchParams.get("search") || "");
 
-    const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        const formData = new FormData(e.target as HTMLFormElement);
-        const searchTable = formData.get("search-table") as string;
+    // Update the URL when query changes
+    useEffect(() => {
+        const delayDebounce = setTimeout(() => {
+            const params = new URLSearchParams(searchParams.toString());
+            if (query.trim()) {
+                params.set("search", query.trim());
+            } else {
+                params.delete("search");
+            }
+            params.set("page", "1"); // Always reset page on new search
+            router.push(`${pathname}?${params.toString()}`);
+        }, 500); // debounce (500ms)
 
-        const newParams = new URLSearchParams(params.toString());
-        newParams.set("search", searchTable);
-        newParams.delete("page");
-
-        router.push(`${pathname}?${newParams.toString()}`);
-    };
+        return () => clearTimeout(delayDebounce); // cancel timeout if user types again
+    }, [query]);
 
     return (
-        <form onSubmit={handleSubmit}>
-            <div className="relative border border-grey-400 rounded-sm h-12 flex items-center px-3">
-                <SearchNormal size={18} className="[&>*]:stroke-grey-400" />
-                <input
-                    type="text"
-                    name="search-table"
-                    defaultValue={search}
-                    className="outline-none px-3 w-60 placeholder:text-grey-400"
-                    placeholder="Search"
-                />
-                <button type="submit" className="sr-only"></button>
-            </div>
-        </form>
+        <div className="relative border border-grey-400 rounded-sm h-12 flex items-center px-3">
+            <SearchNormal size={18} className="[&>*]:stroke-grey-400" />
+            <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                className="outline-none px-3 w-60 placeholder:text-grey-400"
+                placeholder="Search"
+            />
+        </div>
     );
 };

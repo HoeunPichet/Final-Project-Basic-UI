@@ -24,14 +24,21 @@ type VisitorComponentProps = {
     pagination: PaginationProps;
 };
 
-export default async function TotalVisitor({searchParams}: PageProps) {
+export const TotalVisitor: React.FC<PageProps> = async ({ searchParams }) => {
+
+    const fallbackImage = "/images/placeholder.svg";
 
     const resolvedParams = await searchParams;
     const page = resolvedParams?.page || 1;
-    const size = resolvedParams?.size || 10;
+    const size = resolvedParams?.size || 1;
+    const searchQuery = resolvedParams?.search || "";
+
+    console.log("page:", page);
+    console.log("size:", size);
+    console.log("searchQuery:", searchQuery);
 
     const responseVisitors = await apiRequest<ApiResponse<VisitorComponentProps>>(
-        `/visitors/museum/filter?page=${page}&size=${size}`
+        `/visitors/museum/filter?search=${searchQuery}&page=${page}&size=${size}`
     );
 
     console.log("visitors: ", responseVisitors);
@@ -64,12 +71,14 @@ export default async function TotalVisitor({searchParams}: PageProps) {
                 </thead>
                 <tbody>
 
-                    { visitors?.map(visitor => (
+                    {visitors?.map((visitor, index) => (
                         <tr key={visitor.visitorId}>
-                            <td>{visitor.visitorId}</td>
+                            <td>
+                                {((+page - 1) * +size) + index + 1}
+                            </td>
                             <td className="inline-flex h-full items-center gap-2">
                                 <Image
-                                    src={visitor.profileImageLink}
+                                    src={visitor.profileImageLink || fallbackImage}
                                     className="w-8 h-8 rounded-full object-cover border-2 border-grey-100"
                                     width={25}
                                     height={25}
@@ -80,10 +89,11 @@ export default async function TotalVisitor({searchParams}: PageProps) {
                             <td className="text-center">
                                 {visitor.appUserRegister.email}
                             </td>
-                            <td className="text-center">{visitor.gender}</td>
-                            <td className="text-center">{visitor.contactNumber}</td>
+                            <td className="text-center">{visitor.gender || "Prefer not to say"}</td>
+                            <td className="text-center">{visitor.contactNumber || "0** *** ***"}</td>
                         </tr>
-                    )) }
+                    ))}
+
                 </tbody>
             </table>
             <div className="flex w-full justify-between items-center gap-5 pt-5 border-t border-grey-100">
