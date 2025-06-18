@@ -70,15 +70,15 @@ export const EditZoneInformation: React.FC<{ zoneId: string, payload: ZoneProps 
         const response = await updateZoneInformation(zoneId, data, imageLink?.payload?.fileUrl || uploadImage);
 
         if (response?.status === "OK") {
-            if (payload?.pictureLink != uploadImage) {
-                await deleteFile(payload?.pictureLink || "");
+            if (imageLink?.payload?.fileUrl) {
+                await deleteFile(uploadImage || "");
             }
 
             toast.success("Zone updated successfully!");
             router.refresh();
             setOpen(false);
         } else {
-            toast.error(response?.errors[0] || response?.errors?.message || "Failed to update zone.");
+            toast.error(response?.errors?.message || "Failed to update zone.");
         }
         setIsSubmit(false);
     }
