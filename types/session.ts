@@ -15,10 +15,18 @@ export type SessionResponse = {
             profileImageLink?: string;
             createdAt?: string;
             updatedAt?: string | null;
-            role:string 
+            role: string;
         };
     };
     status?: string;
     timestamp?: string;
     id?: string;
+    name?: string;
+    museumId?: string;
+    appUserRegister?: {
+        userId?: string;
+        email?: string;
+        role?: string;
+        isVerified?: boolean;
+    };
 };

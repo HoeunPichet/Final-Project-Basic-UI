@@ -9,15 +9,12 @@ import { BookingResponseProps } from "../page";
 
 type BookingHistoryProps = {
     bookingId: string;
-    museum: {
-        name: string;
-        bannerLink: string;
-        description?: string;
-    }
-    ticketStatus: string;
-    bookingType: string;
-    ticketPrice: string;
-
+    museumName:string;
+    bookingType:string;
+    totalPrice:string | 0;
+    ticketStatus:string;
+    banner:string | "";
+    description:string | "";
 }
 export default async function BookingHistoryContainer({ searchParams }: PageProps) {
     const resolvedSearchParams = await searchParams;
@@ -37,7 +34,7 @@ export default async function BookingHistoryContainer({ searchParams }: PageProp
                 <EmptyData description="No booking history found" />
             </div>
         );
-    }   
+    }
 
     return (
         <>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { MoreEventCard } from "./more-event-card";
-import {apiRequest} from "@/utils/api";
-import {ApiResponse, PaginationProps} from "@/types/response";
+import { apiRequest } from "@/utils/api";
+import { ApiResponse, PaginationProps } from "@/types/response";
 
 type EventPros = {
     eventId: string;

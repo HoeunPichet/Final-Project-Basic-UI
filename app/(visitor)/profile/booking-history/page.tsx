@@ -9,15 +9,13 @@ import { SortTypeBooking } from './_components/sort-type-booking';
 
 
 type BookingHistoryProps = {
-    bookingId: string;
-    museum: {
-        name: string;
-        bannerLink: string;
-        description?: string;
-    }
-    ticketStatus: string;
-    bookingType: string;
-    ticketPrice: string;
+     bookingId: string;
+    museumName:string;
+    bookingType:string;
+    totalPrice:string | 0;
+    ticketStatus:string;
+    banner:string | "";
+    description:string | "";
 
 }
 

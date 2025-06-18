@@ -2,9 +2,9 @@ import { EventPhoto } from "./event-photo";
 import { ArrowRight, Calendar, InfoCircle, Location, TickCircle } from "iconsax-reactjs";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import {apiRequest} from "@/utils/api";
-import {ApiResponse} from "@/types/response";
-import {formatDate} from "@/utils/format";
+import { apiRequest } from "@/utils/api";
+import { ApiResponse } from "@/types/response";
+import { formatDate } from "@/utils/format";
 
 type EventPros = {
     eventId: string;
@@ -23,7 +23,7 @@ type EventPros = {
 };
 
 export const EventDetail: React.FC<{ eventId: string }> = async ({ eventId }) => {
-    console.log("Event Id: ",eventId);
+    console.log("Event Id: ", eventId);
 
     const responseEvent = await apiRequest<ApiResponse<EventPros>>(
         `/events/${eventId}`);
@@ -35,7 +35,6 @@ export const EventDetail: React.FC<{ eventId: string }> = async ({ eventId }) =>
     const formattedEndDate = formatDate(event?.endDate ?? ''); // e.g., "15 August 2025"
     const [endDay, ...endRest] = formattedEndDate.split(" ");
 
-
     return (
         <section className="col-span-2 grid gap-10">
             <div className="grid gap-5">
@@ -46,7 +45,9 @@ export const EventDetail: React.FC<{ eventId: string }> = async ({ eventId }) =>
                 </div>
 
                 {/* Event Photo */}
-                <EventPhoto images={event?.imageLinks?.images} />
+                {event?.imageLinks?.images && event?.imageLinks?.images.length > 0 &&
+                    <EventPhoto images={event?.imageLinks?.images} />
+                }
             </div>
 
             {/* Content Detail */}

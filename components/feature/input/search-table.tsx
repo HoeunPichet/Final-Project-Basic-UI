@@ -34,7 +34,7 @@ export const SearchTable: FC = () => {
                     className="outline-none px-3 w-60 placeholder:text-grey-400"
                     placeholder="Search"
                 />
-                <button type="submit" className="sr-only"></button>
+                <button type="submit" className="sr-only" aria-label="Search"></button>
             </div>
         </form>
     );

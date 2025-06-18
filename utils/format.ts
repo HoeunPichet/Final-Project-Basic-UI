@@ -56,17 +56,24 @@ export const formatDateRange = (start: string, end: string): string => {
     const sameYear = startDate.getFullYear() === endDate.getFullYear();
     const sameMonth = startDate.getMonth() === endDate.getMonth();
 
-    const startFormat = startDate.toLocaleDateString('en-US', {
-        month: 'long',
-        day: 'numeric',
-        ...(sameYear ? {} : { year: 'numeric' }),
+    const startFormat = startDate.toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+        ...(sameYear ? {} : { year: "numeric" }),
     });
 
-    const endFormat = endDate.toLocaleDateString('en-US', {
-        ...(sameMonth ? {} : { month: 'long' }),
-        day: 'numeric',
-        year: 'numeric',
+    const endFormat = endDate.toLocaleDateString("en-US", {
+        ...(sameMonth ? {} : { month: "long" }),
+        day: "numeric",
+        year: "numeric",
     });
 
     return `${startFormat} – ${endFormat}`;
+};
+
+export const addOneDay = (dateString: string | undefined): Date | "" => {
+    if (!dateString) return "";
+    const date = new Date(dateString);
+    date.setDate(date.getDate() + 1);
+    return date;
 };
