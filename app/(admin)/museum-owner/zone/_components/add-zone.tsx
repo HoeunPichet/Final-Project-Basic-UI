@@ -53,9 +53,7 @@ export const AddZoneForm: React.FC<{ category: ZoneCategoryProps[] }> = ({ categ
         setIsSubmit(true);
 
         const fileToUpload = Array.isArray(data.pictureLink) ? data.pictureLink[0] : data.pictureLink;
-
         const imageLink = await uploadFile({ file: fileToUpload, type: "IMAGE" });
-
         const response = await addZone(data, imageLink?.payload?.fileUrl || "");
 
         if (response?.status === "OK") {

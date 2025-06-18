@@ -8,7 +8,9 @@ export const addZoneSchema = z.object({
         .min(3, "Title must be at least 3 characters")
         .max(50, "Title must not exceed 50 characters")
         .trim(),
-    categoryId: z.string().min(1, "Category is required"),
+    categoryId: z.string({
+        message: "Category is required",
+    }),
     videoLink: z
         .string()
         .url("Invalid URL format")
@@ -37,7 +39,8 @@ export const addZoneSchema = z.object({
                         "image/webp",
                     ].includes(file.type),
                 "Only JPEG, PNG, and WebP files are allowed"
-            )
+            ),
+        { message: "Image is required" }
     ),
 });
 
@@ -49,7 +52,11 @@ export const editZoneSchema = z.object({
         .min(3, "Title must be at least 3 characters")
         .max(50, "Title must not exceed 50 characters")
         .trim(),
-    categoryId: z.string().min(1, "Category is required"),
+    categoryId: z
+        .string({
+            message: "Category is required",
+        })
+        .min(1, "Category is required"),
     videoLink: z
         .string()
         .url("Invalid URL format")
@@ -79,7 +86,8 @@ export const editZoneSchema = z.object({
                             "image/webp",
                         ].includes(file.type),
                     "Only JPEG, PNG, and WebP files are allowed"
-                )
+                ),
+            { message: "Image is required" }
         )
         .max(1, "Maximum 1 image allowed")
         .optional(),
@@ -116,7 +124,8 @@ export const addArtifactScheme = z.object({
                         fileName.endsWith(".gltf") ||
                         fileName.endsWith(".glb")
                     );
-                }, "Only OBJ, USDZ, GLTF, and GLB files are allowed")
+                }, "Only OBJ, USDZ, GLTF, and GLB files are allowed"),
+            { message: "Artifact is required" }
         )
         .max(1, "Maximum 1 artifact allowed"),
 });
