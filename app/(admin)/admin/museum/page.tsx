@@ -14,9 +14,8 @@ import { apiRequest } from "@/utils/api";
 import { Museum, MuseumCategoryProps } from "@/types/museum";
 import { ApiResponse, PageProps, PaginatedPayload } from "@/types/response";
 import { auth } from "@/auth";
-export default async function MuseumPage({
-    searchParams,
-}: PageProps): Promise<JSX.Element> {
+import { OverviewAdminMuseum } from "@/types/overview";
+export default async function MuseumPage({searchParams}: PageProps): Promise<JSX.Element> {
     const breadcrumbs = ["Home", "Museum"];
 
     // Resolve search params
@@ -136,17 +135,11 @@ export default async function MuseumPage({
             status: m.status,
         }))
     );
-    // fetch trendcard data
-    const res = await fetch("http://34.143.146.124:9125/api/v1/museums/stat", {
-        headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': "Application/json"
-        }
-    })
-    const data = await res.json();
-    console.log("All the data is:", data)
-    const totalMuseum = data.payload.totalMuseum;
-    const newMuseum = data.payload.newMuseum;
+    
+    const responseMusuem = await apiRequest<ApiResponse<OverviewAdminMuseum>>("/museums/stat");
+    const statisMuseum = responseMusuem?.payload || null;
+
+    console.log(statisMuseum?.totalMuseum?.value);
 
     return (
         <>
@@ -155,15 +148,17 @@ export default async function MuseumPage({
                 <div className="grid grid-cols-3 w-full gap-7">
                     <TrendCard
                         title="Total Museums"
-                        amount={totalMuseum.value}
+                        amount={statisMuseum?.totalMuseum?.value || 0}
                         icon={<Bank />}
-                        percent={totalMuseum.percentageChange}
+                        percent={
+                            statisMuseum?.totalMuseum?.percentageChange || 0
+                        }
                     />
                     <TrendCard
                         title="New Museums"
-                        amount={newMuseum.value}
+                        amount={0}
                         icon={<Bank />}
-                        percent={newMuseum.percentageChange}
+                        percent={0}
                     />
                 </div>
                 <Innercard>
