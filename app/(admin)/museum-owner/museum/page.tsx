@@ -18,10 +18,15 @@ import { apiRequest } from '@/utils/api';
 import { ProfileMuseumProps } from '@/types/profile-museum';
 import { formatDate } from '@/utils/format';
 import { CategoryProps } from '@/app/(website)/(content)/museum/_components/museum-collection';
+import { getMuseumId } from '@/utils/session';
+import { SchedulesProps } from '@/types/schedules';
+import ScheduleMuseum from './_components/schedule-museum';
+// import ScheduleMuseum from './_components/schedule-museum';
 
 export default async function MusuemPage(){
     const breadcrumbs = ["Home", "Musuem"];
     const response = await apiRequest<ApiResponse<TicketInfoProps>>(`/tickets`);
+    const museumId = await getMuseumId();
      const responseProfile = await apiRequest<ApiResponse<ProfileMuseumProps>>(`/profile/museum-owner`, {
             fetchOptions: {
                 next: {
@@ -30,10 +35,14 @@ export default async function MusuemPage(){
             }
         });
     const responseCategory = await apiRequest<ApiResponse<CategoryProps[]>>("/museum/categories/museum-category");
+    const responseSchedule = await apiRequest<ApiResponse<SchedulesProps[]>>(`/museum/schedule/grouped/${museumId}`);
+    const responseScheduleDetail = await apiRequest<ApiResponse<SchedulesProps[]>>(`/museum/schedule/detail`);
     const categories = responseCategory?.payload || [];
     const profile = responseProfile?.payload || null;
-    console.log("profile " ,profile)
     const tickets = response?.payload || null;
+    console.log("tickets" ,  tickets)
+    const schedules = responseSchedule?.payload || [];
+    const scheduleDetails  = responseScheduleDetail?.payload || [];
     return (
         <>
             <Breadcrumb main="Musuem Management" items={breadcrumbs} />
@@ -113,20 +122,9 @@ export default async function MusuemPage(){
                         {/* Museum Schedule */}
                         <Innercard className="gap-5">
                             <h5 className="text-h5 text-grey-900">Museum Schedule</h5>
-                            <div className="px-5 py-3 rounded-md border border-grey-400 grid gap-2">
-                                <div className="flex w-full items-center justify-between">
-                                    <p className="text-p1 text-grey-900">Tuesday - Saturday </p>
-                                    <p className="text-p1 text-grey-900">
-                                        <span className="text-primary-700">9</span> AM - <span className="text-primary-700">6</span> PM
-                                    </p>
-                                </div>
-                                <div className="flex w-full items-center justify-between">
-                                    <p className="text-p1 text-grey-900">Sunday - Monday </p>
-                                    <p className="text-p1 text-primary-700">Closed</p>
-                                </div>
-                            </div>
+                            <ScheduleMuseum items={schedules || []}/>
                             <div className="flex w-full justify-end">
-                                <EditSchedule />
+                                <EditSchedule schedules={scheduleDetails || []}/>
                             </div>
                         </Innercard>
                         {/* Ticket Prices */}
@@ -142,7 +140,7 @@ export default async function MusuemPage(){
                                     <p className="text-p1 text-grey-900">Local</p>
                                 </div>
                                 <div className="flex w-full items-center justify-between">
-                                    <p className="text-p1 text-grey-900">TotalSlot</p>
+                                    <p className="text-p1 text-grey-900">Total Slot</p>
                                     <p className="text-p1 text-grey-900">{tickets?.totalSlot || "N/A"}</p>
                                 </div>
                             </div>
