@@ -4,6 +4,22 @@ import { AddArtifactProps, UpdateZoneProps } from "@/types/zone";
 import { ApiResponse } from "@/types/response";
 import { apiRequest } from "@/utils/api";
 
+// Add Zone
+export const addZone = async (data: UpdateZoneProps, uploadImage: string) => {
+    const response = await apiRequest<ApiResponse<null>>(`/zones`, {
+        method: "POST",
+        body: {
+            name: data?.name || "",
+            categoryId: data?.categoryId || "",
+            videoLink: data?.videoLink || "",
+            description: data?.description || "",
+            pictureLink: uploadImage || "",
+        },
+    });
+
+    return response;
+};
+
 // Update Zone Information
 export const updateZoneInformation = async (
     zoneId: string,
