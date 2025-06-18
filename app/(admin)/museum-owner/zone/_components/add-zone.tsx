@@ -7,10 +7,10 @@ import { Textarea } from "@/components/ui/textarea";
 import FileUpload from "@/components/ui/upload-file";
 import Link from "next/link";
 import { useState } from "react";
-import FormAddArtifact from "../_components/form-addartifact";
+import { FormAddArtifact } from "../_components/form-addartifact";
 import { Plus } from "lucide-react";
 import { SelectCategoryZone } from "../_components/select-category-zone";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useFieldArray, useForm } from "react-hook-form";
 import { TextValidation } from "@/components/feature/fallback/text-validation";
 import { RequiredStar } from "@/components/feature/label/required-star";
 import { ZoneCategoryProps } from "@/types/zone";
@@ -24,21 +24,6 @@ import { addZone } from "@/action/zone/zone-action";
 export const AddZoneForm: React.FC<{ category: ZoneCategoryProps[] }> = ({ category }) => {
     const [isSubmit, setIsSubmit] = useState<boolean>(false);
 
-    // State to manage artifact forms
-    const [artifactForms, setArtifactForms] = useState<number[]>([]);
-    const [nextId, setNextId] = useState(1);
-
-    // Function to add a new artifact form
-    const addArtifactForm = (): void => {
-        setArtifactForms(prev => [...prev, nextId]);
-        setNextId(prev => prev + 1);
-    };
-
-    // Function to remove an artifact form
-    const removeArtifactForm = (id: number): void => {
-        setArtifactForms(prev => prev.filter(formId => formId !== id));
-    };
-
     const {
         register,
         handleSubmit,
@@ -46,15 +31,57 @@ export const AddZoneForm: React.FC<{ category: ZoneCategoryProps[] }> = ({ categ
         control,
     } = useForm<AddZoneZod>({
         resolver: zodResolver(addZoneSchema),
-        mode: "onChange"
+        mode: "onChange",
     });
+
+    // Use useFieldArray for dynamic artifacts
+    const { fields, append, remove } = useFieldArray({
+        control,
+        name: "artifacts"
+    });
+
+    const addArtifactForm = (): void => {
+        append({
+            title: "",
+            description: "",
+            thirdDModelLink: null as unknown as File
+        });
+    };
+
+    const removeArtifactForm = (index: number): void => {
+        remove(index);
+    };
 
     const submitZone = async (data: AddZoneZod) => {
         setIsSubmit(true);
 
+        // Upload zone image
         const fileToUpload = Array.isArray(data.pictureLink) ? data.pictureLink[0] : data.pictureLink;
         const imageLink = await uploadFile({ file: fileToUpload, type: "IMAGE" });
-        const response = await addZone(data, imageLink?.payload?.fileUrl || "");
+
+        // Upload all artifact 3D model files
+        const artifactsWithUploadedFiles = await Promise.all(
+            data.artifacts.map(async (artifact) => {
+                const modelFileLink = await uploadFile({
+                    file: artifact.thirdDModelLink,
+                    type: "ARTIFACT3D"
+                });
+
+                return {
+                    title: artifact.title,
+                    description: artifact.description,
+                    thirdDModelLink: modelFileLink?.payload?.fileUrl || ""
+                };
+            })
+        );
+
+        // Prepare final data for API
+        const finalData = {
+            ...data,
+            artifacts: artifactsWithUploadedFiles
+        };
+
+        const response = await addZone(finalData, imageLink?.payload?.fileUrl || "");
 
         if (response?.status === "OK") {
             toast.success("Zone added successfully!");
@@ -63,19 +90,19 @@ export const AddZoneForm: React.FC<{ category: ZoneCategoryProps[] }> = ({ categ
             toast.error(response?.errors?.message || "Failed to add zone.");
             setIsSubmit(false);
         }
-    }
+    };
 
     return (
         <>
             <form onSubmit={handleSubmit(submitZone)}>
-                <h2 className="text-s1 font-bold text-primary-700  pb-3 border-b-1 border-grey-100 mb-7">
+                <h2 className="text-s1 font-bold text-primary-700 pb-3 border-b-1 border-grey-100 mb-7">
                     Create Zone
                 </h2>
                 <h2 className="text-s1 text-grey-900 pb-6">
                     Zone Information
                 </h2>
                 <div className="grid grid-cols-2 gap-7 mb-1">
-                    <div className="flex flex-col gap-2" >
+                    <div className="flex flex-col gap-2">
                         <Label>Title <RequiredStar /></Label>
                         <Input placeholder="Title" {...register("name")} />
                         <TextValidation text={errors?.name?.message || ""} />
@@ -124,33 +151,34 @@ export const AddZoneForm: React.FC<{ category: ZoneCategoryProps[] }> = ({ categ
                         <TextValidation text={errors?.pictureLink?.message || ""} />
                     </div>
 
-                    {/* Artifact Information Section */}
-                    <div className="col-span-2">
-                        <Label className="text-s1">Artifact Information</Label>
-                    </div>
-
                     {/* Render all artifact forms */}
-                    {artifactForms.map((formId) => (
-                        <div key={formId} className="col-span-2">
-                            <FormAddArtifact
-                                onDelete={() => removeArtifactForm(formId)
-                                }
-                                artifactNumber={formId}
-                            />
+                    <div className="col-span-2 space-y-5">
+                        <h2 className="text-s1 text-grey-900">Artifact Information</h2>
+                        <div className="space-y-5">
+                            {fields.map((field, index) => (
+                                <FormAddArtifact
+                                    key={field.id}
+                                    index={index}
+                                    control={control}
+                                    errors={errors}
+                                    onDelete={() => removeArtifactForm(index)}
+                                    canDelete={fields.length > 1}
+                                />
+                            ))}
                         </div>
-                    ))}
-
-                    {/* Add Artifact Button */}
-                    <div className="col-span-2 pb-3">
-                        <Button
-                            type="button"
-                            onClick={addArtifactForm}
-                            size={"md"}
-                            className='font-bold'
-                        >
-                            <Plus size={24} />
-                            Add New Artifact
-                        </Button>
+                        <TextValidation text={errors?.artifacts?.message || ""} />
+                        {/* Add Artifact Button */}
+                        <div className="py-5">
+                            <Button
+                                type="button"
+                                onClick={addArtifactForm}
+                                size={"md"}
+                                className='font-bold'
+                            >
+                                <Plus size={24} />
+                                Add New Artifact
+                            </Button>
+                        </div>
                     </div>
                 </div>
 

@@ -42,6 +42,41 @@ export const addZoneSchema = z.object({
             ),
         { message: "Image is required" }
     ),
+    artifacts: z
+        .array(
+            z.object({
+                title: z
+                    .string()
+                    .min(1, "Title is required")
+                    .min(3, "Title must be at least 3 characters")
+                    .max(250, "Title must not exceed 250 characters")
+                    .trim(),
+                description: z
+                    .string()
+                    .min(1, "Description is required")
+                    .min(50, "Description must be at least 50 characters")
+                    .max(5000, "Description must not exceed 5000 characters")
+                    .trim(),
+                thirdDModelLink: z
+                    .instanceof(File, { message: "Artifact file is required" })
+                    .refine(
+                        (file) => file.size <= 100000000,
+                        "File size must be less than 100MB"
+                    )
+                    .refine((file) => {
+                        // Check file extension for 3D models
+                        const fileName = file.name.toLowerCase();
+                        return (
+                            fileName.endsWith(".obj") ||
+                            fileName.endsWith(".fbx") ||
+                            fileName.endsWith(".gltf") ||
+                            fileName.endsWith(".glb")
+                        );
+                    }, "Only OBJ, FBX, GLTF, and GLB files are allowed"),
+            })
+        )
+        .min(1, "At least one artifact is required")
+        .max(5, "Maximum 5 artifacts allowed"),
 });
 
 // Schema for editing/updating a zone
@@ -120,11 +155,11 @@ export const addArtifactScheme = z.object({
                     const fileName = file.name.toLowerCase();
                     return (
                         fileName.endsWith(".obj") ||
-                        fileName.endsWith(".usdz") ||
+                        fileName.endsWith(".fbx") ||
                         fileName.endsWith(".gltf") ||
                         fileName.endsWith(".glb")
                     );
-                }, "Only OBJ, USDZ, GLTF, and GLB files are allowed"),
+                }, "Only OBJ, FBX, GLTF, and GLB files are allowed"),
             { message: "Artifact is required" }
         )
         .max(1, "Maximum 1 artifact allowed"),
@@ -157,11 +192,11 @@ export const editArtifactScheme = z.object({
                     const fileName = file.name.toLowerCase();
                     return (
                         fileName.endsWith(".obj") ||
-                        fileName.endsWith(".usdz") ||
+                        fileName.endsWith(".fbx") ||
                         fileName.endsWith(".gltf") ||
                         fileName.endsWith(".glb")
                     );
-                }, "Only OBJ, USDZ, GLTF, and GLB files are allowed")
+                }, "Only OBJ, FBX, GLTF, and GLB files are allowed")
         )
         .max(1, "Maximum 1 artifact allowed")
         .optional(),

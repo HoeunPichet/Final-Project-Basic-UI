@@ -1,11 +1,11 @@
 "use server";
 
-import { AddArtifactProps, UpdateZoneProps } from "@/types/zone";
+import { AddArtifactProps, AddZoneProps, UpdateZoneProps } from "@/types/zone";
 import { ApiResponse } from "@/types/response";
 import { apiRequest } from "@/utils/api";
 
 // Add Zone
-export const addZone = async (data: UpdateZoneProps, uploadImage: string) => {
+export const addZone = async (data: AddZoneProps, uploadImage: string) => {
     const response = await apiRequest<ApiResponse<null>>(`/zones`, {
         method: "POST",
         body: {
@@ -14,6 +14,7 @@ export const addZone = async (data: UpdateZoneProps, uploadImage: string) => {
             videoLink: data?.videoLink || "",
             description: data?.description || "",
             pictureLink: uploadImage || "",
+            artifacts: data.artifacts,
         },
     });
 
