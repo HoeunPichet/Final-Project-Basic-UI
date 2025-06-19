@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Add, Minus, TickCircle } from 'iconsax-reactjs';
 import Image from 'next/image';
 import { DatePicker } from '@/components/ui/date-picker';
-// import { MdodelQr } from '@/components/feature/qr-code/model-qr';
+import { MdodelQr } from '@/components/feature/qr-code/model-qr';
 
 // Type definitions
 type TicketType = 'Local' | 'Foreigner';
@@ -36,8 +36,8 @@ const BookingTicket: React.FC<BookingTicketProps> = ({ onClose }) => {
 
     // Ticket prices configuration
     const ticketPrices: TicketPrices = {
-        Local: 4000,
-        Foreigner: 20000
+        Local: 500,
+        Foreigner: 40000
     };
 
     // Calculate total price
@@ -130,7 +130,7 @@ const BookingTicket: React.FC<BookingTicketProps> = ({ onClose }) => {
                                     >
                                         <div className="text-h6 text-grey-900">{type}</div>
                                         <div className="text-p1 text-grey-900">
-                                            {ticketPrices[type].toLocaleString()} riels /{ticketPrices[type] === ticketPrices.Local ? '1.00$' : '5.00$'}
+                                            {ticketPrices[type].toLocaleString()} riels /{ticketPrices[type] === ticketPrices.Local ? '0.13$' : '10.00$'}
                                         </div>
                                     </div>
                                 ))}
@@ -224,12 +224,7 @@ const BookingTicket: React.FC<BookingTicketProps> = ({ onClose }) => {
                             </div>
 
                             {/* Book Now Button */}
-                            {/* <MdodelQr/> */}
-                            <Button
-                                className="w-full bg-primary-700 text-white py-3 rounded-lg font-medium hover:bg-red-700 transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
-                            >
-                                Book now
-                            </Button>
+                            <MdodelQr/>
 
                         </>
                     )
