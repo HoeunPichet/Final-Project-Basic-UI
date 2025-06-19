@@ -5,5 +5,16 @@
     "event": "Event",
     "about us": "About us",
      "faq": "FAQ"
+  },
+  "explore" :{
+     "popularMuseum" : {
+        "title" : "Popular",
+        "highlight":"Museum"
+     },
+     "museumEvent" : {
+        "title" : "Museum's",
+        "highlight":"Event"
+     }
+
   }
 }

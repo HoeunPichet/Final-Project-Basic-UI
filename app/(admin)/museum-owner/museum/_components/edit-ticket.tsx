@@ -15,7 +15,7 @@ import { Label } from "@/components/ui/label"
 import { Edit } from "iconsax-reactjs"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useEffect, useState, useTransition } from "react"
+import { useState, useTransition, useCallback } from "react"
 import { toast } from "sonner"
 import { editTicketAction } from "@/action/tickets/ticket-museum-action"
 import { EditTicketFormData, editTicketSchema } from "../_lib/validators"
@@ -25,15 +25,18 @@ interface EditTicketProps {
     localPrice: number;
     foreignPrice: number;
     totalSlot: number;
+    // Add a unique identifier to prevent cross-component interference
+    ticketId?: string | number;
 }
 
-export function EditTicket({ foreignPrice, localPrice, totalSlot }: EditTicketProps) {
+export function EditTicket({ foreignPrice, localPrice, totalSlot, ticketId }: EditTicketProps) {
     const [open, setOpen] = useState(false)
     const [isPending, startTransition] = useTransition()
 
+    // Create a unique form instance for each component
     const form = useForm<EditTicketFormData>({
         resolver: zodResolver(editTicketSchema),
-        mode: "onChange", 
+        mode: "onChange",
         defaultValues: {
             foreignPrice: Number(foreignPrice) || 0,
             localPrice: Number(localPrice) || 0,
@@ -46,65 +49,48 @@ export function EditTicket({ foreignPrice, localPrice, totalSlot }: EditTicketPr
         handleSubmit,
         formState: { errors },
         reset,
-        setValue,
-        trigger
     } = form
 
-    // Sync form values with props when they change
-    useEffect(() => {
-        if (open) { // Only reset when dialog is open
-            setValue("foreignPrice", Number(foreignPrice) || 0)
-            setValue("localPrice", Number(localPrice) || 0)
-            setValue("totalSlot", Number(totalSlot) || 1)
-            // Trigger validation after setting values
-            trigger()
-        }
-    }, [foreignPrice, localPrice, totalSlot, open, setValue, trigger])
-
-    const onSubmit = async (data: EditTicketFormData) => {
-        console.log("Form data being submitted:", data)
-
-        // Manual validation check
-        const validationResult = editTicketSchema.safeParse(data)
-        if (!validationResult.success) {
-            console.log("Validation errors:", validationResult.error.errors)
-            validationResult.error.errors.forEach(error => {
-                toast.error(`${error.path.join('.')}: ${error.message}`)
-            })
-            return
-        }
-
+    const onSubmit = useCallback(async (data: EditTicketFormData) => {
         startTransition(async () => {
             try {
-                const result = await editTicketAction(data)
-                console.log("result", result)
+                // Include ticketId in the data if available
+                const submitData = ticketId ? { ...data, ticketId } : data;
+                const result = await editTicketAction(submitData)
+                
                 if (result?.status === "CREATED") {
                     await revalidateMuseumProfile()
                     toast.success(result?.message)
                     setOpen(false)
+                    // Reset form after successful submission
+                    reset()
                 } else {
-                    toast.error(result?.errors?.message)
+                    toast.error(result?.errors?.message || "Failed to update ticket")
                 }
             } catch (error) {
+                console.error("Edit ticket error:", error)
                 toast.error("An unexpected error occurred")
-                console.error("Error updating ticket:", error)
             }
         })
-    }
+    }, [ticketId, reset])
 
-    const handleOpenChange = (newOpen: boolean) => {
-        if (!isPending) {
-            setOpen(newOpen)
-            if (newOpen) {
-                // Reset form when opening dialog
-                reset({
-                    foreignPrice: Number(foreignPrice) || 0,
-                    localPrice: Number(localPrice) || 0,
-                    totalSlot: Number(totalSlot) || 1,
-                })
-            }
+    const handleOpenChange = useCallback((newOpen: boolean) => {
+        if (isPending) return; // Prevent opening/closing during pending state
+        
+        setOpen(newOpen)
+        
+        if (newOpen) {
+            // Reset form with current props values when opening
+            reset({
+                foreignPrice: Number(foreignPrice) || 0,
+                localPrice: Number(localPrice) || 0,
+                totalSlot: Number(totalSlot) || 1,
+            })
+        } else {
+            // Reset form when closing to clear any changes
+            reset()
         }
-    }
+    }, [isPending, foreignPrice, localPrice, totalSlot, reset])
 
     return (
         <Dialog open={open} onOpenChange={handleOpenChange}>
@@ -116,27 +102,27 @@ export function EditTicket({ foreignPrice, localPrice, totalSlot }: EditTicketPr
             </DialogTrigger>
             <DialogContent
                 className="sm:max-w-sm bg-white [&>button]:hidden"
-                onPointerDownOutside={(e) => e.preventDefault()}
-                onEscapeKeyDown={(e) => e.preventDefault()}
+                onPointerDownOutside={(e) => isPending && e.preventDefault()}
+                onEscapeKeyDown={(e) => isPending && e.preventDefault()}
             >
                 <DialogHeader>
-                    <DialogTitle className="text-center text-grey-900 pb-3">Edit Ticket</DialogTitle>
+                    <DialogTitle className="text-center text-grey-900 pb-3">
+                        Edit Ticket {ticketId && `#${ticketId}`}
+                    </DialogTitle>
                 </DialogHeader>
 
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
                     <div className="grid w-full gap-5">
                         <div className="grid gap-3">
-                            <Label htmlFor="foreignPrice">Foreigner Price ($)</Label>
+                            <Label htmlFor={`foreignPrice-${ticketId}`}>Foreigner Price ($)</Label>
                             <Input
-                                id="foreignPrice"
+                                id={`foreignPrice-${ticketId}`}
                                 placeholder="Enter Price"
-                                validationMode="float"
-                                type="text"
+                                type="number"
                                 step="0.01"
                                 min="0"
                                 {...register("foreignPrice", {
                                     valueAsNumber: true,
-                                    setValueAs: (v) => v === "" ? undefined : Number(v)
                                 })}
                                 disabled={isPending}
                             />
@@ -146,17 +132,15 @@ export function EditTicket({ foreignPrice, localPrice, totalSlot }: EditTicketPr
                         </div>
 
                         <div className="grid gap-3">
-                            <Label htmlFor="localPrice">Local Price ($)</Label>
+                            <Label htmlFor={`localPrice-${ticketId}`}>Local Price ($)</Label>
                             <Input
-                                id="localPrice"
-                                validationMode="float"
+                                id={`localPrice-${ticketId}`}
                                 placeholder="Enter Price"
-                                type="text"
+                                type="number"
                                 step="0.01"
                                 min="0"
                                 {...register("localPrice", {
                                     valueAsNumber: true,
-                                    setValueAs: (v) => v === "" ? undefined : Number(v)
                                 })}
                                 disabled={isPending}
                             />
@@ -166,18 +150,15 @@ export function EditTicket({ foreignPrice, localPrice, totalSlot }: EditTicketPr
                         </div>
 
                         <div className="grid gap-3">
-                            <Label htmlFor="totalSlot">Total Slot</Label>
+                            <Label htmlFor={`totalSlot-${ticketId}`}>Total Slot</Label>
                             <Input
-                                id="totalSlot"
+                                id={`totalSlot-${ticketId}`}
                                 placeholder="Enter Slot"
-                                type="text"
-                                validationMode="float"
-
+                                type="number"
                                 min="1"
                                 step="1"
                                 {...register("totalSlot", {
                                     valueAsNumber: true,
-                                    setValueAs: (v) => v === "" ? undefined : Number(v)
                                 })}
                                 disabled={isPending}
                             />
@@ -194,7 +175,7 @@ export function EditTicket({ foreignPrice, localPrice, totalSlot }: EditTicketPr
                                 size={"md"}
                                 variant={"outline"}
                                 disabled={isPending}
-
+                                onClick={() => setOpen(false)}
                             >
                                 Cancel
                             </Button>
