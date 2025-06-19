@@ -66,9 +66,9 @@ export const MuseumTabbar: FC<MuseumTabbarProps> = ({ tabCounts = { all: 0, requ
                             </div>
                         )}
                         {/* Optional: Show count for other tabs in a more subtle way */}
-                        {item.tab !== "request" && (
+                        {/* {item.tab !== "request" && (
                             <span className="ml-1 text-grey-400">({count})</span>
-                        )}
+                        )} */}
                     </Link>
                 );
             })}
