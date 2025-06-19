@@ -3,7 +3,7 @@ import MuseumEventCarousel from "@/components/feature/slider/museum-event";
 import { ApiResponse } from "@/types/response";
 import { apiRequest } from "@/utils/api";
 import { CalendarAdd } from "iconsax-reactjs";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { FC } from "react";
 
 type MuseumEventsProps = {
@@ -21,7 +21,7 @@ type MuseumEventsProps = {
 }
 
 export const MuseumEventGroup: FC = async () => {
-    const t = await useTranslations("explore")
+    const t = await getTranslations("explore")
     const response = await apiRequest<ApiResponse<{ items: MuseumEventsProps[] }>>(`/events/filter?page=1&size=5&event-status=ONGOING`);
     const events = response?.payload?.items || [];
 

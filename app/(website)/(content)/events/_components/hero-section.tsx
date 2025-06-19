@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { formatDateRange } from "@/utils/format";
-import { EventPros } from "@/app/(website)/(content)/events/page";
+import { EventProps } from "@/types/events";
 
 type HeroSectionProps = {
-    event: EventPros;
+    event: EventProps;
 }
 
 const HeroSection: React.FC<HeroSectionProps> = ({ event }) => {
@@ -28,7 +28,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ event }) => {
                             Come and join us for {event.subTitle}
                         </p>
                         <p className="text-lg font-semibold ">
-                            at {event.museum.name} | {formatDateRange(event.startDate, event.endDate)}
+                            at {event?.museum?.name} | {formatDateRange(event.startDate, event.endDate)}
                         </p>
                     </div>
                 </div>

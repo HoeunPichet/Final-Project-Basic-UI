@@ -9,8 +9,7 @@ import { ApiResponse } from "@/types/response";
 import { SmartImage } from "../../../../../components/feature/fallback/smart-image";
 import StarRating from "../../../../../components/feature/lib/star-rating";
 import { AnimatedSection } from "../../../../../components/feature/animation/animation-section";
-// import { useTranslations } from "use-intl";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 
 
 type MuseumPopularProps = {
@@ -27,7 +26,7 @@ type MuseumPopularProps = {
 }
 
 export const PopularMuseum: FC = async () => {
-    const t =await useTranslations("explore")
+    const t = await getTranslations("explore")
     const lborder: string = "border-l-0 sm:border-l lg:border-l-0 xl:border-l border-t sm:border-t-0 lg:border-t xl:border-t-0";
     const rborder: string = "border-r-0 sm:border-r lg:border-r-0 xl:border-r border-t sm:border-t-0 lg:border-t xl:border-t-0";
     const response = await apiRequest<ApiResponse<{ items: MuseumPopularProps[] }>>(`/museums/filter?page=1&size=4&status=APPROVED&museumSort=popular`);
