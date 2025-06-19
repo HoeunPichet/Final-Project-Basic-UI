@@ -66,7 +66,15 @@ export default async function DeatailsZonePage({ params, searchParams }: PagePro
                             <div className="col-span-2 w-full grid grid-cols-1 lg:grid-cols-2 gap-5">
                                 <div className="flex flex-col gap-2 w-full h-full">
                                     <label className="text-s2 text-grey-500">Video Link</label>
-                                    <iframe className="w-full h-90 rounded-md border" src={zone?.videoLink || ""} title="Video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+                                    {zone?.videoLink &&
+                                        <iframe className="w-full h-90 rounded-md border" src={zone?.videoLink || ""} title="Video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+                                    }
+                                    {!zone?.videoLink &&
+                                        <div className="w-full h-90 rounded-md border bg-grey-50 flex flex-col items-center justify-center gap-2">
+                                            <h6 className="text-s1 text-grey-900">No video available</h6>
+                                            <p className="text-p1 text-grey-400">Add a video link like (youtube, pinterest, etc.)</p>
+                                        </div>
+                                    }
                                 </div>
                                 <div className="flex flex-col gap-2 w-full h-full">
                                     <label className="text-s2 text-grey-500">Zone Image</label>

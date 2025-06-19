@@ -50,8 +50,6 @@ export const EditArtifacts: React.FC<{ artifact: ArtifactProps }> = ({ artifact 
     }, []);
 
     const submitArtifact = async (data: EditArtifactZod) => {
-        setIsSubmit(true);
-
         // Check if there are no artifact at all
         if (defaultImage.length === 0 && (!data.artifactFile || data.artifactFile.length === 0)) {
             setError("artifactFile", {
@@ -60,6 +58,8 @@ export const EditArtifacts: React.FC<{ artifact: ArtifactProps }> = ({ artifact 
             });
             return;
         }
+
+        setIsSubmit(true);
 
         const fileToUpload = Array.isArray(data.artifactFile) ? data.artifactFile[0] : data.artifactFile;
         const artifactLink = await uploadFile({ file: fileToUpload, type: "ARTIFACT3D" });
