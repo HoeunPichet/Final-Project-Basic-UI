@@ -4,6 +4,7 @@ import { useId } from "react";
 import { SchedulesProps } from "@/types/schedules";
 import { toast } from "sonner";
 import { editScheduleAction } from "@/action/schedule/schedule-action";
+import { Button } from "@/components/ui/button";
 
 const ToggleCheckbox: React.FC<{
     checked?: boolean;
@@ -228,20 +229,21 @@ export function TimePicker({ schedules, onSubmit, onCancel }: TimePickerProps) {
             })}
 
             <div className="flex justify-end gap-3 pt-4">
-                <button
+                <Button
                     type="button"
+                    size={"md"}
+                    variant={"outline"}
                     onClick={onCancel}
-                    className="px-4 py-2 text-grey-700 bg-grey-100 rounded-md hover:bg-grey-200 transition-colors"
                 >
                     Cancel
-                </button>
-                <button
+                </Button>
+                <Button
                     type="submit"
+                    size={"md"}
                     disabled={isSubmitting}
-                    className="px-4 py-2 bg-primary-700 text-white rounded-md hover:bg-primary-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                 >
                     {isSubmitting ? "Updating..." : "Update Schedule"}
-                </button>
+                </Button>
             </div>
         </form>
     );
