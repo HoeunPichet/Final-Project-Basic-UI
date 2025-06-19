@@ -134,36 +134,24 @@ export default async function MuseumPage({
             status: m.status,
         }))
     );
-        // fetch trendcard data
-        const res = await fetch("http://34.143.146.124:9125/api/v1/museums/stat",{
-            headers:{
-                'Authorization':`Bearer ${token}`,
-                'Content-Type':"Application/json"
-            }
-        })
-        const data = await res.json();
-        console.log("All the data is:",data)
-        const totalMuseum = data.payload.totalMuseum;
-        const newMuseum = data.payload.newMuseum;
-
-return (
-    <>
-        <Breadcrumb main="User Management" items={breadcrumbs} />
-        <Maincard>
-            <div className="grid grid-cols-3 w-full gap-7">
-                <TrendCard
-                    title="Total Museums"
-                    amount={totalMuseum.value}
-                    icon={<Bank />}
-                    percent={totalMuseum.percentageChange}
-                />
-                <TrendCard
-                    title="New Museums"
-                    amount={newMuseum.value}
-                    icon={<Bank />}
-                    percent={newMuseum.percentageChange}
-                />
-            </div>
+    return (
+        <>
+            <Breadcrumb main="User Management" items={breadcrumbs} />
+            <Maincard>
+                <div className="grid grid-cols-3 w-full gap-7">
+                    <TrendCard
+                        title="Total Museums"
+                        amount={tabCounts.all}
+                        icon={<Bank />}
+                        percent={11}
+                    />
+                    <TrendCard
+                        title="New Museums"
+                        amount={tabCounts.request}
+                        icon={<Bank />}
+                        percent={30}
+                    />
+                </div>
                 <Innercard>
                     <MuseumTabbar tabCounts={tabCounts} />
                     <div className="flex w-full justify-between gap-5 mt-7">
