@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Museum } from "@/types/museum";
 import { SmartImage } from "@/components/feature/fallback/smart-image";
 import { EmptyData } from "@/components/feature/fallback/empty-data";
+import { formatDate, formatPhoneNumber } from "@/utils/format";
 
 type MuseumCardProps = {
     museums: Museum[];
@@ -57,7 +58,7 @@ export const MuseumCard = ({ museums, currentTab }: MuseumCardProps) => {
                                         Created Date:
                                     </dt>
                                     <dd className="text-p4 text-primary-700">
-                                        {item.createdAt?.split("T")[0] || ""}
+                                        {formatDate(item?.createdAt || "")}
                                     </dd>
                                 </dl>
                             </div>
@@ -73,7 +74,9 @@ export const MuseumCard = ({ museums, currentTab }: MuseumCardProps) => {
                                     <dd className="text-p4 text-primary-700">
                                         <span>(+855) </span>
                                         <span className="text-grey-900">
-                                            {item.contactNumber || ""}
+                                            {formatPhoneNumber(
+                                                item.contactNumber || ""
+                                            )}
                                         </span>
                                     </dd>
                                 </dl>
