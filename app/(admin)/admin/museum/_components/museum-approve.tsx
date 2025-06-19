@@ -1,3 +1,4 @@
+import ScheduleMuseum from "@/app/(admin)/museum-owner/museum/_components/schedule-museum";
 import Innercard from "@/components/feature/card/inner-card";
 import TrendCard from "@/components/feature/card/trend-card";
 import { SmartImage } from "@/components/feature/fallback/smart-image";
@@ -5,6 +6,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { EventProps } from "@/types/events";
 import { Museum } from "@/types/museum";
+import { SchedulesProps } from "@/types/schedules";
+import { TicketInfoProps } from "@/types/ticket";
+import { formatDate } from "@/utils/format";
 import {
     Call,
     Location,
@@ -17,10 +21,14 @@ import {
 type MuseumApproveProps = {
     museum: Museum | null;
     events: EventProps[];
+    schedules: SchedulesProps[];
+    tickets: TicketInfoProps | null;
 };
 
-export const MuseumApprove: React.FC<MuseumApproveProps> = ({ museum, events }) => {
-    console.log(museum?.name);
+export const MuseumApprove: React.FC<MuseumApproveProps> = ({ museum, events, schedules, tickets }) => {
+
+    const safeEvents = Array.isArray(events) ? events : [];
+
     return (
         <>
             {/* Museum Banner */}
@@ -77,7 +85,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = ({ museum, events }) 
                                     Category:
                                 </dt>
                                 <dd className="text-p2 text-grey-600">
-                                    {museum?.museumCategory?.name || ""}
+                                    {museum?.museumCategory?.name || "N/A"}
                                 </dd>
                             </dl>
                             <dl className="flex gap-2">
@@ -101,7 +109,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = ({ museum, events }) 
                                     Created:
                                 </dt>
                                 <dd className="text-p2 text-primary-700">
-                                    {museum?.createdAt?.substring(0, 10) || ""}
+                                    {formatDate(museum?.createdAt || "")}
                                 </dd>
                             </dl>
                             <dl className="flex gap-2">
@@ -109,7 +117,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = ({ museum, events }) 
                                     Last Updated:
                                 </dt>
                                 <dd className="text-p2 text-primary-700">
-                                    {museum?.updatedAt?.substring(0, 10) || ""}
+                                    {formatDate(museum?.updatedAt || "")}
                                 </dd>
                             </dl>
                         </div>
@@ -126,46 +134,35 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = ({ museum, events }) 
                     {/* Events */}
                     <Innercard className="gap-5">
                         <h5 className="text-h5 text-grey-900">Latest Events</h5>
-                        <div className="rounded-md border border-grey-400 p-5 grid w-full gap-5">
-                            <h6 className="text-s1 text-grey-900">
-                                Renaissance Masters
-                            </h6>
-                            <span className="text-p5 text-grey-600">
-                                April 15 - August 30, 2025
-                            </span>
-                            <p className="text-p1 text-grey-800">
-                                Experience the brilliance of Leonardo,
-                                Michelangelo, Raphael, and their contemporaries
-                                through 60 original works, including rarely
-                                displayed pieces on loan from European
-                                collections.
+
+                        {safeEvents.length > 0 ? (
+                            safeEvents.slice(0, 2).map((event, index) => (
+                                <div
+                                    key={index}
+                                    className="rounded-md border border-grey-400 p-5 grid w-full gap-5"
+                                >
+                                    <h6 className="text-s1 text-grey-900">
+                                        {event?.title || "N/A"}
+                                    </h6>
+                                    <span className="text-p5 text-grey-600">
+                                        {formatDate(event?.startDate || "")}
+                                        {formatDate(event?.endDate || "")}
+                                    </span>
+                                    <p className="text-p1 text-grey-800">
+                                        {event.accessibilityNote}
+                                    </p>
+                                    <div className="ml-auto w-fit rounded-md bg-primary-50 px-6 py-3">
+                                        <span className="text-p2 text-primary-700">
+                                            {event?.curator || "N/A"}
+                                        </span>
+                                    </div>
+                                </div>
+                            ))
+                        ) : (
+                            <p className="text-p1 text-grey-600">
+                                No events available
                             </p>
-                            <div className="ml-auto w-fit rounded-md bg-primary-50 px-6 py-3">
-                                <span className="text-p2 text-primary-700">
-                                    Thun Mengse
-                                </span>
-                            </div>
-                        </div>
-                        <div className="rounded-md border border-grey-400 p-5 grid w-full gap-5">
-                            <h6 className="text-s1 text-grey-900">
-                                Renaissance Masters
-                            </h6>
-                            <span className="text-p5 text-grey-600">
-                                April 15 - August 30, 2025
-                            </span>
-                            <p className="text-p1 text-grey-800">
-                                Experience the brilliance of Leonardo,
-                                Michelangelo, Raphael, and their contemporaries
-                                through 60 original works, including rarely
-                                displayed pieces on loan from European
-                                collections.
-                            </p>
-                            <div className="ml-auto w-fit rounded-md bg-primary-50 px-6 py-3">
-                                <span className="text-p2 text-primary-700">
-                                    Pheng Bunath
-                                </span>
-                            </div>
-                        </div>
+                        )}
                     </Innercard>
                     {/* Message to Museum */}
                     <Innercard className="gap-5">
@@ -287,7 +284,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = ({ museum, events }) 
                         </h5>
                         {/* Opening Hours */}
                         <h6 className="text-p2 text-grey-600">Opening Hours</h6>
-                        <div className="px-5 py-3 rounded-md border border-grey-400 grid gap-2">
+                        {/* <div className="px-5 py-3 rounded-md border border-grey-400 grid gap-2">
                             <div className="flex w-full items-center justify-between">
                                 <p className="text-p1 text-grey-900">
                                     Tuesday - Saturday{" "}
@@ -307,13 +304,14 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = ({ museum, events }) 
                                     Closed
                                 </p>
                             </div>
-                        </div>
+                        </div> */}
+                        <ScheduleMuseum items={schedules || []}/>
                         {/* Ticket Prices */}
                         <h6 className="text-p2 text-grey-600">Ticket Prices</h6>
                         <div className="px-5 py-3 rounded-md border border-grey-400 grid gap-2">
                             <div className="flex w-full items-center justify-between">
                                 <p className="text-p1 text-grey-900">
-                                    20,000 riels / $5.00
+                                {(tickets?.foreignPrice || 0)*4000} riels / ${tickets?.foreignPrice}
                                 </p>
                                 <p className="text-p1 text-grey-900">
                                     Foreigner
@@ -321,7 +319,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = ({ museum, events }) 
                             </div>
                             <div className="flex w-full items-center justify-between">
                                 <p className="text-p1 text-grey-900">
-                                    4,000 riels / $1.00
+                                {(tickets?.localPrice || 0)*4000} riels / ${tickets?.localPrice}
                                 </p>
                                 <p className="text-p1 text-grey-900">Local</p>
                             </div>
@@ -348,7 +346,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = ({ museum, events }) 
                                 className="[&>*]:stroke-primary-700"
                             />
                             <p className="text-p1 text-grey-900">
-                                nmcinfo@museum.com
+                                {museum?.appUserRegister?.email || "N/A"}
                             </p>
                         </div>
                         <div className="flex items-center gap-3">
@@ -357,7 +355,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = ({ museum, events }) 
                                 className="[&>*]:stroke-primary-700"
                             />
                             <p className="text-p1 text-grey-900">
-                                STREET 123, PHNOM PENH
+                                {museum?.address || "N/A"}
                             </p>
                         </div>
                     </Innercard>

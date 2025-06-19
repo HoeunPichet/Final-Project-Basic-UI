@@ -6,6 +6,8 @@ import { Museum } from "@/types/museum";
 import { ApiResponse, PageProps } from "@/types/response";
 import { apiRequest } from "@/utils/api";
 import { EventProps } from "@/types/events";
+import { SchedulesProps } from "@/types/schedules";
+import { TicketInfoProps } from "@/types/ticket";
 
 export default async function MusuemDetailPage({
     params,
@@ -19,13 +21,24 @@ export default async function MusuemDetailPage({
 
     const breadcrumbs = ["Home", "Museum", "Detail"];
 
-    const response = await apiRequest<ApiResponse<Museum>>(`/museums/${museumId}`);
-    const resonseEvent = await apiRequest<ApiResponse<EventProps[]>>(`/events/museum/${museumId}/filter?page=1&size=2&event-status=LATEST`)
+    const response = await apiRequest<ApiResponse<Museum>>(
+        `/museums/${museumId}`
+    );
+    const resonseEvent = await apiRequest<ApiResponse<{ items: EventProps[] }>>(
+        `/events/museum/${museumId}/filter?page=1&size=2&event-status=LATEST`
+    );
+    const responseSchedule = await apiRequest<ApiResponse<SchedulesProps[]>>(
+        `/museum/schedule/grouped/${museumId}`
+    );
+
+    const responseTicket = await apiRequest<ApiResponse<TicketInfoProps>>(
+        `/tickets/${museumId}`
+    );
 
     const museum = response?.payload || null;
-    const events = resonseEvent?.payload || [];
-
-    console.log(events)
+    const events = resonseEvent?.payload?.items || [];
+    const schedules = responseSchedule?.payload || [];
+    const tickets = responseTicket?.payload || null;
 
     return (
         <>
@@ -33,7 +46,7 @@ export default async function MusuemDetailPage({
             <Maincard>
                 {currentStatus == "request" && <MuseumRequest />}
                 {currentStatus == "approve" && (
-                    <MuseumApprove museum={museum} events={events} />
+                    <MuseumApprove museum={museum} events={events} schedules={schedules || []} tickets={tickets} />
                 )}
             </Maincard>
         </>
