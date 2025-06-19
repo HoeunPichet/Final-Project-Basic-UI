@@ -12,13 +12,13 @@ type tabbarItem = {
 
 export const TourTabbar: FC = () => {
     const searchParams = useSearchParams();
-    const currentTab = searchParams.get('tab') || "all";
+    const currentTab = searchParams.get('tab') || "ALL";
 
     const tabbarItems: tabbarItem[] = [
-        { name: "All Tours", href: "/museum-owner/tour", tab: "all" },
-        { name: "Request", href: "/museum-owner/tour?tab=request", tab: "request" },
-        { name: "Unpaid", href: "/museum-owner/tour?tab=unpaid", tab: "unpaid" },
-        { name: "Paid", href: "/museum-owner/tour?tab=paid", tab: "paid" },
+        { name: "All Tours", href: "/museum-owner/tour", tab: "ALL" },
+        { name: "Request", href: "/museum-owner/tour?tab=REQUEST", tab: "REQUEST" },
+        { name: "Unpaid", href: "/museum-owner/tour?tab=PENDING", tab: "PENDING" },
+        { name: "Paid", href: "/museum-owner/tour?tab=PAID", tab: "PAID" },
     ];
 
     return (

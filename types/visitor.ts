@@ -1,4 +1,3 @@
-
 export type Visitor = {
     visitorId: string;
     appUserRegister: {
@@ -16,7 +15,6 @@ export type Visitor = {
     profileImageLink: string | null;
     createdAt: string;
     updatedAt: string | null;
-    // Placeholder for table fields not in API
     totalBookings?: number;
     totalTickets?: number;
 };
@@ -41,5 +39,4 @@ export type appUserRegister = {
     isVerified: boolean;
     createdAt: string;
     updatedAt: string | null;
-}
-
+};
