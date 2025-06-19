@@ -16,7 +16,7 @@ export const Showing: React.FC = () => {
         router.push(`?${params.toString()}`);
     };
 
-    const currentSize = searchParams.get("size") || "1";
+    const currentSize = searchParams.get("size") || "10";
 
     return (
         <form className="flex gap-3 items-center">
@@ -26,10 +26,10 @@ export const Showing: React.FC = () => {
                     <SelectValue placeholder="1 rows" />
                 </SelectTrigger>
                 <SelectContent>
-                    <SelectItem value="1">1 rows</SelectItem>
-                    <SelectItem value="5">5 rows</SelectItem>
                     <SelectItem value="10">10 rows</SelectItem>
-                    <SelectItem value="15">15 rows</SelectItem>
+                    <SelectItem value="25">25 rows</SelectItem>
+                    <SelectItem value="50">50 rows</SelectItem>
+                    <SelectItem value="100">100 rows</SelectItem>
                 </SelectContent>
             </Select>
         </form>

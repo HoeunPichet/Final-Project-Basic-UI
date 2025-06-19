@@ -22,7 +22,7 @@ export default async function VisitorsPage({
                 <Innercard>
                     <VisitorTabbar />
                     {currentStatus == "total" && <TotalVisitor searchParams={searchParams}  />}
-                    {currentStatus == "engagement" && <VisitorEngagement />}
+                    {currentStatus == "engagement" && <VisitorEngagement searchParams={searchParams} />}
                 </Innercard>
             </Maincard>
         </>

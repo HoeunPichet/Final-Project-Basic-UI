@@ -26,29 +26,23 @@ type VisitorComponentProps = {
 
 export const TotalVisitor: React.FC<PageProps> = async ({ searchParams }) => {
 
-    const fallbackImage = "/images/placeholder.svg";
+    const fallbackImage = "/profile/default.jpg";
 
     const resolvedParams = await searchParams;
     const page = resolvedParams?.page || 1;
-    const size = resolvedParams?.size || 1;
+    const size = resolvedParams?.size || 10;
     const searchQuery = resolvedParams?.search || "";
-
-    console.log("page:", page);
-    console.log("size:", size);
-    console.log("searchQuery:", searchQuery);
 
     const responseVisitors = await apiRequest<ApiResponse<VisitorComponentProps>>(
         `/visitors/museum/filter?search=${searchQuery}&page=${page}&size=${size}`
     );
-
-    console.log("visitors: ", responseVisitors);
 
     const visitors = responseVisitors?.payload?.items;
     const paging = responseVisitors?.payload?.pagination;
 
     return (
         <>
-            <VisitorChart />
+            <VisitorChart searchParams={searchParams} />
             <div className="mb-5 flex items-center justify-between mt-7">
                 <div className="flex gap-2">
                     <Profile2User
@@ -64,7 +58,7 @@ export const TotalVisitor: React.FC<PageProps> = async ({ searchParams }) => {
                     <tr>
                         <th className="text-left">NO</th>
                         <th className="text-left">VISITOR NAME</th>
-                        <th>EMAIL</th>
+                        <th className="text-left">EMAIL</th>
                         <th>GENDER</th>
                         <th>CONTACT NUMBER</th>
                     </tr>
@@ -86,11 +80,11 @@ export const TotalVisitor: React.FC<PageProps> = async ({ searchParams }) => {
                                 />
                                 <span className="text-p1">{visitor.fullName}</span>
                             </td>
-                            <td className="text-center">
+                            <td className="text-left">
                                 {visitor.appUserRegister.email}
                             </td>
                             <td className="text-center">{visitor.gender || "Prefer not to say"}</td>
-                            <td className="text-center">{visitor.contactNumber || "0** *** ***"}</td>
+                            <td className="text-center">{visitor.contactNumber || "N/A"}</td>
                         </tr>
                     ))}
 
