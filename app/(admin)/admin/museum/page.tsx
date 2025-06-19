@@ -13,7 +13,7 @@ import { CategorySelect } from "./_components/category-select";
 import { apiRequest } from "@/utils/api";
 import { Museum, MuseumCategoryProps } from "@/types/museum";
 import { ApiResponse, PageProps, PaginatedPayload } from "@/types/response";
-import { auth } from "@/auth";
+// import { auth } from "@/auth";
 import { OverviewAdminMuseum } from "@/types/overview";
 export default async function MuseumPage({searchParams}: PageProps): Promise<JSX.Element> {
     const breadcrumbs = ["Home", "Museum"];
@@ -31,9 +31,9 @@ export default async function MuseumPage({searchParams}: PageProps): Promise<JSX
     //     hasSession: !!session,
     //     hasToken: !!(session as any)?.user?.payload?.token,
     // });
-    const session = await auth();
+    // const session = await auth();
     // console.log("All session are:",session)
-    const token = session?.user?.payload?.token;
+    // const token = session?.user?.payload?.token;
     // console.log("All the token are :",token)
 
     // Fetch categories
@@ -139,8 +139,6 @@ export default async function MuseumPage({searchParams}: PageProps): Promise<JSX
     const responseMusuem = await apiRequest<ApiResponse<OverviewAdminMuseum>>("/museums/stat");
     const statisMuseum = responseMusuem?.payload || null;
 
-    console.log(statisMuseum?.totalMuseum?.value);
-
     return (
         <>
             <Breadcrumb main="User Management" items={breadcrumbs} />
@@ -156,9 +154,9 @@ export default async function MuseumPage({searchParams}: PageProps): Promise<JSX
                     />
                     <TrendCard
                         title="New Museums"
-                        amount={0}
+                        amount={statisMuseum?.newMuseum?.value || 0}
                         icon={<Bank />}
-                        percent={0}
+                        percent={statisMuseum?.newMuseum?.percentageChange || 0}
                     />
                 </div>
                 <Innercard>
