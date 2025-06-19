@@ -11,7 +11,7 @@ import ExploreSkeleton from "./_components/explore-skeleton";
 import { MuseumEventGroup } from "./_components/museum-event-group";
 import { MuseumEventSkeleton } from "./_components/museum-event-skeleton";
 import { AnimatedSection } from "@/components/feature/animation/animation-section";
-import { getMessages, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 
 export default async function ExplorePage() {
     const t = await getTranslations("explore");
@@ -27,7 +27,7 @@ export default async function ExplorePage() {
                                 <AnimatedSection>
                                     <p>{t("stepInto")}</p>
                                     <span>
-                                        {t("with")}{" "}
+                                        {t("with")}
                                         <span className="text-primary-700">
                                             {t("selaMonty")}
                                         </span>
@@ -36,13 +36,13 @@ export default async function ExplorePage() {
                             </h2>
                             <AnimatedSection delay={100}>
                                 <p className="text-p1">
-                                    Where art meets emotion and time slows down.
+                                    {t("meaning")}
                                 </p>
                             </AnimatedSection>
                             <AnimatedSection delay={200}>
                                 <Link href="/museum" className="w-fit">
                                     <Button variant={"outline"} size={"md"}>
-                                        Explore
+                                        {t("buttonEx")}
                                         <ArrowRight
                                             size={24}
                                             className="stroke-primary-700"

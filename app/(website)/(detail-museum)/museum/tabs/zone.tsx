@@ -1,7 +1,7 @@
 import HeadingTitle from "@/components/feature/label/heading-title";
 import Image from "next/image";
 import { ZoneList } from "../_components/zone-list";
-import { SearchData } from "../_components/search-data";
+// import { SearchData } from "../_components/search-data";
 
 export const ZoneTab: React.FC<{ search: string, museumId: string }> = async ({ search, museumId }) => {
     return (
@@ -9,7 +9,7 @@ export const ZoneTab: React.FC<{ search: string, museumId: string }> = async ({ 
             {/* Search Seaction */}
             <header className="flex w-full justify-between gap-5">
                 <HeadingTitle title="VIEW ARTIFACTS BY ZONE" />
-                <SearchData />
+                {/* <SearchData /> */}
             </header>
 
             {/* Zone Image */}

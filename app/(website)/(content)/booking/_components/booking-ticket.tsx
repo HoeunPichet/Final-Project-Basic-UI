@@ -36,8 +36,8 @@ const BookingTicket: React.FC<BookingTicketProps> = ({ onClose }) => {
 
     // Ticket prices configuration
     const ticketPrices: TicketPrices = {
-        Local: 4000,
-        Foreigner: 20000
+        Local: 500,
+        Foreigner: 40000
     };
 
     // Calculate total price
@@ -130,7 +130,7 @@ const BookingTicket: React.FC<BookingTicketProps> = ({ onClose }) => {
                                     >
                                         <div className="text-h6 text-grey-900">{type}</div>
                                         <div className="text-p1 text-grey-900">
-                                            {ticketPrices[type].toLocaleString()} riels /{ticketPrices[type] === ticketPrices.Local ? '1.00$' : '5.00$'}
+                                            {ticketPrices[type].toLocaleString()} riels /{ticketPrices[type] === ticketPrices.Local ? '0.13$' : '10.00$'}
                                         </div>
                                     </div>
                                 ))}
@@ -225,7 +225,7 @@ const BookingTicket: React.FC<BookingTicketProps> = ({ onClose }) => {
 
                             {/* Book Now Button */}
                             <MdodelQr/>
-                            
+
                         </>
                     )
                 }

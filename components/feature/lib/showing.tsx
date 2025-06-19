@@ -1,31 +1,29 @@
-"use client"
+"use client";
 
+import React from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import React, { FC } from "react";
 
-export const Showing: FC = () => {
+export const Showing: React.FC = () => {
     const router = useRouter();
-    const pathname = usePathname();
     const searchParams = useSearchParams();
-    const currentShowing = searchParams.get("show") || "10";
 
     const handleChange = (value: string) => {
         const params = new URLSearchParams(searchParams.toString());
-        // Reset to page 1 when show changes
-        params.set("page", "1");
-        params.set("show", value);
+        params.set("size", value); // Update size param
+        params.set("page", "1");   // Reset to first page when size changes
+        router.push(`?${params.toString()}`);
+    };
 
-        router.push(`${pathname}?${params.toString()}`, { scroll: false });
-    }
+    const currentSize = searchParams.get("size") || "10";
 
     return (
-        <div className="flex gap-3">
-            <Label>Show:</Label>
-            <Select name="show" value={currentShowing} onValueChange={(value) => handleChange(value)}>
+        <form className="flex gap-3 items-center">
+            <Label htmlFor="showing">Show:</Label>
+            <Select onValueChange={handleChange} value={currentSize} name="showing">
                 <SelectTrigger className="w-34 !h-10">
-                    <SelectValue placeholder="10 rows" />
+                    <SelectValue placeholder="1 rows" />
                 </SelectTrigger>
                 <SelectContent>
                     <SelectItem value="10">10 rows</SelectItem>
@@ -34,6 +32,6 @@ export const Showing: FC = () => {
                     <SelectItem value="100">100 rows</SelectItem>
                 </SelectContent>
             </Select>
-        </div>
+        </form>
     );
 };
