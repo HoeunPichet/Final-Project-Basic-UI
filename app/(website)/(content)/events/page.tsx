@@ -40,7 +40,7 @@ export default async function EventPage({ searchParams }: PageProps) {
                     <HeroSlide events={availableEvents} />
                 }
                 <div className="pd-screen container grid mt-12 gap-12">
-                    <section className="grid gap-7 w-full">
+                    <section id="ongoing-event" className="grid gap-7 w-full">
                         <HeadingTitle
                             title={"Events"}
                             highlight={"Ongoing"}
@@ -57,10 +57,10 @@ export default async function EventPage({ searchParams }: PageProps) {
                         </Suspense>
                     </section>
 
-                    <section className="grid gap-7 w-full">
+                    <section id="coming-soon-event" className="grid gap-7 w-full">
                         <HeadingTitle
                             title={"Events"}
-                            highlight={"Coming soon"}
+                            highlight={"Upcoming"}
                             className="text-center"
                             first={false}
                         />
