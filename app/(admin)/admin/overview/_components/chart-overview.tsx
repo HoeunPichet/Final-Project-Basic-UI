@@ -64,12 +64,12 @@ export const ChartOverview = ({visitorData, museumData }: ChartOverviewProps) =>
             {
                 name: "Pending",
                 value: museumData.pendingMuseum,
-                fill: "#b50000",
+                fill: "#ffe6e6",
             },
             {
                 name: "Approved",
                 value: museumData.approvedMuseum,
-                fill: "#ffe6e6",
+                fill: "#b50000",
             },
         ];
     }, [museumData]);
