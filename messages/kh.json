@@ -17,7 +17,12 @@
         },
         "stepInto": "ឆ្ពោះទៅកាន់សារមន្ទី",
         "with":"ជាមួយ",
-        "selaMonty":"សិលាមន្ទីរ"
+        "selaMonty":"សិលាមន្ទីរ",
+        "copyright":"រក្សាសិទ្ធគ្រប់យ៉ាងដោយ​​ | © 2025 Korea Software HRD Center ",
+        "Explore":"ស្វែងរក",
+        "address":"អាស័យដ្ឋាន",
+        "sponsor":"ឧបត្ថម្ភដោយ",
+        "contact":"ទំនាក់ទំនង"
         
     },
     "museumPage": {
@@ -32,7 +37,11 @@
         "museumCollection": {
             "title": "សារមន្ទីរ",
             "highlight": "ទាំងអស់"
-        }
+        },
+       "exploreCollection":"រុករកការប្រមូលផ្តុំរបស់យើង",
+       "express":"ស្វែងយល់ពីស្នាដៃសិល្បៈរាប់ពាន់ដែលលាតសន្ធឹងរាប់សតវត្សនៃការច្នៃប្រឌិត និងការបញ្ចេញមតិរបស់មនុស្ស"
+
+
     },
     "aboutUsPage": {
         "ourMission": {
@@ -54,6 +63,7 @@
         "ourTeamMember": {
             "title": "សមាជិកក្រុម",
             "highlight": "របស់យើង"
-        }
+        },
+        "btbClass":"សមាជិកថ្នាក់បាត់ដំបង"  
     }
 }
