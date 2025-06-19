@@ -121,7 +121,7 @@ export const EditZoneInformation: React.FC<{ zoneId: string, payload: ZoneProps 
                 <form onSubmit={handleSubmit(submitZone)} encType="multipart/form-data" className="grid gap-5 grid-cols-2 content-start">
                     <div className="flex flex-col gap-2" >
                         <Label>Title <RequiredStar /></Label>
-                        <Input placeholder="Title" {...register("name")} defaultValue={payload?.zoneName || ""} className="text-grey-900" />
+                        <Input placeholder="Title" {...register("name")} defaultValue={payload?.zoneName || ""} />
                         <TextValidation text={errors?.name?.message || ""} />
                     </div>
                     <div className="flex flex-col gap-2">
@@ -142,12 +142,12 @@ export const EditZoneInformation: React.FC<{ zoneId: string, payload: ZoneProps 
                     </div>
                     <div className="flex flex-col gap-2 col-span-2">
                         <Label>Video Link</Label>
-                        <Input placeholder="Video Link" {...register("videoLink")} defaultValue={payload?.videoLink || ""} className="text-grey-900" />
+                        <Input placeholder="Video Link" {...register("videoLink")} defaultValue={payload?.videoLink || ""} />
                         <TextValidation text={errors?.videoLink?.message || ""} />
                     </div>
                     <div className="flex flex-col gap-2 col-span-2">
-                        <Label>Description</Label>
-                        <Textarea placeholder="Write description" {...register("description")} defaultValue={payload?.description || ""} className="border-1 border-grey-400" />
+                        <Label>Description <RequiredStar /></Label>
+                        <Textarea placeholder="Write description" {...register("description")} defaultValue={payload?.description || ""} />
                         <TextValidation text={errors?.description?.message || ""} />
                     </div>
                     <div className="flex flex-col gap-2 col-span-2 mb-3">
