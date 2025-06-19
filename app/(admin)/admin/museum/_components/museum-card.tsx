@@ -13,8 +13,8 @@ type MuseumCardProps = {
 export const MuseumCard = ({ museums, currentTab }: MuseumCardProps) => {
     const filtered = Array.isArray(museums)
         ? museums.filter((m) =>
-              currentTab === "all" ? true : m.status === currentTab
-          )
+            currentTab === "all" ? true : m.status === currentTab
+        )
         : [];
 
     // if (process.env.NODE_ENV === "development") {

@@ -17,6 +17,8 @@ export default async function ZonePage({ searchParams }: PageProps): Promise<JSX
     const param = await searchParams;
     const suspenseKey = `${param?.category || ''}-${param?.page || '1'}-${param?.search || ''}`;
 
+
+
     return (
         <>
             <Breadcrumb main="Musuem Management" items={breadcrumbs} />
