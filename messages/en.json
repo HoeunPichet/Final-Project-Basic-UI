@@ -1,13 +1,20 @@
 {
-    "navigation": {
-        "explore": "Explore",
-        "museum": "Museum",
-        "event": "Event",
-        "about us": "About us",
-        "faq": "FAQ"
-    },
-    "explore": {
-            "popularMuseum": "Popular Museum"
-        }
+  "navigation": {
+    "explore": "Explore",
+    "museum": "Museum",
+    "event": "Event",
+    "about us": "About us",
+     "faq": "FAQ"
+  },
+  "explore" :{
+     "popularMuseum" : {
+        "title" : "Popular",
+        "highlight":"Museum"
+     },
+     "museumEvent" : {
+        "title" : "Museum's",
+        "highlight":"Event"
      }
 
+  }
+}

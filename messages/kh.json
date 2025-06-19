@@ -1,13 +1,19 @@
 {
-    "navigation": {
-        "explore": "ស្វែងយល់",
-        "museum": "សារមន្ទីរ",
-        "event": "ព្រឹត្តិការណ៍",
-        "about us": "អំពីយើង",
-        "faq": "សំណួរញឹកញាប់"
-    },
-    "explore":{
-        "popularMuseum":"សារមន្ទីរល្បីល្បាញ"
-    }
-
+  "navigation": {
+    "explore": "ស្វែងយល់",
+    "museum": "សារមន្ទីរ",
+    "event": "ព្រឹត្តិការណ៍",
+    "about us": "អំពីយើង",
+    "faq": "សំណួរញឹកញាប់"
+  },
+  "explore" :{
+      "popularMuseum" : {
+        "title" : "សារមន្ទីរ",
+        "highlight":"ល្បីល្បាញ"
+     },
+     "museumEvent" : {
+        "title" : "ព្រឹតិ្តការណ៍",
+        "highlight":"សារមន្ទីរ"
+     }
+  }
 }

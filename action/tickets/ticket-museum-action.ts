@@ -20,7 +20,7 @@ export const editTicketAction = async ({ localPrice, foreignPrice , totalSlot}: 
             `/tickets`,
             {
                 method: "PUT",
-                body: { localPrice: foreignPrice, foreignPrice: foreignPrice , totalSlot:totalSlot},
+                body: { localPrice: localPrice, foreignPrice: foreignPrice , totalSlot:totalSlot},
             }
         );
         revalidatePath("/museum-owner/museum")

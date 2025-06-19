@@ -6,8 +6,12 @@ export type SessionResponse = {
         user?: {
             visitorId?: string;
             museumId?: string;
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            appUserRegister?: Record<string, any>;
+            appUserRegister?: {
+                userId?: string;
+                email?: string;
+                role?: string;
+                isVerified?: boolean;
+            };
             fullName?: string;
             contactNumber?: string | null;
             gender?: string | null;

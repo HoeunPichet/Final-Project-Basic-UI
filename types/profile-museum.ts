@@ -22,7 +22,27 @@ export type ProfileMuseumProps = {
     landscapeLink: [],
     description: string,
     isApproved: boolean,
-    schedule: [],
+    schedule: [
+      {
+        scheduleId: string,
+        dayOfWeek: string,
+        "openingTime": {
+          "hour": 0,
+          "minute": 0,
+          "second": 0,
+          "nano": 0
+        },
+        "closingTime": {
+          "hour": 0,
+          "minute": 0,
+          "second": 0,
+          "nano": 0
+        },
+        "dayOff": true,
+        "createdAt": "2025-06-16T19:16:37.805Z",
+        "updatedAt": "2025-06-16T19:16:37.805Z"
+      }
+    ],
     totalArtifact:string | null;
     totalZone:string | null
     createdAt:  string,
