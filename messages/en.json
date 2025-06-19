@@ -17,12 +17,19 @@
      },
       "stepInto":"Step into the museum",
       "with":"with",
-      "selaMonty":"SelaMonty",
+      "selaMonty":" SelaMonty",
       "copyright":"© 2025 Korea Software HRD Center | All Rights Reserved",
       "Explore":"Explore",
       "address":"Address",
       "sponsor":"Sponsor",
-      "contact":"Contact"
+      "contact":"Contact",
+      "meaning":"Where art meets emotion and time slows down.",
+      "buttonEx":"Explore",
+      "searching":"What are you looking for?",
+      "museumNotFound":"No museums found",
+      "noEventFound":"No events found"
+
+
 
   },
   "museumPage":{
@@ -39,7 +46,10 @@
       "highlight":"Collections"
    },
    "exploreCollection":"Explore Our Collection",
-   "express":"Discover thousands of artworks spanning centuries of human creativity and expression."
+   "express":"Discover thousands of artworks spanning centuries of human creativity and expression.",
+   "distance":"Distance:",
+   "noMuseum":"No museums found",
+   "desc":"Try adjusting your search location or distance"
    
   },
   "aboutUsPage":{
