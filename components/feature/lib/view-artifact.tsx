@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 "use client";
 
 import { useRef, useEffect, Suspense, useState } from "react";
@@ -30,6 +29,34 @@ const ViewArtifact = ({
     modelId,
 }: ViewArtifactProps) => {
     const [cameraInitialized, setCameraInitialized] = useState(false);
+
+    // If src is empty or invalid, don't render the Canvas at all
+    if (!src || src.trim() === '') {
+        return (
+            <div className="w-full h-full flex items-center justify-center">
+                <div style={{
+                    textAlign: 'center',
+                    color: '#ff6b6b',
+                    fontFamily: 'system-ui, -apple-system, sans-serif',
+                    fontWeight: '600',
+                    background: 'rgba(255, 255, 255, 1)',
+                    padding: '20px 24px',
+                    borderRadius: '12px',
+                    border: '2px solid #ff6b6b',
+                    boxShadow: '0 4px 20px rgba(255, 107, 107, 0.2)',
+                    backdropFilter: 'blur(10px)',
+                    minWidth: '200px'
+                }}>
+                    <div style={{ fontSize: '18px', marginBottom: '4px', color: '#b50000' }}>
+                        No Model Source
+                    </div>
+                    <div style={{ fontSize: '14px', opacity: 1, color: '#4b4b4b' }}>
+                        Please provide a valid model URL
+                    </div>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className="w-full h-full cursor-grab">
@@ -220,11 +247,6 @@ const Model = ({
     modelId?: string;
     onCameraInit?: () => void;
 }) => {
-    // Handle empty src case
-    if (!src || src.trim() === '') {
-        return <FallbackError />;
-    }
-
     const gltf = useLoader(GLTFLoader, src);
     const groupRef = useRef<THREE.Group>(null);
     const { camera } = useThree();
@@ -257,7 +279,7 @@ const Model = ({
         // Only set camera position for the primary model or first model
         if (shouldSetCamera.current && !cameraSet) {
             const distance = 40; // Fixed distance instead of based on model size
-            camera.position.set(distance * 0, distance * 0.5, distance);
+            camera.position.set(distance * 0, distance * 0.1, distance);
             camera.lookAt(0, 0, 0);
             camera.updateProjectionMatrix();
             setCameraSet(true);

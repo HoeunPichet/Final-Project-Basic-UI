@@ -69,7 +69,7 @@ export default function CreateEventPage(): JSX.Element {
             toast.success("Event created successfully!");
             redirect("/museum-owner/events");
         } else {
-            toast.error(response?.message || "Failed to create event.");
+            toast.error(response?.errors[0] || response?.errors?.message || "Failed to create event.");
         }
 
         setIsSubmit(false);
