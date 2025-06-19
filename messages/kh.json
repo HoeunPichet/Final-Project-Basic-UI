@@ -15,5 +15,47 @@
         "title" : "ព្រឹតិ្តការណ៍",
         "highlight":"សារមន្ទីរ"
      }
+  },
+
+  "museumPage":{
+   "museumNearyou":{
+      "title":"សារមន្ទីរ",
+      "highlight":"នៅក្បែរអ្នក"
+   },
+     "museumInyourArea":{
+      "title":"សារមន្ទីរ",
+      "highlight":"ក្នុងតំបន់អ្នក"
+   },
+   "museumCollection":{
+      "title":"សារមន្ទីរ",
+      "highlight":"ទាំងអស់"
+   }
+  },
+    "aboutUsPage":{
+   "ourMission":{
+      "title":"បេសកកម្ម",
+      "highlight":"របស់យើង"
+   },
+    "ourVision":
+    {
+      "title":"ចក្ខុវិស័យ",
+      "highlight":"របស់យើង"
+    },
+       "ourStrategy":{
+      "title":"យុទ្ធសាស្រ្ត",
+      "highlight":"របស់យើង"
+    },
+       "ourMentors":{
+      "title":"MENTORS",
+      "highlight":"របស់យើង"
+    },
+    "ourTeamMember":
+    {
+      "title":"សមាជិកក្រុម",
+      "highlight":"របស់យើង"
+    }
   }
+
+
+
 }
