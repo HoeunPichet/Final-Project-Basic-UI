@@ -21,7 +21,7 @@ export const EventsTab: React.FC<EventsParamProps> = async ({ searchParams, muse
     const search = resolveSearchParams?.search || '';
     // const suspenseKey = `${page}-${search}`;
 
-    const response = await apiRequest<ApiResponse<EventsComponentProps>>(`/events/museum/${museumId}/filter?event-status=ALL&page=${page}&size=10&search=${search}`);
+    const response = await apiRequest<ApiResponse<EventsComponentProps>>(`/events/museum/${museumId}/filter?event-status=ALL&page=${page}&size=12&search=${search}`);
     const events = response?.payload?.items || [];
     const paging = response?.payload?.pagination;
 

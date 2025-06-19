@@ -16,16 +16,17 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import Image from "next/image"
 import { Edit } from "iconsax-reactjs"
+import { GuideProps } from "@/types/guide"
 
-export const EditGuide: React.FC<{ status: "available" | "unavailable" }> = ({ status }) => {
-    const [isAvailable, setIsAvailable] = useState(status == "available" ? true : false)
+export const EditGuide: React.FC<{ data: GuideProps }> = ({ data }) => {
+    const [isAvailable, setIsAvailable] = useState(data?.isAvailable || false)
 
     return (
         <Dialog>
             <DialogTrigger asChild>
                 <Edit
                     className="mx-auto flex w-fit cursor-pointer"
-                    size={24}
+                    size={22}
                     color="var(--color-primary-700)"
                 />
             </DialogTrigger>
@@ -39,12 +40,12 @@ export const EditGuide: React.FC<{ status: "available" | "unavailable" }> = ({ s
                 </DialogHeader>
                 <div className="flex flex-col gap-2">
                     <Label>Name</Label>
-                    <Input placeholder="Guide Name" defaultValue={"Bunath"} />
+                    <Input placeholder="Guide Name" defaultValue={data?.guideName || ""} />
                 </div>
 
                 <div className="flex flex-col gap-2">
                     <Label>Contact Number</Label>
-                    <Input placeholder="Contact Number" validationMode="number" defaultValue={"012838454"} />
+                    <Input placeholder="Contact Number" validationMode="number" defaultValue={data?.contactNumber || ""} />
                 </div>
 
                 <div className="w-full h-16 flex items-center justify-between gap-3 border-b border-grey-100">
@@ -52,7 +53,7 @@ export const EditGuide: React.FC<{ status: "available" | "unavailable" }> = ({ s
                         Status ({isAvailable ? "Available" : "Unavailable"})
                     </Label>
                     <ToggleCheckbox
-                        defaultChecked={status == "available" ? true : false}
+                        defaultChecked={data?.isAvailable || false}
                         onChange={() => setIsAvailable(isAvailable ? false : true)}
                     />
                 </div>
