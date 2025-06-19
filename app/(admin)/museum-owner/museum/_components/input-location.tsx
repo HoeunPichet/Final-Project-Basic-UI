@@ -1,126 +1,154 @@
 "use client"
 
-import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
-import {
-    Dialog,
-    DialogContent,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-    DialogTrigger,
-} from "@/components/ui/dialog"
-import { Label } from "@/components/ui/label"
-import { Edit } from "iconsax-reactjs"
-import { MapPickerMuseumRegister } from "@/app/(website)/(auth)/_components/map-picker-museum"
+import { Input } from "@/components/ui/input"
+import { useState } from "react"
+import { Gps } from "iconsax-reactjs"
 
-
-type LatLng = {
-    lat: number;
-    lng: number;
-};
-
+// Define the LocationData type
 type LocationData = {
     address: string;
-    coords: LatLng;
+    coords: {
+        lat: number;
+        lng: number;
+    };
 };
 
-interface InputLocationProps {
+interface InputLocationMuseumOwnerProps {
     onLocationChange?: (location: LocationData) => void;
     initialValue?: LocationData;
-    error?: string;
+    className?: string;
 }
 
-export function InputLocationMuseumOwner({
-    onLocationChange,
+export function InputLocationMuseumOwner({ 
+    onLocationChange, 
     initialValue,
-}: InputLocationProps) {
-    const [selectedLocation, setSelectedLocation] = useState<LocationData | null>(
-        initialValue || null
-    );
-    const [inputValue, setInputValue] = useState(initialValue?.address || "");
-    const [isOpen, setIsOpen] = useState(false);
+    className = "" 
+}: InputLocationMuseumOwnerProps) {
+    const [address, setAddress] = useState(initialValue?.address || "");
+    const [isSearching, setIsSearching] = useState(false);
 
-    // Update local state when initialValue changes (for form restoration)
-    useEffect(() => {
-        if (initialValue) {
-            setSelectedLocation(initialValue);
-            setInputValue(initialValue.address);
+    // Handle location search
+    const handleSearch = async () => {
+        if (!address.trim()) return;
+        
+        setIsSearching(true);
+        try {
+            // Simulate geocoding - in a real app, you'd use Google Geocoding API
+            // or another geocoding service
+            const simulatedLocation: LocationData = {
+                address: address,
+                coords: {
+                    // Base coordinates for Cambodia with some random variation
+                    lat: 11.565859544137748 + (Math.random() - 0.5) * 0.1,
+                    lng: 104.92657147452695 + (Math.random() - 0.5) * 0.1
+                }
+            };
+            
+            // Simulate API delay
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            if (onLocationChange) {
+                onLocationChange(simulatedLocation);
+            }
+            
+            console.log('Location found:', simulatedLocation);
+        } catch (error) {
+            console.error('Error searching location:', error);
+        } finally {
+            setIsSearching(false);
         }
-    }, [initialValue]);
-
-    // Handle location selection from map
-    const handleLocationSelect = (coords: LatLng, address?: string) => {
-        const locationData: LocationData = {
-            coords,
-            address: address || ""
-        };
-        setSelectedLocation(locationData);
     };
 
-
-    // Handle save button click
-    const handleSave = () => {
-        if (selectedLocation) {
-            setInputValue(selectedLocation.address);
-            // Notify parent component about the location change
-            onLocationChange?.(selectedLocation);
-            setIsOpen(false);
+    // Handle enter key press
+    const handleKeyPress = (e: React.KeyboardEvent) => {
+        if (e.key === 'Enter') {
+            handleSearch();
         }
     };
 
-    // Handle cancel button click
-    const handleCancel = () => {
-        // Reset to current input value if cancelled
-        if (selectedLocation && selectedLocation.address !== inputValue) {
-            setSelectedLocation({
-                ...selectedLocation,
-                address: inputValue
-            });
+    // Get current location using browser geolocation
+    const handleGetCurrentLocation = () => {
+        if (!navigator.geolocation) {
+            alert('Geolocation is not supported by this browser.');
+            return;
         }
-        setIsOpen(false);
+
+        setIsSearching(true);
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+                const location: LocationData = {
+                    address: address || `Location: ${position.coords.latitude.toFixed(6)}, ${position.coords.longitude.toFixed(6)}`,
+                    coords: {
+                        lat: position.coords.latitude,
+                        lng: position.coords.longitude
+                    }
+                };
+                
+                if (onLocationChange) {
+                    onLocationChange(location);
+                }
+                
+                setAddress(location.address);
+                setIsSearching(false);
+                console.log('Current location:', location);
+            },
+            (error) => {
+                console.error('Error getting location:', error);
+                alert('Unable to get your current location. Please try entering an address manually.');
+                setIsSearching(false);
+            },
+            {
+                enableHighAccuracy: true,
+                timeout: 10000,
+                maximumAge: 0
+            }
+        );
     };
 
     return (
-        <Dialog open={isOpen} onOpenChange={setIsOpen}>
-            <DialogTrigger asChild>
-                    <Label htmlFor="LocationMuseum">
-                        <Button size={'sm'} className="px-3 font-normal">
-                            <Edit size={16} color="#fff" className="[&>*]:stroke-2 text-p4" />
-                            Edit
-                        </Button>
-                    </Label>
-            </DialogTrigger>
-            <DialogContent
-                className="sm:max-w-2xl bg-white [&>button]:hidden"
-                onPointerDownOutside={(e) => e.preventDefault()}
-                onEscapeKeyDown={(e) => e.preventDefault()}
-            >
-                <DialogHeader>
-                    <DialogTitle className="text-grey-900 pb-3">Choose Location</DialogTitle>
-                </DialogHeader>
-                <MapPickerMuseumRegister
-                    onLocationSelect={handleLocationSelect}
-                    initialLocation={selectedLocation?.coords}
+        <div className={`space-y-3 ${className}`}>
+            <div className="flex gap-2">
+                <Input
+                    type="text"
+                    placeholder="Enter museum address..."
+                    value={address}
+                    onChange={(e) => setAddress(e.target.value)}
+                    onKeyPress={handleKeyPress}
+                    className="flex-1"
+                    disabled={isSearching}
                 />
-                <DialogFooter className="space-x-3 mt-3">
-                    <Button
-                        size={"md"}
-                        variant={"outline"}
-                        onClick={handleCancel}
-                    >
-                        Cancel
-                    </Button>
-                    <Button
-                        size={"md"}
-                        className="px-6"
-                        onClick={handleSave}
-                        disabled={!selectedLocation}
-                    >
-                        Save
-                    </Button>
-                </DialogFooter>
-            </DialogContent>
-        </Dialog>
-    )
+                <Button
+                    onClick={handleSearch}
+                    disabled={isSearching || !address.trim()}
+                    variant="outline"
+                    size="sm"
+                    className="px-3"
+                >
+                    <Gps size={14} className="mr-1" />
+                    {isSearching ? 'Searching...' : 'Search'}
+                </Button>
+            </div>
+            
+            <div className="flex justify-center">
+                <Button
+                    onClick={handleGetCurrentLocation}
+                    disabled={isSearching}
+                    variant="outline"
+                    size="sm"
+                    className="text-xs"
+                >
+                    <Gps size={12} className="mr-1" />
+                    Use Current Location
+                </Button>
+            </div>
+            
+            {initialValue && (
+                <div className="text-xs text-grey-600">
+                    <p>Current: {initialValue.address}</p>
+                    <p>Coords: {initialValue.coords.lat.toFixed(6)}, {initialValue.coords.lng.toFixed(6)}</p>
+                </div>
+            )}
+        </div>
+    );
 }

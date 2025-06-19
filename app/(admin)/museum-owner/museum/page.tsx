@@ -8,10 +8,10 @@ import { UploadBanner } from './_components/upload-banner';
 import { EditMuseum } from './_components/edit-museum';
 import { EditTicket } from './_components/edit-ticket';
 import { EditContact } from './_components/edit-contact';
-import { EditLocation } from './_components/edit-location';
 import { EditSchedule } from './_components/edit-schedule';
 import { WebillForm } from './_components/webill-form';
 import { EditLandscape } from './_components/edit-landscape';
+import ScheduleMuseum from './_components/schedule-museum';
 import { TicketInfoProps } from '@/types/ticket';
 import { ApiResponse } from '@/types/response';
 import { apiRequest } from '@/utils/api';
@@ -20,32 +20,35 @@ import { formatDate } from '@/utils/format';
 import { CategoryProps } from '@/app/(website)/(content)/museum/_components/museum-collection';
 import { getMuseumId } from '@/utils/session';
 import { SchedulesProps } from '@/types/schedules';
-import ScheduleMuseum from './_components/schedule-museum';
-// import ScheduleMuseum from './_components/schedule-museum';
+import { LocationMapWithEdit } from './_components/Location-map-edit';
 
-export default async function MusuemPage(){
-    const breadcrumbs = ["Home", "Musuem"];
+export default async function MuseumPage() {
+    const breadcrumbs = ["Home", "Museum"];
+    
+    // Server-side data fetching
     const response = await apiRequest<ApiResponse<TicketInfoProps>>(`/tickets`);
     const museumId = await getMuseumId();
-     const responseProfile = await apiRequest<ApiResponse<ProfileMuseumProps>>(`/profile/museum-owner`, {
-            fetchOptions: {
-                next: {
-                    tags: ["profile-museum"]
-                }
+    const responseProfile = await apiRequest<ApiResponse<ProfileMuseumProps>>(`/profile/museum-owner`, {
+        fetchOptions: {
+            next: {
+                tags: ["profile-museum"]
             }
-        });
+        }
+    });
     const responseCategory = await apiRequest<ApiResponse<CategoryProps[]>>("/museum/categories/museum-category");
     const responseSchedule = await apiRequest<ApiResponse<SchedulesProps[]>>(`/museum/schedule/grouped/${museumId}`);
     const responseScheduleDetail = await apiRequest<ApiResponse<SchedulesProps[]>>(`/museum/schedule/detail`);
+    
     const categories = responseCategory?.payload || [];
     const profile = responseProfile?.payload || null;
     const tickets = response?.payload || null;
-    console.log("tickets" ,  tickets)
+    console.log("tickets", tickets);
     const schedules = responseSchedule?.payload || [];
-    const scheduleDetails  = responseScheduleDetail?.payload || [];
+    const scheduleDetails = responseScheduleDetail?.payload || [];
+
     return (
         <>
-            <Breadcrumb main="Musuem Management" items={breadcrumbs} />
+            <Breadcrumb main="Museum Management" items={breadcrumbs} />
             <Maincard>
                 {/* Museum Banner */}
                 <div className="grid w-full bg-white shadow-600 relative overflow-hidden rounded-md">
@@ -174,16 +177,8 @@ export default async function MusuemPage(){
                 {/* WeBill 365 */}
                 <WebillForm />
 
-                {/* Google Map */}
-                <Innercard className="gap-5">
-                    <h5 className="text-h5 text-grey-900">Museum Location</h5>
-                    <div className="w-full h-[26rem] rounded-sm border border-grey-400 overflow-hidden">
-                        <iframe className="w-full h-full" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3908.8046230935715!2d104.92657147452695!3d11.565859544137748!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109514824227a9d%3A0xb8be437d2b4aa725!2sNational%20Museum%20of%20Cambodia!5e0!3m2!1sen!2skh!4v1747831834460!5m2!1sen!2skh" loading="lazy"></iframe>
-                    </div>
-                    <div className="flex w-full justify-end">
-                        <EditLocation />
-                    </div>
-                </Innercard>
+                {/* Google Map - Using client component for interactivity */}
+                <LocationMapWithEdit initialAddress={profile?.address} />
             </Maincard>
         </>
     )
