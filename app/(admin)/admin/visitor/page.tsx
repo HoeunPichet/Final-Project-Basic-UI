@@ -6,7 +6,9 @@ import { SearchTable } from "@/components/feature/input/search-table";
 import Pagination from "@/components/feature/lib/pagination";
 import { Showing } from "@/components/feature/lib/showing";
 import { Breadcrumb } from "@/components/layout/breadcrumb";
-import { PageProps } from "@/types/response";
+import { OverviewAdminProps } from "@/types/overview";
+import { ApiResponse, PageProps } from "@/types/response";
+import { apiRequest } from "@/utils/api";
 import { InfoCircle, Profile2User, Ticket } from "iconsax-reactjs";
 import Image from "next/image";
 import Link from "next/link";
@@ -63,19 +65,10 @@ export default async function VisitorPage({ searchParams }: PageProps): Promise<
             console.log('Fetch Error:', error);
         }
     }
-    //fetching for trendcard
-    const res1 = await fetch("http://34.143.146.124:9125/api/v1/visitors/admin/stat", {
-        headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': "Application/json"
-        }
-    })
-    // console.log("The total data is :", res1)
-    const data1 = await res1.json();
-    // console.log(data1)
-    const totalVisitors = data1.payload.totalVisitors;
-    const newVisitors = data1.payload.newVisitors;
-    const newBooking = data1.payload.newBooking;
+
+    const responseVisitorStats = await apiRequest<ApiResponse<OverviewAdminProps>>("/visitors/admin/stat");
+    const visitorstats = responseVisitorStats?.payload || null;
+
     return (
         <>
             <Breadcrumb main="User Management" items={breadcrumbs} />
@@ -83,21 +76,23 @@ export default async function VisitorPage({ searchParams }: PageProps): Promise<
                 <div className="grid w-full grid-cols-3 gap-7">
                     <TrendCard
                         title="New Visitors"
-                        amount={newVisitors.value}
+                        amount={visitorstats?.newVisitors?.value || 0}
                         icon={<Profile2User />}
-                        percent={newVisitors.percentageChange}
+                        percent={
+                            visitorstats?.newVisitors?.percentageChange || 0
+                        }
                     />
                     <TrendCard
                         title="Total Visitors"
-                        amount={totalVisitors.value}
+                        amount={visitorstats?.totalVisitors?.value || 0}
                         icon={<Profile2User />}
-                        percent={totalVisitors.percentageChange}
+                        percent={visitorstats?.totalVisitors?.percentageChange || 0}
                     />
                     <TrendCard
                         title="Total Bookings"
-                        amount={newBooking.value}
+                        amount={visitorstats?.newBooking?.value || 0}
                         icon={<Ticket />}
-                        percent={newBooking.percentageChange}
+                        percent={visitorstats?.newBooking?.percentageChange || 0}
                     />
                 </div>
 

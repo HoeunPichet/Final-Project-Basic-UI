@@ -43,3 +43,5 @@ export type appUserRegister = {
     updatedAt: string | null;
 }
 
+// export type
+
