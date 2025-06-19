@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Gps } from "iconsax-reactjs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useRouter, useSearchParams } from 'next/navigation';
+import { useTranslations } from "next-intl";
 
 // Props
 type LatLng = {
@@ -28,6 +29,7 @@ type MapPickerProps = {
 const libraries: ("places")[] = ["places"];
 
 export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
+    const t = useTranslations("museumPage")
     const router = useRouter();
     const searchParams = useSearchParams();
 
@@ -583,7 +585,7 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
                         </Button>
                     </div>
                     <div className="flex items-center gap-5">
-                        <label htmlFor="distance" className="text-p1">Distance:</label>
+                        <label htmlFor="distance" className="text-p1">{t("distance")}:</label>
                         <Select
                             name="distance"
                             value={selectedDistance}
