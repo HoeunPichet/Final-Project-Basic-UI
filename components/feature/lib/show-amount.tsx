@@ -1,8 +1,8 @@
 import { PaginationProps } from "@/types/response";
 
 const defaultPagination = {
-    totalItems: 100,
-    totalPages: 10,
+    totalItems: 0,
+    totalPages: 0,
     currentPage: 1,
     pageSize: 10,
     hasNextPage: 0,
@@ -26,7 +26,7 @@ export const ShowAmount: React.FC<{ paging?: PaginationProps }> = ({ paging = de
                 <span>{endItem <= paging.totalItems ? endItem : paging.totalItems} </span>
                 <span>of </span>
                 <span>{paging.totalItems} </span>
-                <span>items </span>
+                <span>{paging.totalItems > 1 ? "items" : "item"}</span>
             </p>
         </>
     );

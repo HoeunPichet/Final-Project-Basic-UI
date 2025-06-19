@@ -1,3 +1,4 @@
+
 "use client"
 import { CategoryProps } from "@/app/(website)/(content)/museum/_components/museum-collection";
 import { useEffect, useState, useTransition } from "react";
@@ -44,10 +45,8 @@ export function EditMuseum({ categories, name, description, categoryId }: EditMu
         trigger,
         watch
     } = form
-
     // Watch the categoryId value to sync with Select component
     const categoryValue = watch("categoryId")
-
     // Sync form values with props when they change
     useEffect(() => {
         if (open) { // Only reset when dialog is open
@@ -69,9 +68,9 @@ export function EditMuseum({ categories, name, description, categoryId }: EditMu
                 } else {
                     toast.error(result?.errors?.message || "Failed to update museum")
                 }
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
             } catch (error) {
                 toast.error("An unexpected error occurred")
-                console.error("Error updating museum:", error)
             }
         })
     }

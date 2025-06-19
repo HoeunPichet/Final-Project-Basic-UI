@@ -4,13 +4,13 @@ import React, { useState } from "react";
 import { useKeenSlider } from "keen-slider/react";
 import HeroSection from "./hero-section";
 import { ArrowLeft2, ArrowRight2 } from "iconsax-reactjs";
-import {EventPros} from "@/app/(website)/(content)/events/page";
+import { EventProps } from "@/types/events";
 
 type EventComponentProps = {
-    events: EventPros[];
+    events: EventProps[];
 };
 
-const HeroSlide: React.FC<EventComponentProps> = ({events}) => {
+const HeroSlide: React.FC<EventComponentProps> = ({ events }) => {
     const [currentSlide, setCurrentSlide] = React.useState(0);
     const [loaded, setLoaded] = useState(false);
     const [sliderRef, instanceRef] = useKeenSlider<HTMLDivElement>({

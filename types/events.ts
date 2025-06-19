@@ -8,6 +8,9 @@ export type EventProps = {
     curator?: string | undefined;
     accessibilityNote?: string | undefined;
     imageLinks: { images: string[] };
+    museum?: {
+        name?: string;
+    };
 };
 
 export type CreateEventProps = {

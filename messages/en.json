@@ -5,5 +5,84 @@
     "event": "Event",
     "about us": "About us",
      "faq": "FAQ"
+  },
+  "explore" :{
+     "popularMuseum" : {
+        "title" : "Popular",
+        "highlight":"Museum"
+     },
+     "museumEvent" : {
+        "title" : "Museum's",
+        "highlight":"Event"
+     },
+      "stepInto":"Step into the museum",
+      "with":"with",
+      "selaMonty":" SelaMonty",
+      "copyright":"© 2025 Korea Software HRD Center | All Rights Reserved",
+      "Explore":"Explore",
+      "address":"Address",
+      "sponsor":"Sponsor",
+      "contact":"Contact",
+      "meaning":"Where art meets emotion and time slows down.",
+      "buttonEx":"Explore",
+      "searching":"What are you looking for?",
+      "museumNotFound":"No museums found",
+      "noEventFound":"No events found",
+      "address1":"#12, St 323, Sangkat Boeung Kak II, Khan Toul Kork, Phnom Penh, Cambodia.",
+      "rock":"Solid Stone, Eternal Memory",
+      "home":"Home",
+      "museum": "Museum",
+     "event": "Event",
+     "aboutUs": "About us",
+     "faq": "FAQ"
+
+
+
+  },
+  "museumPage":{
+   "museumNearyou":{
+      "title":"Museum",
+      "highlight":"Near You"
+   },
+   "museumInyourArea":{
+      "title":"Museum",
+      "highlight":"In Your Area"
+   },
+   "museumCollection":{
+      "title":"Museum",
+      "highlight":"Collections"
+   },
+   "exploreCollection":"Explore Our Collection",
+   "express":"Discover thousands of artworks spanning centuries of human creativity and expression.",
+   "distance":"Distance:",
+   "noMuseum":"No museums found",
+   "desc":"Try adjusting your search location or distance"
+   
+  },
+  "aboutUsPage":{
+   "ourMission":{
+      "title":"OUR",
+      "highlight":"MISSION"
+   },
+   "ourVision":
+    {
+      "title":"OUR",
+      "highlight":"VISION"
+    },
+    "ourStrategy":{
+      "title":"OUR",
+      "highlight":"STRATEGY"
+    },
+    "ourMentors":
+    {
+      "title":"OUR",
+      "highlight":"MENTORS"
+    },
+    "ourTeamMember":
+    {
+      "title":"OUR",
+      "highlight":"TEAM MEMBERS"
+    },
+    "btbClass":"BTB CLASS MEMBER"  
   }
 }

@@ -1,9 +1,90 @@
 {
-  "navigation": {
-    "explore": "ស្វែងយល់",
-    "museum": "សារមន្ទីរ",
-    "event": "ព្រឹត្តិការណ៍",
-    "about us": "អំពីយើង",
-    "faq": "សំណួរញឹកញាប់"
-  }
+    "navigation": {
+        "explore": "ស្វែងយល់",
+        "museum": "សារមន្ទីរ",
+        "event": "ព្រឹត្តិការណ៍",
+        "about us": "អំពីយើង",
+        "faq": "សំណួរញឹកញាប់"
+    },
+    "explore": {
+        "popularMuseum": {
+            "title": "សារមន្ទីរ",
+            "highlight": "ល្បីល្បាញ"
+        },
+        "museumEvent": {
+            "title": "ព្រឹតិ្តការណ៍",
+            "highlight": "សារមន្ទីរ"
+        },
+        "stepInto": "ឆ្ពោះទៅកាន់សារមន្ទី",
+        "with":"ជាមួយ",
+        "selaMonty":"សិលាមន្ទីរ",
+        "copyright":"រក្សាសិទ្ធគ្រប់យ៉ាងដោយ​​ | © 2025 Korea Software HRD Center ",
+        "Explore":"ស្វែងរក",
+        "address":"អាស័យដ្ឋាន",
+        "sponsor":"ឧបត្ថម្ភដោយ",
+        "contact":"ទំនាក់ទំនង",
+        "meaning":"ជាទីកន្លែងដែលសិល្បៈរួមបញ្ចូលជាមួយនឹងអារម្មណ៍ ដែលហាក់ទាញពេលវេលាអោយថយចុះ",
+        "buttonEx":"ស្វែងរក",
+        "searching":"តើអ្នកចង់ស្វែងរកអ្វី?",
+        "museumNotFound":"មិនមានសារមន្ទីរ",
+        "noEventFound":"មិនមានព្រឹត្តការណ៏ទេ",
+        "address1":"ផ្ទះលេខ12, ផ្លូវ 323, សង្កាត់​ បឹងកក់II, ខណ្ឌ ទួលគោក, រាជធានីភ្នំពេញ, កម្ពុជា",
+        "rock":"ថ្មរឹង ការចង់ចាំជាអមត:",
+        "home":"ទំព័រដើម",
+       "museum": "សារមន្ទីរ",
+       "event": "ព្រឹត្តិការណ៍",
+       "aboutUs": "អំពីយើង",
+       "faq": "សំណួរញឹកញាប់"
+
+
+
+
+
+        
+    },
+    "museumPage": {
+        "museumNearyou": {
+            "title": "សារមន្ទីរ",
+            "highlight": "នៅក្បែរអ្នក"
+        },
+        "museumInyourArea": {
+            "title": "សារមន្ទីរ",
+            "highlight": "ក្នុងតំបន់អ្នក"
+        },
+        "museumCollection": {
+            "title": "សារមន្ទីរ",
+            "highlight": "ទាំងអស់"
+        },
+       "exploreCollection":"រុករកការប្រមូលផ្តុំរបស់យើង",
+       "express":"ស្វែងយល់ពីស្នាដៃសិល្បៈរាប់ពាន់ដែលលាតសន្ធឹងរាប់សតវត្សនៃការច្នៃប្រឌិត និងការបញ្ចេញមតិរបស់មនុស្ស",
+       "distance":"ចម្ងាយ",
+        "noMuseum":"មិនមានសារមន្ទីរ",
+        "desc":"សូមព្យាយាមកែតម្រូវទីតាំងស្វែងរក ឬចម្ងាយរបស់អ្នក។"
+
+
+
+    },
+    "aboutUsPage": {
+        "ourMission": {
+            "title": "បេសកកម្ម",
+            "highlight": "របស់យើង"
+        },
+        "ourVision": {
+            "title": "ចក្ខុវិស័យ",
+            "highlight": "របស់យើង"
+        },
+        "ourStrategy": {
+            "title": "យុទ្ធសាស្រ្ត",
+            "highlight": "របស់យើង"
+        },
+        "ourMentors": {
+            "title": "MENTORS",
+            "highlight": "របស់យើង"
+        },
+        "ourTeamMember": {
+            "title": "សមាជិកក្រុម",
+            "highlight": "របស់យើង"
+        },
+        "btbClass":"សមាជិកថ្នាក់បាត់ដំបង"  
+    }
 }

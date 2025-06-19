@@ -56,6 +56,16 @@ export const editMuseumSchema = z.object({
     .max(10000, "Description must be less than 500 characters")
 })
 
+// WebBill365 Account Validation Schema
+export const webillSchema = z.object({
+  clientId: z.string().min(1, "Client ID is required"),
+  clientSecret: z.string().min(1, "Client Secret is required"),
+  accountName: z.string().min(1, "Account Name is required"),
+  parentAccountNo: z.string().min(1, "Account No is required"),
+});
+
 export type EditMuseumFormData = z.infer<typeof editMuseumSchema>
 export type EditTicketFormData = z.infer<typeof editTicketSchema>
 export type ContactNumberFormData = z.infer<typeof contactNumberSchema>;
+export type WebillFormData = z.infer<typeof webillSchema>;
+

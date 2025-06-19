@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client"
 
 import { Button } from "@/components/ui/button"
@@ -68,7 +69,6 @@ export function EditContact({ currentContactNumber }: EditContactProps) {
                 }
             } catch (error) {
                 toast.error("An unexpected error occurred")
-                console.error("Error updating contact number:", error)
             }
         })
     }

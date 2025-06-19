@@ -10,6 +10,7 @@ import { convertTo12Hour } from '@/utils/format';
 import { EmptyMuseum } from './empty-museum';
 import { AnimatedSection } from '@/components/feature/animation/animation-section';
 import { getVisitorId } from '@/utils/session';
+import { getTranslations } from 'next-intl/server';
 
 export type MuseumAreaProps = {
     museumId: string;
@@ -25,6 +26,7 @@ export type MuseumAreaProps = {
 }
 
 const MuseumArea: React.FC<PageProps> = async ({ searchParams }) => {
+    const t = await getTranslations("museumPage")
     const resolvedSearchParams = await searchParams;
     const lat = resolvedSearchParams?.lat || "";
     const lng = resolvedSearchParams?.lng || "";
@@ -34,10 +36,9 @@ const MuseumArea: React.FC<PageProps> = async ({ searchParams }) => {
 
     const responseMuseum = await apiRequest<ApiResponse<MuseumAreaProps[]>>(`/museums/nearby?lat=${lat}&lng=${lng}&distance=${distance}`);
     const museums = responseMuseum?.payload || [];
-
     return (
         <>
-            {(!museums || museums.length === 0) && <EmptyMuseum description="Try adjusting your search location or distance" />}
+            {(!museums || museums.length === 0) && <EmptyMuseum title={t("noMuseum")} description={t("desc")} />}
             {(museums && museums.length > 0) && (
                 <div className="grid lg:grid-cols-2 w-full gap-7 xl:gap-10">
                     {museums.map(item => (
@@ -47,9 +48,11 @@ const MuseumArea: React.FC<PageProps> = async ({ searchParams }) => {
                                     <SmartImage src={item?.logoLink} className="w-full h-full rounded-lg sm:rounded-none lg:rounded-lg xl:rounded-none object-cover" width={200} height={200} alt={item?.name} />
                                 </div>
                                 <div className="basis-full h-full flex flex-col gap-2 xl:gap-2.5 relative py-5 pr-5">
-                                    <div className="absolute right-5 top-3">
-                                        <Favorite id={item?.museumId} isFavorite={item.isFavorite || false} visitorId={visitorId} />
-                                    </div>
+                                    {visitorId &&
+                                        <div className="absolute right-5 top-3">
+                                            <Favorite id={item?.museumId} isFavorite={item.isFavorite || false} visitorId={visitorId} />
+                                        </div>
+                                    }
                                     <h6 className="text-h6 line-clamp-1 pr-12">{item?.name}</h6>
                                     <div className="rounded-full bg-primary-700 h-1 w-16"></div>
                                     <div className="flex items-center gap-2.5">

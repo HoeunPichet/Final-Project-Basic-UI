@@ -1,16 +1,17 @@
 import { Facebook, SmsTracking } from "iconsax-reactjs"
+import { useTranslations } from "next-intl"
 import Image from "next/image"
 import Link from "next/link"
 import { FC } from "react"
-
 export const VisitorFooter: FC = () => {
+    const t = useTranslations("explore")
     return (
         <footer className="bg-white pt-20 w-full">
             <section className="container pd-screen grid sm:grid-cols-2 lg:grid-cols-9 2xl:lg:grid-cols-8 gap-12 lg:gap-5">
                 {/* Logo */}
                 <div className="lg:col-span-2 flex flex-col gap-2">
                     <Image src="/logo.svg" width={79} height={92} alt="Logo" />
-                    <p className="text-p1 text-grey-900">Solid Stone, Eternal Memory</p>
+                    <p className="text-p1 text-grey-900">{t("rock")}</p>
                     <div className="flex items-center gap-3 mt-1">
                         <Facebook className="text-grey-900" size={24} />
                         <SmsTracking className="text-grey-900" size={24} />
@@ -19,24 +20,24 @@ export const VisitorFooter: FC = () => {
 
                 {/* Explore */}
                 <div className="lg:col-span-2 flex flex-col gap-3">
-                    <h3 className="text-h5 text-grey-900">Explore</h3>
+                    <h3 className="text-h5 text-grey-900">{t("Explore")}</h3>
                     <nav className="flex flex-col gap-2 [&>*]:text-grey-900">
-                        <Link className="text-p1 w-fit hover:text-primary-700" href="/explore">Home</Link>
-                        <Link className="text-p1 w-fit hover:text-primary-700" href="/events">Events</Link>
-                        <Link className="text-p1 w-fit hover:text-primary-700" href="/museum">Museum</Link>
-                        <Link className="text-p1 w-fit hover:text-primary-700" href="/about-us">About Us</Link>
-                        <Link className="text-p1 w-fit hover:text-primary-700" href="/faq">FAQ</Link>
+                        <Link className="text-p1 w-fit hover:text-primary-700" href="/explore">{t("home")}</Link>
+                        <Link className="text-p1 w-fit hover:text-primary-700" href="/events">{t("event")}</Link>
+                        <Link className="text-p1 w-fit hover:text-primary-700" href="/museum">{t("museum")}</Link>
+                        <Link className="text-p1 w-fit hover:text-primary-700" href="/about-us">{t("aboutUs")}</Link>
+                        <Link className="text-p1 w-fit hover:text-primary-700" href="/faq">{t("faq")}</Link>
                     </nav>
                 </div>
 
                 {/* Address */}
                 <div className="lg:col-span-2 flex flex-col gap-5">
                     <div className="flex flex-col gap-3">
-                        <h3 className="text-h5 text-grey-900">Address</h3>
-                        <p className="text-p1 text-grey-900">#12, St 323, Sangkat Boeung Kak II, Khan Toul Kork, Phnom Penh, Cambodia.</p>
+                        <h3 className="text-h5 text-grey-900">{t("address")}</h3>
+                        <p className="text-p1 text-grey-900">{t("address1")}</p>
                     </div>
                     <div className="flex flex-col gap-3">
-                        <h3 className="text-h5 text-grey-900">Contact</h3>
+                        <h3 className="text-h5 text-grey-900">{t("contact")}</h3>
                         <p className="text-p1 text-grey-900 inline-flex items-center gap-2">
                             <SmsTracking className="text-grey-900" size={22} />
                             selamonty@gmail.com
@@ -46,7 +47,7 @@ export const VisitorFooter: FC = () => {
 
                 {/* Sponsor */}
                 <div className="lg:col-span-3 2xl:col-span-2 flex flex-col gap-6">
-                    <h3 className="text-h5 text-grey-900">Sponsor</h3>
+                    <h3 className="text-h5 text-grey-900">{t("sponsor")}</h3>
                     <div className="flex flex-col gap-5">
                         <div className="flex gap-5">
                             <Image src="/footer/kb.svg" height={35} width={108} alt="KB" />
@@ -70,7 +71,7 @@ export const VisitorFooter: FC = () => {
 
             {/* All Rights Reserved */}
             <div className="h-12 bg-primary-700 flex items-center justify-center">
-                <p className="text-p1 text-white text-center px-2">© 2025 Korea Software HRD Center | All Rights Reserved</p>
+                <p className="text-p1 text-white text-center px-2">{t("copyright")}</p>
             </div>
         </footer>
     )

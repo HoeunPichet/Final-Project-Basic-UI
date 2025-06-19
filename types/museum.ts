@@ -82,7 +82,7 @@ export type Museum = {
     description?: string;
     museumArtifact?: MuseumArtifactProps;
     isApproved?: boolean;
-    schedule?: any[];
+    schedule?: [];
     createdAt?: string;
     updatedAt?: string | null;
     // Fields from API response
