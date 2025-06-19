@@ -47,9 +47,11 @@ const MuseumArea: React.FC<PageProps> = async ({ searchParams }) => {
                                     <SmartImage src={item?.logoLink} className="w-full h-full rounded-lg sm:rounded-none lg:rounded-lg xl:rounded-none object-cover" width={200} height={200} alt={item?.name} />
                                 </div>
                                 <div className="basis-full h-full flex flex-col gap-2 xl:gap-2.5 relative py-5 pr-5">
-                                    <div className="absolute right-5 top-3">
-                                        <Favorite id={item?.museumId} isFavorite={item.isFavorite || false} visitorId={visitorId} />
-                                    </div>
+                                    {visitorId &&
+                                        <div className="absolute right-5 top-3">
+                                            <Favorite id={item?.museumId} isFavorite={item.isFavorite || false} visitorId={visitorId} />
+                                        </div>
+                                    }
                                     <h6 className="text-h6 line-clamp-1 pr-12">{item?.name}</h6>
                                     <div className="rounded-full bg-primary-700 h-1 w-16"></div>
                                     <div className="flex items-center gap-2.5">

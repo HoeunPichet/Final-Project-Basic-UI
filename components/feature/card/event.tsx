@@ -16,7 +16,7 @@ import { SmartImage } from "../fallback/smart-image";
 type EventComponentProps = {
     items: EventProps[];
     isMuseumOwner?: boolean;
-    onDelete?: (id: string | number) => void;
+    onDelete?: (id: string | number, fileName: string[]) => void;
 };
 
 const Events: React.FC<EventComponentProps> = ({
@@ -122,14 +122,14 @@ const Events: React.FC<EventComponentProps> = ({
                                                         {item?.title}
                                                     </h4>
                                                     <div className="w-2/5 h-px bg-gradient-to-r from-transparent via-yellow to-transparent"></div>
-                                                    <p className="text-p5 drop-shadow-500 text-white line-clamp-1">
+                                                    <p className="text-p1 drop-shadow-500 text-white line-clamp-1">
                                                         {item?.subTitle}
                                                     </p>
                                                 </div>
                                             </div>
                                             <div className="grid w-full p-7 gap-5">
                                                 <div className="w-full h-px bg-gradient-to-r from-transparent via-primary-700 to-transparent"></div>
-                                                <p className="text-grey-800 text-p1 line-clamp-3">
+                                                <p className="text-grey-800 h-18 text-p1 line-clamp-3">
                                                     {item?.content}
                                                 </p>
                                                 <div className="flex gap-2 items-center">
@@ -174,14 +174,14 @@ const Events: React.FC<EventComponentProps> = ({
                                                         {item?.title}
                                                     </h4>
                                                     <div className="w-2/5 h-px bg-gradient-to-r from-transparent via-yellow to-transparent"></div>
-                                                    <p className="text-p5 drop-shadow-500 text-white line-clamp-1">
+                                                    <p className="text-p1 drop-shadow-500 text-white line-clamp-1">
                                                         {item?.subTitle}
                                                     </p>
                                                 </div>
                                             </div>
                                             <div className="grid w-full p-7 gap-5">
                                                 <div className="w-full h-px bg-gradient-to-r from-transparent via-primary-700 to-transparent"></div>
-                                                <p className="text-grey-800 text-p1 line-clamp-3">
+                                                <p className="text-grey-800 h-18 text-p1 line-clamp-3">
                                                     {item?.content}
                                                 </p>
                                                 <div className="flex gap-2 items-center">
@@ -215,7 +215,7 @@ const Events: React.FC<EventComponentProps> = ({
                                             className="absolute top-16 right-4 bg-white rounded-lg shadow-lg border z-20 min-w-[140px]"
                                         >
                                             <div className="">
-                                                <Link href={"/museum-owner/events/update"}>
+                                                <Link href={`/museum-owner/events/update/${item.eventId}`}>
                                                     <button className="w-full px-4 py-2 text-s2 text-grey-900 hover:bg-grey-50 transition-colors hover:cursor-pointer rounded-tl-md rounded-tr-md flex gap-x-2 items-center">
                                                         <Edit size={20} className="[&>*]:stroke-2 [&>*]:stroke-grey-900" />
                                                         Edit
@@ -266,7 +266,7 @@ const Events: React.FC<EventComponentProps> = ({
                                                                 <Button
                                                                     size={"md"}
                                                                     className="px-6 w-full"
-                                                                    onClick={() => onDelete(item.eventId)}
+                                                                    onClick={() => onDelete(item.eventId, item.imageLinks?.images || [])}
                                                                 >
                                                                     Yes
                                                                 </Button>

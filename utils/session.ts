@@ -16,7 +16,19 @@ export const getVisitorId = async () => {
 
 export const getMuseumId = async () => {
     const session = (await getSession()) as SessionResponse;
-    const museumId = session?.payload?.user?.museumId || null;
+    const museumId =
+        session?.payload?.user?.museumId || session?.museumId || null;
 
     return museumId;
+};
+
+export const getUserRole = async () => {
+    const session = (await getSession()) as SessionResponse;
+
+    const userRole =
+        session?.appUserRegister?.role ||
+        session?.payload?.user?.appUserRegister?.role ||
+        null;
+
+    return userRole;
 };

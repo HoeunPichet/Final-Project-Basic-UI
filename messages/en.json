@@ -5,5 +5,62 @@
     "event": "Event",
     "about us": "About us",
      "faq": "FAQ"
+  },
+  "explore" :{
+     "popularMuseum" : {
+        "title" : "Popular",
+        "highlight":"Museum"
+     },
+     "museumEvent" : {
+        "title" : "Museum's",
+        "highlight":"Event"
+     },
+      "stepInto":"Step into the museum",
+      "with":"with",
+      "selaMonty":"SelaMonty"
+
+  },
+  "museumPage":{
+   "museumNearyou":{
+      "title":"Museum",
+      "highlight":"Near You"
+   },
+   "museumInyourArea":{
+      "title":"Museum",
+      "highlight":"In Your Area"
+   },
+   "museumCollection":{
+      "title":"Museum",
+      "highlight":"Collections"
+   }
+   
+  },
+  "aboutUsPage":{
+   "ourMission":{
+      "title":"OUR",
+      "highlight":"MISSION"
+   },
+   "ourVision":
+    {
+      "title":"OUR",
+      "highlight":"VISION"
+    },
+    "ourStrategy":{
+      "title":"OUR",
+      "highlight":"STRATEGY"
+    },
+    "ourMentors":
+    {
+      "title":"OUR",
+      "highlight":"MENTORS"
+    },
+    "ourTeamMember":
+    {
+      "title":"OUR",
+      "highlight":"TEAM MEMBERS"
+    }  
+
   }
+
+  
 }

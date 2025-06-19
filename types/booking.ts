@@ -4,16 +4,17 @@ export type BookingHistoryDetailsProps = {
     bookingType: string;
     bookingDate: string;
     createAt: string;
-    museum: {
-        name?: string;
-        bannerLink?: string;
-        description?: string;
+    museumName:string | "";
+    qrCodeData: {
+        base64Image : string;
+        dataUrl:string;
     }
     ticketType?: string;
     ticketPrice?: string | "0"; 
     ticketStatus?: string;
     slotAmount?: string;
     qrCode?: string;
+    totalPrice?:string;
 }
 
 // This should be the component props type, not the API response type

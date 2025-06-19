@@ -28,7 +28,7 @@ export const metadata: Metadata = {
         title: "SelaMonty",
         description:
             "Explore world-class art, science and historical artifacts in our immersive digital museum experience",
-        // images: ['/og-image.jpg'],
+        images: ['/logo.svg'],
         url: siteUrl,
         siteName: "SelaMonty",
         type: "website",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
         description:
             "Explore world-class art, science and historical artifacts in our immersive digital museum experience",
         creator: "@btbteam",
-        // images: ['/twitter-card.jpg'],
+        images: ['/logo.svg'],
     },
 
     // Application icon
@@ -119,7 +119,7 @@ export default async function RootLayout({
     // Get the current locale
     const locale = await getLocale();
     const messages = await getMessages();
-    
+
     // Get the appropriate font class based on locale
     const fontClassName = getFontClassName(locale);
 
@@ -146,14 +146,17 @@ export default async function RootLayout({
                 />
             </head>
             <SessionWrapper>
-                <body className={`text-p1 ${fontClassName}`}>
+                <body className={`text-p1 bg-white ${fontClassName}`}>
                     <NextIntlClientProvider messages={messages} locale={locale}>
                         <Providers>
                             {children}
                         </Providers>
                     </NextIntlClientProvider>
-                    <Toaster />
-                </body>  
+                    <Toaster position="top-right"  // Position options
+                        expand={true}         // Expand on hover
+                        richColors={true}     // Enable rich colors
+                    />
+                </body>
             </SessionWrapper>
         </html>
     );

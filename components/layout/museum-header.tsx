@@ -38,7 +38,9 @@ export const MuseumHeader: React.FC<{ visitorId: string | null, payload: MuseumD
                         </h6>
                     </div>
                     <div className="flex gap-5">
-                        <Favorite id={museumId} isFavorite={payload?.isFavorite || false} visitorId={visitorId} isButton={true} />
+                        {visitorId &&
+                            <Favorite id={museumId} isFavorite={payload?.isFavorite || false} visitorId={visitorId} isButton={true} />
+                        }
                         <BookingPopup buttonSize="default" buttonVariant="default" buttonText="Booking Tickets" textClassName="text-btn-md rounded-sm" />
                     </div>
                 </div>

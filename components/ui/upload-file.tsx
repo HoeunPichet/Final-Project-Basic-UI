@@ -29,6 +29,7 @@ interface FileUploadProps {
     onChange?: (files: FileList | null) => void; // For react-hook-form
     onBlur?: () => void; // For react-hook-form
     value?: FileList | null; // For react-hook-form
+    onDefaultImagesChange?: (remainingImages: DefaultImage[]) => void; // New callback for default image changes
 }
 
 const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(({
@@ -45,7 +46,8 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(({
     name,
     onChange,
     onBlur,
-    value
+    value,
+    onDefaultImagesChange
 }, ref) => {
     const generatedId = useId();
     const componentId = customId || generatedId;
@@ -120,6 +122,14 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(({
         setDefaultPreviews(prev => {
             const updated = { ...prev };
             delete updated[key];
+            // Convert back to array format
+            const remainingImages = Object.values(updated);
+            // Defer the callback to next tick to avoid render-phase mutation
+            setTimeout(() => {
+                if (onDefaultImagesChange) {
+                    onDefaultImagesChange(remainingImages); // ✅ Safe now
+                }
+            }, 0);
             return updated;
         });
     };
@@ -194,7 +204,7 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(({
 
         let finalFiles: File[];
 
-        // For single file mode, replace existing files but keep defaults
+        // For single file mode, replace existing files AND clear default images
         if (!multiple) {
             // Clean up old previews
             Object.values(previews).forEach(url => {
@@ -206,6 +216,14 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(({
             previewsRef.current = newPreviews;
             setFiles(newFiles);
             finalFiles = newFiles;
+
+            // Clear default images when new file is selected in single file mode
+            setDefaultPreviews({});
+            setTimeout(() => {
+                if (onDefaultImagesChange) {
+                    onDefaultImagesChange([]);
+                }
+            }, 0);
         } else {
             // For multiple files, add to existing
             const updatedPreviews = { ...previews, ...newPreviews };
@@ -331,8 +349,15 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(({
         previewsRef.current = {};
         setError("");
 
-        // Also clear default images
+        // Clear default images
         setDefaultPreviews({});
+
+        // Use setTimeout to defer the callback to avoid updating parent during render
+        setTimeout(() => {
+            if (onDefaultImagesChange) {
+                onDefaultImagesChange([]);
+            }
+        }, 0);
 
         // Update react-hook-form
         if (onChange) {
@@ -375,7 +400,7 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(({
         <div className={className}>
             {/* Label */}
             <label
-                htmlFor={inputId}
+                htmlFor={inputId + "1"}
                 className="block text-s2 font-medium text-grey-900 mb-3"
             >
                 {title} <span className="text-red-500">{required ? "*" : ""}</span>
