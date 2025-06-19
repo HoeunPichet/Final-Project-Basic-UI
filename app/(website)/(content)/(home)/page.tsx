@@ -14,6 +14,7 @@ import { AnimatedSection } from "@/components/feature/animation/animation-sectio
 
 
 export default async function ExplorePage() {
+    
     return (
         <>
             <Suspense fallback={<ExploreSkeleton />}>
@@ -51,7 +52,7 @@ export default async function ExplorePage() {
                         {/* Popular Museum Section */}
                         <section className="flex flex-col gap-12 w-full pd-screen">
                             <div className="flex w-full items-center justify-between gap-5">
-                                <HeadingTitle title="Popular" highlight="Museum" />
+                                <HeadingTitle title="Popular" highlight="Museum" first={true}/>
                                 <Link href="/museum" className="w-fit text-primary-700 flex gap-2 group">
                                     <span className="text-p1 transition-all group-hover:font-bold">Read more</span>
                                     <ArrowRight size={24} className="stroke-primary-700 [&>*]:transition-all group-hover:[&>*]:stroke-2" />

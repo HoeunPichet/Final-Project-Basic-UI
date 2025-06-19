@@ -9,6 +9,7 @@ import { ApiResponse } from "@/types/response";
 import { SmartImage } from "../../../../../components/feature/fallback/smart-image";
 import StarRating from "../../../../../components/feature/lib/star-rating";
 import { AnimatedSection } from "../../../../../components/feature/animation/animation-section";
+// import { useTranslations } from "next-intl";
 
 type MuseumPopularProps = {
     museumId: number;
@@ -24,6 +25,7 @@ type MuseumPopularProps = {
 }
 
 export const PopularMuseum: FC = async () => {
+    // const t = useTranslations('popular-museum');
     const lborder: string = "border-l-0 sm:border-l lg:border-l-0 xl:border-l border-t sm:border-t-0 lg:border-t xl:border-t-0";
     const rborder: string = "border-r-0 sm:border-r lg:border-r-0 xl:border-r border-t sm:border-t-0 lg:border-t xl:border-t-0";
 
