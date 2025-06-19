@@ -25,8 +25,6 @@ export default async function OverviewPage({ searchParams }: PageProps) {
     const yearVisitor = resolvedSearchParams?.sort || "";
     const yearMuseum = resolvedSearchParams?.booking || "";
 
-    console.log("year" + yearVisitor)
-
     const responseVisitor = await apiRequest<ApiResponse<OverviewAdminProps>>("/visitors/admin/stat");
     const responseChartVisitor = await apiRequest<ApiResponse<VisitorProps[]>>(`/chart/visitor?yearFilter=${yearVisitor}`);
     const responseChartMuseum = await apiRequest<ApiResponse<MuseumProps>>(`/chart/museum?yearFilter=${yearMuseum}`);

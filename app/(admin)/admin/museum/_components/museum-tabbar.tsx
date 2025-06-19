@@ -62,7 +62,7 @@ export const MuseumTabbar: FC<MuseumTabbarProps> = ({ tabCounts = { all: 0, requ
                         {/* Show count for all tabs, but make it more prominent for requests */}
                         {item.tab == "request" && (
                             <div className="absolute top-1 right-0 px-2 py-px rounded-2xl flex items-center justify-center bg-primary-700">
-                                <span className="text-c3 text-white pt-px">{count}</span>
+                                <span className="text-c3 text-white pt-px">{count > 99 ? "99+" : count}</span>
                             </div>
                         )}
                     </Link>

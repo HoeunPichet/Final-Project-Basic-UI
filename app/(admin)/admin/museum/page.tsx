@@ -70,7 +70,6 @@ export default async function MuseumPage({searchParams}: PageProps): Promise<JSX
         // console.log("Tab counts:", tabCounts);
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
-        // console.error("Error fetching tab counts:", error);
     }
 
     // Fetch museum data
