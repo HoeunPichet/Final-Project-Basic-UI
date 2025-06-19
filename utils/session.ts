@@ -24,7 +24,11 @@ export const getMuseumId = async () => {
 
 export const getUserRole = async () => {
     const session = (await getSession()) as SessionResponse;
-    const userRole = session?.appUserRegister?.role || null;
+
+    const userRole =
+        session?.appUserRegister?.role ||
+        session?.payload?.user?.appUserRegister?.role ||
+        null;
 
     return userRole;
 };

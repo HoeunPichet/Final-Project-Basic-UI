@@ -23,7 +23,12 @@ export default async function VisitorPage({ searchParams }: PageProps): Promise<
     const breadcrumbs = ["Home", "Visitor"];
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let visitors: any[] = [];
-    let pagination = { totalItems: 0, totalPages: 1, currentPage: 1, pageSize: 10 };
+    let pagination = {
+        totalItems: 0,
+        totalPages: 1,
+        currentPage: 1,
+        pageSize: 10,
+    };
     const session = await auth();
     // console.log("Session are:", session);
     const token = session?.user?.payload?.token;
@@ -118,33 +123,63 @@ export default async function VisitorPage({ searchParams }: PageProps): Promise<
                                 <th>ACTIONS</th>
                             </tr>
                         </thead>
-                        {/* <tbody>
-                            {Array.from({ length: 10 }, (_, index) => (
-                                <tr key={index}>
-                                    <td className="text-center">{index + 1}</td>
-                                    <td className="inline-flex h-full items-center gap-2">
-                                        <Image
-                                            src={"/profile/man.webp"}
-                                            className="w-8 h-8 rounded-full object-cover border-2 border-grey-100"
-                                            width={25}
-                                            height={25}
-                                            alt="Picture"
-                                        />
-                                        <span className="text-p1">Bunath</span>
-                                    </td>
-                                    <td>bunnath{index + 1}@gmail.com</td>
-                                    <td className="text-center">{Math.floor(Math.random() * 10) + 1}</td>
-                                    <td className="text-center">{Math.floor(Math.random() * 100) + 1}</td>
-                                    <td className="text-center">
-                                        <Link href={`/admin/visitor/${index + 1}`} className="mx-auto flex w-fit">
-                                            <InfoCircle size={24} className="[&>*]:stroke-primary-700" />
-                                        </Link>
+                        <tbody>
+                            {visitors.length > 0 ? (
+                                visitors.map((visitor, index) => (
+                                    <tr key={visitor.email || index}>
+                                        <td className="text-center">
+                                            {(pagination.currentPage - 1) *
+                                                pagination.pageSize +
+                                                index +
+                                                1}
+                                        </td>
+                                        <td className="inline-flex h-full items-center gap-2">
+                                            <Image
+                                                src="/profile/man.webp"
+                                                className="w-8 h-8 rounded-full object-cover border-2 border-grey-100"
+                                                width={25}
+                                                height={25}
+                                                alt={
+                                                    visitor.fullName ||
+                                                    "Visitor"
+                                                }
+                                            />
+                                            <span className="text-p1">
+                                                {visitor.fullName || "N/A"}
+                                            </span>
+                                        </td>
+                                        <td>{visitor.email || "N/A"}</td>
+                                        <td className="text-center">
+                                            {visitor.totalBookings || 0}
+                                        </td>
+                                        <td className="text-center">
+                                            {visitor.totalTickets || 0}
+                                        </td>
+                                        <td className="text-center">
+                                            <Link
+                                                href={`/admin/visitor/booking/${
+                                                    visitor.email || index
+                                                }`}
+                                                className="mx-auto flex w-fit"
+                                            >
+                                                <InfoCircle
+                                                    size={24}
+                                                    className="[&>*]:stroke-primary-700"
+                                                />
+                                            </Link>
+                                        </td>
+                                    </tr>
+                                ))
+                            ) : (
+                                <tr>
+                                    <td
+                                        colSpan={6}
+                                        className="text-center py-4"
+                                    >
+                                        No visitors found
                                     </td>
                                 </tr>
-                            ))}
-                        </tbody> */}
-                        <tbody>
-                            {visitors.length > 0 ? visitors.map((visitor, index) => <tr key={visitor.email || index}><td className="text-center">{(pagination.currentPage - 1) * pagination.pageSize + index + 1}</td><td className="inline-flex h-full items-center gap-2"><Image src="/profile/man.webp" className="w-8 h-8 rounded-full object-cover border-2 border-grey-100" width={25} height={25} alt={visitor.fullName || "Visitor"} /><span className="text-p1">{visitor.fullName || "N/A"}</span></td><td>{visitor.email || "N/A"}</td><td className="text-center">{visitor.totalBookings || 0}</td><td className="text-center">{visitor.totalTickets || 0}</td><td className="text-center"><Link href={`/admin/visitor/booking/${visitor.email || index}`} className="mx-auto flex w-fit"><InfoCircle size={24} className="[&>*]:stroke-primary-700" /></Link></td></tr>) : <tr><td colSpan={6} className="text-center py-4">No visitors found</td></tr>}
+                            )}
                         </tbody>
                     </table>
                     <div className="flex w-full justify-between items-center gap-5 pt-5 border-t border-grey-100">

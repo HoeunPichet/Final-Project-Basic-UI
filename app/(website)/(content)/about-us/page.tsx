@@ -74,7 +74,10 @@ export default function AboutUsPage(): JSX.Element {
                 </div>
             </section>
             <div className="pd-screen mt-20 text-center">
-                <HeadingTitle title="OUR" highlight="MISSION" />
+                <HeadingTitle titleKey="ourMission.title" highlightKey="ourMission.highlight"
+                first={true}
+                namespace="aboutUsPage"
+                />
             </div>
             <section className="pd-screen container mt-20 grid grid-cols-5 gap-5  ">
                 <div className=" border-l-10 border-red-700 px-15 py-20 col-span-3">
@@ -141,7 +144,10 @@ export default function AboutUsPage(): JSX.Element {
                 ></div>
             </section>
             <div className="pd-screen container mt-20 text-center">
-                <HeadingTitle title="OUR" highlight="VISION" />
+                <HeadingTitle titleKey="ourVision.title" highlightKey="ourVision.highlight"
+                first={true}
+                namespace="aboutUsPage"
+                />
             </div>
             <section className="pd-screen container mt-20 grid grid-cols-5   ">
                 <div
@@ -228,7 +234,10 @@ export default function AboutUsPage(): JSX.Element {
             </section>
 
             <div className="pd-screen  mt-20 text-center">
-                <HeadingTitle title="OUR" highlight="STRATEGY" />
+                <HeadingTitle titleKey="ourStrategy.title" highlightKey="ourStrategy.highlight"
+                first={true}
+                namespace="aboutUsPage"
+                />
             </div>
             <div className="mt-10">
                 <h1 className="text-center text-h6 text-grey-900">
@@ -289,7 +298,10 @@ export default function AboutUsPage(): JSX.Element {
                 </div>
             </div>
             <div className="pd-screen  mt-20 text-center">
-                <HeadingTitle title="OUR" highlight="MENTORS" />
+                <HeadingTitle titleKey="ourMentors.title" highlightKey="ourMentors.highlight"
+                first={true}
+                namespace="aboutUsPage"
+                />
             </div>
 
             <section className="pd-screen container mt-20 w-full  grid grid-cols-2 gap-8">
@@ -315,7 +327,10 @@ export default function AboutUsPage(): JSX.Element {
             </section>
 
             <div className="pd-screen mt-20 text-center">
-                <HeadingTitle title="OUR" highlight="TEAM MEMBER" />
+                <HeadingTitle titleKey="ourTeamMember.title" highlightKey="ourTeamMember.highlight" 
+                first={true}
+                namespace="aboutUsPage"
+                />
             </div>
             <section className="mt-20 grid grid-cols-3 w-full pd-screen container gap-8">
                 {MEMBERS.map((data, index) => (

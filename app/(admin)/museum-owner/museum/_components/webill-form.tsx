@@ -1,3 +1,4 @@
+
 "use client"
 
 import Innercard from "@/components/feature/card/inner-card";
@@ -15,8 +16,8 @@ export function WebillForm() {
         try {
             const webillConnection = localStorage.getItem("connect-webill");
             setIsConnect(webillConnection === "true");
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         } catch (error) {
-            console.error("Error reading from localStorage:", error);
             setIsConnect(false);
         }
     };
@@ -30,8 +31,8 @@ export function WebillForm() {
         try {
             localStorage.setItem("connect-webill", "true");
             setIsConnect(true);
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         } catch (error) {
-            console.error("Error saving to localStorage:", error);
         }
     };
 
@@ -39,8 +40,8 @@ export function WebillForm() {
         try {
             localStorage.removeItem("connect-webill");
             setIsConnect(false);
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         } catch (error) {
-            console.error("Error removing from localStorage:", error);
         }
     };
 
