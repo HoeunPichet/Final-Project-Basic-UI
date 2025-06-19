@@ -14,7 +14,10 @@
      "museumEvent" : {
         "title" : "Museum's",
         "highlight":"Event"
-     }
+     },
+      "stepInto":"Step into the museum",
+      "with":"with",
+      "selaMonty":"SelaMonty"
 
   },
   "museumPage":{
@@ -55,9 +58,9 @@
     {
       "title":"OUR",
       "highlight":"TEAM MEMBERS"
-    }
-  }
+    }  
 
+  }
 
   
 }
