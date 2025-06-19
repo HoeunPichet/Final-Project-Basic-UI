@@ -35,7 +35,7 @@ export const MoreEvent: React.FC<{ eventId: string }> = async () => {
                     <h6 className="text-s1 text-grey-900">Ongoing Events</h6>
                     <Link href="/events#ongoing-event" className="text-p1 underline text-primary-700 hover:text-primary-800">View all</Link>
                 </div>
-                <MoreEventCard items={ongoing ?? []} />
+                <MoreEventCard items={ongoing ?? []} message="There are currently no ongoing events." />
             </section>
 
             {/*Coming soon*/}
@@ -44,7 +44,7 @@ export const MoreEvent: React.FC<{ eventId: string }> = async () => {
                     <h6 className="text-s1 text-grey-900">Upcoming Events</h6>
                     <Link href="/events#coming-soon-event" className="text-p1 underline text-primary-700 hover:text-primary-800">View all</Link>
                 </div>
-                <MoreEventCard items={comingSoon ?? []} />
+                <MoreEventCard items={comingSoon ?? []} message="There are currently no upcoming events." />
             </section>
         </aside>
     );

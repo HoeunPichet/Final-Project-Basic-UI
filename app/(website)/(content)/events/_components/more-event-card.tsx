@@ -14,9 +14,10 @@ type MoreEventCard = {
 
 type MoreEventComponentProps = {
     items: MoreEventCard[];
+    message: string;
 };
 
-export const MoreEventCard: React.FC<MoreEventComponentProps> = ({ items }) => {
+export const MoreEventCard: React.FC<MoreEventComponentProps> = ({ items, message }) => {
     return (
         <div className="w-full grid gap-3">
             {items && items.map(item => (
@@ -42,7 +43,7 @@ export const MoreEventCard: React.FC<MoreEventComponentProps> = ({ items }) => {
                 </Link>
             ))}
             {(!items || items.length === 0) && (
-                <EmptyData title="No Events" description="There are currently no events." icon={<CalendarRemove size={40} className="[&>*]:stroke-grey-800" />} />
+                <EmptyData title="No Events" description={message} icon={<CalendarRemove size={40} className="[&>*]:stroke-grey-800" />} />
             )}
         </div>
     )
