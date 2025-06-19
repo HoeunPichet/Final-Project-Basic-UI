@@ -27,7 +27,14 @@
       "buttonEx":"Explore",
       "searching":"What are you looking for?",
       "museumNotFound":"No museums found",
-      "noEventFound":"No events found"
+      "noEventFound":"No events found",
+      "address1":"#12, St 323, Sangkat Boeung Kak II, Khan Toul Kork, Phnom Penh, Cambodia.",
+      "rock":"Solid Stone, Eternal Memory",
+      "home":"Home",
+      "museum": "Museum",
+     "event": "Event",
+     "aboutUs": "About us",
+     "faq": "FAQ"
 
 
 

@@ -11,7 +11,7 @@ export const VisitorFooter: FC = () => {
                 {/* Logo */}
                 <div className="lg:col-span-2 flex flex-col gap-2">
                     <Image src="/logo.svg" width={79} height={92} alt="Logo" />
-                    <p className="text-p1 text-grey-900">Solid Stone, Eternal Memory</p>
+                    <p className="text-p1 text-grey-900">{t("rock")}</p>
                     <div className="flex items-center gap-3 mt-1">
                         <Facebook className="text-grey-900" size={24} />
                         <SmsTracking className="text-grey-900" size={24} />
@@ -22,11 +22,11 @@ export const VisitorFooter: FC = () => {
                 <div className="lg:col-span-2 flex flex-col gap-3">
                     <h3 className="text-h5 text-grey-900">{t("Explore")}</h3>
                     <nav className="flex flex-col gap-2 [&>*]:text-grey-900">
-                        <Link className="text-p1 w-fit hover:text-primary-700" href="/explore">Home</Link>
-                        <Link className="text-p1 w-fit hover:text-primary-700" href="/events">Events</Link>
-                        <Link className="text-p1 w-fit hover:text-primary-700" href="/museum">Museum</Link>
-                        <Link className="text-p1 w-fit hover:text-primary-700" href="/about-us">About Us</Link>
-                        <Link className="text-p1 w-fit hover:text-primary-700" href="/faq">FAQ</Link>
+                        <Link className="text-p1 w-fit hover:text-primary-700" href="/explore">{t("home")}</Link>
+                        <Link className="text-p1 w-fit hover:text-primary-700" href="/events">{t("event")}</Link>
+                        <Link className="text-p1 w-fit hover:text-primary-700" href="/museum">{t("museum")}</Link>
+                        <Link className="text-p1 w-fit hover:text-primary-700" href="/about-us">{t("aboutUs")}</Link>
+                        <Link className="text-p1 w-fit hover:text-primary-700" href="/faq">{t("faq")}</Link>
                     </nav>
                 </div>
 
@@ -34,7 +34,7 @@ export const VisitorFooter: FC = () => {
                 <div className="lg:col-span-2 flex flex-col gap-5">
                     <div className="flex flex-col gap-3">
                         <h3 className="text-h5 text-grey-900">{t("address")}</h3>
-                        <p className="text-p1 text-grey-900">#12, St 323, Sangkat Boeung Kak II, Khan Toul Kork, Phnom Penh, Cambodia.</p>
+                        <p className="text-p1 text-grey-900">{t("address1")}</p>
                     </div>
                     <div className="flex flex-col gap-3">
                         <h3 className="text-h5 text-grey-900">{t("contact")}</h3>
