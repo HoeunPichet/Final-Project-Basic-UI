@@ -32,7 +32,7 @@ interface FileUploadProps {
 
 const FileUploadArtifact = forwardRef<HTMLInputElement, FileUploadProps>(({
     title = "Upload 3D Model",
-    acceptedFileTypes = "OBJ, USDZ, GLTF, and GLB files",
+    acceptedFileTypes = "OBJ, FBX, GLTF, and GLB files",
     onFileUpload,
     className = "",
     multiple = false,
@@ -70,7 +70,7 @@ const FileUploadArtifact = forwardRef<HTMLInputElement, FileUploadProps>(({
         }
 
         // Check file type for 3D models
-        const allowedExtensions = ['.obj', '.usdz', '.gltf', '.glb'];
+        const allowedExtensions = ['.obj', '.fbx', '.gltf', '.glb'];
         const fileExtension = file.name.toLowerCase().substring(file.name.lastIndexOf('.'));
 
         if (!allowedExtensions.includes(fileExtension)) {
@@ -254,7 +254,7 @@ const FileUploadArtifact = forwardRef<HTMLInputElement, FileUploadProps>(({
 
         const droppedFiles = Array.from(e.dataTransfer.files);
         // Filter for 3D model files only
-        const allowedExtensions = ['.obj', '.usdz', '.gltf', '.glb'];
+        const allowedExtensions = ['.obj', '.fbx', '.gltf', '.glb'];
         const modelFiles = droppedFiles.filter(file => {
             const fileExtension = file.name.toLowerCase().substring(file.name.lastIndexOf('.'));
             return allowedExtensions.includes(fileExtension);
@@ -263,7 +263,7 @@ const FileUploadArtifact = forwardRef<HTMLInputElement, FileUploadProps>(({
         if (modelFiles.length > 0) {
             await processFiles(modelFiles);
         } else if (droppedFiles.length > 0) {
-            setError("Please drop only 3D model files (OBJ, USDZ, GLTF, GLB)");
+            setError("Please drop only 3D model files (OBJ, FBX, GLTF, GLB)");
         }
     };
 
@@ -280,8 +280,8 @@ const FileUploadArtifact = forwardRef<HTMLInputElement, FileUploadProps>(({
         switch (extension) {
             case '.obj':
                 return '📄'; // Box emoji for OBJ files
-            case '.usdz':
-                return '📄'; // Building construction for USDZ
+            case '.fbx':
+                return '📄'; // Building construction for FBX
             case '.gltf':
                 return '📄'; // Direct hit for GLTF
             case '.glb':

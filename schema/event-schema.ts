@@ -87,7 +87,8 @@ export const createEventSchema = z.object({
                         "image/webp",
                     ].includes(file.type),
                 "Only JPEG, PNG, and WebP files are allowed"
-            )
+            ),
+        { message: "Image is required" }
     ),
 });
 
@@ -179,7 +180,8 @@ export const updateEventSchema = z.object({
                             "image/webp",
                         ].includes(file.type),
                     "Only JPEG, PNG, and WebP files are allowed"
-                )
+                ),
+            { message: "Image is required" }
         )
         .max(10, "Maximum 10 images allowed")
         .optional(),
