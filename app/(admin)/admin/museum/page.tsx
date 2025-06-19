@@ -159,7 +159,7 @@ export default async function MuseumPage({searchParams}: PageProps): Promise<JSX
                         percent={statisMuseum?.newMuseum?.percentageChange || 0}
                     />
                 </div>
-                <Innercard>
+                <Innercard className="pt-0">
                     <MuseumTabbar tabCounts={tabCounts} />
                     <div className="flex w-full justify-between gap-5 mt-7">
                         <CategorySelect
