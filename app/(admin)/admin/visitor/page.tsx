@@ -6,6 +6,7 @@ import { SearchTable } from "@/components/feature/input/search-table";
 import Pagination from "@/components/feature/lib/pagination";
 import { Showing } from "@/components/feature/lib/showing";
 import { Breadcrumb } from "@/components/layout/breadcrumb";
+import { PageProps } from "@/types/response";
 import { InfoCircle, Profile2User, Ticket } from "iconsax-reactjs";
 import Image from "next/image";
 import Link from "next/link";
@@ -18,12 +19,9 @@ declare module "next-auth" {
     }
 }
 
-export default async function VisitorPage({
-    searchParams,
-}: {
-    searchParams: { page?: string; show?: string; search?: string };
-}): Promise<JSX.Element> {
+export default async function VisitorPage({ searchParams }: PageProps): Promise<JSX.Element> {
     const breadcrumbs = ["Home", "Visitor"];
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let visitors: any[] = [];
     let pagination = {
         totalItems: 0,
@@ -37,27 +35,18 @@ export default async function VisitorPage({
     // console.log("The token is:", token);
     if (token) {
         try {
-            const page =
-                (searchParams?.page && parseInt(searchParams.page)) || 1;
-            const pageSize =
-                (searchParams?.show && parseInt(searchParams.show)) || 10;
-            const searchQuery = searchParams?.search || "";
-            const endpoint = searchQuery
-                ? "http://34.143.146.124:9125/api/v1/visitors/booking/filter"
-                : "http://34.143.146.124:9125/api/v1/visitors/booking";
-            const res = await fetch(
-                `${endpoint}?page=${page}&size=${pageSize}${
-                    searchQuery
-                        ? `&search=${encodeURIComponent(searchQuery)}`
-                        : ""
-                }`,
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`,
-                        "Content-Type": "application/json",
-                    },
+            const params = await searchParams;
+            const page = (params?.page && params.page) || "1";
+            const pageSize = (params?.show && params.show) || "10";
+            const searchQuery = params?.search || "";
+            const endpoint = searchQuery ? "http://34.143.146.124:9125/api/v1/visitors/booking/filter" : "http://34.143.146.124:9125/api/v1/visitors/booking";
+            const res = await fetch(`${endpoint}?page=${page}&size=${pageSize}${searchQuery ? `&search=${searchQuery}` : ""}`, {
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': "application/json"
                 }
-            );
+
+            });
             // console.log("API request URL:", `${endpoint}?page=${page}&size=${pageSize}${searchQuery ? `&search=${encodeURIComponent(searchQuery)}` : ""}`);
             // console.log("API status:", res.status);
             if (!res.ok) {
@@ -67,23 +56,23 @@ export default async function VisitorPage({
             // console.log("Fetched data:", data.payload.items);
             visitors = data.payload.items || [];
             pagination = data.payload.pagination || pagination;
+
+
+
         } catch (error) {
-            console.log("Fetch Error:", error);
+            console.log('Fetch Error:', error);
         }
     }
     //fetching for trendcard
-    const res1 = await fetch(
-        "http://34.143.146.124:9125/api/v1/visitors/admin/stat",
-        {
-            headers: {
-                Authorization: `Bearer ${token}`,
-                "Content-Type": "Application/json",
-            },
+    const res1 = await fetch("http://34.143.146.124:9125/api/v1/visitors/admin/stat", {
+        headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': "Application/json"
         }
-    );
+    })
     // console.log("The total data is :", res1)
     const data1 = await res1.json();
-    // console.log(data1)
+    console.log(data1)
     const totalVisitors = data1.payload.totalVisitors;
     const newVisitors = data1.payload.newVisitors;
     const newBooking = data1.payload.newBooking;

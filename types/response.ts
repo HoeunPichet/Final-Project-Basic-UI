@@ -1,5 +1,6 @@
 // @/types/response.ts
 export type ApiResponse<T> = {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     error?: any;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     errors?: any;

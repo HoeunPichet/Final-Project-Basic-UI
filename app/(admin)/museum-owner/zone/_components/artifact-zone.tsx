@@ -1,5 +1,5 @@
 import { EditArtifacts } from "./edit-artifact"
-import { DeleteArtifact } from "./delete-artifact"
+import { DeleteArtifactForm } from "./delete-artifact"
 import { apiRequest } from "@/utils/api";
 import { ApiResponse, PageProps, PaginationProps } from "@/types/response";
 import { ArtifactProps } from "@/types/artifact";
@@ -46,9 +46,7 @@ export const ArtifactZone: React.FC<PageProps & { zoneId: string }> = async ({ s
                         </div>
                         <div className="flex flex-col gap-3">
                             {/* Delete Button with props */}
-                            <DeleteArtifact
-                                artifactId={artifact.artifactId}
-                            />
+                            <DeleteArtifactForm artifactId={artifact.artifactId} />
                             <EditArtifacts artifact={artifact} />
                         </div>
                     </section>
