@@ -242,7 +242,7 @@ export function TimePicker({ schedules, onSubmit, onCancel }: TimePickerProps) {
                     size={"md"}
                     disabled={isSubmitting}
                 >
-                    {isSubmitting ? "Updating..." : "Update Schedule"}
+                    {isSubmitting ? "Saving..." : "Save"}
                 </Button>
             </div>
         </form>
