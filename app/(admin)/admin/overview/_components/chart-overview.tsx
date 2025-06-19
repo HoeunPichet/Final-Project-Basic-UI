@@ -9,6 +9,7 @@ import { PieChart, Pie, Cell, XAxis, YAxis, ResponsiveContainer, Area, AreaChart
 import { ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 import { VisitorProps } from '@/types/visitor-chart';
 import { MuseumProps } from '@/types/museum-chart';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 type ChartOverviewProps = {
     visitorData: VisitorProps[] | [];
@@ -51,6 +52,24 @@ const CustomTooltip = ({ active, payload, label }: TooltipProps) => {
 };
 
 export const ChartOverview = ({visitorData, museumData }: ChartOverviewProps) => {
+
+    const router = useRouter();
+    const searchParams = useSearchParams();
+
+    const currentVisitorYear = searchParams.get("sort") || "THIS_YEAR";
+    const currentMuseumYear = searchParams.get("booking") || "THIS_YEAR";
+
+    const handleVisitorYearChange = (value: string) => {
+        const params = new URLSearchParams(searchParams.toString());
+        params.set("sort", value);
+        router.push(`?${params.toString()}`);
+    };
+
+    const handleMuseumYearChange = (value: string) => {
+        const params = new URLSearchParams(searchParams.toString());
+        params.set("booking", value);
+        router.push(`?${params.toString()}`);
+    };
     
     const transformedMuseumData = React.useMemo(() => {
         if (!museumData) {
@@ -97,13 +116,21 @@ export const ChartOverview = ({visitorData, museumData }: ChartOverviewProps) =>
                         </h6>
                     </div>
                     <div className="">
-                        <Select name="follower">
+                        <Select
+                            name="follower"
+                            value={currentVisitorYear}
+                            onValueChange={handleVisitorYearChange}
+                        >
                             <SelectTrigger className="w-full !h-10">
                                 <SelectValue placeholder="This Year" />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="1">This Year</SelectItem>
-                                <SelectItem value="2">Last Year</SelectItem>
+                                <SelectItem value="THIS_YEAR">
+                                    This Year
+                                </SelectItem>
+                                <SelectItem value="LAST_YEAR">
+                                    Last Year
+                                </SelectItem>
                             </SelectContent>
                         </Select>
                     </div>
@@ -175,13 +202,17 @@ export const ChartOverview = ({visitorData, museumData }: ChartOverviewProps) =>
                         </h6>
                     </div>
                     <div className="">
-                        <Select name="follower">
+                        <Select
+                            name="follower"
+                            value={currentMuseumYear}
+                            onValueChange={handleMuseumYearChange}
+                        >
                             <SelectTrigger className="w-full !h-10">
                                 <SelectValue placeholder="This Year" />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="1">This Year</SelectItem>
-                                <SelectItem value="2">Last Year</SelectItem>
+                                <SelectItem value="THIS_YEAR">This Year</SelectItem>
+                                <SelectItem value="LAST_YEAR">Last Year</SelectItem>
                             </SelectContent>
                         </Select>
                     </div>
@@ -212,12 +243,14 @@ export const ChartOverview = ({visitorData, museumData }: ChartOverviewProps) =>
                                         startAngle={90}
                                         endAngle={-270}
                                     >
-                                        {transformedMuseumData.map((entry, index) => (
-                                            <Cell
-                                                key={`cell-${index}`}
-                                                fill={entry.fill}
-                                            />
-                                        ))}
+                                        {transformedMuseumData.map(
+                                            (entry, index) => (
+                                                <Cell
+                                                    key={`cell-${index}`}
+                                                    fill={entry.fill}
+                                                />
+                                            )
+                                        )}
                                     </Pie>
                                 </PieChart>
                             </ResponsiveContainer>
@@ -237,15 +270,23 @@ export const ChartOverview = ({visitorData, museumData }: ChartOverviewProps) =>
                     <div className="py-2 pl-5 border-l-4 border-primary-50 flex w-full justify-between">
                         <p className="text-p1 text-grey-900">Pending</p>
                         <div className="flex items-center gap-2">
-                            <p className="text-p1 text-grey-900">{pendingCount.toLocaleString()}</p>
-                            <span className="text-p3 text-grey-400">({pendingPercentage}%)</span>
+                            <p className="text-p1 text-grey-900">
+                                {pendingCount.toLocaleString()}
+                            </p>
+                            <span className="text-p3 text-grey-400">
+                                ({pendingPercentage}%)
+                            </span>
                         </div>
                     </div>
                     <div className="py-2 pl-5 border-l-4 border-primary-700 flex w-full justify-between">
                         <p className="text-p1 text-grey-900">Approved</p>
                         <div className="flex items-center gap-2">
-                            <p className="text-p1 text-grey-900">{approvedCount.toLocaleString()}</p>
-                            <span className="text-p3 text-grey-400">({approvedPercentage}%)</span>
+                            <p className="text-p1 text-grey-900">
+                                {approvedCount.toLocaleString()}
+                            </p>
+                            <span className="text-p3 text-grey-400">
+                                ({approvedPercentage}%)
+                            </span>
                         </div>
                     </div>
                 </div>
