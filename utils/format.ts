@@ -17,7 +17,7 @@ export const formatDate = (isoDateTime: string | number | Date): string => {
         const date = new Date(isoDateTime);
 
         if (isNaN(date.getTime())) {
-            return "Invalid date";
+            return "";
         }
 
         const day = date.getDate().toString().padStart(2, "0");
@@ -41,7 +41,7 @@ export const formatDate = (isoDateTime: string | number | Date): string => {
         return `${day} ${month} ${year}`;
     } catch (error) {
         console.error("Error converting date:", error);
-        return "Invalid date";
+        return "";
     }
 };
 
@@ -105,4 +105,31 @@ export const formatPhoneNumber = (phone: string): string => {
 
     // Return original if doesn't match expected patterns
     return cleaned;
+};
+
+// Main utility function to convert "03 June 2025" to "yyyy-MM-dd"
+export const convertToLocalDate = (dateString: string): string => {
+    try {
+        // Clean the input
+        const cleanedDate = dateString.trim();
+
+        // Parse the date - works with various formats
+        const parsedDate = new Date(cleanedDate);
+
+        // Check if the date is valid
+        if (isNaN(parsedDate.getTime())) {
+            throw new Error("Invalid date format");
+        }
+
+        // Get year, month, day
+        const year = parsedDate.getFullYear();
+        const month = String(parsedDate.getMonth() + 1).padStart(2, "0"); // getMonth() returns 0-11
+        const day = String(parsedDate.getDate()).padStart(2, "0");
+
+        // Return in yyyy-MM-dd format
+        return `${year}-${month}-${day}`;
+    } catch (error) {
+        console.error("Date conversion error:", error);
+        throw new Error(`Failed to convert date: ${dateString}`);
+    }
 };
