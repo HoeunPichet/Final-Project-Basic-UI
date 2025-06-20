@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 "use server";
 import { PaymentProps } from "@/types/payment";
 import { ApiResponse } from "@/types/response";
@@ -20,6 +21,6 @@ export const webillAction = async ({ museumId}: webillParams) => {
         return response;
     }
    catch (error) {
-    toast.error(error instanceof Error ? error.message : "webill pay update failed")
+    // toast.error(error instanceof Error ? error.message : "webill pay update failed")
   }
  };

@@ -7,14 +7,15 @@ import { apiRequest } from "@/utils/api";
 import { BookingResponseProps } from "../page";
 
 
-type BookingHistoryProps = {
+export type BookingHistoryProps = {
     bookingId: string;
-    museumName:string;
-    bookingType:string;
-    totalPrice:string | 0;
-    ticketStatus:string;
-    banner:string | "";
-    description:string | "";
+    museumName: string;
+    museumId: string;
+    bookingType: string;
+    totalPrice: string | 0;
+    ticketStatus: string;
+    museumBanner: string | "";
+    museumDescription: string | "";
 }
 export default async function BookingHistoryContainer({ searchParams }: PageProps) {
     const resolvedSearchParams = await searchParams;
@@ -23,7 +24,7 @@ export default async function BookingHistoryContainer({ searchParams }: PageProp
     const search = resolvedSearchParams?.search || "";
     const response = await apiRequest<ApiResponse<BookingResponseProps>>(`/bookings/filter?search=${search}&bookingType=${sort}&page=${page}&size=10`);
     // ... build query params
-    console.log("response" ,response)
+    console.log("response Booking" ,response)
 
     const bookingHistory: BookingHistoryProps[] = response?.payload?.items ?? [];
     const paging = response?.payload?.pagination;

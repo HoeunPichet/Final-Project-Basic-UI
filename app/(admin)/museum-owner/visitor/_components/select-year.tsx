@@ -1,10 +1,20 @@
-"use client"
+"use client";
 
-import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@/components/ui/select";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
 import { FC } from "react";
-import {useRouter, useSearchParams} from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
-export const SelectYear: FC = () => {
+interface SelectYearProps {
+    name?: string;
+}
+
+export const SelectYear: FC<SelectYearProps> = ({ name }) => {
     const searchParams = useSearchParams();
     const router = useRouter();
 
@@ -17,18 +27,14 @@ export const SelectYear: FC = () => {
     };
 
     return (
-        <Select value={yearFilter} onValueChange={handleChange} name="visitor">
+        <Select value={yearFilter} onValueChange={handleChange} name={name}>
             <SelectTrigger className="w-full !h-10">
                 <SelectValue placeholder="This Year" />
             </SelectTrigger>
             <SelectContent>
-                <SelectItem value="THIS_YEAR">
-                    This Year
-                </SelectItem>
-                <SelectItem value="LAST_YEAR">
-                    Last Year
-                </SelectItem>
+                <SelectItem value="THIS_YEAR">This Year</SelectItem>
+                <SelectItem value="LAST_YEAR">Last Year</SelectItem>
             </SelectContent>
         </Select>
     );
-}
+};

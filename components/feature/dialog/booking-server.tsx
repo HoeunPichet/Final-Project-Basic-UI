@@ -2,6 +2,8 @@
 import { Button } from "@/components/ui/button";
 import { Ticket2 } from "iconsax-reactjs";
 import { FC, ReactNode } from "react";
+import { auth } from "@/auth";
+import { Permission } from "../permission/permission";
 import { BookingPopupClient } from "./booking-popup";
 
 type BookingPopupProps = {
@@ -13,11 +15,11 @@ type BookingPopupProps = {
     showDialogIcon?: boolean;
     dialogIconColor?: string;
     museumId?: string | number;
-    Foreigner?: string ;
-    Local?:string;
+    Foreigner?: string;
+    Local?: string;
 };
 
-export const BookingPopup: FC<BookingPopupProps> = async({
+export const BookingPopup: FC<BookingPopupProps> = async ({
     buttonText = "Book now",
     buttonIcon,
     buttonVariant = "white",
@@ -28,8 +30,9 @@ export const BookingPopup: FC<BookingPopupProps> = async({
     museumId,
     Foreigner,
     Local
-
 }) => {
+    const session = await auth();
+
     // Prepare the trigger button JSX
     const triggerButton = (
         <Button variant={buttonVariant} size={buttonSize}>
@@ -54,11 +57,17 @@ export const BookingPopup: FC<BookingPopupProps> = async({
         </>
     );
 
+    // If user is not authenticated, show permission dialog
+    if (!session?.user) {
+        return <Permission triggerButton={triggerButton} />;
+    }
+
+    // If user is authenticated, show booking popup
     return (
         <BookingPopupClient
             triggerButton={triggerButton}
             dialogHeader={dialogHeader}
-            museumId={museumId || ""}
+            museumId={museumId?.toString() || ""}
             Foreigner={Foreigner || ""}
             Local={Local || ""}
         />
