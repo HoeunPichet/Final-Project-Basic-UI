@@ -8,9 +8,20 @@ import { Breadcrumb } from '@/components/layout/breadcrumb'
 import { Bank, Ticket } from 'iconsax-reactjs';
 import React, { JSX } from 'react'
 import { VisitorInfo } from '../_components/visitor-info';
+import { ApiResponse, PageProps } from '@/types/response';
+import { apiRequest } from '@/utils/api';
+import { VisitorProps, VisitorStatisticProps } from '@/types/visitor';
 
-export default function VisitorPage(): JSX.Element {
+export default async function VisitorPage({ params }: PageProps): Promise<JSX.Element> {
     const breadcrumbs = ["Home", "Visitor"];
+    const param = await params;
+    const visitorId = param?.["visitor-id"] || "";
+
+    const responseVisitor = await apiRequest<ApiResponse<VisitorProps>>(`/visitors/${visitorId}`);
+    const visitor = responseVisitor?.payload || null;
+
+    const responseBooking = await apiRequest<ApiResponse<VisitorStatisticProps>>(`/visitors/${visitorId}/booking/total`);
+    const booking = responseBooking?.payload || null;
 
     return (
         <>
@@ -18,11 +29,11 @@ export default function VisitorPage(): JSX.Element {
             <Maincard>
                 <div className="grid w-full grid-cols-3 gap-7">
                     <Innercard className="col-span-2">
-                        <VisitorInfo />
+                        <VisitorInfo visitor={visitor} />
                     </Innercard>
                     <div className="grid gap-7">
-                        <TrendCard title="Total Tickets" amount={48} icon={<Ticket />} percent={10} />
-                        <TrendCard title="Total Bookings" amount={15} icon={<Ticket />} percent={5.5} />
+                        <TrendCard title="Total Tickets" amount={booking?.totalTicket || 0} icon={<Ticket />} percent={booking?.compareLastMonthTicket || 0} />
+                        <TrendCard title="Total Bookings" amount={booking?.totalBooking || 0} icon={<Ticket />} percent={booking?.compareLastMonthBooking || 0} />
                     </div>
                 </div>
 

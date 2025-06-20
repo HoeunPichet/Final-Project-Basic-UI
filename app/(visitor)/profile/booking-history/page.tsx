@@ -8,15 +8,15 @@ import { Searching } from '@/app/(website)/(content)/museum/_components/searchin
 import { SortTypeBooking } from './_components/sort-type-booking';
 
 
-type BookingHistoryProps = {
-     bookingId: string;
-    museumName:string;
-    bookingType:string;
-    totalPrice:string | 0;
-    ticketStatus:string;
-    banner:string | "";
-    description:string | "";
-
+export type BookingHistoryProps = {
+    bookingId: string;
+    museumName: string;
+    museumId: string;
+    bookingType: string;
+    totalPrice: string | 0;
+    ticketStatus: string;
+    museumBanner: string | "";
+    museumDescription: string | "";
 }
 
 export type BookingResponseProps = {

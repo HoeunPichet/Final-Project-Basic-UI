@@ -15,31 +15,58 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { ArchiveAdd, TickCircle, Verify } from "iconsax-reactjs"
 import Image from "next/image"
+import { GuideProps } from "@/types/guide"
+import { formatPhoneNumber } from "@/utils/format"
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { confirmTourGuide } from "@/action/tour/tour-action"
+import { toast } from "sonner"
+import { tourSchema, TourZod } from "@/schema/tour-schema"
+import { TextValidation } from "@/components/feature/fallback/text-validation"
+import { RequiredStar } from "@/components/feature/label/required-star"
 
-type GuideProps = {
-    id: number;
-    name: string;
-    contactNumber: string;
-}
+export const ConfirmTour: React.FC<{ tourId: string; guide: GuideProps[] }> = ({ tourId, guide }) => {
+    const [selectedGuides, setSelectedGuides] = useState<string[]>([]);
+    const [open, setOpen] = useState<boolean>(false);
+    const [isSubmit, setIsSubmit] = useState<boolean>(false);
 
-const guideData: GuideProps[] = [
-    { id: 1, name: "Danith", contactNumber: "097 234 3256" },
-    { id: 2, name: "Lolita", contactNumber: "023 255 7656" },
-    { id: 3, name: "Rona", contactNumber: "012 546 653" },
-    { id: 4, name: "Thireach", contactNumber: "088 982 1289" },
-    { id: 5, name: "Mengse", contactNumber: "012 653 565" },
-    { id: 6, name: "Tikea", contactNumber: "055 345 5634" },
-    { id: 7, name: "Harry", contactNumber: "033 897 283" },
-    { id: 8, name: "Kanha", contactNumber: "099 345 657" },
-    { id: 9, name: "Sokha", contactNumber: "021 546 1239" },
-    { id: 10, name: "Bopha", contactNumber: "043 982 3255" },
-];
+    const {
+        register,
+        handleSubmit,
+        formState: { errors },
+        reset,
+    } = useForm<TourZod>({
+        resolver: zodResolver(tourSchema),
+        mode: "onChange"
+    });
 
-export function ConfirmTour() {
-    const [selectedGuides, setSelectedGuides] = useState<number[]>([])
-    const [tourPrice, setTourPrice] = useState("")
+    const submitTour = async (data: TourZod) => {
+        setIsSubmit(true);
 
-    const handleGuideSelection = (guideId: number) => {
+        const response = await confirmTourGuide(tourId, parseFloat(data.tourPrice), selectedGuides);
+
+        if (response?.status === "OK") {
+            toast.success("Tour was confirmed successfully!");
+            setOpen(false);
+        } else {
+            toast.error(response?.errors?.message || "Failed to confirm tour.");
+        }
+        setIsSubmit(false);
+    }
+
+    const handleOpenChange = (newOpen: boolean) => {
+        setOpen(newOpen);
+
+        if (!newOpen) {
+            // Reset form when dialog closes
+            reset();
+            setIsSubmit(false);
+        } else {
+            setSelectedGuides([])
+        }
+    };
+
+    const handleGuideSelection = (guideId: string) => {
         setSelectedGuides(prev => {
             if (prev.includes(guideId)) {
                 return prev.filter(id => id !== guideId)
@@ -49,24 +76,19 @@ export function ConfirmTour() {
         })
     }
 
-    const isGuideSelected = (guideId: number) => {
+    const isGuideSelected = (guideId: string) => {
         return selectedGuides.includes(guideId)
     }
 
-    const resetForm = () => {
-        setSelectedGuides([])
-        setTourPrice("")
-    }
-
     return (
-        <Dialog>
+        <Dialog open={open} onOpenChange={handleOpenChange}>
             <DialogTrigger asChild>
                 <button type="button" className="cursor-pointer flex w-fit">
                     <Verify size={24} className="[&>*]:stroke-primary-700" />
                 </button>
             </DialogTrigger>
             <DialogContent
-                className="sm:max-w-[70rem] bg-white [&>button]:hidden"
+                className="sm:max-w-[70rem] max-h-screen overflow-auto bg-white [&>button]:hidden"
                 onPointerDownOutside={(e) => e.preventDefault()}
                 onEscapeKeyDown={(e) => e.preventDefault()}
             >
@@ -81,55 +103,55 @@ export function ConfirmTour() {
                 </DialogHeader>
                 <div className="grid w-full gap-5">
                     <div className="grid gap-3">
-                        <Label>Tour Price</Label>
+                        <Label>Tour Price <RequiredStar /></Label>
                         <Input
+                            {...register("tourPrice")}
                             placeholder="Enter Tour Price"
-                            value={tourPrice}
                             validationMode="float"
-                            onChange={(e) => setTourPrice(e.target.value)}
                         />
+                        <TextValidation text={errors?.tourPrice?.message || ""} />
                     </div>
                     <div className="grid gap-5">
                         <Label>Guides</Label>
-                        <div className="grid grid-cols-5 gap-5 max-h-[50vh] overflow-auto">
-                            {guideData && guideData.map(item => (
+                        <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5 max-h-[50vh] overflow-auto">
+                            {guide && guide.map(item => (
                                 <div
-                                    key={item.id}
-                                    onClick={() => handleGuideSelection(item.id)}
+                                    key={item.guideId}
+                                    onClick={() => handleGuideSelection(item?.guideId || "")}
                                     className={`
                                         shadow-600 p-5 pt-8 rounded-md relative flex flex-col justify-center items-center gap-2 cursor-pointer transition-all duration-200
-                                        ${isGuideSelected(item.id)
+                                        ${isGuideSelected(item?.guideId || "")
                                             ? 'bg-primary-50 border-2 border-primary-700 shadow-lg'
                                             : 'bg-grey-50 border-2 border-transparent hover:bg-primary-50 hover:shadow-md'
                                         }
                                     `}
                                 >
                                     {/* Selection indicator */}
-                                    {isGuideSelected(item.id) && (
+                                    {isGuideSelected(item?.guideId || "") && (
                                         <div className="absolute top-2 right-2 rounded-full flex items-center justify-center">
                                             <TickCircle size={28} className="fill-primary-700 [&>*]:stroke-white" />
                                         </div>
                                     )}
 
                                     <Image
-                                        src={"/profile/man.webp"}
+                                        src={"/profile/default.jpg"}
                                         className="w-18 h-18 shrink-0 rounded-full"
                                         width={100}
                                         height={100}
-                                        alt={item.name}
+                                        alt={item?.guideName || "N/A"}
                                     />
-                                    <h6 className={`text-p2 ${isGuideSelected(item.id) ? 'text-primary-700' : 'text-grey-900'}`}>
-                                        {item.name}
+                                    <h6 className={`text-p2 ${isGuideSelected(item?.guideId || "") ? 'text-primary-700' : 'text-grey-900'}`}>
+                                        {item?.guideName || "N/A"}
                                     </h6>
-                                    <p className="text-p3 text-grey-800">{item.contactNumber}</p>
+                                    <p className="text-p3 text-grey-800">{formatPhoneNumber(item.contactNumber || "") || "N/A"}</p>
                                     <span className={`
                                         px-6 py-1 rounded-full text-p4 transition-all duration-200
-                                        ${isGuideSelected(item.id)
+                                        ${isGuideSelected(item?.guideId || "")
                                             ? 'bg-primary-700 text-white'
                                             : 'bg-white text-primary-700'
                                         }
                                     `}>
-                                        {isGuideSelected(item.id) ? 'Selected' : 'Select'}
+                                        {isGuideSelected(item?.guideId || "") ? 'Selected' : 'Select'}
                                     </span>
                                 </div>
                             ))}
@@ -142,23 +164,17 @@ export function ConfirmTour() {
                     </p>
                     <div className="space-x-5">
                         <DialogClose asChild>
-                            <Button
-                                size={"md"}
-                                variant={"outline"}
-                                onClick={resetForm}
-                            >
-                                Cancel
-                            </Button>
+                            <DialogClose asChild>
+                                <Button size={"md"} variant={"outline"}>Cancel</Button>
+                            </DialogClose>
                         </DialogClose>
-                        <DialogClose asChild>
-                            <Button
-                                size={"md"}
-                                className="px-4"
-                                onClick={resetForm}
-                            >
-                                Confirm
-                            </Button>
-                        </DialogClose>
+                        <Button
+                            size={"md"}
+                            disabled={isSubmit}
+                            onClick={handleSubmit(submitTour)}
+                        >
+                            {isSubmit ? "Confirm..." : "Confirm"}
+                        </Button>
                     </div>
                 </DialogFooter>
             </DialogContent>

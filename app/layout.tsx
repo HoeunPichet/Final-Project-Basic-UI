@@ -28,10 +28,23 @@ export const metadata: Metadata = {
         title: "SelaMonty",
         description:
             "Explore world-class art, science and historical artifacts in our immersive digital museum experience",
-        images: ["/logo.svg"],
         url: siteUrl,
         siteName: "SelaMonty",
         type: "website",
+        images: [
+            {
+                url: '/logo.png',
+                width: 1200,
+                height: 630,
+                alt: 'SelaMonty Digital Museum - 3D Artifacts Experience',
+            },
+            {
+                url: '/logo.png',
+                width: 600,
+                height: 600,
+                alt: 'SelaMonty Digital Museum',
+            },
+        ],
     },
 
     alternates: {

@@ -15,6 +15,7 @@ import { getTranslations } from "next-intl/server";
 
 export default async function ExplorePage() {
     const t = await getTranslations("explore");
+    
     return (
         <>
             <Suspense fallback={<ExploreSkeleton />}>

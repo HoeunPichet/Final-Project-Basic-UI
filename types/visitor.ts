@@ -1,4 +1,4 @@
-export type Visitor = {
+export type VisitorProps = {
     visitorId: string;
     appUserRegister: {
         userId: string;
@@ -32,6 +32,7 @@ export type PaginatedPayload<T> = {
     firstPage?: number | null;
     lastPage?: number | null;
 };
+
 export type appUserRegister = {
     userId: string;
     email: string;
@@ -46,4 +47,11 @@ export type VisitorBookingPorps = {
     email: string;
     totalBookings?: number | null;
     totalTickets?: number | null;
+};
+
+export type VisitorStatisticProps = {
+    totalTicket: number;
+    compareLastMonthTicket: number;
+    totalBooking: number;
+    compareLastMonthBooking: number;
 };
