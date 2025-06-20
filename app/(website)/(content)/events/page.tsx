@@ -9,7 +9,7 @@ import { EventItemSkeleton } from "./_components/event-item-skeleton";
 import { FilterEvent } from "./_components/filter-event";
 import HeadingTitle from "@/components/feature/label/heading-title";
 import { convertToLocalDate } from "@/utils/format";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
 
 type EventComponentProps = {
     items: EventProps[];
@@ -36,7 +36,6 @@ export default async function EventPage({ searchParams }: PageProps) {
 
     const ongoingKey = `${ongoingPage}-${ongoingDate}`;
     const upcomingKey = `${upcomingPage}-${upcomingDate}`;
-    const t = await getTranslations("eventPage");
     const response = await apiRequest<ApiResponse<EventComponentProps>>(
         `/events/filter?page=1&size=3&event-status=AVAILABLE`
     );
