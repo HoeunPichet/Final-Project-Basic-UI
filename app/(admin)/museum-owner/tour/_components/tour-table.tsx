@@ -8,6 +8,7 @@ import { ApiResponse, PageProps, PaginationProps } from "@/types/response";
 import { TourProps } from "@/types/tour";
 import { SmartImage } from "@/components/feature/fallback/smart-image";
 import { EmptyTable } from "@/components/feature/fallback/empty-table";
+import { GuideProps } from "@/types/guide";
 
 type TourComponentProps = {
     items: TourProps[],
@@ -24,6 +25,9 @@ export const TourTable: React.FC<PageProps> = async ({ searchParams }) => {
     const response = await apiRequest<ApiResponse<TourComponentProps>>(`/tours/filter?page=${page}&size=${show}&search=${search}&statusType=${status}`);
     const tours = response?.payload?.items || [];
     const paging = response?.payload?.pagination;
+
+    const responseGuide = await apiRequest<ApiResponse<{ items: GuideProps[] }>>(`/guide/filter?page=1&size=50&statusType=AVAILABLE`);
+    const guides = responseGuide?.payload?.items || [];
 
     return (
         <>
@@ -80,7 +84,7 @@ export const TourTable: React.FC<PageProps> = async ({ searchParams }) => {
                             <td className="text-center">
                                 <div className="flex h-full gap-1 items-center justify-center">
                                     {item.status == "REQUEST" &&
-                                        <ConfirmTour />
+                                        <ConfirmTour tourId={item?.tourId || ""} guide={guides} />
                                     }
                                     <Link href={`/museum-owner/tour/${item.tourId}`} className="flex w-fit">
                                         <InfoCircle size={24} className="[&>*]:stroke-primary-700" />
