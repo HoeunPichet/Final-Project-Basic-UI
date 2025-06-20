@@ -8,11 +8,12 @@ import { BookingPopup } from "../dialog/booking-server";
 export type BookingHistoryProps = {
     bookingId: string;
     museumName: string;
+    museumId: string;
     bookingType: string;
     totalPrice: string | 0;
     ticketStatus: string;
-    banner: string | "";
-    description: string | "";
+    museumBanner: string | "";
+    museumDescription: string | "";
 }
 
 type BookingHistoryComponentProps = {
@@ -24,39 +25,39 @@ const BookingHistory: React.FC<BookingHistoryComponentProps> = ({ items }) => {
         <>
             <div className="grid lg:grid-cols-1 w-full gap-4 xl:gap-10">
                 {items && items.map(item => (
-                    <div key={item.bookingId} className=" max-w-full shrink-0 flex items-center  bg-white rounded-[10px] shadow-sm ">
-                        {/* Image Section */}
-                        <div className="relative">
+                    <div key={item.bookingId} className=" max-w-full justify-between  flex items-center  bg-white rounded-[10px] shadow-sm ">
+                        <div className="flex gap-10">
+                            {/* Image Section */}
+                            <div className="w-70 h-45 shrink-0">
                             <SmartImage
-                                src={item?.banner}
+                                src={item?.museumBanner}
                                 alt={item?.museumName || ""}
-                                className="max-w-64 h-45 object-cover"
+                                className="w-full h-full object-cover rounded-l-md"
                                 width={500}
-                                height={300}
+                                height={500}
                                 showSkeleton
-
                             />
-                        </div>
-
-                        {/* Content Section */}
-
-                        <div className="p-5">
-                            {/* Dynamic Title */}
-                            <div className="">
-                                <h2 className="text-h5 text-grey-900 mb-2" >{item?.museumName || ""}</h2>
-                                {/* Description */}
-                                <p className="text-p3 text-grey-700 mb-6 line-clamp-2 w-1/2">{item?.description}</p>
                             </div>
-                            <div className="flex gap-4">
-                                <Link href={`/profile/booking-history/${item?.bookingId}`} className="text-primary-700 hover:text-primary-800 transition-colors">
-                                    <Button size={"md"}>
-                                        Booking Details
-                                    </Button>
-                                </Link>
-                                <BookingPopup buttonSize="md" buttonVariant="outline" buttonText="Booking again" textClassName="text-btb-sm" />
+                            {/* Content Section */}
+
+                            <div className="p-5">
+                                {/* Dynamic Title */}
+                                <div className="">
+                                    <h2 className="text-h5 text-grey-900 mb-2" >{item?.museumName || ""}</h2>
+                                    {/* Description */}
+                                    <p className="text-p3 text-grey-700 mb-6 line-clamp-2 w-1/2">{item?.museumDescription}</p>
+                                </div>
+                                <div className="flex gap-4">
+                                    <Link href={`/profile/booking-history/${item?.bookingId}`} className="text-primary-700 hover:text-primary-800 transition-colors">
+                                        <Button size={"md"}>
+                                            Booking Details
+                                        </Button>
+                                    </Link>
+                                    <BookingPopup buttonSize="md" buttonVariant="outline" buttonText="Booking again" textClassName="text-btb-sm" museumId={item?.museumId} />
+                                </div>
                             </div>
                         </div>
-                        <div className="flex flex-col items-end p-5 ">
+                        <div className="flex flex-col items-end p-5 justify-end ">
                             {/* Ticket Price */}
                             <div className="text-h5 text-grey-900 mb-4">
                                 ${item?.totalPrice || 0}

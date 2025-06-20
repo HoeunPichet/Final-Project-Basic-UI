@@ -17,7 +17,7 @@ const Favorite: React.FC<FavoriteProps> = ({ id, isFavorite, visitorId, isButton
     const handleChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
         const status = e.target.checked ? "FAVORITE" : "UNFAVORITE";
         const museumId = id;
-
+        console.log("status" ,status)
         await updateFavorite({ museumId, status, visitorId });
     }
     
