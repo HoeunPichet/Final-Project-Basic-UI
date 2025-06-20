@@ -19,7 +19,7 @@ export const TourTable: React.FC<PageProps> = async ({ searchParams }) => {
     const page = resolveSearchParams?.page || '1';
     const show = resolveSearchParams?.show || '10';
     const search = resolveSearchParams?.search || '';
-    const status = resolveSearchParams?.status || 'ALL';
+    const status = resolveSearchParams?.tab || 'ALL';
 
     const response = await apiRequest<ApiResponse<TourComponentProps>>(`/tours/filter?page=${page}&size=${show}&search=${search}&statusType=${status}`);
     const tours = response?.payload?.items || [];
@@ -27,7 +27,7 @@ export const TourTable: React.FC<PageProps> = async ({ searchParams }) => {
 
     return (
         <>
-            <table className="my-5">
+            <table className="mb-5">
                 <thead>
                     <tr>
                         <th>NO</th>
@@ -42,20 +42,22 @@ export const TourTable: React.FC<PageProps> = async ({ searchParams }) => {
                     {tours && tours.length > 0 && tours.map((item, idx) => (
                         <tr key={item.tourId}>
                             <td className="text-center">{idx + 1}</td>
-                            <td className="inline-flex h-full items-center gap-2">
-                                <SmartImage
-                                    src={item?.visitor?.profileImageLink || ""}
-                                    fallbackSrc="/profile/default.jpg"
-                                    className="w-8 h-8 rounded-full object-cover border-2 border-grey-100"
-                                    width={25}
-                                    height={25}
-                                    alt={item?.visitor?.fullName || ""}
-                                />
+                            <td className="inline-flex h-14 py-1 items-center gap-2">
+                                <div className="w-8 h-8">
+                                    <SmartImage
+                                        src={item?.visitor?.profileImageLink || ""}
+                                        fallbackSrc="/profile/default.jpg"
+                                        className="w-full h-full rounded-full object-cover border-2 border-grey-100"
+                                        width={25}
+                                        height={25}
+                                        alt={item?.visitor?.fullName || ""}
+                                    />
+                                </div>
                                 <span className="text-p1">{item?.visitor?.fullName || ""}</span>
                             </td>
                             <td className="text-center">${(item?.tourPrice || 0).toFixed(2)}</td>
                             <td className="text-center">{item?.slotAmount || 0}</td>
-                            <td className="text-center">
+                            <td className="text-center h-14 py-1">
                                 {item.status == "REQUEST" && (
                                     <div className="flex items-center gap-2 w-25 mx-auto rounded-full px-3 py-1.5 bg-light-blue">
                                         <ArchiveAdd size={20} className="[&>*]:stroke-blue" />

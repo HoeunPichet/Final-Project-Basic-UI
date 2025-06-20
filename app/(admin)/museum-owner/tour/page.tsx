@@ -27,7 +27,7 @@ export default async function TourPage({
             <Maincard>
                 <Innercard className="pt-0">
                     <TourTabbar />
-                    <div className="flex items-center justify-between w-full gap-5 mt-5">
+                    <div className="flex items-center justify-between w-full gap-5 my-5">
                         <div className="flex gap-2 items-center">
                             <UserTag size={24} className="[&>*]:stroke-primary-700" />
                             <h4 className="text-s1 text-grey-900">Tour</h4>
