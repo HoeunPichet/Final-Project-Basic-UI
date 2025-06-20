@@ -4,112 +4,41 @@ import Pagination from "@/components/feature/lib/pagination";
 import { Showing } from "@/components/feature/lib/showing";
 import { Ticket } from "iconsax-reactjs";
 import Image from "next/image";
-import { FC } from "react";
+import {ApiResponse, PageProps, PaginationProps} from "@/types/response";
+import {apiRequest} from "@/utils/api";
+import {format} from "date-fns";
 
 type TicketProps = {
-    id: number;
-    name: string;
-    ticketPrice: string;
+    bookingId: string;
+    visitorName: string;
+    totalPrice: string;
     ticketType: string;
     ticketStatus: string;
     bookingDate: string;
     expiredDate: string;
 }
 
-const ticketsData: TicketProps[] = [
-    {
-        id: 1,
-        name: "Bunath",
-        ticketPrice: "$25.00",
-        ticketType: "Local",
-        ticketStatus: "Used",
-        bookingDate: "March 12 , 2025",
-        expiredDate: "March 15 , 2025"
-    },
-    {
-        id: 2,
-        name: "Bunath",
-        ticketPrice: "$37.00",
-        ticketType: "Local",
-        ticketStatus: "Used",
-        bookingDate: "March 12 , 2025",
-        expiredDate: "March 15 , 2025"
-    },
-    {
-        id: 3,
-        name: "Bunath",
-        ticketPrice: "$22.00",
-        ticketType: "Local",
-        ticketStatus: "Used",
-        bookingDate: "March 12 , 2025",
-        expiredDate: "March 15 , 2025"
-    },
-    {
-        id: 4,
-        name: "Bunath",
-        ticketPrice: "$30.00",
-        ticketType: "Foreigner",
-        ticketStatus: "Used",
-        bookingDate: "March 12 , 2025",
-        expiredDate: "March 15 , 2025"
-    },
-    {
-        id: 5,
-        name: "Bunath",
-        ticketPrice: "$37.00",
-        ticketType: "Local",
-        ticketStatus: "Used",
-        bookingDate: "March 12 , 2025",
-        expiredDate: "March 15 , 2025"
-    },
-    {
-        id: 6,
-        name: "Bunath",
-        ticketPrice: "$12.00",
-        ticketType: "Foreigner",
-        ticketStatus: "Used",
-        bookingDate: "March 12 , 2025",
-        expiredDate: "March 15 , 2025"
-    },
-    {
-        id: 7,
-        name: "Bunath",
-        ticketPrice: "$37.00",
-        ticketType: "Local",
-        ticketStatus: "Used",
-        bookingDate: "March 12 , 2025",
-        expiredDate: "March 15 , 2025"
-    },
-    {
-        id: 8,
-        name: "Bunath",
-        ticketPrice: "$13.00",
-        ticketType: "Local",
-        ticketStatus: "Used",
-        bookingDate: "March 12 , 2025",
-        expiredDate: "March 15 , 2025"
-    },
-    {
-        id: 9,
-        name: "Bunath",
-        ticketPrice: "$56.00",
-        ticketType: "Foreigner",
-        ticketStatus: "Used",
-        bookingDate: "March 12 , 2025",
-        expiredDate: "March 15 , 2025"
-    },
-    {
-        id: 10,
-        name: "Bunath",
-        ticketPrice: "$27.00",
-        ticketType: "Local",
-        ticketStatus: "Used",
-        bookingDate: "March 12 , 2025",
-        expiredDate: "March 15 , 2025"
-    },
-];
+type TicketComponentProps = {
+    items: TicketProps[];
+    pagination: PaginationProps;
+}
 
-export const TicketTable: FC = () => {
+export const TicketTable: React.FC<PageProps> = async ({ searchParams }) => {
+
+    const resolvedParams = await searchParams;
+    const page = resolvedParams?.page || 1;
+    const size = resolvedParams?.show || 10;
+    const searchQuery = resolvedParams?.search || "";
+
+    const responseTickets = await apiRequest<ApiResponse<TicketComponentProps>>(
+        `/bookings/filter?search=${searchQuery}&page=${page}&size=${size}`
+    );
+
+    const ticketsData = responseTickets?.payload?.items;
+    const paging = responseTickets?.payload?.pagination;
+
+    console.log("tickets:", ticketsData);
+
     return (
         <Innercard>
             <div className="mb-5 flex items-center justify-between">
@@ -137,28 +66,28 @@ export const TicketTable: FC = () => {
                 <tbody>
                     {ticketsData && ticketsData.map((item, index) => (
                         <tr key={index}>
-                            <td className="text-center">{index + 1}</td>
+                            <td className="text-center">{((+page - 1) * +size) + index + 1}</td>
                             <td className="inline-flex h-full items-center gap-2">
                                 <Image
-                                    src={"/profile/man.webp"}
+                                    src={"/profile/default.jpg"}
                                     className="w-8 h-8 rounded-full object-cover border-2 border-grey-100"
                                     width={25}
                                     height={25}
                                     alt="Picture"
                                 />
-                                <span className="text-p1">{item.name}</span>
+                                <span className="text-p1">{item.visitorName}</span>
                             </td>
-                            <td className="text-center">{item.ticketPrice}</td>
-                            <td className="text-center">{item.ticketType}</td>
+                            <td className="text-center">{item.totalPrice}</td>
+                            <td className="text-center">{item?.ticketType ?? "N/A"}</td>
                             <td className="text-center text-primary-700">{item.ticketStatus}</td>
-                            <td className="text-center">{item.bookingDate}</td>
-                            <td className="text-center">{item.expiredDate}</td>
+                            <td className="text-center">{format(new Date(item?.bookingDate), "MMMM d, yyyy")}</td>
+                            <td className="text-center">{format(new Date(item?.expiredDate), "MMMM d, yyyy")}</td>
                         </tr>
                     ))}
                 </tbody>
             </table>
             <div className="flex w-full justify-between items-center gap-5 pt-5 border-t border-grey-100">
-                <Pagination />
+                <Pagination paging={paging} scroll={false} />
                 <Showing />
             </div>
         </Innercard>

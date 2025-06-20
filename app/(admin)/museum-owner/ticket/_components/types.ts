@@ -1,16 +1,16 @@
-export type MonthlyVisitorStat = {
+export type MonthlyTicketTypeStat = {
     month: string;
     tours: number;
     individuals: number;
     fullMonth: string;
 };
 
-export type BookingStatistic = {
+export type TicketSalesStatistic = {
     totalSales: {
         value: number | 0;
         percentageChange: number | 0.0;
     };
-    totalTickets: {
+    totalTicket: {
         value: number;
         percentageChange: number;
     };

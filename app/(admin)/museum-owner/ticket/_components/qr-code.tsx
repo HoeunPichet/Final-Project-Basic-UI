@@ -5,10 +5,8 @@ import { FC } from "react";
 import { SearchCode } from "./search-code";
 import { ScanQR } from "./scan-qr";
 
-
-
 export const QRCode: FC = () => {
-    
+
 
     return (
         <Innercard className="col-span-2 content-start gap-5">

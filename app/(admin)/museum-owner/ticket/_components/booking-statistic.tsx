@@ -1,18 +1,23 @@
+"use client";
+
 import Innercard from "@/components/feature/card/inner-card";
 import {ChartArea} from "lucide-react";
 import {SelectYear} from "@/app/(admin)/museum-owner/visitor/_components/select-year";
 import {Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis} from "recharts";
 import TrendCard from "@/components/feature/card/trend-card";
 import {MoneyRecive, Ticket} from "iconsax-reactjs";
-import {FC} from "react";
-import {BookingStatistic, MonthlyVisitorStat} from "@/app/(admin)/museum-owner/ticket/_components/types";
+import React, { FC } from "react";
+import {
+    TicketSalesStatistic,
+    MonthlyTicketTypeStat
+} from "@/app/(admin)/museum-owner/ticket/_components/types";
 
 interface BookingStatisticProps {
-    monthlyTicketData: MonthlyVisitorStat[];
-    overallTicketData: BookingStatistic;
+    monthlyTicketData: MonthlyTicketTypeStat[];
+    overallTicketData: TicketSalesStatistic;
 }
 
-export const bookingStatistic: FC<BookingStatisticProps> = ({ monthlyTicketData, overallTicketData }) => {
+export const BookingStatistic: FC<BookingStatisticProps> = ({ monthlyTicketData, overallTicketData }) => {
     return (
         <div className="grid grid-cols-3 gap-7">
             {/* Bar Chart */}
@@ -61,7 +66,7 @@ export const bookingStatistic: FC<BookingStatisticProps> = ({ monthlyTicketData,
                                                             style={{ backgroundColor: entry.color }}
                                                         />
                                                         <span className="text-sm text-gray-600">
-                                                            {entry.dataKey === 'local' ? 'Local' : 'Foreigner'}:
+                                                            {entry.dataKey === 'tours' ? 'tours' : 'individuals'}:
                                                             <span className="font-medium ml-1">{(entry.value || 0).toLocaleString()}</span>
                                                         </span>
                                                     </div>
@@ -78,12 +83,12 @@ export const bookingStatistic: FC<BookingStatisticProps> = ({ monthlyTicketData,
                                 }}
                             />
                             <Bar
-                                dataKey="local"
+                                dataKey="tours"
                                 stackId="a"
                                 fill="#B50000"
                             />
                             <Bar
-                                dataKey="foreigner"
+                                dataKey="individuals"
                                 stackId="a"
                                 fill="#FFE6E6"
                             />
@@ -94,7 +99,7 @@ export const bookingStatistic: FC<BookingStatisticProps> = ({ monthlyTicketData,
 
             <div className="w-full grid gap-7">
                 <TrendCard title="Total Sales" amount={ overallTicketData?.totalSales?.value ?? 0 } icon={<MoneyRecive />} percent={ overallTicketData?.totalSales?.percentageChange ?? 0 } />
-                <TrendCard title="Tickets Sold" amount={ overallTicketData?.totalTickets?.value ?? 0 } icon={<Ticket />} percent={ overallTicketData?.totalTickets?.percentageChange ?? 0 } />
+                <TrendCard title="Tickets Sold" amount={ overallTicketData?.totalTicket?.value ?? 0 } icon={<Ticket />} percent={ overallTicketData?.totalTicket?.percentageChange ?? 0 } />
             </div>
         </div>
     );
