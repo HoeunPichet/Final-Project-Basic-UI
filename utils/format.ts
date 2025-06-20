@@ -52,6 +52,26 @@ export const formatRiel = (value: number): string => {
     return formatted;
 };
 
+// Format money "Ex: 10000 -> 10,000.00"
+export const formatDollar = (value: string | number): string => {
+    if (!String(value) || String(value).trim() === "") {
+        return "0.00";
+    }
+
+    const numValue = parseFloat(String(value));
+
+    if (isNaN(numValue)) {
+        return "0.00";
+    }
+
+    const formatter = new Intl.NumberFormat("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+    });
+
+    return formatter.format(numValue);
+};
+
 // Format Date Range
 export const formatDateRange = (start: string, end: string): string => {
     const startDate = new Date(start);
