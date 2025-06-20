@@ -6,9 +6,11 @@ import { MarkMap } from "@/components/feature/lib/mark-map";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { EventProps } from "@/types/events";
-import { Museum } from "@/types/museum";
+import { Museum, MuseumStatProps } from "@/types/museum";
+import { ApiResponse } from "@/types/response";
 import { SchedulesProps } from "@/types/schedules";
 import { TicketInfoProps } from "@/types/ticket";
+import { apiRequest } from "@/utils/api";
 import { formatDate, formatPhoneNumber } from "@/utils/format";
 import {
     Call,
@@ -26,13 +28,19 @@ type MuseumApproveProps = {
     tickets: TicketInfoProps | null;
 };
 
-export const MuseumApprove: React.FC<MuseumApproveProps> = ({
+export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
     museum,
     events,
     schedules,
     tickets,
 }) => {
     const safeEvents = Array.isArray(events) ? events : [];
+
+    const response = await apiRequest<ApiResponse<MuseumStatProps>>(
+        `/favorites/stat/${museum?.museumId}`
+    );
+
+    const stat = response?.payload || null;
 
     return (
         <>
@@ -56,21 +64,21 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = ({
             <div className="grid w-full grid-cols-3 gap-7">
                 <TrendCard
                     title="Total Followers"
-                    amount={1563}
+                    amount={stat?.totalFollowers?.value || 0}
                     icon={<Profile2User />}
-                    percent={15}
+                    percent={stat?.totalFollowers?.percentageChange || 0}
                 />
                 <TrendCard
                     title="New Followers"
-                    amount={48}
+                    amount={stat?.newFollowers?.value || 0}
                     icon={<Profile2User />}
-                    percent={-10}
+                    percent={stat?.newFollowers?.percentageChange || 0}
                 />
                 <TrendCard
                     title="New Bookings"
-                    amount={15}
+                    amount={stat?.newBooking?.value || 0}
                     icon={<Ticket />}
-                    percent={23.5}
+                    percent={stat?.newBooking?.percentageChange || 0}
                 />
             </div>
 

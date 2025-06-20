@@ -37,9 +37,8 @@ export type MuseumDetailProps = {
     schedule?: []; // Assuming it's an array, content type not specified
     createdAt?: string; // ISO date-time string
     updatedAt?: string | null;
-    localPrice?:string | null;
-    foreignPrice?:string | null;
-
+    localPrice?: string | null;
+    foreignPrice?: string | null;
 };
 
 export type FavoriteMuseumProps = {
@@ -101,4 +100,19 @@ export type Museum = {
     isFavorite?: boolean;
     // Add status for MuseumCard compatibility
     status?: string;
+};
+
+export type MuseumStatProps = {
+    totalFollowers?: {
+        value?: number;
+        percentageChange?: number;
+    };
+    newFollowers?: {
+        value?: number;
+        percentageChange?: number;
+    };
+    newBooking?: {
+        value?: number;
+        percentageChange?: number;
+    };
 };
