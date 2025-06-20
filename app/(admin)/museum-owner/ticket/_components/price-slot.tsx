@@ -1,9 +1,15 @@
 import Innercard from "@/components/feature/card/inner-card";
 import { Paypal, Ticket } from "iconsax-reactjs";
-import { FC } from "react"
 import { EditTicket } from "./edit-ticket";
+import {apiRequest} from "@/utils/api";
+import {ApiResponse} from "@/types/response";
+import {TicketInfoProps} from "@/types/ticket";
 
-export const PriceSlot: FC = () => {
+export default async function PriceSlot() {
+    const responseTicket = await apiRequest<ApiResponse<TicketInfoProps>>(`/tickets`);
+    const tickets = responseTicket?.payload || null;
+    console.log("tickets", tickets);
+
     return (
         <Innercard className="gap-5">
             <h6 className="text-s1 text-grey-900">Pricing Slots and Price</h6>
@@ -22,19 +28,26 @@ export const PriceSlot: FC = () => {
                     <dd className="text-p1 text-grey-600">Online only on this site </dd>
                 </dl>
             </div>
-            <p className="text-p2 text-grey-600">Price Ticket</p>
+            <p className="text-p2 text-grey-600">Ticket Price</p>
             <div className="grid grid-cols-2 gap-5">
                 <dl className="rounded-md bg-grey-50 p-3 flex flex-col gap-2">
                     <dt className="text-p2 text-grey-900">Local</dt>
-                    <dd className="text-p1 text-grey-900">4,000 riels/1$</dd>
+                    <dd className="text-p1 text-grey-900">{(tickets?.localPrice || 0)*4000} riels / ${tickets?.localPrice}</dd>
                 </dl>
                 <dl className="rounded-md bg-grey-50 p-3 flex flex-col gap-2">
                     <dt className="text-p2 text-grey-900">Foreigner</dt>
-                    <dd className="text-p1 text-grey-900">20,000 riels/5$</dd>
+                    <dd className="text-p1 text-grey-900">{(tickets?.foreignPrice || 0)*4000} riels / ${tickets?.foreignPrice}</dd>
+                </dl>
+            </div>
+            <p className="text-p2 text-grey-600">Ticket Slots</p>
+            <div className="grid grid-cols-2 gap-5">
+                <dl className="rounded-md bg-grey-50 p-3 flex flex-col gap-2">
+                    <dt className="text-p2 text-grey-900">Total Slots</dt>
+                    <dd className="text-p1 text-grey-900">{tickets?.totalSlot || "N/A"}</dd>
                 </dl>
             </div>
             <div className="flex w-full justify-end">
-                <EditTicket />
+                <EditTicket foreignPrice={tickets?.foreignPrice || 0} localPrice={tickets?.localPrice || 0} totalSlot={tickets?.totalSlot || 0} />
             </div>
 
         </Innercard>
