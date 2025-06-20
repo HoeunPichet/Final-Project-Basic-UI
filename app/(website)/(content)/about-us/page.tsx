@@ -18,10 +18,10 @@ export default function AboutUsPage(): JSX.Element {
                         <h1 className="text-white text-h2 drop-shadow-600">{t("btbClass")}</h1>
                         <div className="w-28 h-1 bg-yellow-600 rounded-full mx-auto"></div>
                         <p className="text-white text-2xl italic text-h4 !font-normal drop-shadow-600">
-                            <q>Coming Together is a beginning. Keeping together is <br></br>progress. Working together is success</q>
+                            <q>{t("p1")} <br></br>{t("p2")}</q>
                         </p>
                         <div className="bg-white/30 border-2 w-fit px-5 py-2 drop-shadow-600 mx-auto rounded-full text-s2 border-white text-white">
-                            Class of 2025
+                            {t("class")}
                         </div>
                     </div>
                 </div>
@@ -35,42 +35,19 @@ export default function AboutUsPage(): JSX.Element {
                 <div className="col-span-8">
                     <div className="text-justify">
                         <h1 className="font-bold text-h2 text-grey-900">
-                            A Few Words About Us
+                            {t("heading")}
                         </h1>
                         <div className="w-47.5 h-1 bg-red-700 rounded-full mb-5"></div>
                         <p className="text-p1 text-justify">
-                            Selamonty is an innovative digital platform created
-                            to bring together museums and cultural experiences
-                            from around the  world in one accessible
-                            space. Our mission is to help people explore and
-                            appreciate the richness of global history, art,
-                            and heritage, no matter where they are.
+                            {t("para1")}
                             <br></br>
-                            The project is developed by a dedicated team of
-                            seven,passionate members, supported and mentored by
-                            three experienced instructors from the
-                            Korea Software HRD Center (KSHRD). Together, we aim
-                            to bridge the gap between cultural
-                            institutions and curious minds by providing a
-                            centralized hub where users can discover treasures,
-                            learn about different cultures, and deepen
-                            their understanding of the world&apos;s diverse
-                            civilizations.{" "}
+                            {t("para2")}
                         </p>
                         <p className="text-p1 text-justify">
-                            At Selamonty, we believe that museums are more than
-                            just buildings; they are windows into the past,
-                            present, and future of humanity. Through
-                            our platform, visitors can explore museum profiles,
-                            view cultural highlights, and gain insights into{" "}
-                            traditions and innovations across
-                            continents.
+                            {t("para3")}
                         </p>
                         <p className="text-p1 text-justify">
-                            Whether you&apos;re planning a visit, conducting
-                            research, or simply exploring out of curiosity,
-                            Selamonty is your gateway to the world&apos;s
-                            culture.
+                            {t("para4")}
                         </p>
                     </div>
                 </div>
@@ -93,11 +70,13 @@ export default function AboutUsPage(): JSX.Element {
                         ></div>
                         <h1>
                             <span className="text-red-700 text-h4">
-                                Global Reach{" "}
+                                {/* Global Reach{" "} */}
+                                {t("goal1")}
                             </span>
                             <span className="text-h6 text-grey-900">
-                                : Showcasing museums from every corner of the
-                                world{" "}
+                                {t("desc1")}
+                                {/* : Showcasing museums from every corner of the
+                                world{" "} */}
                             </span>
                         </h1>
                     </div>
@@ -111,10 +90,12 @@ export default function AboutUsPage(): JSX.Element {
                         ></div>
                         <h1>
                             <span className="text-red-700 text-h4">
-                                Knowledge{" "}
+                                {/* Knowledge{" "} */}
+                                {t("goal2")}
+
                             </span>
                             <span className="text-h6 text-grey-900">
-                                : Verified information you can trust
+                                {t("desc2")}
                             </span>
                         </h1>
                     </div>
@@ -128,10 +109,11 @@ export default function AboutUsPage(): JSX.Element {
                         ></div>
                         <h1>
                             <span className="text-red-700 text-h4">
-                                Stewardship
+                                {/* Stewardship */}
+                                {t("goal3")}
                             </span>
                             <span className="text-h6 text-grey-900">
-                                : Supporting museums through visibility
+                                {t("desc3")}
                             </span>
                         </h1>
                     </div>

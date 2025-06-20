@@ -90,7 +90,21 @@
       "title":"OUR",
       "highlight":"TEAM MEMBERS"
     },
-    "btbClass":"BTB CLASS MEMBER"  
+    "btbClass":"BTB CLASS MEMBER",
+    "p1":"Coming Together is a beginning. Keeping together is ",
+    "p2":"progress. Working together is success",
+    "class":"Class of 2025",
+    "heading":"A Few Words About Us",
+    "para1":"Selamonty is an innovative digital platform created to bring together museums and cultural experiences from around the world in one accessible space. Our mission is to help people explore and appreciate the richness of global history, art, and heritage, no matter where they are.",
+    "para2":"The project is developed by a dedicated team of seven, passionate members, supported and mentored by three experienced instructors from the  Korea Software HRD Center (KSHRD). Together, we aim to bridge the gap between cultural institutions and curious minds by providing a centralized hub where users can discover treasures, learn about different cultures, and deepen their understanding of the world's diverse civilizations.",
+    "para3":"At Selamonty, we believe that museums are more than just buildings; they are windows into the past, present, and future of humanity. Through   our platform, visitors can explore museum profiles, view cultural highlights, and gain insights into traditions and innovations across continents.",
+    "para4":" Whether you&apos;re planning a visit, conducting research, or simply exploring out of curiosity, Selamonty is your gateway to the world's culture.",
+    "goal1":"Global Reach",
+    "desc1":" : Showcasing museums from every corner of the world",
+    "goal2":"Knowledge",
+    "desc2":": Verified information you can trust",
+    "goal3":" Stewardship",
+    "desc3":": Supporting museums through visibility"
   },
    "eventPage":{
    "onGoing":{
