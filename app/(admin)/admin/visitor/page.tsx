@@ -25,11 +25,17 @@ export default async function VisitorPage({ searchParams }: PageProps): Promise<
     const breadcrumbs = ["Home", "Visitor"];
 
     const params = await searchParams;
-    const page = (params?.page && params.page) || "1";
-    const pageSize = (params?.show && params.show) || "10";
+    const page = (params?.page) || "1";
+    const pageSize = (params?.show) || "10";
     const searchQuery = params?.search || "";
+    console.log(searchQuery)
+    
+    const endpoint = `/visitors/booking/filter?search=${searchQuery}&page=${page}&size=${pageSize}`;
 
-    const responseVisitorBooking = await apiRequest<ApiResponse<PaginatedPayload<VisitorBookingPorps>>>(`/visitors/booking/filter?search=${searchQuery}&page=${page}&size=${pageSize}`);
+    const responseVisitorBooking = await apiRequest<
+        ApiResponse<PaginatedPayload<VisitorBookingPorps>>
+    >(endpoint);
+
     const VisitorBooking = responseVisitorBooking?.payload?.items || [];
     const pagination = responseVisitorBooking?.payload?.pagination;
 
@@ -126,7 +132,7 @@ export default async function VisitorPage({ searchParams }: PageProps): Promise<
                                         </td>
                                         <td className="text-center">
                                             <Link
-                                                href={`/admin/visitor/booking/${visitor.email || index
+                                                href={`/admin/visitor/${visitor.email || index
                                                     }`}
                                                 className="mx-auto flex w-fit"
                                             >

@@ -41,7 +41,7 @@ export const VisitorEngagement: React.FC<PageProps> = async ({ searchParams }) =
 
     const resolvedParams = await searchParams;
     const page = resolvedParams?.page || 1;
-    const size = resolvedParams?.size || 10;
+    const size = resolvedParams?.show || 10;
     const searchQuery = resolvedParams?.search || "";
     const reviewType = resolvedParams?.review || "MOST_RECENTLY";
 
