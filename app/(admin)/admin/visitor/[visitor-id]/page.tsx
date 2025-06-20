@@ -2,20 +2,27 @@ import Innercard from '@/components/feature/card/inner-card';
 import Maincard from '@/components/feature/card/main-card';
 import TrendCard from '@/components/feature/card/trend-card';
 import { SearchTable } from '@/components/feature/input/search-table';
-import Pagination from '@/components/feature/lib/pagination';
-import { Showing } from '@/components/feature/lib/showing';
 import { Breadcrumb } from '@/components/layout/breadcrumb'
 import { Bank, Ticket } from 'iconsax-reactjs';
-import React, { JSX } from 'react'
+import React, { JSX, Suspense } from 'react'
 import { VisitorInfo } from '../_components/visitor-info';
 import { ApiResponse, PageProps } from '@/types/response';
 import { apiRequest } from '@/utils/api';
 import { VisitorProps, VisitorStatisticProps } from '@/types/visitor';
+import { BookingMuseum } from '../_components/booking-musuem';
+import { TableSkeleton } from '@/components/feature/fallback/table-skeleton';
 
-export default async function VisitorPage({ params }: PageProps): Promise<JSX.Element> {
+export default async function VisitorPage({ params, searchParams }: PageProps): Promise<JSX.Element> {
     const breadcrumbs = ["Home", "Visitor"];
     const param = await params;
+    const resolveSearchParams = await searchParams;
+
     const visitorId = param?.["visitor-id"] || "";
+    const page = resolveSearchParams?.page || '1';
+    const search = resolveSearchParams?.search || '';
+    const show = resolveSearchParams?.show || '10';
+
+    const suspenseKey = `${page}-${search}-${show}`;
 
     const responseVisitor = await apiRequest<ApiResponse<VisitorProps>>(`/visitors/${visitorId}`);
     const visitor = responseVisitor?.payload || null;
@@ -45,34 +52,9 @@ export default async function VisitorPage({ params }: PageProps): Promise<JSX.El
                         </div>
                         <SearchTable />
                     </div>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>NO</th>
-                                <th className="text-left">MUSEUM NAME</th>
-                                <th>TICKET TYPE</th>
-                                <th>BOOKING TYPE</th>
-                                <th>BOOKING DATE</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {Array.from({ length: 10 }, (_, index) => (
-                                <tr key={index}>
-                                    <td className="text-center">{index + 1}</td>
-                                    <td className="inline-flex h-full items-center gap-2">
-                                        National Museum of Cambodia
-                                    </td>
-                                    <td className="text-center">Local</td>
-                                    <td className="text-center">Individual</td>
-                                    <td className="text-center">May 12 , 2025</td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                    <div className="flex w-full justify-between items-center gap-5 pt-5 border-t border-grey-100">
-                        <Pagination />
-                        <Showing />
-                    </div>
+                    <Suspense key={suspenseKey} fallback={<TableSkeleton column={5} />}>
+                        <BookingMuseum searchParams={searchParams} visitorId={visitorId} />
+                    </Suspense>
                 </Innercard>
             </Maincard>
         </>

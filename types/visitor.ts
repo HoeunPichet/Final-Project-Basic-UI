@@ -42,11 +42,11 @@ export type appUserRegister = {
     updatedAt: string | null;
 };
 
-export type VisitorBookingPorps = {
-    fullName: string;
-    email: string;
-    totalBookings?: number | null;
-    totalTickets?: number | null;
+export type VisitorBookingProps = {
+    museumName: string;
+    ticketType: string;
+    bookingType?: number | null;
+    bookingDate?: number | null;
 };
 
 export type VisitorStatisticProps = {
