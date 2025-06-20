@@ -66,7 +66,7 @@ const config: NextAuthConfig = {
               ...response.data,
               accessToken: response.data.accessToken,
               refreshToken: response.data.refreshToken,
-              accessTokenExpires: response.data.expiresIn ? Date.now() + response.data.expiresIn * 1000 : Date.now() + 60 * 60 * 1000, // Default 1 hour
+              accessTokenExpires: response.data.expiresIn ? Date.now() + response.data.expiresIn * 1000 : Date.now() + 60 * 60 * 100000, // Default 1 hour
             };
           } else {
             return response?.data || null; 
@@ -153,7 +153,7 @@ const config: NextAuthConfig = {
           ...token,
           accessToken: (user as any).accessToken || account.access_token,
           refreshToken: (user as any).refreshToken || account.refresh_token,
-          accessTokenExpires: (user as any).accessTokenExpires || (account.expires_at ? account.expires_at * 1000 : Date.now() + 60 * 60 * 1000),
+          accessTokenExpires: (user as any).accessTokenExpires || (account.expires_at ? account.expires_at * 1000 : Date.now() + 60 * 60 * 100000),
           user: {
             ...(user as any).payload?.user || user,
             // Mark as credentials user

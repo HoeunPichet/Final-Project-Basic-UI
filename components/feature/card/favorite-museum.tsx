@@ -22,8 +22,9 @@ type FavoriteMuseumComponentProps = {
 const FavoriteMuseum: React.FC<FavoriteMuseumComponentProps> = async ({ items }) => {
     const visitorId = await getVisitorId();
 
-    // Filter items to only show favorites
-    const favoriteItems = items.filter(item => item.isFavorite === true);
+    // Don't filter here - let the Favorite component handle the display state
+    // The filtering should happen at the API level or parent component level
+    const favoriteItems = items; // Remove the filter
 
     // Function to get today's opening hours
     const getTodaysHours = (museumHours?: MuseumHours[]): string => {
@@ -60,7 +61,6 @@ const FavoriteMuseum: React.FC<FavoriteMuseumComponentProps> = async ({ items })
         return `${openTime} - ${closeTime}`;
     };
 
-
     return (
         <>
             <div className="grid lg:grid-cols-4 md:grid-cols-3 xl:grid-cols-4 max-w-full gap-7 shrink-0 ">
@@ -77,17 +77,20 @@ const FavoriteMuseum: React.FC<FavoriteMuseumComponentProps> = async ({ items })
                                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                             />
                             {/* Heart Icon - Now Dynamic */}
-                            <div
-                                className="absolute top-1 right-1 p-2"
-                            >
-                                <Favorite id={item?.museumId} isFavorite={item.isFavorite} visitorId={visitorId} />
+                            <div className="absolute top-1 right-1 p-2">
+                                <Favorite 
+                                    id={item?.museumId} 
+                                    isFavorite={item.isFavorite} 
+                                    visitorId={visitorId} 
+                                />
                             </div>
-
                         </div>
+                        
                         {/* Content Section */}
                         <div className="flex flex-col p-4">
                             {/* Dynamic Title */}
                             <h2 className="text-s1 text-grey-900 mb-4 line-clamp-1">{item.museumName}</h2>
+                            
                             {/* Contact Information */}
                             <div className="space-y-3 mb-6">
                                 {/* Email - Only show if available */}
@@ -115,9 +118,14 @@ const FavoriteMuseum: React.FC<FavoriteMuseumComponentProps> = async ({ items })
                                     </div>
                                 </div>
                             </div>
+                            
                             {/* Book Now Button */}
                             <div className="flex justify-end">
-                                <BookingPopup buttonIcon={<Ticket size={24} className="text-white" />} buttonSize="md" buttonVariant="default" />
+                                <BookingPopup 
+                                    buttonIcon={<Ticket size={24} className="text-white" />} 
+                                    buttonSize="md" 
+                                    buttonVariant="default" 
+                                />
                             </div>
                         </div>
                     </div>

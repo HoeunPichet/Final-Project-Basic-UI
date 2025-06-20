@@ -47,7 +47,7 @@ export const PopularMuseum: FC = async () => {
                                                 <span className="text-p3 px-3">Explore</span>
                                             </Button>
                                         </Link>
-                                        <BookingPopup museumId={museum.museumId} Foreigner={museum?.foreignPrice || ""} Local={museum?.localPrice || ""}/>
+                                        <BookingPopup museumId={museum?.museumId} Foreigner={museum?.foreignPrice || ""} Local={museum?.localPrice || ""}/>
                                     </nav>
                                 </div>
                             </div>
