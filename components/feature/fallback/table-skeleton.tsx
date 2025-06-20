@@ -1,4 +1,4 @@
-export const TableSkeleton: React.FC = ({ column = 5, row = 10 }: { column?: number, row?: number }) => {
+export const TableSkeleton: React.FC<{ column?: number, row?: number }> = ({ column = 5, row = 10 }) => {
     return (
         <div className="w-full h-fit rounded-md border">
             <table className="default w-full divide-y table-fixed animate-pulse">

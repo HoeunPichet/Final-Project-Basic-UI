@@ -10,10 +10,11 @@ import StarRating from "../../../../../components/feature/lib/star-rating";
 import { AnimatedSection } from "../../../../../components/feature/animation/animation-section";
 import { MuseumDetailProps } from "@/types/museum";
 import { BookingPopup } from "@/components/feature/dialog/booking-server";
-// import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
+
 
 export const PopularMuseum: FC = async () => {
-    // const t = useTranslations('popular-museum');
+    const t = await getTranslations("explore")
     const lborder: string = "border-l-0 sm:border-l lg:border-l-0 xl:border-l border-t sm:border-t-0 lg:border-t xl:border-t-0";
     const rborder: string = "border-r-0 sm:border-r lg:border-r-0 xl:border-r border-t sm:border-t-0 lg:border-t xl:border-t-0";
     const response = await apiRequest<ApiResponse<{ items: MuseumDetailProps[] }>>(`/museums/filter?page=1&size=4&status=APPROVED&museumSort=popular`);
@@ -88,7 +89,7 @@ export const PopularMuseum: FC = async () => {
                     <div className="w-24 h-24 bg-grey-50 rounded-full flex items-center justify-center mb-4">
                         <Bank size={40} className="[&>*]:stroke-grey-800" />
                     </div>
-                    <h3 className="text-h6 font-medium text-grey-800 mb-2">No museums found</h3>
+                    <h3 className="text-h6 font-medium text-grey-800 mb-2">{t("museumNotFound")}</h3>
                 </div>
             }
         </>

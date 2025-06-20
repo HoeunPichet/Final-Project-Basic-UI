@@ -33,7 +33,7 @@ export const Comment: React.FC<ReviewParamProps> = async ({ searchParams, museum
                         <div key={item.reviewId} className="flex flex-col w-full gap-7 py-8 border-b border-grey-300">
                             <div className="flex w-full justify-between items-center gap-5">
                                 <div className="flex items-center gap-3">
-                                    <SmartImage src={item?.profileImageLink || ""} className="object-cover border w-13 h-13 rounded-full" width={50} height={50} alt={item?.fullName || ""} />
+                                    <SmartImage src={item?.profileImageLink || ""} fallbackSrc="/profile/default.jpg" className="object-cover border w-13 h-13 rounded-full" width={50} height={50} alt={item?.fullName || ""} />
                                     <div className="flex flex-col">
                                         <h5 className="text-h5 text-grey-900 whitespace-nowrap">{item?.fullName || ""}</h5>
                                         <p className="text-p1 text-grey-900 whitespace-nowrap">{(item.updatedAt ? formatDate(item.updatedAt) : formatDate(item.createdAt || "")) || ""}</p>

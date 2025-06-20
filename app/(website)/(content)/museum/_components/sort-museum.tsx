@@ -1,10 +1,12 @@
 "use client"
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useTranslations } from "next-intl";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { FC } from "react";
 
 export const SortMuseum: FC = () => {
+    const t = useTranslations("museumPage")
     const router = useRouter();
     const pathname = usePathname();
     const searchParams = useSearchParams();
@@ -33,8 +35,8 @@ export const SortMuseum: FC = () => {
                         <SelectValue placeholder="Latest" />
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="latest">Latest</SelectItem>
-                        <SelectItem value="popular">Popular</SelectItem>
+                        <SelectItem value="latest">{t("pop")}</SelectItem>
+                        <SelectItem value="popular">{t("las")}</SelectItem>
                     </SelectContent>
                 </Select>
             </div>

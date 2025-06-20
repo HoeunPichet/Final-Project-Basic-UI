@@ -1,4 +1,3 @@
-import { auth } from "@/auth";
 import Innercard from "@/components/feature/card/inner-card";
 import Maincard from "@/components/feature/card/main-card";
 import TrendCard from "@/components/feature/card/trend-card";
@@ -6,7 +5,10 @@ import { SearchTable } from "@/components/feature/input/search-table";
 import Pagination from "@/components/feature/lib/pagination";
 import { Showing } from "@/components/feature/lib/showing";
 import { Breadcrumb } from "@/components/layout/breadcrumb";
-import { PageProps } from "@/types/response";
+import { OverviewAdminProps } from "@/types/overview";
+import { ApiResponse, PageProps, PaginatedPayload, } from "@/types/response";
+import { VisitorBookingPorps } from "@/types/visitor";
+import { apiRequest } from "@/utils/api";
 import { InfoCircle, Profile2User, Ticket } from "iconsax-reactjs";
 import Image from "next/image";
 import Link from "next/link";
@@ -21,61 +23,25 @@ declare module "next-auth" {
 
 export default async function VisitorPage({ searchParams }: PageProps): Promise<JSX.Element> {
     const breadcrumbs = ["Home", "Visitor"];
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    let visitors: any[] = [];
-    let pagination = {
-        totalItems: 0,
-        totalPages: 1,
-        currentPage: 1,
-        pageSize: 10,
-    };
-    const session = await auth();
-    // console.log("Session are:", session);
-    const token = session?.user?.payload?.token;
-    // console.log("The token is:", token);
-    if (token) {
-        try {
-            const params = await searchParams;
-            const page = (params?.page && params.page) || "1";
-            const pageSize = (params?.show && params.show) || "10";
-            const searchQuery = params?.search || "";
-            const endpoint = searchQuery ? "http://34.143.146.124:9125/api/v1/visitors/booking/filter" : "http://34.143.146.124:9125/api/v1/visitors/booking";
-            const res = await fetch(`${endpoint}?page=${page}&size=${pageSize}${searchQuery ? `&search=${searchQuery}` : ""}`, {
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                    'Content-Type': "application/json"
-                }
 
-            });
-            // console.log("API request URL:", `${endpoint}?page=${page}&size=${pageSize}${searchQuery ? `&search=${encodeURIComponent(searchQuery)}` : ""}`);
-            // console.log("API status:", res.status);
-            if (!res.ok) {
-                throw new Error(`HTTP error! status: ${res.status}`);
-            }
-            const data = await res.json();
-            // console.log("Fetched data:", data.payload.items);
-            visitors = data.payload.items || [];
-            pagination = data.payload.pagination || pagination;
+    const params = await searchParams;
+    const page = (params?.page) || "1";
+    const pageSize = (params?.show) || "10";
+    const searchQuery = params?.search || "";
+    console.log(searchQuery)
+    
+    const endpoint = `/visitors/booking/filter?search=${searchQuery}&page=${page}&size=${pageSize}`;
 
+    const responseVisitorBooking = await apiRequest<
+        ApiResponse<PaginatedPayload<VisitorBookingPorps>>
+    >(endpoint);
 
+    const VisitorBooking = responseVisitorBooking?.payload?.items || [];
+    const pagination = responseVisitorBooking?.payload?.pagination;
 
-        } catch (error) {
-            console.log('Fetch Error:', error);
-        }
-    }
-    //fetching for trendcard
-    const res1 = await fetch("http://34.143.146.124:9125/api/v1/visitors/admin/stat", {
-        headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': "Application/json"
-        }
-    })
-    // console.log("The total data is :", res1)
-    const data1 = await res1.json();
-    console.log(data1)
-    const totalVisitors = data1.payload.totalVisitors;
-    const newVisitors = data1.payload.newVisitors;
-    const newBooking = data1.payload.newBooking;
+    const responseVisitorStats = await apiRequest<ApiResponse<OverviewAdminProps>>("/visitors/admin/stat");
+    const visitorstats = responseVisitorStats?.payload || null;
+
     return (
         <>
             <Breadcrumb main="User Management" items={breadcrumbs} />
@@ -83,21 +49,27 @@ export default async function VisitorPage({ searchParams }: PageProps): Promise<
                 <div className="grid w-full grid-cols-3 gap-7">
                     <TrendCard
                         title="New Visitors"
-                        amount={newVisitors.value}
+                        amount={visitorstats?.newVisitors?.value || 0}
                         icon={<Profile2User />}
-                        percent={newVisitors.percentageChange}
+                        percent={
+                            visitorstats?.newVisitors?.percentageChange || 0
+                        }
                     />
                     <TrendCard
                         title="Total Visitors"
-                        amount={totalVisitors.value}
+                        amount={visitorstats?.totalVisitors?.value || 0}
                         icon={<Profile2User />}
-                        percent={totalVisitors.percentageChange}
+                        percent={
+                            visitorstats?.totalVisitors?.percentageChange || 0
+                        }
                     />
                     <TrendCard
                         title="Total Bookings"
-                        amount={newBooking.value}
+                        amount={visitorstats?.newBooking?.value || 0}
                         icon={<Ticket />}
-                        percent={newBooking.percentageChange}
+                        percent={
+                            visitorstats?.newBooking?.percentageChange || 0
+                        }
                     />
                 </div>
 
@@ -124,14 +96,17 @@ export default async function VisitorPage({ searchParams }: PageProps): Promise<
                             </tr>
                         </thead>
                         <tbody>
-                            {visitors.length > 0 ? (
-                                visitors.map((visitor, index) => (
+                            {VisitorBooking.length > 0 ? (
+                                VisitorBooking.map((visitor, index) => (
                                     <tr key={visitor.email || index}>
                                         <td className="text-center">
-                                            {(pagination.currentPage - 1) *
+                                            {pagination
+                                                ? (pagination.currentPage -
+                                                    1) *
                                                 pagination.pageSize +
                                                 index +
-                                                1}
+                                                1
+                                                : index + 1}
                                         </td>
                                         <td className="inline-flex h-full items-center gap-2">
                                             <Image
@@ -157,9 +132,8 @@ export default async function VisitorPage({ searchParams }: PageProps): Promise<
                                         </td>
                                         <td className="text-center">
                                             <Link
-                                                href={`/admin/visitor/booking/${
-                                                    visitor.email || index
-                                                }`}
+                                                href={`/admin/visitor/${visitor.email || index
+                                                    }`}
                                                 className="mx-auto flex w-fit"
                                             >
                                                 <InfoCircle

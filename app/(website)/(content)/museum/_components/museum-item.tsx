@@ -11,6 +11,7 @@ import { EmptyMuseum } from "./empty-museum";
 import { SortMuseum } from "./sort-museum";
 import { AnimatedSection } from "@/components/feature/animation/animation-section";
 import { getVisitorId } from "@/utils/session";
+import { getTranslations } from "next-intl/server";
 
 type MuseumProps = {
     museumId: number;
@@ -33,6 +34,7 @@ type MuseumComponentProps = {
 };
 
 export const MuseumItem: React.FC<PageProps> = async ({ searchParams }) => {
+    const t = await getTranslations("museumPage")
     const resolvedSearchParams = await searchParams;
     const page = resolvedSearchParams?.page || "";
     const category = resolvedSearchParams?.category || "";
@@ -51,7 +53,7 @@ export const MuseumItem: React.FC<PageProps> = async ({ searchParams }) => {
                 <ShowAmount paging={paging} />
                 <SortMuseum />
             </div>
-            {(!museums || museums.length === 0) && <EmptyMuseum />}
+            {(!museums || museums.length === 0) && <EmptyMuseum title={t("noMuseum")} description={t("desc")} />}
 
             {(museums && museums.length > 0) && (
                 <>

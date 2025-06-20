@@ -5,7 +5,9 @@ import { MENTORS } from "@/constants/mentors-data";
 import MemberCard from "./_components/member-card";
 import { MEMBERS } from "@/constants/members-data";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 export default function AboutUsPage(): JSX.Element {
+    const t = useTranslations("aboutUsPage")
     return (
         <>
             {/* Banner Section */}
@@ -13,7 +15,7 @@ export default function AboutUsPage(): JSX.Element {
                 <Image src={"/images/us.jpg"} className="w-full h-[33rem] object-cover" width={1440} height={534} alt="BTB Member" />
                 <div className="absolute top-0 left-0 bg-black/40 w-full h-full flex justify-center items-center">
                     <div className="grid gap-5 text-center">
-                        <h1 className="text-white text-h2 drop-shadow-600">BTB CLASS MEMBER</h1>
+                        <h1 className="text-white text-h2 drop-shadow-600">{t("btbClass")}</h1>
                         <div className="w-28 h-1 bg-yellow-600 rounded-full mx-auto"></div>
                         <p className="text-white text-2xl italic text-h4 !font-normal drop-shadow-600">
                             <q>Coming Together is a beginning. Keeping together is <br></br>progress. Working together is success</q>

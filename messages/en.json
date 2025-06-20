@@ -17,7 +17,27 @@
      },
       "stepInto":"Step into the museum",
       "with":"with",
-      "selaMonty":"SelaMonty"
+      "selaMonty":" SelaMonty",
+      "copyright":"© 2025 Korea Software HRD Center | All Rights Reserved",
+      "Explore":"Explore",
+      "address":"Address",
+      "sponsor":"Sponsor",
+      "contact":"Contact",
+      "meaning":"Where art meets emotion and time slows down.",
+      "buttonEx":"Explore",
+      "searching":"What are you looking for?",
+      "museumNotFound":"No museums found",
+      "noEventFound":"No events found",
+      "address1":"#12, St 323, Sangkat Boeung Kak II, Khan Toul Kork, Phnom Penh, Cambodia.",
+      "rock":"Solid Stone, Eternal Memory",
+      "home":"Home",
+      "museum": "Museum",
+     "event": "Event",
+     "aboutUs": "About us",
+     "faq": "FAQ",
+     "readmore":"Read more"
+
+
 
   },
   "museumPage":{
@@ -32,7 +52,17 @@
    "museumCollection":{
       "title":"Museum",
       "highlight":"Collections"
-   }
+   },
+   "exploreCollection":"Explore Our Collection",
+   "express":"Discover thousands of artworks spanning centuries of human creativity and expression.",
+   "distance":"Distance:",
+   "noMuseum":"No museums found",
+   "desc":"Try adjusting your search location or distance",
+   "pop":"Popular",
+   "las":"Lastest",
+   "search1":"Search for",
+   "placeholder":" Search by title...",
+   "catego":"All catetories"
    
   },
   "aboutUsPage":{
@@ -58,9 +88,7 @@
     {
       "title":"OUR",
       "highlight":"TEAM MEMBERS"
-    }  
-
+    },
+    "btbClass":"BTB CLASS MEMBER"  
   }
-
-  
 }

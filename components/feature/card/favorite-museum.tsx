@@ -1,9 +1,9 @@
-import { BookingPopup } from "../dialog/booking-popup";
 import { Clock, Location, Message, Ticket } from "iconsax-reactjs";
 import MuseumImage from "./museum-image";
 import Favorite from "../button/favorite";
 import { getVisitorId } from "@/utils/session";
 import { FavoriteMuseumProps } from "@/types/museum";
+import { BookingPopup } from "../dialog/booking-server";
 
 // Add this type for museum hours
 type MuseumHours = {

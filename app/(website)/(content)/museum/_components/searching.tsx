@@ -3,10 +3,12 @@
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { SearchNormal } from "iconsax-reactjs";
+import { useTranslations } from "next-intl";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { FC } from "react";
 
 export const Searching: FC = () => {
+    const t = useTranslations("museumPage")
     const router = useRouter();
     const pathname = usePathname();
     const searchParams = useSearchParams();
@@ -37,7 +39,7 @@ export const Searching: FC = () => {
     return (
         <form onSubmit={(e) => handleSubmit(e)} className="w-full grid gap-2">
             <Label htmlFor="title">
-                Search for
+                {t("search1")}
             </Label>
             <div className="bg-grey-50 w-full relative rounded-sm h-12 flex items-center px-1">
                 <input
@@ -45,7 +47,7 @@ export const Searching: FC = () => {
                     type="text"
                     name="search"
                     className="outline-none px-3 w-full placeholder:text-grey-400"
-                    placeholder="Search by title..."
+                    placeholder={t("placeholder")}
                 />
                 <Button size={"icon"}>
                     <SearchNormal size={18} />

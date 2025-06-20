@@ -10,6 +10,7 @@ import { convertTo12Hour } from '@/utils/format';
 import { EmptyMuseum } from './empty-museum';
 import { AnimatedSection } from '@/components/feature/animation/animation-section';
 import { getVisitorId } from '@/utils/session';
+import { getTranslations } from 'next-intl/server';
 
 export type MuseumAreaProps = {
     museumId: string;
@@ -25,6 +26,7 @@ export type MuseumAreaProps = {
 }
 
 const MuseumArea: React.FC<PageProps> = async ({ searchParams }) => {
+    const t = await getTranslations("museumPage")
     const resolvedSearchParams = await searchParams;
     const lat = resolvedSearchParams?.lat || "";
     const lng = resolvedSearchParams?.lng || "";
@@ -34,10 +36,9 @@ const MuseumArea: React.FC<PageProps> = async ({ searchParams }) => {
 
     const responseMuseum = await apiRequest<ApiResponse<MuseumAreaProps[]>>(`/museums/nearby?lat=${lat}&lng=${lng}&distance=${distance}`);
     const museums = responseMuseum?.payload || [];
-
     return (
         <>
-            {(!museums || museums.length === 0) && <EmptyMuseum description="Try adjusting your search location or distance" />}
+            {(!museums || museums.length === 0) && <EmptyMuseum title={t("noMuseum")} description={t("desc")} />}
             {(museums && museums.length > 0) && (
                 <div className="grid lg:grid-cols-2 w-full gap-7 xl:gap-10">
                     {museums.map(item => (

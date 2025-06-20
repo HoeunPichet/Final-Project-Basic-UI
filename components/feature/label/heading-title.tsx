@@ -1,7 +1,7 @@
 "use client"
 
 import React from 'react';
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 type HeadingTitleProps = {
     title?: string;
@@ -28,11 +28,13 @@ const HeadingTitle: React.FC<HeadingTitleProps> = ({
     const displayTitle = titleKey ? t(titleKey) : title;
     const displayHighlight = highlightKey ? t(highlightKey) : highlight;
 
+    const locale = useLocale();
+
     return (
         <h1 className={`text-h4 ${className}`}>
             {first && (
                 <>
-                    <span className="text-grey-900">{displayTitle} </span>{' '}
+                    <span className="text-grey-900">{displayTitle}</span>{locale == 'kh' ? '' : ' '}
                     {displayHighlight &&
                         <span className="text-primary-700 underline underline-offset-4">{displayHighlight}</span>
                     }
@@ -42,7 +44,7 @@ const HeadingTitle: React.FC<HeadingTitleProps> = ({
                 <>
                     {displayHighlight &&
                         <>
-                            <span className="text-primary-700 underline underline-offset-4">{displayHighlight}</span>{' '}
+                            <span className="text-primary-700 underline underline-offset-4">{displayHighlight}</span>{locale == 'kh' ? '' : ' '}
                         </>
                     }
                     <span className="text-grey-900">{displayTitle}</span>

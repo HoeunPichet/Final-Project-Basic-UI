@@ -34,7 +34,9 @@ export const MuseumHeader: React.FC<{ visitorId: string | null, payload: MuseumD
                 <h2 className="drop-shadow-300 text-h2 text-white">{payload?.name || ""}</h2>
                 <div className="bg-white border-t-4 border-primary-700 px-10 shadow-600 h-26 rounded-xl flex items-center justify-between">
                     <div className="flex items-center gap-5">
-                        <SmartImage src={payload?.logoLink || ""} width={57} height={68} alt={payload?.name || ""} />
+                        <div className="h-16 w-16">
+                            <SmartImage src={payload?.logoLink || ""} className="!bg-grey-50 w-full h-full object-cover rounded-md" width={57} height={68} alt={payload?.name || ""} />
+                        </div>
                         <div className="flex items-center gap-1">
                             <StarRating rating={payload?.review?.averageRating || 0} />
                         </div>
