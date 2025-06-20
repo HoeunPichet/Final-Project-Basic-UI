@@ -1,11 +1,11 @@
 "use client"
 import Innercard from "@/components/feature/card/inner-card";
 import TrendCard from "@/components/feature/card/trend-card";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { MoneyRecive, Ticket } from "iconsax-reactjs";
 import { ChartArea } from "lucide-react";
 import { FC } from "react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import {SelectYear} from "@/app/(admin)/museum-owner/visitor/_components/select-year";
 
 const ticketData = [
     { month: 'Jan', local: 320, foreigner: 180 },
@@ -33,15 +33,7 @@ export const TicketChart: FC = () => {
                         <h6 className="text-s2 text-grey-900">Booking Analytics</h6>
                     </div>
                     <div className="">
-                        <Select name="booking">
-                            <SelectTrigger className="w-full !h-10">
-                                <SelectValue placeholder="This Year" />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="1">This Year</SelectItem>
-                                <SelectItem value="2">Last Year</SelectItem>
-                            </SelectContent>
-                        </Select>
+                        <SelectYear name={"booking"} />
                     </div>
                 </div>
 
