@@ -6,12 +6,13 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, Di
 import { Calendar, Edit, Trash } from "iconsax-reactjs";
 import { MoreHorizontal } from "lucide-react";
 import Link from "next/link";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useTransition } from "react";
 import { formatDate } from "@/utils/format";
 import { AnimatedSection } from "@/components/feature/animation/animation-section";
 import { EmptyEvent } from "@/app/(website)/(content)/events/_components/empty-event";
 import { EventProps } from "@/types/events";
 import { SmartImage } from "../fallback/smart-image";
+import { useTranslations } from "next-intl";
 
 type EventComponentProps = {
     items: EventProps[];
@@ -24,6 +25,7 @@ const Events: React.FC<EventComponentProps> = ({
     isMuseumOwner = false,
     onDelete = () => { },
 }) => {
+    const t = useTranslations("eventPage")
     const [openMenuId, setOpenMenuId] = useState<string | null>(null);
     const [isDeleting, setIsDeleting] = useState<string | null>(null);
     const menuRefs = useRef<{ [key: string]: HTMLDivElement | null }>({});
@@ -66,7 +68,7 @@ const Events: React.FC<EventComponentProps> = ({
 
     return (
         <>
-            {(!items || items.length === 0) && <EmptyEvent />}
+            {(!items || items.length === 0) && <EmptyEvent title={t("noEvent")} description={t("desc")}/>}
 
             {(items && items.length > 0) && (
                 <>

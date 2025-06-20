@@ -2,7 +2,7 @@ import { GuideProps } from "./guide";
 
 export type TourProps = {
     tourId?: string;
-    guides?: GuideProps[];
+    guides?: { guide: GuideProps }[];
     visitor?: {
         visitorId?: string;
         appUserRegister?: {

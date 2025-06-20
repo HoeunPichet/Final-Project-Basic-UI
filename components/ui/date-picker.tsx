@@ -1,8 +1,6 @@
 "use client"
-
 import * as React from "react"
 import { CalendarIcon } from "lucide-react"
-
 import { Button } from "@/components/ui/button"
 import { Calendars } from "@/components/ui/calendar"
 import { Input } from "@/components/ui/input"
@@ -11,7 +9,7 @@ import {
     PopoverContent,
     PopoverTrigger,
 } from "@/components/ui/popover"
-
+import { useTranslations } from "next-intl"
 interface DatePickerProps {
     id?: string;
     name?: string;
@@ -39,6 +37,7 @@ function formatDate(date: Date | undefined) {
 }
 
 function isValidDate(date: Date | undefined) {
+  
     if (!date) {
         return false
     }
@@ -51,14 +50,15 @@ export const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(({
     disabled = false,
     onChange,
     onBlur,
-    placeholder = "Select date",
+    placeholder,
     className = "",
     value: controlledValue,
     defaultValue,
     ...props
 }, ref) => {
     const [open, setOpen] = React.useState(false)
-
+    const t = useTranslations("eventPage")
+    const defaultPlaceholder = placeholder || t("holder")
     // Initialize date from controlled value, defaultValue, or default
     const getInitialDate = () => {
         if (controlledValue) {
@@ -132,7 +132,7 @@ export const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(({
                     id={id}
                     name={name}
                     value={inputValue}
-                    placeholder={placeholder}
+                    placeholder={defaultPlaceholder}
                     className={`bg-background pr-10 ${className}`}
                     disabled={disabled}
                     onChange={handleInputChange}

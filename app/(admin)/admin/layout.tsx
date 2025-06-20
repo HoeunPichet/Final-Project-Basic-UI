@@ -40,7 +40,7 @@ export default async function DashboardLayout({
                             showForRoles={["ADMIN"]}
                             autoRequestDelay={3000}
                         />
-                        <Suspense fallback={<div>Loading...</div>}>
+                        <Suspense fallback={null}>
                             {children}
                         </Suspense>
                     </main>
