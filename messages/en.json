@@ -100,7 +100,12 @@
    "upComing":{
       "title":"Events",
       "highlight":"Upcoming"
-   }
+   },
+   "filter":"Filter Date",
+   "holder":"Select date",
+    "noEvent":"No events found",
+    "desc":"Try adjusting your search criteria or filters." 
+
 
    }
 
