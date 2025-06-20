@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { RightDrawer } from "@/components/layout/right-drawer";
 import Image from "next/image";
 import { getUserRole } from "@/utils/session";
+import DirectNotificationPermission from "@/components/feature/onesignal/DirectNotificationPermissionProps";
 
 export default async function DashboardLayout({
     children,
@@ -15,7 +16,7 @@ export default async function DashboardLayout({
 
     return (
         <>
-            {role == "ROLE_ADMIN" &&
+            {role == "ROLE_ADMIN" && (
                 <SidebarProvider>
                     <AppSidebar />
                     <main className="w-full">
@@ -32,19 +33,37 @@ export default async function DashboardLayout({
                                 </div>
                             </div>
                         </div>
+
+                        <DirectNotificationPermission
+                            appId={process.env.NEXT_PUBLIC_ONESIGNAL_APP_ID!}
+                            userRole="ADMIN"
+                            showForRoles={["ADMIN"]}
+                            autoRequestDelay={3000}
+                        />
                         <Suspense fallback={<div>Loading...</div>}>
                             {children}
                         </Suspense>
                     </main>
                 </SidebarProvider>
-            }
-            {role != "ROLE_ADMIN" &&
+            )}
+            {role != "ROLE_ADMIN" && (
                 <div className="w-full h-screen flex flex-col gap-3 items-center justify-center">
-                    <h5 className="text-h5 text-primary-700">Permission Denied</h5>
-                    <p className="text-grey-800">You don&apos;t have permission to view this feature.</p>
-                    <Image src={"/images/unauthorize.jpg"} className="h-1/2 max-h-72 w-auto" width={2000} height={2000} alt="Access Denied" priority />
+                    <h5 className="text-h5 text-primary-700">
+                        Permission Denied
+                    </h5>
+                    <p className="text-grey-800">
+                        You don&apos;t have permission to view this feature.
+                    </p>
+                    <Image
+                        src={"/images/unauthorize.jpg"}
+                        className="h-1/2 max-h-72 w-auto"
+                        width={2000}
+                        height={2000}
+                        alt="Access Denied"
+                        priority
+                    />
                 </div>
-            }
+            )}
         </>
-    )
+    );
 }

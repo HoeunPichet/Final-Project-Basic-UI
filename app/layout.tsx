@@ -28,7 +28,7 @@ export const metadata: Metadata = {
         title: "SelaMonty",
         description:
             "Explore world-class art, science and historical artifacts in our immersive digital museum experience",
-        images: ['/logo.svg'],
+        images: ["/logo.svg"],
         url: siteUrl,
         siteName: "SelaMonty",
         type: "website",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
         description:
             "Explore world-class art, science and historical artifacts in our immersive digital museum experience",
         creator: "@btbteam",
-        images: ['/logo.svg'],
+        images: ["/logo.svg"],
     },
 
     // Application icon
@@ -102,10 +102,10 @@ export const viewport: Viewport = {
 function getFontClassName(locale: string): string {
     // Use Kantumruy Pro for Khmer locale, Satoshi for others
     switch (locale) {
-        case 'km': // Khmer
-        case 'kh': // Alternative Khmer code
+        case "km": // Khmer
+        case "kh": // Alternative Khmer code
             return kantumruyPro.className;
-        case 'en':
+        case "en":
         default:
             return satoshi.className;
     }
@@ -126,6 +126,13 @@ export default async function RootLayout({
     return (
         <html lang={locale}>
             <head>
+                {/* OneSignal SDK - MOVED HERE INSIDE HEAD */}
+                <script
+                    src="https://cdn.onesignal.com/sdks/OneSignalSDK.js"
+                    async
+                ></script>
+
+                {/* Existing structured data */}
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{
@@ -148,13 +155,12 @@ export default async function RootLayout({
             <SessionWrapper>
                 <body className={`text-p1 bg-white ${fontClassName}`}>
                     <NextIntlClientProvider messages={messages} locale={locale}>
-                        <Providers>
-                            {children}
-                        </Providers>
+                        <Providers>{children}</Providers>
                     </NextIntlClientProvider>
-                    <Toaster position="top-right"  // Position options
-                        expand={true}         // Expand on hover
-                        richColors={true}     // Enable rich colors
+                    <Toaster
+                        position="top-right"
+                        expand={true}
+                        richColors={true}
                     />
                 </body>
             </SessionWrapper>
