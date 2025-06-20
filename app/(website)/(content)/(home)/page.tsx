@@ -11,9 +11,10 @@ import ExploreSkeleton from "./_components/explore-skeleton";
 import { MuseumEventGroup } from "./_components/museum-event-group";
 import { MuseumEventSkeleton } from "./_components/museum-event-skeleton";
 import { AnimatedSection } from "@/components/feature/animation/animation-section";
-
+import { getTranslations } from "next-intl/server";
 
 export default async function ExplorePage() {
+    const t = await getTranslations("explore");
     return (
         <>
             <Suspense fallback={<ExploreSkeleton />}>
@@ -24,18 +25,28 @@ export default async function ExplorePage() {
                         <div className="absolute z-10 top-1/2 left-10 lg:left-1/10 -translate-y-1/2 flex flex-col gap-5">
                             <h2 className="flex flex-col gap-2 text-grey-900 text-h1">
                                 <AnimatedSection>
-                                    <p>Step into the museum</p>
-                                    <span>with <span className="text-primary-700">SelaMonty</span></span>
+                                    <p>{t("stepInto")}</p>
+                                    <span>
+                                        {t("with")}
+                                        <span className="text-primary-700">
+                                            {t("selaMonty")}
+                                        </span>
+                                    </span>
                                 </AnimatedSection>
                             </h2>
                             <AnimatedSection delay={100}>
-                                <p className="text-p1">Where art meets emotion and time slows down.</p>
+                                <p className="text-p1">
+                                    {t("meaning")}
+                                </p>
                             </AnimatedSection>
                             <AnimatedSection delay={200}>
                                 <Link href="/museum" className="w-fit">
                                     <Button variant={"outline"} size={"md"}>
-                                        Explore
-                                        <ArrowRight size={24} className="stroke-primary-700" />
+                                        {t("buttonEx")}
+                                        <ArrowRight
+                                            size={24}
+                                            className="stroke-primary-700"
+                                        />
                                     </Button>
                                 </Link>
                             </AnimatedSection>
@@ -51,10 +62,23 @@ export default async function ExplorePage() {
                         {/* Popular Museum Section */}
                         <section className="flex flex-col gap-12 w-full pd-screen">
                             <div className="flex w-full items-center justify-between gap-5">
-                                <HeadingTitle title="Popular" highlight="Museum" />
-                                <Link href="/museum" className="w-fit text-primary-700 flex gap-2 group">
-                                    <span className="text-p1 transition-all group-hover:font-bold">Read more</span>
-                                    <ArrowRight size={24} className="stroke-primary-700 [&>*]:transition-all group-hover:[&>*]:stroke-2" />
+                                <HeadingTitle
+                                    titleKey="popularMuseum.title"
+                                    highlightKey="popularMuseum.highlight"
+                                    namespace="explore"
+                                    first={true}
+                                />{" "}
+                                <Link
+                                    href="/museum"
+                                    className="w-fit text-primary-700 flex gap-2 group"
+                                >
+                                    <span className="text-p1 transition-all group-hover:font-bold">
+                                        Read more
+                                    </span>
+                                    <ArrowRight
+                                        size={24}
+                                        className="stroke-primary-700 [&>*]:transition-all group-hover:[&>*]:stroke-2"
+                                    />
                                 </Link>
                             </div>
                             <div className="grid lg:grid-cols-2 gap-x-6 gap-y-10">
@@ -67,7 +91,12 @@ export default async function ExplorePage() {
                         {/* Museum Event Section */}
                         <section className="flex flex-col gap-12 w-full pd-screen">
                             <div className="flex w-full items-center justify-between gap-5">
-                                <HeadingTitle title="Museum's" highlight="Event" />
+                                <HeadingTitle
+                                    titleKey="museumEvent.title"
+                                    highlightKey="museumEvent.highlight"
+                                    namespace="explore"
+                                    first={true}
+                                />
                             </div>
                             <Suspense fallback={<MuseumEventSkeleton />}>
                                 <MuseumEventGroup />

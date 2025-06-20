@@ -5,7 +5,9 @@ import { MENTORS } from "@/constants/mentors-data";
 import MemberCard from "./_components/member-card";
 import { MEMBERS } from "@/constants/members-data";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 export default function AboutUsPage(): JSX.Element {
+    const t = useTranslations("aboutUsPage")
     return (
         <>
             {/* Banner Section */}
@@ -13,7 +15,7 @@ export default function AboutUsPage(): JSX.Element {
                 <Image src={"/images/us.jpg"} className="w-full h-[33rem] object-cover" width={1440} height={534} alt="BTB Member" />
                 <div className="absolute top-0 left-0 bg-black/40 w-full h-full flex justify-center items-center">
                     <div className="grid gap-5 text-center">
-                        <h1 className="text-white text-h2 drop-shadow-600">BTB CLASS MEMBER</h1>
+                        <h1 className="text-white text-h2 drop-shadow-600">{t("btbClass")}</h1>
                         <div className="w-28 h-1 bg-yellow-600 rounded-full mx-auto"></div>
                         <p className="text-white text-2xl italic text-h4 !font-normal drop-shadow-600">
                             <q>Coming Together is a beginning. Keeping together is <br></br>progress. Working together is success</q>
@@ -74,7 +76,10 @@ export default function AboutUsPage(): JSX.Element {
                 </div>
             </section>
             <div className="pd-screen mt-20 text-center">
-                <HeadingTitle title="OUR" highlight="MISSION" />
+                <HeadingTitle titleKey="ourMission.title" highlightKey="ourMission.highlight"
+                first={true}
+                namespace="aboutUsPage"
+                />
             </div>
             <section className="pd-screen container mt-20 grid grid-cols-5 gap-5  ">
                 <div className=" border-l-10 border-red-700 px-15 py-20 col-span-3">
@@ -141,7 +146,10 @@ export default function AboutUsPage(): JSX.Element {
                 ></div>
             </section>
             <div className="pd-screen container mt-20 text-center">
-                <HeadingTitle title="OUR" highlight="VISION" />
+                <HeadingTitle titleKey="ourVision.title" highlightKey="ourVision.highlight"
+                first={true}
+                namespace="aboutUsPage"
+                />
             </div>
             <section className="pd-screen container mt-20 grid grid-cols-5   ">
                 <div
@@ -228,7 +236,10 @@ export default function AboutUsPage(): JSX.Element {
             </section>
 
             <div className="pd-screen  mt-20 text-center">
-                <HeadingTitle title="OUR" highlight="STRATEGY" />
+                <HeadingTitle titleKey="ourStrategy.title" highlightKey="ourStrategy.highlight"
+                first={true}
+                namespace="aboutUsPage"
+                />
             </div>
             <div className="mt-10">
                 <h1 className="text-center text-h6 text-grey-900">
@@ -289,7 +300,10 @@ export default function AboutUsPage(): JSX.Element {
                 </div>
             </div>
             <div className="pd-screen  mt-20 text-center">
-                <HeadingTitle title="OUR" highlight="MENTORS" />
+                <HeadingTitle titleKey="ourMentors.title" highlightKey="ourMentors.highlight"
+                first={true}
+                namespace="aboutUsPage"
+                />
             </div>
 
             <section className="pd-screen container mt-20 w-full  grid grid-cols-2 gap-8">
@@ -315,7 +329,10 @@ export default function AboutUsPage(): JSX.Element {
             </section>
 
             <div className="pd-screen mt-20 text-center">
-                <HeadingTitle title="OUR" highlight="TEAM MEMBER" />
+                <HeadingTitle titleKey="ourTeamMember.title" highlightKey="ourTeamMember.highlight" 
+                first={true}
+                namespace="aboutUsPage"
+                />
             </div>
             <section className="mt-20 grid grid-cols-3 w-full pd-screen container gap-8">
                 {MEMBERS.map((data, index) => (

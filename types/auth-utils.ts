@@ -4,4 +4,5 @@ export type User = {
     email?: string;
     role ?: string | null;
     image?: string | null;
+    museumId?: string | null;
 }

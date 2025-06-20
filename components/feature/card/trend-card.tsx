@@ -33,7 +33,7 @@ const TrendCard: React.FC<TrendCardProps> = ({ title, amount, icon, percent }) =
                     {percent <= 0 && (
                         <ArrowDown size={17} className="[&>*]:stroke-primary-700 [&>*]:stroke-2" />
                     )}
-                    <span className={`text-s2 ${percent > 0 ? "text-green" : "text-primary-700"}`}>{percent}%</span>
+                    <span className={`text-s2 ${percent > 0 ? "text-green" : "text-primary-700"}`}>{Math.round(percent * 10) / 10}%</span>
                 </div>
                 <p className="text-p1 text-grey-400">from last month</p>
             </div>
