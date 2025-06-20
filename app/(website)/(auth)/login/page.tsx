@@ -10,8 +10,8 @@ export default function LoginPage(): JSX.Element {
             <AuthHeader />
             <LoginForm />
             <div className="absolute bottom-0 left-0">
-                <Image 
-                    src="/auth/Apsara.svg"
+                <Image
+                    src="/auth/apsara.svg"
                     className="object-cover w-[20rem] hidden md:block"
                     width={680}
                     height={680}
@@ -20,12 +20,12 @@ export default function LoginPage(): JSX.Element {
             </div>
             <div className="absolute bottom-0 right-0 w-fit h-fit">
                 <Image
-                    src="/auth/Angkor.svg"
+                    src="/auth/angkor.svg"
                     className="object-cover ml-auto w-4/5 h-auto"
                     width={813}
                     height={462}
                     alt="Angkor"
-                />      
+                />
             </div>
             <div className="absolute top-1/9 -left-12 w-fit h-fit hidden lg:block">
                 <Image

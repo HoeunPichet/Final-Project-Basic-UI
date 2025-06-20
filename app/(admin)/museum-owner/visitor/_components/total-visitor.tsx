@@ -1,22 +1,55 @@
-import { JSX } from "react";
 import { VisitorChart } from "./visitor-chart";
-import { User } from "iconsax-reactjs";
+import { Profile2User } from "iconsax-reactjs";
 import { SearchTable } from "@/components/feature/input/search-table";
 import Pagination from "@/components/feature/lib/pagination";
 import { Showing } from "@/components/feature/lib/showing";
 import Image from "next/image";
+import {apiRequest} from "@/utils/api";
+import {ApiResponse, PageProps, PaginationProps} from "@/types/response";
 
-export default function TotalVisitor(): JSX.Element {
+type VisitorProps = {
+    visitorId: string;
+    "appUserRegister": {
+        "userId": string;
+        "email": string;
+    };
+    "fullName": string;
+    "contactNumber": string;
+    "gender": string;
+    "profileImageLink": string;
+};
+
+type VisitorComponentProps = {
+    items: VisitorProps[];
+    pagination: PaginationProps;
+};
+
+export const TotalVisitor: React.FC<PageProps> = async ({ searchParams }) => {
+
+    const fallbackImage = "/profile/default.jpg";
+
+    const resolvedParams = await searchParams;
+    const page = resolvedParams?.page || 1;
+    const size = resolvedParams?.show || 10;
+    const searchQuery = resolvedParams?.search || "";
+
+    const responseVisitors = await apiRequest<ApiResponse<VisitorComponentProps>>(
+        `/visitors/museum/filter?search=${searchQuery}&page=${page}&size=${size}`
+    );
+
+    const visitors = responseVisitors?.payload?.items;
+    const paging = responseVisitors?.payload?.pagination;
+
     return (
         <>
-            <VisitorChart />
+            <VisitorChart searchParams={searchParams} />
             <div className="mb-5 flex items-center justify-between mt-7">
                 <div className="flex gap-2">
-                    <User
+                    <Profile2User
                         size={20}
                         className="[&>*]:stroke-primary-700"
                     />
-                    <h6 className="text-s2 text-grey-900">Visitors</h6>
+                    <h6 className="text-s2 text-grey-900">Visitor</h6>
                 </div>
                 <SearchTable />
             </div>
@@ -25,36 +58,40 @@ export default function TotalVisitor(): JSX.Element {
                     <tr>
                         <th className="text-left">NO</th>
                         <th className="text-left">VISITOR NAME</th>
-                        <th>EMAIL</th>
+                        <th className="text-left">EMAIL</th>
                         <th>GENDER</th>
                         <th>CONTACT NUMBER</th>
                     </tr>
                 </thead>
                 <tbody>
-                    {Array.from({ length: 10 }, (_, index) => (
-                        <tr key={index}>
-                            <td>{index + 1}</td>
+
+                    {visitors?.map((visitor, index) => (
+                        <tr key={visitor.visitorId}>
+                            <td>
+                                {((+page - 1) * +size) + index + 1}
+                            </td>
                             <td className="inline-flex h-full items-center gap-2">
                                 <Image
-                                    src={"/profile/man.webp"}
+                                    src={visitor.profileImageLink || fallbackImage}
                                     className="w-8 h-8 rounded-full object-cover border-2 border-grey-100"
                                     width={25}
                                     height={25}
-                                    alt="Picture"
+                                    alt="Profile Picture"
                                 />
-                                <span className="text-p1">Pheng Bunath</span>
+                                <span className="text-p1">{visitor.fullName}</span>
                             </td>
-                            <td className="text-center">
-                                pheng.bunath{index + 1}@gmail.com
+                            <td className="text-left">
+                                {visitor.appUserRegister.email}
                             </td>
-                            <td className="text-center">Female</td>
-                            <td className="text-center">088 711 5088</td>
+                            <td className="text-center">{visitor.gender || "Prefer not to say"}</td>
+                            <td className="text-center">{visitor.contactNumber || "N/A"}</td>
                         </tr>
                     ))}
+
                 </tbody>
             </table>
             <div className="flex w-full justify-between items-center gap-5 pt-5 border-t border-grey-100">
-                <Pagination />
+                <Pagination paging={paging} scroll={false} />
                 <Showing />
             </div>
         </>

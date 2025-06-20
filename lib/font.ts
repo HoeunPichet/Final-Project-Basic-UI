@@ -1,6 +1,6 @@
 import localFont from "next/font/local"
 
-// Define the Satoshi font
+// Define the Satoshi font (for English/Latin text)
 export const satoshi = localFont({
     src: [
         {
@@ -57,7 +57,71 @@ export const satoshi = localFont({
     variable: "--font-satoshi",
     display: "swap",
     fallback: [
-        "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont",
-        "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"
+        "ui-sans-serif", 
+        "system-ui", 
+        "-apple-system", 
+        "BlinkMacSystemFont",
+        "Segoe UI", 
+        "Roboto", 
+        "Helvetica Neue", 
+        "Arial", 
+        "sans-serif"
     ]
 })
+
+// Define the Kantumruy Pro font (for Khmer text)
+export const kantumruyPro = localFont({
+    src: [
+        {
+            path: "../public/fonts/KantumruyPro-Light.ttf",
+            weight: "300",
+            style: "normal",
+        },
+        {
+            path: "../public/fonts/KantumruyPro-Regular.ttf",
+            weight: "400",
+            style: "normal",
+        },
+        {
+            path: "../public/fonts/KantumruyPro-Medium.ttf",
+            weight: "500",
+            style: "normal",
+        },
+        {
+            path: "../public/fonts/KantumruyPro-SemiBold.ttf",
+            weight: "600",
+            style: "normal",
+        },
+        {
+            path: "../public/fonts/KantumruyPro-Bold.ttf",
+            weight: "700",
+            style: "normal",
+        },
+    ],
+    variable: "--font-kantumruy-pro",
+    display: "swap",
+    fallback: [
+        "Khmer UI", // Khmer system font
+        "ui-sans-serif", 
+        "system-ui", 
+        "-apple-system", 
+        "BlinkMacSystemFont",
+        "Segoe UI", 
+        "Roboto", 
+        "Helvetica Neue", 
+        "Arial", 
+        "sans-serif"
+    ]
+})
+
+// Helper function to get font class by locale
+export function getFontByLocale(locale: string) {
+    switch (locale) {
+        case 'km':
+        case 'kh':
+            return kantumruyPro;
+        case 'en':
+        default:
+            return satoshi;
+    }
+}

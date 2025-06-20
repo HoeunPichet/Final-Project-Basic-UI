@@ -1,9 +1,16 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import { useState, useEffect, useId } from "react";
+import { useState, useEffect, useId, useRef, forwardRef } from "react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import { SmartImage } from "../feature/fallback/smart-image";
+
+interface DefaultImage {
+    url: string;
+    name?: string;
+    size?: string; // Display size like "2.5 MB"
+}
 
 interface FileUploadProps {
     title?: string;
@@ -17,9 +24,15 @@ interface FileUploadProps {
     maxFileSizeBytes?: number;
     required?: boolean;
     id?: string; // Optional custom ID
+    defaultImages?: DefaultImage[]; // Array of default images with metadata
+    name?: string; // For react-hook-form
+    onChange?: (files: FileList | null) => void; // For react-hook-form
+    onBlur?: () => void; // For react-hook-form
+    value?: FileList | null; // For react-hook-form
+    onDefaultImagesChange?: (remainingImages: DefaultImage[]) => void; // New callback for default image changes
 }
 
-export default function FileUpload({
+const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(({
     title = "Upload Image",
     acceptedFileTypes = "PNG, JPG, JPEG, and WEBP",
     onFileUpload,
@@ -28,8 +41,14 @@ export default function FileUpload({
     maxFiles = 5,
     maxFileSizeBytes = 5 * 1024 * 1024, // 5MB default
     required = false,
-    id: customId
-}: FileUploadProps) {
+    id: customId,
+    defaultImages = [],
+    name,
+    onChange,
+    onBlur,
+    value,
+    onDefaultImagesChange
+}, ref) => {
     const generatedId = useId();
     const componentId = customId || generatedId;
     const inputId = `dropzone-file-${componentId}`;
@@ -38,6 +57,14 @@ export default function FileUpload({
     const [isUploading, setIsUploading] = useState(false);
     const [error, setError] = useState<string>("");
     const [previews, setPreviews] = useState<{ [key: string]: string }>({});
+    const [defaultPreviews, setDefaultPreviews] = useState<{ [key: string]: DefaultImage }>({});
+    const [isDragOver, setIsDragOver] = useState(false);
+    const previewsRef = useRef<{ [key: string]: string }>({});
+    const dragCounterRef = useRef(0);
+    const fileInputRef = useRef<HTMLInputElement>(null);
+
+    // Combine refs for react-hook-form compatibility
+    const inputRef = ref || fileInputRef;
 
     const validateFile = (file: File): string | null => {
         // Check file size
@@ -72,8 +99,59 @@ export default function FileUpload({
         return `${componentId}-${file.name}-${file.size}-${file.lastModified}`;
     };
 
-    const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-        const selectedFiles = Array.from(e.target.files || []);
+    // Helper function to create FileList from File array
+    const createFileList = (filesArray: File[]): FileList => {
+        const dt = new DataTransfer();
+        filesArray.forEach(file => dt.items.add(file));
+        return dt.files;
+    };
+
+    // Initialize default images on component mount
+    useEffect(() => {
+        if (defaultImages.length > 0) {
+            const defaultPreviewsObj: { [key: string]: DefaultImage } = {};
+            defaultImages.forEach((defaultImage, index) => {
+                const key = `default-${index}`;
+                defaultPreviewsObj[key] = defaultImage;
+            });
+            setDefaultPreviews(defaultPreviewsObj);
+        }
+    }, [defaultImages]);
+
+    const handleRemoveDefaultImage = (key: string) => {
+        setDefaultPreviews(prev => {
+            const updated = { ...prev };
+            delete updated[key];
+            // Convert back to array format
+            const remainingImages = Object.values(updated);
+            // Defer the callback to next tick to avoid render-phase mutation
+            setTimeout(() => {
+                if (onDefaultImagesChange) {
+                    onDefaultImagesChange(remainingImages); // ✅ Safe now
+                }
+            }, 0);
+            return updated;
+        });
+    };
+
+    // Get total count including default images
+    const getTotalCount = () => {
+        return files.length + Object.keys(defaultPreviews).length;
+    };
+
+    // Get available slots for new uploads
+    const getAvailableSlots = () => {
+        return maxFiles - getTotalCount();
+    };
+
+    const clearFileInput = () => {
+        const fileInput = typeof inputRef === 'function' ? null : inputRef?.current;
+        if (fileInput) {
+            fileInput.value = "";
+        }
+    };
+
+    const processFiles = async (selectedFiles: File[]) => {
         setError("");
 
         if (!multiple && selectedFiles.length > 1) {
@@ -81,8 +159,8 @@ export default function FileUpload({
             return;
         }
 
-        if (multiple && files.length + selectedFiles.length > maxFiles) {
-            setError(`Maximum ${maxFiles} files allowed`);
+        if (multiple && getTotalCount() + selectedFiles.length > maxFiles) {
+            setError(`Maximum ${maxFiles} files allowed (currently have ${getTotalCount()})`);
             return;
         }
 
@@ -95,18 +173,25 @@ export default function FileUpload({
             }
         }
 
-        // Check for duplicate files
-        const newFiles = selectedFiles.filter(
-            (newFile) =>
-                !files.some(
-                    (existingFile) =>
-                        existingFile.name === newFile.name &&
-                        existingFile.size === newFile.size
-                )
-        );
+        // For single file mode, replace existing files
+        // For multiple file mode, check for duplicates only among current files
+        let newFiles = selectedFiles;
 
-        if (newFiles.length !== selectedFiles.length) {
-            setError("Some files were already selected");
+        if (multiple) {
+            // Check for duplicate files only among currently selected files
+            newFiles = selectedFiles.filter(
+                (newFile) =>
+                    !files.some(
+                        (existingFile) =>
+                            existingFile.name === newFile.name &&
+                            existingFile.size === newFile.size &&
+                            existingFile.lastModified === newFile.lastModified
+                    )
+            );
+
+            if (newFiles.length !== selectedFiles.length) {
+                setError("Some files were already selected");
+            }
         }
 
         // Create previews for new files
@@ -117,16 +202,98 @@ export default function FileUpload({
             newPreviews[fileKey] = preview;
         }
 
-        setPreviews(prev => ({ ...prev, ...newPreviews }));
+        let finalFiles: File[];
 
-        if (multiple) {
-            setFiles((prev) => [...prev, ...newFiles]);
-        } else {
+        // For single file mode, replace existing files AND clear default images
+        if (!multiple) {
+            // Clean up old previews
+            Object.values(previews).forEach(url => {
+                if (url.startsWith('blob:')) {
+                    URL.revokeObjectURL(url);
+                }
+            });
+            setPreviews(newPreviews);
+            previewsRef.current = newPreviews;
             setFiles(newFiles);
+            finalFiles = newFiles;
+
+            // Clear default images when new file is selected in single file mode
+            setDefaultPreviews({});
+            setTimeout(() => {
+                if (onDefaultImagesChange) {
+                    onDefaultImagesChange([]);
+                }
+            }, 0);
+        } else {
+            // For multiple files, add to existing
+            const updatedPreviews = { ...previews, ...newPreviews };
+            setPreviews(updatedPreviews);
+            previewsRef.current = updatedPreviews;
+            setFiles((prev) => {
+                const updated = [...prev, ...newFiles];
+                return updated;
+            });
+            finalFiles = [...files, ...newFiles];
         }
 
+        // Call react-hook-form onChange if provided
+        if (onChange) {
+            const fileList = createFileList(finalFiles);
+            onChange(fileList);
+        }
+
+        // Call optional onFileUpload callback
         if (onFileUpload) {
-            onFileUpload(multiple ? [...files, ...newFiles] : newFiles);
+            onFileUpload(finalFiles);
+        }
+    };
+
+    const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        const selectedFiles = Array.from(e.target.files || []);
+        await processFiles(selectedFiles);
+        // Don't clear the input here as it interferes with react-hook-form
+    };
+
+    // Drag and Drop handlers
+    const handleDragEnter = (e: React.DragEvent<HTMLLabelElement>) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dragCounterRef.current++;
+        if (e.dataTransfer.items && e.dataTransfer.items.length > 0) {
+            setIsDragOver(true);
+        }
+    };
+
+    const handleDragLeave = (e: React.DragEvent<HTMLLabelElement>) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dragCounterRef.current--;
+        if (dragCounterRef.current === 0) {
+            setIsDragOver(false);
+        }
+    };
+
+    const handleDragOver = (e: React.DragEvent<HTMLLabelElement>) => {
+        e.preventDefault();
+        e.stopPropagation();
+    };
+
+    const handleDrop = async (e: React.DragEvent<HTMLLabelElement>) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setIsDragOver(false);
+        dragCounterRef.current = 0;
+
+        if (isUploading) return;
+
+        const droppedFiles = Array.from(e.dataTransfer.files);
+        // Filter for image files only
+        const imageFiles = droppedFiles.filter(file => file.type.startsWith('image/'));
+
+        if (imageFiles.length > 0) {
+            await processFiles(imageFiles);
+        } else if (droppedFiles.length > 0) {
+            setError("Please drop only image files");
         }
     };
 
@@ -142,10 +309,15 @@ export default function FileUpload({
         const fileToRemove = files[index];
         const fileKey = generateFileKey(fileToRemove, componentId);
 
-        // Remove preview
+        // Remove preview and revoke blob URL
         setPreviews(prev => {
             const updated = { ...prev };
+            const url = updated[fileKey];
+            if (url && url.startsWith('blob:')) {
+                URL.revokeObjectURL(url);
+            }
             delete updated[fileKey];
+            previewsRef.current = updated;
             return updated;
         });
 
@@ -153,17 +325,44 @@ export default function FileUpload({
         setFiles(updatedFiles);
         setError("");
 
+        // Update react-hook-form
+        if (onChange) {
+            const fileList = createFileList(updatedFiles);
+            onChange(fileList);
+        }
+
         if (onFileUpload) {
             onFileUpload(updatedFiles);
         }
     };
 
     const handleRemoveAllFiles = () => {
+        // Clean up all preview URLs
+        Object.values(previews).forEach(url => {
+            if (url.startsWith('blob:')) {
+                URL.revokeObjectURL(url);
+            }
+        });
+
         setFiles([]);
         setPreviews({});
+        previewsRef.current = {};
         setError("");
-        const fileInput = document.getElementById(inputId) as HTMLInputElement;
-        if (fileInput) fileInput.value = "";
+
+        // Clear default images
+        setDefaultPreviews({});
+
+        // Use setTimeout to defer the callback to avoid updating parent during render
+        setTimeout(() => {
+            if (onDefaultImagesChange) {
+                onDefaultImagesChange([]);
+            }
+        }, 0);
+
+        // Update react-hook-form
+        if (onChange) {
+            onChange(null);
+        }
 
         if (onFileUpload) {
             onFileUpload([]);
@@ -173,28 +372,35 @@ export default function FileUpload({
     // Cleanup previews when component unmounts
     useEffect(() => {
         return () => {
-            Object.values(previews).forEach(url => {
+            Object.values(previewsRef.current).forEach(url => {
                 if (url.startsWith('blob:')) {
                     URL.revokeObjectURL(url);
                 }
             });
         };
-    }, [previews]);
+    }, []);
 
     // Reset component state when required props change
     useEffect(() => {
+        // Clean up existing previews
+        Object.values(previews).forEach(url => {
+            if (url.startsWith('blob:')) {
+                URL.revokeObjectURL(url);
+            }
+        });
+
         setFiles([]);
         setPreviews({});
+        previewsRef.current = {};
         setError("");
-        const fileInput = document.getElementById(inputId) as HTMLInputElement;
-        if (fileInput) fileInput.value = "";
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [multiple, maxFiles, maxFileSizeBytes, inputId]);
 
     return (
         <div className={className}>
             {/* Label */}
             <label
-                htmlFor={inputId}
+                htmlFor={inputId + "1"}
                 className="block text-s2 font-medium text-grey-900 mb-3"
             >
                 {title} <span className="text-red-500">{required ? "*" : ""}</span>
@@ -204,30 +410,43 @@ export default function FileUpload({
             <div className="mt-1">
                 <label
                     htmlFor={inputId}
-                    className="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-grey-300 rounded-md cursor-pointer bg-white hover:bg-slate-light transition-colors"
+                    className={`flex flex-col items-center justify-center w-full h-40 border-2 border-dashed rounded-md cursor-pointer bg-white transition-all duration-200 ${isDragOver
+                        ? 'border-primary-700 bg-primary-50'
+                        : 'border-grey-300 hover:bg-slate-light hover:border-grey-400'
+                        } ${isUploading ? 'pointer-events-none opacity-50' : ''}`}
+                    onDragEnter={handleDragEnter}
+                    onDragLeave={handleDragLeave}
+                    onDragOver={handleDragOver}
+                    onDrop={handleDrop}
                 >
                     <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                        <UploadIcon className="w-8 h-8 text-grey-400 mb-4" />
-                        <p className="mb-2 text-lg text-grey-900">
+                        <UploadIcon className={`w-8 h-8 mb-4 transition-colors ${isDragOver ? 'text-primary-700' : 'text-grey-400'
+                            }`} />
+                        <p className={`mb-2 text-lg transition-colors ${isDragOver ? 'text-primary-700' : 'text-grey-900'
+                            }`}>
                             <span className="font-semibold">
-                                Click to upload
+                                {isDragOver ? 'Drop files here' : 'Click to upload'}
                             </span>{" "}
-                            or drag and drop
+                            {!isDragOver && 'or drag and drop'}
                         </p>
-                        <p className="text-sm text-grey-500">
+                        <p className={`text-sm transition-colors ${isDragOver ? 'text-primary-700' : 'text-grey-500'
+                            }`}>
                             {acceptedFileTypes}
                         </p>
-                        {multiple && (
+                        {multiple && !isDragOver && (
                             <p className="text-xs text-grey-400 mt-1">
-                                You can select multiple files
+                                You can select multiple files ({getAvailableSlots()} slots available)
                             </p>
                         )}
                     </div>
                     <input
+                        ref={inputRef}
                         id={inputId}
+                        name={name}
                         type="file"
                         className="hidden"
                         onChange={handleFileChange}
+                        onBlur={onBlur}
                         disabled={isUploading}
                         accept="image/*"
                         multiple={multiple}
@@ -243,14 +462,13 @@ export default function FileUpload({
             )}
 
             {/* File Preview */}
-            {files.length > 0 && (
+            {(files.length > 0 || Object.keys(defaultPreviews).length > 0) && (
                 <div className="mt-4 space-y-2">
                     <div className="flex items-center justify-between">
                         <p className="text-sm font-medium text-grey-700">
-                            Selected Files ({files.length}
-                            {multiple ? `/${maxFiles}` : ""})
+                            Files ({getTotalCount()}{multiple ? `/${maxFiles}` : ""})
                         </p>
-                        {multiple && files.length > 1 && (
+                        {getTotalCount() > 1 && (
                             <Button
                                 type="button"
                                 variant="outline"
@@ -265,6 +483,55 @@ export default function FileUpload({
                     </div>
 
                     <div className="max-h-[20rem] overflow-auto space-y-2">
+                        {/* Show default images first */}
+                        {Object.entries(defaultPreviews).map(([key, defaultImage]) => (
+                            <div
+                                key={key}
+                                className="p-3 bg-grey-50 rounded-md border border-grey-200"
+                            >
+                                <div className="flex items-center justify-between">
+                                    <div className="flex items-center gap-3 flex-1 min-w-0">
+                                        {/* Image Preview */}
+                                        <div className="w-12 h-12 rounded-md overflow-hidden bg-grey-200 flex-shrink-0">
+                                            <SmartImage
+                                                src={defaultImage.url}
+                                                width={48}
+                                                height={48}
+                                                alt={defaultImage.name || ""}
+                                                className="w-full h-full object-cover"
+                                            />
+                                        </div>
+
+                                        {/* File Info */}
+                                        <div className="flex-1 min-w-0">
+                                            <p className="font-medium text-grey-900 truncate">
+                                                {defaultImage.name || "Current Image"}
+                                            </p>
+                                            {defaultImage.size && (
+                                                <p className="text-sm text-grey-500">
+                                                    {defaultImage.size} • Existing
+                                                </p>
+                                            )}
+                                        </div>
+                                    </div>
+
+                                    {/* Remove Button */}
+                                    <div className="ml-4">
+                                        <Button
+                                            type="button"
+                                            variant="outline"
+                                            size="sm"
+                                            onClick={() => handleRemoveDefaultImage(key)}
+                                            disabled={isUploading}
+                                        >
+                                            Remove
+                                        </Button>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+
+                        {/* Show uploaded files */}
                         {files.map((file, index) => {
                             const fileKey = generateFileKey(file, componentId);
                             const previewUrl = previews[fileKey];
@@ -325,7 +592,9 @@ export default function FileUpload({
             )}
         </div>
     );
-}
+});
+
+FileUpload.displayName = "FileUpload";
 
 function UploadIcon(props: React.SVGProps<SVGSVGElement>) {
     return (
@@ -348,42 +617,4 @@ function UploadIcon(props: React.SVGProps<SVGSVGElement>) {
     );
 }
 
-/*
-Usage Examples:
-
-// Basic single file upload
-<FileUpload
-    title="Profile Picture"
-    onFileUpload={(files) => setProfileImage(files[0])}
-/>
-
-// Multiple files with custom settings
-<FileUpload
-    id="event-gallery"
-    title="Event Gallery"
-    multiple={true}
-    maxFiles={10}
-    maxFileSizeBytes={2 * 1024 * 1024}
-    required={true}
-    onFileUpload={(files) => setGalleryImages(files)}
-/>
-
-// Another instance on the same page
-<FileUpload
-    id="product-images"
-    title="Product Images"
-    multiple={true}
-    maxFiles={5}
-    onFileUpload={(files) => setProductImages(files)}
-/>
-
-// Document upload with different file types
-<FileUpload
-    id="documents"
-    title="Upload Documents"
-    acceptedFileTypes="PDF, DOC, DOCX"
-    multiple={true}
-    maxFiles={3}
-    onFileUpload={(files) => setDocuments(files)}
-/>
-*/
+export default FileUpload;

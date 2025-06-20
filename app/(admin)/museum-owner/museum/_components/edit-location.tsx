@@ -10,19 +10,49 @@ import {
     DialogTitle,
     DialogTrigger,
 } from "@/components/ui/dialog"
-import { Input } from "@/components/ui/input"
-import { Edit, Gps } from "iconsax-reactjs"
+import { Edit } from "iconsax-reactjs"
+import { useState } from "react"
+import { InputLocationMuseumOwner } from "./input-location"
 
-export function EditLocation() {
+// Define the LocationData type
+type LocationData = {
+    address: string;
+    coords: {
+        lat: number;
+        lng: number;
+    };
+};
+
+interface EditLocationProps {
+    onLocationUpdate?: (location: LocationData) => void;
+    currentAddress?: string;
+}
+
+export function EditLocation({ onLocationUpdate, currentAddress }: EditLocationProps) {
+    const [selectedLocation, setSelectedLocation] = useState<LocationData | null>(null);
+    const [isOpen, setIsOpen] = useState(false);
+
+    // Handle location change from InputLocationMuseumOwner
+    const handleLocationChange = (location: LocationData) => {
+        setSelectedLocation(location);
+        console.log('Selected Location in Dialog:', location);
+    };
+
+    // Handle save button click
+    const handleSave = () => {
+        if (selectedLocation && onLocationUpdate) {
+            onLocationUpdate(selectedLocation);
+            setIsOpen(false);
+        }
+    };
+
     return (
-        <Dialog>
+        <Dialog open={isOpen} onOpenChange={setIsOpen}>
             <DialogTrigger asChild>
-                <div className="flex w-full justify-end">
-                    <Button size={'sm'} className="px-3 font-normal">
-                        <Edit size={16} color="#fff" className="[&>*]:stroke-2 text-p4" />
-                        Edit
-                    </Button>
-                </div>
+                <Button size={'sm'} className="px-3 font-normal">
+                    <Edit size={16} color="#fff" className="[&>*]:stroke-2 text-p4" />
+                    Edit
+                </Button>
             </DialogTrigger>
             <DialogContent
                 className="sm:max-w-2xl bg-white [&>button]:hidden"
@@ -32,24 +62,48 @@ export function EditLocation() {
                 <DialogHeader>
                     <DialogTitle className="text-grey-900 pb-3">Edit Location</DialogTitle>
                 </DialogHeader>
-                <div className="grid w-full gap-5">
-                    <div className="flex items-center gap-5">
-                        <Input type="text" name="search" placeholder="Enter your location or use current location" />
-                        <Button size={"icon"} className="h-12 w-12 shrink-0">
-                            <Gps size={32} />
-                        </Button>
-                    </div>
-                    <div className="w-full h-[16rem] rounded-sm border border-grey-400 overflow-hidden">
-                        <iframe className="w-full h-full" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3908.8046230935715!2d104.92657147452695!3d11.565859544137748!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109514824227a9d%3A0xb8be437d2b4aa725!2sNational%20Museum%20of%20Cambodia!5e0!3m2!1sen!2skh!4v1747831834460!5m2!1sen!2skh" loading="lazy"></iframe>
-                    </div>
+                
+                <div className="space-y-4">
+                    {/* Display current address if available */}
+                    {currentAddress && (
+                        <div className="p-3 bg-gray-50 border rounded-md">
+                            <p className="text-sm text-gray-700">
+                                <strong>Current Address:</strong> {currentAddress}
+                            </p>
+                        </div>
+                    )}
+                    
+                    {/* Display selected location info */}
+                    {selectedLocation && (
+                        <div className="p-3 bg-green-50 border border-green-200 rounded-md">
+                            <p className="text-sm text-green-800">
+                                <strong>New Selected Location:</strong> {selectedLocation.address}
+                            </p>
+                            <p className="text-xs text-green-600">
+                                Coordinates: {selectedLocation.coords.lat.toFixed(6)}, {selectedLocation.coords.lng.toFixed(6)}
+                            </p>
+                        </div>
+                    )}
+                    
+                    {/* Location Input Component */}
+                    <InputLocationMuseumOwner 
+                        onLocationChange={handleLocationChange}
+                        initialValue={selectedLocation || undefined}
+                    />
                 </div>
+                                                         
                 <DialogFooter className="space-x-3 mt-3">
                     <DialogClose asChild>
                         <Button size={"md"} variant={"outline"}>Cancel</Button>
                     </DialogClose>
-                    <DialogClose asChild>
-                        <Button size={"md"} className="px-6">Save</Button>
-                    </DialogClose>
+                    <Button 
+                        size={"md"} 
+                        className="px-6"
+                        onClick={handleSave}
+                        disabled={!selectedLocation}
+                    >
+                        Save
+                    </Button>
                 </DialogFooter>
             </DialogContent>
         </Dialog>

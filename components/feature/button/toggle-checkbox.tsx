@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { FC, useId } from "react";
+import { useId } from "react";
 
-const ToggleCheckbox: FC = ({ ...props }: { [key: string]: any }) => {
+const ToggleCheckbox: React.FC<{ [key: string]: any }> = ({ ...props }) => {
     const uniqueId = useId(); // ensures a unique ID per component
 
     return (

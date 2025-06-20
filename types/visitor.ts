@@ -1,0 +1,49 @@
+export type Visitor = {
+    visitorId: string;
+    appUserRegister: {
+        userId: string;
+        email: string;
+        role: string;
+        isVerified: boolean;
+        createdAt: string;
+        updatedAt: string | null;
+    };
+    fullName: string;
+    contactNumber: string | null;
+    gender: string | null;
+    dob: string | null;
+    profileImageLink: string | null;
+    createdAt: string;
+    updatedAt: string | null;
+    totalBookings?: number;
+    totalTickets?: number;
+};
+
+export type PaginatedPayload<T> = {
+    items: T[];
+    totalItems: number;
+    totalPages: number;
+    currentPage: number;
+    pageSize: number;
+    hasNextPage?: number;
+    hasPreviousPage?: number;
+    nextPage?: number | null;
+    previousPage?: number | null;
+    firstPage?: number | null;
+    lastPage?: number | null;
+};
+export type appUserRegister = {
+    userId: string;
+    email: string;
+    role: string;
+    isVerified: boolean;
+    createdAt: string;
+    updatedAt: string | null;
+};
+
+export type VisitorBookingPorps = {
+    fullName: string;
+    email: string;
+    totalBookings?: number | null;
+    totalTickets?: number | null;
+};

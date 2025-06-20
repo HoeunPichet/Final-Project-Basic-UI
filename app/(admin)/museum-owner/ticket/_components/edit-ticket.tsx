@@ -18,12 +18,10 @@ export function EditTicket() {
     return (
         <Dialog>
             <DialogTrigger asChild>
-                <div className="flex w-full justify-end">
-                    <Button size={'sm'} className="px-3 font-normal">
-                        <Edit size={16} color="#fff" className="[&>*]:stroke-2 text-p4" />
-                        Edit
-                    </Button>
-                </div>
+                <Button size={'sm'} className="px-3 font-normal">
+                    <Edit size={16} color="#fff" className="[&>*]:stroke-2 text-p4" />
+                    Edit
+                </Button>
             </DialogTrigger>
             <DialogContent
                 className="sm:max-w-sm bg-white [&>button]:hidden"
@@ -31,16 +29,16 @@ export function EditTicket() {
                 onEscapeKeyDown={(e) => e.preventDefault()}
             >
                 <DialogHeader>
-                    <DialogTitle className="text-center text-grey-900 pb-3">Edit Ticket Pricing</DialogTitle>
+                    <DialogTitle className="text-center text-grey-900 pb-3">Edit Ticket</DialogTitle>
                 </DialogHeader>
                 <div className="grid w-full gap-5">
                     <div className="grid gap-3">
-                        <Label>Local Visitor Price ($)</Label>
-                        <Input placeholder="Enter Price" />
+                        <Label>Foreigner Price ($)</Label>
+                        <Input placeholder="Enter Price" validationMode="float"/>
                     </div>
                     <div className="grid gap-3">
-                        <Label>Foreigner Visitor Price ($)</Label>
-                        <Input placeholder="Enter Price" />
+                        <Label>Local Price ($)</Label>
+                        <Input placeholder="Enter Price" validationMode="float"/>
                     </div>
                 </div>
                 <DialogFooter className="space-x-3 mt-3">

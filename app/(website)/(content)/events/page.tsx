@@ -1,146 +1,80 @@
-
-import { JSX } from "react";
+import { Suspense } from "react";
+import { apiRequest } from "@/utils/api";
 import HeroSlide from "./_components/slide-hero";
-import Events from "@/components/feature/card/event";
-import Pagination from "@/components/feature/lib/pagination";
+import { EventSection } from "./_components/event-section";
+import { EventSkeleton } from "./_components/event-skeleton";
+import { ApiResponse, PageProps, PaginationProps } from "@/types/response";
+import { EventProps } from "@/types/events";
+import { EventItemSkeleton } from "./_components/event-item-skeleton";
+import { FilterEvent } from "./_components/filter-event";
 import HeadingTitle from "@/components/feature/label/heading-title";
-import { DatePicker } from "@/components/ui/date-picker";
-export default function EventPage(): JSX.Element {
+import { convertToLocalDate } from "@/utils/format";
 
-    const events = [
-        {
-            id: 1,
-            title: "International Museum Day",
-            image: "/card/event-1.jpg",
-            subtitle: "A Global Celebration of Museums and Their Impact",
-            description: "International Museum Day (IMD) is an annual event held on May 18 , organized by the International Council of Museums (ICOM) in cooperation with UNESCO. This special day unites museums, cultural institutions, and communities around the world to highlight the essential role that museums play in preserving heritage, promoting education, fostering intercultural dialogue, and driving sustainable development.",
-            startDate: "June 12, 2025",
-            endDate: "June 13, 2025",
-        },
-        {
-            id: 2,
-            title: "International Museum Day",
-            image: "/card/event-2.jpg",
-            subtitle: "A Global Celebration of Museums and Their Impact",
-            description: "International Museum Day (IMD) is an annual event held on May 18 , organized by the International Council of Museums (ICOM) in cooperation with UNESCO. This special day unites museums, cultural institutions, and communities around the world to highlight the essential role that museums play in preserving heritage, promoting education, fostering intercultural dialogue, and driving sustainable development.",
-            startDate: "June 12, 2025",
-            endDate: "June 13, 2025",
-        },
-        {
-            id: 3,
-            title: "International Museum Day",
-            image: "/card/event-3.jpg",
-            subtitle: "A Global Celebration of Museums and Their Impact",
-            description: "International Museum Day (IMD) is an annual event held on May 18 , organized by the International Council of Museums (ICOM) in cooperation with UNESCO. This special day unites museums, cultural institutions, and communities around the world to highlight the essential role that museums play in preserving heritage, promoting education, fostering intercultural dialogue, and driving sustainable development.",
-            startDate: "June 12, 2025",
-            endDate: "June 13, 2025",
-        },
-        {
-            id: 4,
-            title: "International Museum Day",
-            image: "/card/event-1.jpg",
-            subtitle: "A Global Celebration of Museums and Their Impact",
-            description: "International Museum Day (IMD) is an annual event held on May 18 , organized by the International Council of Museums (ICOM) in cooperation with UNESCO. This special day unites museums, cultural institutions, and communities around the world to highlight the essential role that museums play in preserving heritage, promoting education, fostering intercultural dialogue, and driving sustainable development.",
-            startDate: "June 12, 2025",
-            endDate: "June 13, 2025",
-        },
-        {
-            id: 5,
-            title: "International Museum Day",
-            image: "/card/event-2.jpg",
-            subtitle: "A Global Celebration of Museums and Their Impact",
-            description: "International Museum Day (IMD) is an annual event held on May 18 , organized by the International Council of Museums (ICOM) in cooperation with UNESCO. This special day unites museums, cultural institutions, and communities around the world to highlight the essential role that museums play in preserving heritage, promoting education, fostering intercultural dialogue, and driving sustainable development.",
-            startDate: "June 12, 2025",
-            endDate: "June 13, 2025",
-        },
-        {
-            id: 6,
-            title: "International Museum Day",
-            image: "/card/event-3.jpg",
-            subtitle: "A Global Celebration of Museums and Their Impact",
-            description: "International Museum Day (IMD) is an annual event held on May 18 , organized by the International Council of Museums (ICOM) in cooperation with UNESCO. This special day unites museums, cultural institutions, and communities around the world to highlight the essential role that museums play in preserving heritage, promoting education, fostering intercultural dialogue, and driving sustainable development.",
-            startDate: "June 12, 2025",
-            endDate: "June 13, 2025",
-        },
-        {
-            id: 7,
-            title: "International Museum Day",
-            image: "/card/event-1.jpg",
-            subtitle: "A Global Celebration of Museums and Their Impact",
-            description: "International Museum Day (IMD) is an annual event held on May 18 , organized by the International Council of Museums (ICOM) in cooperation with UNESCO. This special day unites museums, cultural institutions, and communities around the world to highlight the essential role that museums play in preserving heritage, promoting education, fostering intercultural dialogue, and driving sustainable development.",
-            startDate: "June 12, 2025",
-            endDate: "June 13, 2025",
-        },
-        {
-            id: 8,
-            title: "International Museum Day",
-            image: "/card/event-2.jpg",
-            subtitle: "A Global Celebration of Museums and Their Impact",
-            description: "International Museum Day (IMD) is an annual event held on May 18 , organized by the International Council of Museums (ICOM) in cooperation with UNESCO. This special day unites museums, cultural institutions, and communities around the world to highlight the essential role that museums play in preserving heritage, promoting education, fostering intercultural dialogue, and driving sustainable development.",
-            startDate: "June 12, 2025",
-            endDate: "June 13, 2025",
-        },
-    ]
+type EventComponentProps = {
+    items: EventProps[];
+    pagination: PaginationProps;
+};
+
+export default async function EventPage({ searchParams }: PageProps) {
+    const resolvedSearchParams = await searchParams;
+    const ongoingPage = (resolvedSearchParams?.["ongoing-page"] as string) || "1";
+    const upcomingPage = (resolvedSearchParams?.["upcoming-page"] as string) || "1";
+    const ongoingDate = (resolvedSearchParams?.["ongoing-date"] as string) || "";
+    const upcomingDate = (resolvedSearchParams?.["upcoming-date"] as string) || "";
+
+    const ongingEndpoint = `/events/filter?page=${ongoingPage}&size=12&date-filter=${ongoingDate ? convertToLocalDate(ongoingDate) : ""}&event-status=ONGOING`;
+    const upcomingEndpoint = `/events/filter?page=${upcomingPage}&size=12&date-filter=${upcomingDate ? convertToLocalDate(upcomingDate) : ""}&event-status=UPCOMING`;
+
+    const ongoingKey = `${ongoingPage}-${ongoingDate}`;
+    const upcomingKey = `${upcomingPage}-${upcomingDate}`;
+
+    const response = await apiRequest<ApiResponse<EventComponentProps>>(
+        `/events/filter?page=1&size=3&event-status=AVAILABLE`
+    );
+    const availableEvents = response?.payload?.items || [];
 
     return (
-        <>
-            <div className="grid w-full">
-                <HeroSlide />
+        <div className="grid w-full">
+            <Suspense fallback={<EventSkeleton />}>
+                {availableEvents && availableEvents.length > 0 &&
+                    <HeroSlide events={availableEvents} />
+                }
                 <div className="pd-screen container grid mt-12 gap-12">
-                    {/* Ongoing Events */}
-                    <section className="grid gap-7 w-full">
+                    <section id="ongoing-event" className="grid gap-7 w-full">
                         <HeadingTitle
-                            title="Events"
-                            highlight="Ongoing"
+                            title={"Events"}
+                            highlight={"Ongoing"}
                             className="text-center"
                             first={false}
                         />
 
-                        <div className="flex items-center justify-between">
-                            <h6 className="text-s2 text-grey-900">
-                                Filter Date
-                            </h6>
-                            <DatePicker className="w-sm" />
-                        </div>
-                        <section className="grid sm:grid-cols-2 lg:grid-cols-3 w-full gap-7 xl:gap-10">
-                            <Events items={events} />
-                        </section>
-                        <div className="flex items-center justify-between">
-                            <p className="text-p1 text-grey-900">
-                                60 of 260 results
-                            </p>
-                            <Pagination />
-                        </div>
+                        <FilterEvent filterKey={"ongoing-date"} dateValue={ongoingDate} />
+                        <Suspense key={ongoingKey} fallback={<EventItemSkeleton />}>
+                            <EventSection
+                                endpoint={ongingEndpoint}
+                                mode="ongoing"
+                            />
+                        </Suspense>
                     </section>
 
-                    {/* Coming soon */}
-                    <section className="grid gap-7 w-full">
+                    <section id="coming-soon-event" className="grid gap-7 w-full">
                         <HeadingTitle
-                            title="Events"
-                            highlight="Coming soon"
+                            title={"Events"}
+                            highlight={"Upcoming"}
                             className="text-center"
                             first={false}
                         />
 
-                        <div className="flex items-center justify-between">
-                            <h6 className="text-s2 text-grey-900">
-                                Filter Date
-                            </h6>
-                            <DatePicker className="w-sm" />
-                        </div>
-
-                        <section className="grid sm:grid-cols-2 lg:grid-cols-3 w-full gap-7 xl:gap-10">
-                            <Events items={events} />
-                        </section>
-                        <div className="flex items-center justify-between">
-                            <p className="text-p1 text-grey-900">
-                                60 of 260 results
-                            </p>
-                            <Pagination />
-                        </div>
+                        <FilterEvent filterKey={"upcoming-date"} dateValue={upcomingDate} />
+                        <Suspense key={upcomingKey} fallback={<EventItemSkeleton />}>
+                            <EventSection
+                                endpoint={upcomingEndpoint}
+                                mode="upcoming"
+                            />
+                        </Suspense>
                     </section>
                 </div>
-            </div>
-        </>
+            </Suspense>
+        </div>
     );
-};
+}

@@ -47,6 +47,7 @@
     --color-dark-green: #005c00;
     --color-blue: #006fff;
     --color-light-blue: #d3e6ff;
+    --color-light-blue-sky: #f5f9ff;
     /*focus color input*/
     --color-focus: #ffd63a;
 
@@ -190,14 +191,19 @@
     body {
         @apply bg-background text-foreground;
     }
+    html {
+        scroll-behavior: smooth;
+    }
 }
 
 @layer components {
     @import "./table.css";
+    @import "./progress.css";
 }
 
 @layer utilities {
     @import "./typography.css";
+    @import "./scrollbar.css";
 
     .container {
         @apply w-full max-w-[1640px] mx-auto;
@@ -205,17 +211,6 @@
 
     .pd-screen {
         @apply px-5 sm:px-10;
-    }
-
-    /* Hide scrollbar for Chrome, Safari and Opera */
-    .hidden-scroll::-webkit-scrollbar {
-        display: none;
-    }
-
-    /* Hide scrollbar for IE, Edge and Firefox */
-    .hidden-scroll {
-        -ms-overflow-style: none; /* IE and Edge */
-        scrollbar-width: none; /* Firefox */
     }
 }
 

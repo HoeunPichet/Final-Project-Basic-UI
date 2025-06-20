@@ -1,17 +1,19 @@
+import { TourProps } from "@/types/tour";
+import { formatDollar, formatRiel } from "@/utils/format";
 import { ArchiveAdd, DollarCircle, Status, TickCircle, Timer1 } from "iconsax-reactjs";
 
-export const TourInfo: React.FC<{ status: string; }> = ({ status }) => {
+export const TourInfo: React.FC<{ tour: TourProps | null, status: string; }> = ({ tour, status }) => {
 
     return (
         <div className="grid gap-5 w-full">
             <h6 className="text-p2 text-grey-600">Tour Information</h6>
             <div className="grid gap-5 w-full">
-                {status != "request" &&
+                {status != "REQUEST" &&
                     <div className="rounded-md bg-slate-light px-3 py-2.5 flex gap-5 items-center">
                         <DollarCircle size={24} className="[&>*]:stroke-grey-900" />
                         <dl className="flex gap-2 items-center">
                             <dt className="text-p2 text-grey-900">Tour Price:</dt>
-                            <dd className="text-p2 text-grey-400">40,000 riels / $10</dd>
+                            <dd className="text-p2 text-grey-400">{formatRiel((tour?.tourPrice || 0) * 4000)} riels / ${formatDollar(tour?.tourPrice || 0)}</dd>
                         </dl>
                     </div>
                 }
@@ -20,19 +22,19 @@ export const TourInfo: React.FC<{ status: string; }> = ({ status }) => {
                     <dl className="flex gap-2 items-center">
                         <dt className="text-p2 text-grey-900">Tour Status:</dt>
                         <dd>
-                            {status == "request" && (
+                            {status == "REQUEST" && (
                                 <div className="flex items-center gap-2 w-fit mx-auto rounded-full px-3 py-1.5 bg-light-blue">
                                     <ArchiveAdd size={20} className="[&>*]:stroke-blue" />
                                     <span className="text-p3 text-blue">Request</span>
                                 </div>
                             )}
-                            {status == "pending" && (
-                                <div className="flex items-center gap-2 w-fit mx-auto rounded-full px-3 py-1.5 bg-yellow/30">
+                            {status == "PENDING" && (
+                                <div className="flex items-center gap-2 w-fit mx-auto rounded-full px-3 py-1.5 bg-yellow/25">
                                     <Timer1 size={20} className="[&>*]:stroke-yellow" />
-                                    <span className="text-p3 text-yellow">Pending</span>
+                                    <span className="text-p3 text-yellow">Unpaid</span>
                                 </div>
                             )}
-                            {status == "paid" && (
+                            {status == "PAID" && (
                                 <div className="flex items-center gap-2 w-fit mx-auto rounded-full px-3 py-1.5 bg-light-green">
                                     <TickCircle size={20} className="[&>*]:stroke-green" />
                                     <span className="text-p3 text-green">Paid</span>

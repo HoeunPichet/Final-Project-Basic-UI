@@ -11,10 +11,12 @@ import {
 } from "@/components/ui/sidebar"
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Bank, Eye, Logout, UserSquare } from "iconsax-reactjs";
+import { Bank, Eye , Profile2User } from "iconsax-reactjs";
 
 import { clsx } from "clsx";
 import Link from "next/link";
+import { Logout } from "../feature/popuop/logout";
+
 
 // Menu items.
 const items = [
@@ -31,7 +33,7 @@ const items = [
     {
         title: "Visitor",
         url: "/admin/visitor",
-        icon: UserSquare,
+        icon: Profile2User,
     },
 ]
 
@@ -42,7 +44,7 @@ export function AppSidebar() {
             <div className="flex justify-center w-full">
                 <Image src="/logo.svg" width={79} height={92} alt="Logo" />
             </div>
-            <SidebarContent className="px-5 mt-5">
+            <SidebarContent className="px-5 mt-5 hover-custom-scrollbar">
                 <SidebarGroup className="flex flex-col gap-3.5">
                     <h6 className="text-s2">Dashboard</h6>
                     <SidebarGroupContent>
@@ -117,10 +119,7 @@ export function AppSidebar() {
                 </SidebarGroup>
             </SidebarContent>
             <div className="px-7 pb-5">
-                <Link href={"/login"} className="rounded-sm px-5 h-10 flex items-center gap-2 hover:bg-primary-50 group/logout">
-                    <Logout size={20} className="[&>*]:stroke-primary-700" />
-                    <span className="text-p2 text-black group-hover/logout:text-primary-700">Logout</span>
-                </Link>
+                <Logout/>
             </div>
         </Sidebar>
     )

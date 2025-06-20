@@ -2,8 +2,8 @@ import Innercard from "@/components/feature/card/inner-card";
 import Maincard from "@/components/feature/card/main-card";
 import { Breadcrumb } from "@/components/layout/breadcrumb";
 import { VisitorTabbar } from "./_components/visitor-tabbar";
-import TotalVisitor from "./_components/total-visitor";
-import VisitorEngagement from "./_components/visitor-engagement";
+import { TotalVisitor } from "./_components/total-visitor";
+import { VisitorEngagement } from "./_components/visitor-engagement";
 
 export default async function VisitorsPage({
     searchParams,
@@ -21,8 +21,8 @@ export default async function VisitorsPage({
             <Maincard>
                 <Innercard>
                     <VisitorTabbar />
-                    {currentStatus == "total" && <TotalVisitor />}
-                    {currentStatus == "engagement" && <VisitorEngagement />}
+                    {currentStatus == "total" && <TotalVisitor searchParams={searchParams}  />}
+                    {currentStatus == "engagement" && <VisitorEngagement searchParams={searchParams} />}
                 </Innercard>
             </Maincard>
         </>

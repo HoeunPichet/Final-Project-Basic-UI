@@ -1,164 +1,94 @@
-"use client"
-import { FC } from "react";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { Input } from "@/components/ui/input";
-import { Call, Camera, Key, User} from "iconsax-reactjs";
-import Image from "next/image";
-import { DatePicker } from "@/components/ui/date-picker";
-import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
-import { SelectValue } from "@radix-ui/react-select";
+// Server Component - handles session and fetches profile data from API
+import { auth } from "@/auth";
+import { EditProfileClient } from "./edit-profile-client-props";
+import { ApiResponse } from "@/types/response";
+import { apiRequest } from "@/utils/api";
+import { toast } from "sonner";
+
+export const EditProfileForm = async () => {
+    const session = await auth();
+    console.log("Session data:", session);
+
+    const userEmail = session?.user?.email || "";
+
+    try {
+        // Fetch user profile data from your API endpoint
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const profileResponse = await apiRequest<ApiResponse<any>>(
+            `/profile/visitor`,
+            {
+                method: "GET",
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            }
+            
+        );
+        console.log("Profile API response:", profileResponse);
+
+        
+
+        // Extract the actual user data from the API response
+        // Adjust this based on your actual API response structure
+        const profileData = profileResponse.payload || profileResponse;
+        
+        if (!profileData) {
+            toast.error("No profile data returned from API");
+        }
+
+        // Determine if user is Google user based on session
+        const isGoogleUser = !!(
+            session?.user?.image && 
+            session?.user.image.includes('googleusercontent.com')
+        );
+
+        // Structure the user data for the client component
+        const userData = {
+            fullName: profileData.fullName || session?.user?.name || "",
+            email: profileData.email || userEmail,
+            contactNumber: profileData.contactNumber || "",
+            gender: profileData.gender || "",
+            dob: profileData.dob || null, 
+            profileImageLink: profileData.profileImageLink || session?.user?.image || ""
+        };
+
+        console.log("Structured userData:", userData);
 
 
-export const EditProfileForm: FC = () => {
-    return (
-        <>
+        // Pass data to client component
+        return (
+            <EditProfileClient
+                userData={userData}
+                isGoogleUser={isGoogleUser}
+                userEmail={userEmail}
+            />
+        );
 
-            <form
-            >
-                <h1 className="text-p2 text-primary-700 border-b-2 border-b-primary-700 w-fit mb-6">Edit Profile</h1>
-                <div className="flex justify-between items-start">
-                    <div className="relative">
-                        <Image
-                            src="https://i.pinimg.com/736x/5c/eb/d2/5cebd253b1b972f1ed5d5d68a12ae63b.jpg"
-                            width={200}
-                            height={200}
-                            alt="profile"
-                            className="rounded-full w-36 h-36 object-fit-cover"
-                        />
-                        <div className="p-2 w-fit rounded-full absolute bottom-3 right-0">
-                            <label
-                                htmlFor="avatar-upload"
-                                className="absolute bottom-0 right-0 bg-primary-700  text-primary-foreground rounded-full p-2 cursor-pointer hover:bg-primary-800 transition-colors"
-                            >
-                                <Camera className="w-4 h-4" />
-                            </label>
-                            <input
-                                id="avatar-upload"
-                                type="file"
-                                accept="image/*"
-                                className="hidden"
-                            />
-                        </div>
-                    </div>
-                    <div className="flex flex-col justify-center gap-5 w-[40%]">
-                        <div className="flex flex-col gap-2">
-                            <Label htmlFor="fullname">
-                                Full Name
-                            </Label>
-                            <Input
-                                id="fullname"
-                                name="fullname"
-                                type="fullname"
-                                startIcon={<User className="h-4 w-4 text-grey-400" />}
-                                placeholder="Full Name"
-                            />
-                        </div>
-                        <div className="flex flex-col gap-2">
-                            <Label htmlFor="phonenumber">
-                                Phone Number
-                            </Label>
-                            <Input
-                                id="phonenumber"
-                                name="phonenumber"
-                                type="phonenumber"
-                                startIcon={<Call className="h-4 w-4 text-grey-400" />}
-                                placeholder="Phone Number"
-                            />
-                        </div>
-                    </div>
-                    <div className="justify-center flex-col gap-5 flex w-[40%]">
-                        <div className="flex flex-col  gap-2">
-                            <Label htmlFor="phonenumber">
-                                Gender
-                            </Label>
-                            <Select name="category">
-                                <SelectTrigger className="w-full">
-                                    <SelectValue placeholder="Gender" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="1">Male</SelectItem>
-                                    <SelectItem value="2">Famle</SelectItem>
-                                </SelectContent>
-                            </Select>
-                        </div>
-                        <div className="flex flex-col gap-2">
-                            <Label htmlFor="date">
-                                Date of Brith
-                            </Label>
-                            <DatePicker />
-                        </div>
-                    </div>
-                </div>
-                <div className="flex justify-end mt-6">
-                    <Button type="submit" variant={"outline"} size={"md"}>
-                        Save Changes
-                    </Button>
-                </div>
-            </form>
-            <form
-                className="bg-white rounded-[10px] mt-6"
-            >
-                <h1 className="text-p2 text-primary-700 border-b-2 border-b-primary-700 w-fit mb-6">Security</h1>
-                <h2 className="text-s1 text-grey-900 mb-4">Change Password</h2>
-                <div className="flex flex-col gap-4 justify-between items-start">
-                    <div className="flex flex-col justify-center gap-5 w-full">
-                        <div className="flex flex-col w-full gap-2">
-                            <Label htmlFor="curentpassword">
-                                Curent Password
-                            </Label>
-                            <Input
-                                id="curentpassword"
-                                name="curentpasswordd"
-                                type="password"
-                                placeholder="Curent Password"
-                                startIcon={<Key className="h-4 w-4 text-grey-400" />}
-                                togglePassword={true}
-                                required
-                            />
-                        </div>
-                    </div>
-                    <div className="flex flex-col justify-center gap-6 w-full">
-                        <div className="flex flex-col w-full gap-2">
-                            <Label htmlFor="curentpassword">
-                                New Password
-                            </Label>
-                            <Input
-                                id="newpassword"
-                                name="newpassword"
-                                type="password"
-                                placeholder="New Password"
-                                startIcon={<Key className="h-4 w-4 text-grey-400" />}
-                                togglePassword={true}
-                                required
-                            />
-                        </div>
-                    </div>
-                    <div className="flex flex-col justify-center gap-6 w-full">
-                        <div className="flex flex-col w-full gap-2">
-                            <Label htmlFor="confirmpassword">
-                                Confirm New Password
-                            </Label>
-                            <Input
-                                id="confirmpassword"
-                                name="confirmpassword"
-                                type="password"
-                                placeholder="Confirm Password"
-                                startIcon={<Key className="h-4 w-4 text-grey-400" />}
-                                togglePassword={true}
-                                required
-                            />
-                        </div>
-                    </div>
+    } catch (error) {
+        console.error("Error fetching profile data:", error);
+        
+        // Fallback to session data when API fails
+        const fallbackUserData = {
+            fullName: session?.user?.name || "",
+            contactNumber: "",
+            gender: "",
+            dob: null,
+            profileImageLink: session?.user?.image || ""
+        };
 
-                </div>
-                <div className="flex justify-end mt-6">
-                    <Button type="submit" variant={"outline"} size={"md"}>
-                        Save Changes
-                    </Button>
-                </div>
-            </form>
-        </>
+        const isGoogleUser = !!(
+            session?.user?.image && 
+            session?.user.image.includes('googleusercontent.com')
+        );
 
-    );
+        console.log("Using fallback data due to API error");
+
+        return (
+            <EditProfileClient
+                userData={fallbackUserData}
+                isGoogleUser={isGoogleUser}
+                userEmail={userEmail}
+            />
+        );
+    }
 };

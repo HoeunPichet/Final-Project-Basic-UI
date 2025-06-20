@@ -11,10 +11,11 @@ import {
     SidebarMenuItem,
 } from "@/components/ui/sidebar"
 import { usePathname } from "next/navigation";
-import { Heart, LogoutCurve, Ticket2, User } from "iconsax-reactjs";
+import { Heart , Ticket2, User } from "iconsax-reactjs";
 
 import { clsx } from "clsx";
 import Link from "next/link";
+import { Logout } from "../feature/popuop/logout";
 
 // Menu items.
 const items = [
@@ -38,6 +39,7 @@ const items = [
 export function AppSidebarVisitor() {
     const pathname = usePathname();
 
+    
     // Function to check if a menu item is active
     const isActiveRoute = (itemUrl: string) => {
         // Exact match for dashboard root
@@ -92,10 +94,7 @@ export function AppSidebarVisitor() {
                         </SidebarMenu>
                     </SidebarGroupContent>
                     <SidebarFooter>
-                        <Link href="/login" className="flex items-center gap-2 px-6">
-                            <LogoutCurve size={24} color="#B50000" />
-                            <span className="text-p2 text-primary-700">Logout</span>
-                        </Link>
+                        <Logout/> 
                     </SidebarFooter>
                 </SidebarGroup>
             </SidebarContent>

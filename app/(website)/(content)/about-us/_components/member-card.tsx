@@ -25,21 +25,20 @@ const MemberCard = ({ name, roles, image, description }: MemberCardProps) => {
             <h1 className="text-grey-900 text-h5 mt-5 ">{name}</h1>
 
             <div className="flex gap-2 mt-5">
-          
+
                 {roles.map((role, index) => {
                     return (
                         <h1
-                            className={`${
-                                role === "Project Leader" ||
-                                role === "Leader-Fronted" ||
-                                role === "Frontend"
-                                    ? "text-red-700 text-p4 bg-primary-50"
+                            className={`${role === "Project Leader" ||
+                                    role === "Leader-Fronted" ||
+                                    role === "Frontend"
+                                    ? "text-red-700 text-p4 bg-primary-50 px-2"
                                     : role.includes("Backend")
-                                        ? "text-blue-700 text-p4 bg-light-blue"
-                                        : "text-green-700 text-p4 bg-light-green"
-                            }  p-1 rounded-lg`}
+                                        ? "text-blue-700 text-p4 bg-light-blue px-2"
+                                        : "text-green-700 text-p4 bg-light-green px-2"
+                                }  p-1 rounded-lg`}
                             key={index}
-                            // className={`text-${role.includes("Frontend") ? "blue" : role.includes("Backend") ? "green" : "red"}-700 bg-${role.includes("Frontend") ? "blue" : role.includes("Backend") ? "green" : "red"}-200 p-1 rounded-lg`}
+                        // className={`text-${role.includes("Frontend") ? "blue" : role.includes("Backend") ? "green" : "red"}-700 bg-${role.includes("Frontend") ? "blue" : role.includes("Backend") ? "green" : "red"}-200 p-1 rounded-lg`}
                         >
                             {role}
                         </h1>

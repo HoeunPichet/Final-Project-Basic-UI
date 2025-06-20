@@ -1,52 +1,49 @@
 import FavoriteMuseum from '@/components/feature/card/favorite-museum';
-import React from 'react'
+import { EmptyData } from '@/components/feature/fallback/empty-data';
+import Pagination from '@/components/feature/lib/pagination';
+import { FavoriteMuseumProps } from '@/types/museum';
+import { ApiResponse, PageProps, PaginationProps } from '@/types/response';
+import { apiRequest } from '@/utils/api';
+import React from 'react';
 
-export default function DashboardPage() {
-    // Mock data for favorite museums
-    const mockFavoriteMuseums = [
-        {
-            id: 1,
-            name: "National Museum",
-            image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1uqYiIGFs__Sy4eWEiUdkuyqKQIUMZ_h41Q&s",
-            address: "Street 13, Sangkat Chey Chumneas, Khan Daun Penh",
-            openHour: "Tue - Sun (9AM - 6PM)",
-            isFavorite: true,
-            email: "info@nmc.gov.kh"
-        },
-        {
-            id: 2,
-            name: "Royal Palace Museum",
-            image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWw6aiMqEkSeJ1OaINBT9hnItDqsOmp69bUA&s",
-            address: "Sothearos Blvd, Phnom Penh, Cambodia",
-            openHour: "Daily (8AM - 5PM)",
-            isFavorite: true,
-            email: "info@royalpalace.gov.kh"
-        },
-        {
-            id: 3,
-            name: "Tuol Sleng Genocide Museum",
-            image: "https://www.cipdh.gob.ar/memorias-situadas/wp-content/uploads/2019/03/11958020455_dde0f72a1d_k-1.jpg",
-            address: "Street 113, Phnom Penh, Cambodia",
-            openHour: "Daily (8AM - 5PM)",
-            isFavorite: false,
-            email: "info@tuolslengmuseum.gov.kh"
-        },
-        {
-            id: 4,
-            name: "Cambodian Cultural Village",
-            image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSb_lJDwSly1o8Tt6Hg7jrek28A7T_yC8MJ8aAa5gCH4o96rmz8E8_NlBy25_IzYmBIM6g&usqp=CAU",
-            address: "Siem Reap, Cambodia",
-            openHour: "Daily (8AM - 6PM)",
-            isFavorite: true,
-            email: "info@culturalvillage.com"
-        }
-    ];
+type FavoriteMuseumComponentProps = {
+    items: FavoriteMuseumProps[];
+    pagination: PaginationProps;
+}
+
+export default async function FavoriteMuseumPage({ searchParams }: PageProps) {
+    const resolveSearchParams = await searchParams;
+    const page = resolveSearchParams?.page || '1';
+    const search = resolveSearchParams?.search || ''; // Fixed: should be 'search' not 'size'
+
+    const response = await apiRequest<ApiResponse<FavoriteMuseumComponentProps>>(
+        `/favorites?page=${page}&search=${search}` // Fixed: use 'search' parameter
+    );
+
+    console.log("response", response); // Fixed typo
+
+    const museums: FavoriteMuseumProps[] = response?.payload?.items ?? [];
+    const paging = response?.payload?.pagination;
+
     return (
-        <>
-            <section className='bg-white'>
-                <h1 className="text-s1 text-grey-900 border-b-1 border-b-grey-100 pb-5 mb-6">Booking History</h1>
-                <FavoriteMuseum items={mockFavoriteMuseums} />
-            </section>
-        </>
-    )
+        <section className='bg-white'>
+            <h1 className="text-s1 text-grey-900 border-b-1 border-b-grey-100 pb-5 mb-6">
+                Favorite Museum
+            </h1>
+
+            {/* Always show the component - let it handle empty state internally */}
+            <FavoriteMuseum items={museums} />
+
+            {/* Show pagination only if there are items and pagination data */}
+            <div className="grid justify-center">
+                {museums.length > 0 ? (
+                    <Pagination paging={paging} scroll={false} />
+                ) : museums.length === 0 ? (
+                    <div className="text-center py-8">
+                        <EmptyData description='Not found Favorite Museum' />
+                    </div>
+                ) : null}
+            </div>
+        </section>
+    );
 }

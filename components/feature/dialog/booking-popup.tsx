@@ -36,7 +36,7 @@ export const BookingPopup: FC<BookingPopupProps> = ({
         setOpen(false);
     };
 
-    return (
+    return (    
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
                 <Button variant={buttonVariant} size={buttonSize}>
@@ -56,7 +56,7 @@ export const BookingPopup: FC<BookingPopupProps> = ({
                 onEscapeKeyDown={(e) => e.preventDefault()}
             >
                 <DialogHeader>
-                    <DialogTitle className="text-h5 flex items-center gap-2">
+                    <DialogTitle className="text-h5 flex items-center gap-2 ">
                         {showDialogIcon && (
                             <Ticket2 size={28} color={dialogIconColor} />
                         )}

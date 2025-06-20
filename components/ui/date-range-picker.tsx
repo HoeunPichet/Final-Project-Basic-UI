@@ -3,7 +3,6 @@
 import * as React from "react"
 import { addDays, format } from "date-fns"
 import { DateRange } from "react-day-picker"
-
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Calendars } from "./calendar"
@@ -51,7 +50,6 @@ export function DatePickerWithRange({
         </PopoverTrigger>
         <PopoverContent className="w-auto p-0" align="start">
           <Calendars
-            initialFocus
             mode="range"
             defaultMonth={date?.from}
             selected={date}

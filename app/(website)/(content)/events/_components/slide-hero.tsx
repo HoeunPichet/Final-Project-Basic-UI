@@ -1,11 +1,16 @@
 "use client";
 
-import React, { FC, useState } from "react";
+import React, { useState } from "react";
 import { useKeenSlider } from "keen-slider/react";
 import HeroSection from "./hero-section";
 import { ArrowLeft2, ArrowRight2 } from "iconsax-reactjs";
+import { EventProps } from "@/types/events";
 
-const HeroSlide: FC = () => {
+type EventComponentProps = {
+    events: EventProps[];
+};
+
+const HeroSlide: React.FC<EventComponentProps> = ({ events }) => {
     const [currentSlide, setCurrentSlide] = React.useState(0);
     const [loaded, setLoaded] = useState(false);
     const [sliderRef, instanceRef] = useKeenSlider<HTMLDivElement>({
@@ -19,16 +24,6 @@ const HeroSlide: FC = () => {
         },
     });
 
-    const renderedItems = [];
-
-    for (let i = 0; i < 3; i++) {
-        renderedItems.push(
-            <div key={i} className="keen-slider__slide w-full">
-                <HeroSection />
-            </div>
-        );
-    }
-
     return (
         <>
             <div className="grid w-full relative">
@@ -36,7 +31,11 @@ const HeroSlide: FC = () => {
                     ref={sliderRef}
                     className="keen-slider flex w-full overflow-hidden"
                 >
-                    {renderedItems}
+                    {events.map((event, index) => (
+                        <div key={index} className="keen-slider__slide w-full">
+                            <HeroSection event={event} />
+                        </div>
+                    ))}
                 </div>
 
                 {/* Left Arrow Button */}

@@ -36,10 +36,10 @@ export function ConfirmApproval() {
                 </DialogHeader>
                 <DialogFooter className="grid grid-cols-2 gap-5 w-full mt-3">
                     <DialogClose asChild>
-                        <Button size={"md"} variant={"outline"} className="w-full">No</Button>
+                        <Button size={"md"} variant={"greenOutline"} className="w-full">No</Button>
                     </DialogClose>
                     <DialogClose asChild>
-                        <Button size={"md"} className="px-6 w-full">Yes</Button>
+                        <Button size={"md"} variant={"green"} className="px-6 w-full">Yes</Button>
                     </DialogClose>
                 </DialogFooter>
             </DialogContent>
