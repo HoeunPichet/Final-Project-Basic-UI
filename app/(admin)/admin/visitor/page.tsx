@@ -1,25 +1,18 @@
 import Innercard from "@/components/feature/card/inner-card";
 import Maincard from "@/components/feature/card/main-card";
 import TrendCard from "@/components/feature/card/trend-card";
+import { SmartImage } from "@/components/feature/fallback/smart-image";
 import { SearchTable } from "@/components/feature/input/search-table";
 import Pagination from "@/components/feature/lib/pagination";
 import { Showing } from "@/components/feature/lib/showing";
 import { Breadcrumb } from "@/components/layout/breadcrumb";
 import { OverviewAdminProps } from "@/types/overview";
 import { ApiResponse, PageProps, PaginatedPayload, } from "@/types/response";
-import { VisitorBookingPorps } from "@/types/visitor";
+import { VisitorProps } from "@/types/visitor";
 import { apiRequest } from "@/utils/api";
 import { InfoCircle, Profile2User, Ticket } from "iconsax-reactjs";
-import Image from "next/image";
 import Link from "next/link";
 import React, { JSX } from "react";
-declare module "next-auth" {
-    interface User {
-        payload?: {
-            token?: string;
-        };
-    }
-}
 
 export default async function VisitorPage({ searchParams }: PageProps): Promise<JSX.Element> {
     const breadcrumbs = ["Home", "Visitor"];
@@ -28,12 +21,11 @@ export default async function VisitorPage({ searchParams }: PageProps): Promise<
     const page = (params?.page) || "1";
     const pageSize = (params?.show) || "10";
     const searchQuery = params?.search || "";
-    console.log(searchQuery)
-    
-    const endpoint = `/visitors/booking/filter?search=${searchQuery}&page=${page}&size=${pageSize}`;
+
+    const endpoint = `/visitors/admin/filter?search=${searchQuery}&page=${page}&size=${pageSize}`;
 
     const responseVisitorBooking = await apiRequest<
-        ApiResponse<PaginatedPayload<VisitorBookingPorps>>
+        ApiResponse<PaginatedPayload<VisitorProps>>
     >(endpoint);
 
     const VisitorBooking = responseVisitorBooking?.payload?.items || [];
@@ -98,7 +90,7 @@ export default async function VisitorPage({ searchParams }: PageProps): Promise<
                         <tbody>
                             {VisitorBooking.length > 0 ? (
                                 VisitorBooking.map((visitor, index) => (
-                                    <tr key={visitor.email || index}>
+                                    <tr key={visitor.visitorId}>
                                         <td className="text-center">
                                             {pagination
                                                 ? (pagination.currentPage -
@@ -109,31 +101,33 @@ export default async function VisitorPage({ searchParams }: PageProps): Promise<
                                                 : index + 1}
                                         </td>
                                         <td className="inline-flex h-full items-center gap-2">
-                                            <Image
-                                                src="/profile/man.webp"
-                                                className="w-8 h-8 rounded-full object-cover border-2 border-grey-100"
-                                                width={25}
-                                                height={25}
-                                                alt={
-                                                    visitor.fullName ||
-                                                    "Visitor"
-                                                }
-                                            />
+                                            <div className="w-8 h-8">
+                                                <SmartImage
+                                                    src={visitor?.profileImageLink || ""}
+                                                    fallbackSrc="/profile/default.jpg"
+                                                    className="w-full h-full rounded-full object-cover border-2 border-grey-100"
+                                                    width={25}
+                                                    height={25}
+                                                    alt={
+                                                        visitor?.fullName ||
+                                                        "Visitor"
+                                                    }
+                                                />
+                                            </div>
                                             <span className="text-p1">
-                                                {visitor.fullName || "N/A"}
+                                                {visitor?.fullName || "N/A"}
                                             </span>
                                         </td>
-                                        <td>{visitor.email || "N/A"}</td>
+                                        <td>{visitor?.appUserRegister?.email || "N/A"}</td>
                                         <td className="text-center">
-                                            {visitor.totalBookings || 0}
+                                            {visitor?.totalBookings || 0}
                                         </td>
                                         <td className="text-center">
-                                            {visitor.totalTickets || 0}
+                                            {visitor?.totalTickets || 0}
                                         </td>
                                         <td className="text-center">
                                             <Link
-                                                href={`/admin/visitor/${visitor.email || index
-                                                    }`}
+                                                href={`/admin/visitor/${visitor?.visitorId}`}
                                                 className="mx-auto flex w-fit"
                                             >
                                                 <InfoCircle

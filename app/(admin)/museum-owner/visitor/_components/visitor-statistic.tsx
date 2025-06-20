@@ -52,7 +52,7 @@ export const VisitorStatisticTooltip: FC<VisitorStatisticTooltipProps> = ({ visi
                         <h6 className="text-s2 text-grey-900">Visitor Trend</h6>
                     </div>
                     <div className="">
-                        <SelectYear />
+                        <SelectYear name={"visitors"} />
                     </div>
                 </div>
 

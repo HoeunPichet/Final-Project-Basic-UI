@@ -3,7 +3,7 @@ import { Breadcrumb } from '@/components/layout/breadcrumb'
 import React, { JSX } from 'react'
 import { TicketChart } from './_components/chart-ticket';
 import { TicketTable } from './_components/ticket-table';
-import { PriceSlot } from './_components/price-slot';
+import PriceSlot from './_components/price-slot';
 import { QRCode } from './_components/qr-code';
 
 export default function TicketPage(): JSX.Element {
