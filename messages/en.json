@@ -91,5 +91,17 @@
       "highlight":"TEAM MEMBERS"
     },
     "btbClass":"BTB CLASS MEMBER"  
+  },
+   "eventPage":{
+   "onGoing":{
+      "title":"Events",
+      "highlight":"Ongoing"
+   },
+   "upComing":{
+      "title":"Events",
+      "highlight":"Upcoming"
+   }
+
+   }
+
   }
-}
