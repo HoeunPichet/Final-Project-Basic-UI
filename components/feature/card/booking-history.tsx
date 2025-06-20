@@ -1,18 +1,18 @@
-import { BookingPopup } from "../dialog/booking-popup";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
 import { SmartImage } from "../fallback/smart-image";
+import { BookingPopup } from "../dialog/booking-server";
 
 
 export type BookingHistoryProps = {
     bookingId: string;
-    museumName:string;
-    bookingType:string;
-    totalPrice:string | 0;
-    ticketStatus:string;
-    banner:string | "";
-    description:string | "";
+    museumName: string;
+    bookingType: string;
+    totalPrice: string | 0;
+    ticketStatus: string;
+    banner: string | "";
+    description: string | "";
 }
 
 type BookingHistoryComponentProps = {
@@ -26,16 +26,16 @@ const BookingHistory: React.FC<BookingHistoryComponentProps> = ({ items }) => {
                 {items && items.map(item => (
                     <div key={item.bookingId} className=" max-w-full shrink-0 flex items-center  bg-white rounded-[10px] shadow-sm ">
                         {/* Image Section */}
-                         <div className="relative">
-                        <SmartImage
-                            src={item?.banner}
-                            alt={item?.museumName || ""}
-                            className="max-w-64 h-45 object-cover"
-                            width={500}
-                            height={300}
-                            showSkeleton
+                        <div className="relative">
+                            <SmartImage
+                                src={item?.banner}
+                                alt={item?.museumName || ""}
+                                className="max-w-64 h-45 object-cover"
+                                width={500}
+                                height={300}
+                                showSkeleton
 
-                        />
+                            />
                         </div>
 
                         {/* Content Section */}
@@ -43,7 +43,7 @@ const BookingHistory: React.FC<BookingHistoryComponentProps> = ({ items }) => {
                         <div className="p-5">
                             {/* Dynamic Title */}
                             <div className="">
-                                <h2 className="text-h5 text-grey-900 mb-2" >{item?.museumName|| ""}</h2>
+                                <h2 className="text-h5 text-grey-900 mb-2" >{item?.museumName || ""}</h2>
                                 {/* Description */}
                                 <p className="text-p3 text-grey-700 mb-6 line-clamp-2 w-1/2">{item?.description}</p>
                             </div>

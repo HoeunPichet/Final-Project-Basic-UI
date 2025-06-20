@@ -44,9 +44,6 @@ export const ConfirmTour: React.FC<{ tourId: string; guide: GuideProps[] }> = ({
         setIsSubmit(true);
 
         const response = await confirmTourGuide(tourId, parseFloat(data.tourPrice), selectedGuides);
-        console.log("DDDDDDDD", tourId, data.tourPrice, selectedGuides);
-
-        console.log("responsee", response);
 
         if (response?.status === "OK") {
             toast.success("Tour was confirmed successfully!");
