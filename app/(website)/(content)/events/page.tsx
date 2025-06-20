@@ -9,6 +9,7 @@ import { EventItemSkeleton } from "./_components/event-item-skeleton";
 import { FilterEvent } from "./_components/filter-event";
 import HeadingTitle from "@/components/feature/label/heading-title";
 import { convertToLocalDate } from "@/utils/format";
+import { getLocale, getTranslations } from "next-intl/server";
 
 type EventComponentProps = {
     items: EventProps[];
@@ -17,39 +18,63 @@ type EventComponentProps = {
 
 export default async function EventPage({ searchParams }: PageProps) {
     const resolvedSearchParams = await searchParams;
-    const ongoingPage = (resolvedSearchParams?.["ongoing-page"] as string) || "1";
-    const upcomingPage = (resolvedSearchParams?.["upcoming-page"] as string) || "1";
-    const ongoingDate = (resolvedSearchParams?.["ongoing-date"] as string) || "";
-    const upcomingDate = (resolvedSearchParams?.["upcoming-date"] as string) || "";
+    const ongoingPage =
+        (resolvedSearchParams?.["ongoing-page"] as string) || "1";
+    const upcomingPage =
+        (resolvedSearchParams?.["upcoming-page"] as string) || "1";
+    const ongoingDate =
+        (resolvedSearchParams?.["ongoing-date"] as string) || "";
+    const upcomingDate =
+        (resolvedSearchParams?.["upcoming-date"] as string) || "";
 
-    const ongingEndpoint = `/events/filter?page=${ongoingPage}&size=12&date-filter=${ongoingDate ? convertToLocalDate(ongoingDate) : ""}&event-status=ONGOING`;
-    const upcomingEndpoint = `/events/filter?page=${upcomingPage}&size=12&date-filter=${upcomingDate ? convertToLocalDate(upcomingDate) : ""}&event-status=UPCOMING`;
+    const ongingEndpoint = `/events/filter?page=${ongoingPage}&size=12&date-filter=${
+        ongoingDate ? convertToLocalDate(ongoingDate) : ""
+    }&event-status=ONGOING`;
+    const upcomingEndpoint = `/events/filter?page=${upcomingPage}&size=12&date-filter=${
+        upcomingDate ? convertToLocalDate(upcomingDate) : ""
+    }&event-status=UPCOMING`;
 
     const ongoingKey = `${ongoingPage}-${ongoingDate}`;
     const upcomingKey = `${upcomingPage}-${upcomingDate}`;
-
+    const t = await getTranslations("eventPage");
     const response = await apiRequest<ApiResponse<EventComponentProps>>(
         `/events/filter?page=1&size=3&event-status=AVAILABLE`
     );
     const availableEvents = response?.payload?.items || [];
+    const local = await getLocale();
 
     return (
         <div className="grid w-full">
             <Suspense fallback={<EventSkeleton />}>
-                {availableEvents && availableEvents.length > 0 &&
+                {availableEvents && availableEvents.length > 0 && (
                     <HeroSlide events={availableEvents} />
-                }
+                )}
                 <div className="pd-screen container grid mt-12 gap-12">
                     <section id="ongoing-event" className="grid gap-7 w-full">
                         <HeadingTitle
-                            title={"Events"}
-                            highlight={"Ongoing"}
+                            titleKey={
+                                local == "kh"
+                                    ? "onGoing.highlight"
+                                    : "onGoing.title"
+                            }
+                            highlightKey={
+                                local == "kh"
+                                    ? "onGoing.title"
+                                    : "onGoing.highlight"
+                            }
                             className="text-center"
                             first={false}
+                            namespace="eventPage"
                         />
 
-                        <FilterEvent filterKey={"ongoing-date"} dateValue={ongoingDate} />
-                        <Suspense key={ongoingKey} fallback={<EventItemSkeleton />}>
+                        <FilterEvent
+                            filterKey={"ongoing-date"}
+                            dateValue={ongoingDate}
+                        />
+                        <Suspense
+                            key={ongoingKey}
+                            fallback={<EventItemSkeleton />}
+                        >
                             <EventSection
                                 endpoint={ongingEndpoint}
                                 mode="ongoing"
@@ -57,16 +82,33 @@ export default async function EventPage({ searchParams }: PageProps) {
                         </Suspense>
                     </section>
 
-                    <section id="coming-soon-event" className="grid gap-7 w-full">
+                    <section
+                        id="coming-soon-event"
+                        className="grid gap-7 w-full"
+                    >
                         <HeadingTitle
-                            title={"Events"}
-                            highlight={"Upcoming"}
+                            titleKey={
+                                local == "kh"
+                                 ? "upComing.highlight" : "upComing.title"
+                            }
+                            highlightKey={
+                                local == "kh" 
+                              ? "upComing.title" : "upComing.highlight"
+
+                            }
                             className="text-center"
                             first={false}
+                            namespace="eventPage"
                         />
 
-                        <FilterEvent filterKey={"upcoming-date"} dateValue={upcomingDate} />
-                        <Suspense key={upcomingKey} fallback={<EventItemSkeleton />}>
+                        <FilterEvent
+                            filterKey={"upcoming-date"}
+                            dateValue={upcomingDate}
+                        />
+                        <Suspense
+                            key={upcomingKey}
+                            fallback={<EventItemSkeleton />}
+                        >
                             <EventSection
                                 endpoint={upcomingEndpoint}
                                 mode="upcoming"
