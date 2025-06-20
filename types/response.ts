@@ -11,6 +11,14 @@ export type ApiResponse<T> = {
     timestamp?: string;
 };
 
+export type ApiResponseWebill<T> = {
+    data?: T;
+    status?: {
+        code?: string,
+        message?:string
+    }
+};
+
 export type PaginationProps = {
     totalItems: number;
     totalPages: number;

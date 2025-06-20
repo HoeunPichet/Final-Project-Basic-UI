@@ -37,6 +37,9 @@ export type MuseumDetailProps = {
     schedule?: []; // Assuming it's an array, content type not specified
     createdAt?: string; // ISO date-time string
     updatedAt?: string | null;
+    localPrice?:string | null;
+    foreignPrice?:string | null;
+
 };
 
 export type FavoriteMuseumProps = {
@@ -82,7 +85,8 @@ export type Museum = {
     description?: string;
     museumArtifact?: MuseumArtifactProps;
     isApproved?: boolean;
-    schedule?: [];
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    schedule?: any[];
     createdAt?: string;
     updatedAt?: string | null;
     // Fields from API response
