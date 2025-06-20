@@ -17,12 +17,55 @@ import { Label } from "@/components/ui/label"
 import Image from "next/image"
 import { Edit } from "iconsax-reactjs"
 import { GuideProps } from "@/types/guide"
+import { toast } from "sonner"
+import { updateGuide } from "@/action/guide/guide-action"
+import { guideSchema, GuideZod } from "@/schema/guide-schema"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useForm } from "react-hook-form"
+import { TextValidation } from "@/components/feature/fallback/text-validation"
 
 export const EditGuide: React.FC<{ data: GuideProps }> = ({ data }) => {
     const [isAvailable, setIsAvailable] = useState(data?.isAvailable || false)
+    const [open, setOpen] = useState<boolean>(false);
+    const [isSubmit, setIsSubmit] = useState<boolean>(false);
+
+    const {
+        register,
+        handleSubmit,
+        formState: { errors },
+        reset,
+    } = useForm<GuideZod>({
+        resolver: zodResolver(guideSchema),
+        mode: "onChange"
+    });
+
+    const submitGuide = async (item: GuideZod) => {
+        setIsSubmit(true);
+
+        const finalData = { ...item, staticQrLink: "https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg" };
+        const response = await updateGuide({ guideId: data?.guideId || "", data: finalData });
+
+        if (response?.status === "OK") {
+            toast.success("Guide updated successfully!");
+            setOpen(false);
+        } else {
+            toast.error(response?.errors?.message || "Failed to update guide.");
+        }
+        setIsSubmit(false);
+    }
+
+    const handleOpenChange = (newOpen: boolean) => {
+        setOpen(newOpen);
+
+        if (!newOpen) {
+            // Reset form when dialog closes
+            reset();
+            setIsSubmit(false);
+        }
+    };
 
     return (
-        <Dialog>
+        <Dialog open={open} onOpenChange={handleOpenChange}>
             <DialogTrigger asChild>
                 <Edit
                     className="mx-auto flex w-fit cursor-pointer"
@@ -40,12 +83,14 @@ export const EditGuide: React.FC<{ data: GuideProps }> = ({ data }) => {
                 </DialogHeader>
                 <div className="flex flex-col gap-2">
                     <Label>Name</Label>
-                    <Input placeholder="Guide Name" defaultValue={data?.guideName || ""} />
+                    <Input placeholder="Guide Name" {...register("guideName")} defaultValue={data?.guideName || ""} />
+                    <TextValidation text={errors?.guideName?.message || ""} />
                 </div>
 
                 <div className="flex flex-col gap-2">
                     <Label>Contact Number</Label>
-                    <Input placeholder="Contact Number" validationMode="number" defaultValue={data?.contactNumber || ""} />
+                    <Input placeholder="Contact Number" {...register("contactNumber")} validationMode="number" defaultValue={data?.contactNumber || ""} />
+                    <TextValidation text={errors?.contactNumber?.message || ""} />
                 </div>
 
                 <div className="w-full h-16 flex items-center justify-between gap-3 border-b border-grey-100">
@@ -54,6 +99,7 @@ export const EditGuide: React.FC<{ data: GuideProps }> = ({ data }) => {
                     </Label>
                     <ToggleCheckbox
                         defaultChecked={data?.isAvailable || false}
+                        {...register("isAvailable")}
                         onChange={() => setIsAvailable(isAvailable ? false : true)}
                     />
                 </div>
@@ -73,9 +119,14 @@ export const EditGuide: React.FC<{ data: GuideProps }> = ({ data }) => {
                     <DialogClose asChild>
                         <Button size={"md"} variant={"outline"}>Cancel</Button>
                     </DialogClose>
-                    <DialogClose asChild>
-                        <Button size={"md"} className="px-6">Save</Button>
-                    </DialogClose>
+                    <Button
+                        size={"md"}
+                        disabled={isSubmit}
+                        onClick={handleSubmit(submitGuide)}
+                        className="px-6"
+                    >
+                        {isSubmit ? "Save..." : "Save"}
+                    </Button>
                 </DialogFooter>
             </DialogContent>
         </Dialog >

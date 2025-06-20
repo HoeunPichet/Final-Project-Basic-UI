@@ -72,7 +72,7 @@ export default async function VisitorPage({ searchParams }: PageProps): Promise<
     })
     // console.log("The total data is :", res1)
     const data1 = await res1.json();
-    console.log(data1)
+    // console.log(data1)
     const totalVisitors = data1.payload.totalVisitors;
     const newVisitors = data1.payload.newVisitors;
     const newBooking = data1.payload.newBooking;

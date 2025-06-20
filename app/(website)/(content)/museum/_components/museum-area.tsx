@@ -10,7 +10,7 @@ import { convertTo12Hour } from '@/utils/format';
 import { EmptyMuseum } from './empty-museum';
 import { AnimatedSection } from '@/components/feature/animation/animation-section';
 import { getVisitorId } from '@/utils/session';
-import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 
 export type MuseumAreaProps = {
     museumId: string;
@@ -26,7 +26,7 @@ export type MuseumAreaProps = {
 }
 
 const MuseumArea: React.FC<PageProps> = async ({ searchParams }) => {
-    const t = await useTranslations("museumPage")
+    const t = await getTranslations("museumPage")
     const resolvedSearchParams = await searchParams;
     const lat = resolvedSearchParams?.lat || "";
     const lng = resolvedSearchParams?.lng || "";

@@ -21,7 +21,7 @@ import imageDefault from "../../../../public/profile/default.jpg";
 export default async function OverviewPage({ searchParams }: PageProps) {
     const breadcrumbs = ["Home", "Overview"];
     const resolvedSearchParams = await searchParams;
-    // const suspenseKey = `${resolvedSearchParams?.sort || 'all'}`;
+
     const year = resolvedSearchParams?.sort || "";
     const yearBooking = resolvedSearchParams?.booking || "";
     const response = await apiRequest<ApiResponse<OverviewProps>>(`/favorites/stat`);
