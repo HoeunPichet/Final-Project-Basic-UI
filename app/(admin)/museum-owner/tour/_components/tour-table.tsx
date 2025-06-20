@@ -1,145 +1,81 @@
 import { ArchiveAdd, InfoCircle, TickCircle, Timer1 } from "iconsax-reactjs";
-import Image from "next/image";
 import Link from "next/link";
 import { ConfirmTour } from "./confirm-tour";
+import Pagination from "@/components/feature/lib/pagination";
+import { Showing } from "@/components/feature/lib/showing";
+import { apiRequest } from "@/utils/api";
+import { ApiResponse, PageProps, PaginationProps } from "@/types/response";
+import { TourProps } from "@/types/tour";
+import { SmartImage } from "@/components/feature/fallback/smart-image";
+import { EmptyTable } from "@/components/feature/fallback/empty-table";
+import { GuideProps } from "@/types/guide";
 
-/* eslint-disable @typescript-eslint/no-unused-expressions */
-type TourProps = {
-    id: number;
-    name: string;
-    image: string;
-    price: number;
-    status: string; // unpaid, request, paid
+type TourComponentProps = {
+    items: TourProps[],
+    pagination: PaginationProps
 }
 
-const tours: TourProps[] = [
-    {
-        id: 1,
-        name: "Mengse",
-        image: "/profile/man.webp",
-        price: 85.00,
-        status: "paid"
-    },
-    {
-        id: 2,
-        name: "Thireach",
-        image: "/profile/man.webp",
-        price: 65.00,
-        status: "unpaid"
-    },
-    {
-        id: 3,
-        name: "Bunath",
-        image: "/profile/man.webp",
-        price: 55.00,
-        status: "request"
-    },
-    {
-        id: 4,
-        name: "Tikea",
-        image: "/profile/man.webp",
-        price: 75.00,
-        status: "paid"
-    },
-    {
-        id: 5,
-        name: "Ny Fong",
-        image: "/profile/man.webp",
-        price: 45.00,
-        status: "unpaid"
-    },
-    {
-        id: 6,
-        name: "Thida",
-        image: "/profile/man.webp",
-        price: 40.00,
-        status: "request"
-    },
-    {
-        id: 7,
-        name: "Reaksmey",
-        image: "/profile/man.webp",
-        price: 120.00,
-        status: "paid"
-    },
-    {
-        id: 8,
-        name: "Mengsrong",
-        image: "/profile/man.webp",
-        price: 90.00,
-        status: "unpaid"
-    },
-    {
-        id: 9,
-        name: "Kanha",
-        image: "/profile/man.webp",
-        price: 95.00,
-        status: "request"
-    },
-    {
-        id: 10,
-        name: "Maneth",
-        image: "/profile/man.webp",
-        price: 35.00,
-        status: "paid"
-    }
-];
+export const TourTable: React.FC<PageProps> = async ({ searchParams }) => {
+    const resolveSearchParams = await searchParams;
+    const page = resolveSearchParams?.page || '1';
+    const show = resolveSearchParams?.show || '10';
+    const search = resolveSearchParams?.search || '';
+    const status = resolveSearchParams?.tab || 'ALL';
 
-export const TourTable: React.FC<{ tab: string; }> = ({ tab }) => {
+    const response = await apiRequest<ApiResponse<TourComponentProps>>(`/tours/filter?page=${page}&size=${show}&search=${search}&statusType=${status}`);
+    const tours = response?.payload?.items || [];
+    const paging = response?.payload?.pagination;
 
-    const tourData: TourProps[] = [];
-    Array.from(tours).forEach(item => {
-        if (tab == "request")
-            item.status == "request" && tourData.push(item);
-        else if (tab == "unpaid")
-            item.status == "unpaid" && tourData.push(item);
-        else if (tab == "paid")
-            item.status == "paid" && tourData.push(item);
-        else tourData.push(item);
-    })
+    const responseGuide = await apiRequest<ApiResponse<{ items: GuideProps[] }>>(`/guide/filter?page=1&size=50&statusType=AVAILABLE`);
+    const guides = responseGuide?.payload?.items || [];
 
     return (
         <>
-            <table className="my-5">
+            <table className="mb-5">
                 <thead>
                     <tr>
                         <th>NO</th>
                         <th className="text-left">VISITOR NAME</th>
                         <th>TOUR PRICE</th>
+                        <th>SLOT AMOUNT</th>
                         <th>TOUR STATUS</th>
                         <th>ACTIONS</th>
                     </tr>
                 </thead>
                 <tbody>
-                    {tourData && tourData.map((item, idx) => (
-                        <tr key={item.id}>
+                    {tours && tours.length > 0 && tours.map((item, idx) => (
+                        <tr key={item.tourId}>
                             <td className="text-center">{idx + 1}</td>
-                            <td className="inline-flex h-full items-center gap-2">
-                                <Image
-                                    src={item.image}
-                                    className="w-8 h-8 rounded-full object-cover border-2 border-grey-100"
-                                    width={25}
-                                    height={25}
-                                    alt={item.name}
-                                />
-                                <span className="text-p1">{item.name}</span>
+                            <td className="inline-flex h-14 py-1 items-center gap-2">
+                                <div className="w-8 h-8">
+                                    <SmartImage
+                                        src={item?.visitor?.profileImageLink || ""}
+                                        fallbackSrc="/profile/default.jpg"
+                                        className="w-full h-full rounded-full object-cover border-2 border-grey-100"
+                                        width={25}
+                                        height={25}
+                                        alt={item?.visitor?.fullName || ""}
+                                    />
+                                </div>
+                                <span className="text-p1">{item?.visitor?.fullName || ""}</span>
                             </td>
-                            <td className="text-center">${item.price}</td>
-                            <td className="text-center">
-                                {item.status == "request" && (
-                                    <div className="flex items-center gap-2 w-fit mx-auto rounded-full px-3 py-1.5 bg-light-blue">
+                            <td className="text-center">${(item?.tourPrice || 0).toFixed(2)}</td>
+                            <td className="text-center">{item?.slotAmount || 0}</td>
+                            <td className="text-center h-14 py-1">
+                                {item.status == "REQUEST" && (
+                                    <div className="flex items-center gap-2 w-25 mx-auto rounded-full px-3 py-1.5 bg-light-blue">
                                         <ArchiveAdd size={20} className="[&>*]:stroke-blue" />
                                         <span className="text-p3 text-blue">Request</span>
                                     </div>
                                 )}
-                                {item.status == "unpaid" && (
-                                    <div className="flex items-center gap-2 w-fit mx-auto rounded-full px-3 py-1.5 bg-yellow/25">
+                                {item.status == "PENDING" && (
+                                    <div className="flex items-center gap-2 w-25 mx-auto rounded-full px-3 py-1.5 bg-yellow/25">
                                         <Timer1 size={20} className="[&>*]:stroke-yellow" />
                                         <span className="text-p3 text-yellow">Unpaid</span>
                                     </div>
                                 )}
-                                {item.status == "paid" && (
-                                    <div className="flex items-center gap-2 w-fit mx-auto rounded-full px-3 py-1.5 bg-light-green">
+                                {item.status == "PAID" && (
+                                    <div className="flex items-center gap-2 w-25 mx-auto rounded-full px-3 py-1.5 bg-light-green">
                                         <TickCircle size={20} className="[&>*]:stroke-green" />
                                         <span className="text-p3 text-green">Paid</span>
                                     </div>
@@ -147,18 +83,23 @@ export const TourTable: React.FC<{ tab: string; }> = ({ tab }) => {
                             </td>
                             <td className="text-center">
                                 <div className="flex h-full gap-1 items-center justify-center">
-                                    {item.status == "request" &&
-                                        <ConfirmTour />
+                                    {item.status == "REQUEST" &&
+                                        <ConfirmTour tourId={item?.tourId || ""} guide={guides} />
                                     }
-                                    <Link href={`/museum-owner/tour/${item.id}?status=${item.status}`} className="flex w-fit">
+                                    <Link href={`/museum-owner/tour/${item.tourId}`} className="flex w-fit">
                                         <InfoCircle size={24} className="[&>*]:stroke-primary-700" />
                                     </Link>
                                 </div>
                             </td>
                         </tr>
                     ))}
+                    {(!tours || tours.length == 0) && <EmptyTable colspan={6} />}
                 </tbody>
             </table>
+            <div className="flex w-full justify-between items-center gap-5 border-t border-grey-100 pt-5">
+                <Pagination paging={paging} />
+                <Showing />
+            </div>
         </>
     );
 }

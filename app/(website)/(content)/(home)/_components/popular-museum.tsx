@@ -3,35 +3,23 @@ import { Bank, Call, Location } from "iconsax-reactjs";
 import Image from "next/image";
 import Link from "next/link";
 import { FC } from "react";
-import { BookingPopup } from "../../../../../components/feature/dialog/booking-popup";
 import { apiRequest } from "@/utils/api";
 import { ApiResponse } from "@/types/response";
 import { SmartImage } from "../../../../../components/feature/fallback/smart-image";
 import StarRating from "../../../../../components/feature/lib/star-rating";
 import { AnimatedSection } from "../../../../../components/feature/animation/animation-section";
+import { MuseumDetailProps } from "@/types/museum";
+import { BookingPopup } from "@/components/feature/dialog/booking-server";
 import { getTranslations } from "next-intl/server";
 
-
-type MuseumPopularProps = {
-    museumId: number;
-    name: string;
-    description: string;
-    logoLink: string;
-    address?: string;
-    contactNumber?: string;
-    review?: {
-        averageRating?: number;
-        totalReviews?: number;
-    };
-}
 
 export const PopularMuseum: FC = async () => {
     const t = await getTranslations("explore")
     const lborder: string = "border-l-0 sm:border-l lg:border-l-0 xl:border-l border-t sm:border-t-0 lg:border-t xl:border-t-0";
     const rborder: string = "border-r-0 sm:border-r lg:border-r-0 xl:border-r border-t sm:border-t-0 lg:border-t xl:border-t-0";
-    const response = await apiRequest<ApiResponse<{ items: MuseumPopularProps[] }>>(`/museums/filter?page=1&size=4&status=APPROVED&museumSort=popular`);
+    const response = await apiRequest<ApiResponse<{ items: MuseumDetailProps[] }>>(`/museums/filter?page=1&size=4&status=APPROVED&museumSort=popular`);
     const museums = response?.payload?.items || [];
-
+    
     return (
         <>
             {museums && museums.map((museum, idx) => {
@@ -42,7 +30,7 @@ export const PopularMuseum: FC = async () => {
                         <div className={`relative h-full flex flex-col sm:flex-row lg:flex-col xl:flex-row bg-primary-700 rounded-md py-6`}>
                             <div className={`basis-2/3 flex flex-col sm:flex-row gap-5 pb-5 sm:pb-0 lg:pb-5 xl:pb-0 pl-6 ${isLeft ? "" : "sm:order-last lg:order-first xl:order-last"}`}>
                                 <div className="flex pr-5 sm:pr-0 w-full sm:w-[8.25rem] h-56 sm:h-[11rem] shrink-0">
-                                    <SmartImage src={museum?.logoLink} className="rounded-sm w-full h-full object-cover" width={133} height={189} alt="National Museum of Cambodia" />
+                                    <SmartImage src={museum?.logoLink || ""} className="rounded-sm w-full h-full object-cover" width={133} height={189} alt="National Museum of Cambodia" />
                                 </div>
                                 <div className="flex flex-col gap-4 text-white pr-3">
                                     <div className="flex items-center gap-2.5">
@@ -59,7 +47,7 @@ export const PopularMuseum: FC = async () => {
                                                 <span className="text-p3 px-3">Explore</span>
                                             </Button>
                                         </Link>
-                                        <BookingPopup />
+                                        <BookingPopup museumId={museum.museumId} Foreigner={museum?.foreignPrice || ""} Local={museum?.localPrice || ""}/>
                                     </nav>
                                 </div>
                             </div>

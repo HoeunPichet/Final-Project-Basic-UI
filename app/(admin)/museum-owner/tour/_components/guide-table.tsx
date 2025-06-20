@@ -1,25 +1,15 @@
-import { UserTag } from "iconsax-reactjs";
-import { FC } from "react";
+import { EmptyTable } from "@/components/feature/fallback/empty-table";
+import { TourProps } from "@/types/tour";
+import { formatPhoneNumber } from "@/utils/format";
+import { User } from "iconsax-reactjs";
 
-type GuideProps = {
-    id: number;
-    name: string;
-    contactNumber: string;
-}
-
-const guideData: GuideProps[] = [
-    { id: 1, name: "Danith", contactNumber: "097 234 3256" },
-    { id: 2, name: "Lolita", contactNumber: "023 255 7656" },
-    { id: 3, name: "Rona", contactNumber: "012 546 653" },
-    { id: 4, name: "Thireach", contactNumber: "088 982 1289" },
-];
-
-export const GuideTable: FC = () => {
+export const GuideTable: React.FC<{ tour: TourProps | null }> = ({ tour }) => {
+    const guides = tour?.guides || [];
 
     return (
         <div className="grid gap-5 w-full">
             <div className="flex gap-2 items-center">
-                <UserTag size={24} className="[&>*]:stroke-primary-700" />
+                <User size={24} className="[&>*]:stroke-primary-700" />
                 <h4 className="text-s1 text-grey-900">Guides</h4>
             </div>
             <table>
@@ -31,13 +21,14 @@ export const GuideTable: FC = () => {
                     </tr>
                 </thead>
                 <tbody>
-                    {guideData && guideData.map((item, idx) => (
-                        <tr key={item.id}>
+                    {guides && guides.length > 0 && guides.map((item, idx) => (
+                        <tr key={idx}>
                             <td className="text-center">{idx + 1}</td>
-                            <td>{item.name}</td>
-                            <td className="text-center">{item.contactNumber}</td>
+                            <td>{item?.guide?.guideName || "N/A"}</td>
+                            <td className="text-center">{formatPhoneNumber(item?.guide?.contactNumber || "") || "N/A"}</td>
                         </tr>
                     ))}
+                    {(!guides || guides.length == 0) && <EmptyTable colspan={3} />}
                 </tbody>
             </table>
         </div>

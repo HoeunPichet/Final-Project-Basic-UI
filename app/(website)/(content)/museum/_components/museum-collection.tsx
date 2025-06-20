@@ -7,6 +7,7 @@ import { MuseumItem } from "./museum-item";
 import { Searching } from "./searching";
 import { Suspense } from "react";
 import { ColectionSkeleton } from "./collection-skeleton";
+import { getTranslations } from "next-intl/server";
 
 export type CategoryProps = {
     museumCategoryId: string;
@@ -14,6 +15,7 @@ export type CategoryProps = {
 }
 
 export const MuseumCollection: React.FC<PageProps> = async ({ searchParams }) => {
+    const t = await getTranslations("museumPage")
     const responseCategory = await apiRequest<ApiResponse<CategoryProps[]>>("/museum/categories/museum-category");
     const categories = responseCategory?.payload || [];
 
@@ -36,7 +38,7 @@ export const MuseumCollection: React.FC<PageProps> = async ({ searchParams }) =>
                         </div>
                         <div className="w-full md::w-2/5 flex flex-col gap-2">
                             <Label htmlFor="category">
-                                Category
+                                {t("catego1")}
                             </Label>
                             <SelectCategory items={categories} />
                         </div>

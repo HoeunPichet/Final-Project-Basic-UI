@@ -1,6 +1,8 @@
+// BookingPopupClient.tsx (Client Component)
 "use client"
+import { authWebillAction } from "@/action/webill/auth-webill-action";
+import { webillAction } from "@/action/webill/booking-payment-action";
 import BookingTicket from "@/app/(website)/(content)/booking/_components/booking-ticket";
-import { Button } from "@/components/ui/button";
 import {
     Dialog,
     DialogContent,
@@ -8,47 +10,69 @@ import {
     DialogTitle,
     DialogTrigger
 } from "@/components/ui/dialog";
-import { Ticket2 } from "iconsax-reactjs";
 import { FC, ReactNode, useState } from "react";
+import { toast } from "sonner";
 
-type BookingPopupProps = {
-    buttonText?: string;
-    buttonIcon?: ReactNode;
-    buttonVariant?: "default" | "outline" | "ghost" | "white";
-    buttonSize?: "default" | "sm" | "md" | "icon";
-    textClassName?: string;
-    showDialogIcon?: boolean;
-    dialogIconColor?: string;
+type BookingPopupClientProps = {
+    triggerButton: ReactNode;
+    dialogHeader: ReactNode;
+    museumId: string | number;
+    Local: string ; 
+    Foreigner: string;
 };
 
-export const BookingPopup: FC<BookingPopupProps> = ({
-    buttonText = "Book now",
-    buttonIcon,
-    buttonVariant = "white",
-    buttonSize = "sm",
-    textClassName = "text-p3",
-    showDialogIcon = true,
-    dialogIconColor = "#b50000"
+export const BookingPopupClient: FC<BookingPopupClientProps> = ({
+    triggerButton,
+    dialogHeader,
+    museumId,
+    Local,
+    Foreigner,
+
 }) => {
     const [open, setOpen] = useState(false);
-
+    const [isLoading, setIsLoading] = useState(false);
+    const [token, setToken] = useState<string | null>(null);
+    
     const handleCloseDialog = () => {
         setOpen(false);
+        // Reset token when dialog closes
+        setToken(null);
+    };
+
+    // Function to call the server action
+    const handleWebillPayment = async () => {
+        try {
+            setIsLoading(true);
+            const result = await webillAction({ 
+                museumId: museumId.toString() 
+            });
+            
+            const tokenWebill = await authWebillAction({
+                client_id: result?.payload?.clientId,
+                client_secret: result?.payload?.clientSecret
+            });
+            
+            const accessToken = tokenWebill?.data?.access_token;
+            
+            if (accessToken) {
+                setToken(accessToken);
+            } else {
+                toast.info("Comming Soon");
+                return;
+            }
+            
+        } catch (error) {
+            toast.error("Payment failed. Please try again.");
+            console.error("Payment error:", error);
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     return (    
         <Dialog open={open} onOpenChange={setOpen}>
-            <DialogTrigger asChild>
-                <Button variant={buttonVariant} size={buttonSize}>
-                    {buttonIcon && (
-                        <span className="mr-2">
-                            {buttonIcon}
-                        </span>
-                    )}
-                    <span className={textClassName}>
-                        {buttonText}
-                    </span>
-                </Button>
+            <DialogTrigger asChild onClick={handleWebillPayment}>
+                {triggerButton}
             </DialogTrigger>
             <DialogContent
                 className="max-w-[800px] sm:max-h-[100vh] overflow-auto hidden-scroll bg-white"
@@ -56,14 +80,27 @@ export const BookingPopup: FC<BookingPopupProps> = ({
                 onEscapeKeyDown={(e) => e.preventDefault()}
             >
                 <DialogHeader>
-                    <DialogTitle className="text-h5 flex items-center gap-2 ">
-                        {showDialogIcon && (
-                            <Ticket2 size={28} color={dialogIconColor} />
-                        )}
-                        Booking Ticket
+                    <DialogTitle className="text-h5 flex items-center gap-2">
+                        {dialogHeader}
                     </DialogTitle>
                 </DialogHeader>
-                <BookingTicket onClose={handleCloseDialog} />
+                {isLoading ? (
+                    <div className="flex justify-center items-center p-8">
+                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900"></div>
+                    </div>
+                ) : token ? (
+                    <BookingTicket 
+                        onClose={handleCloseDialog} 
+                        museumId={museumId} 
+                        Foreigner={Foreigner} 
+                        Local={Local}
+                        token={token}
+                    />
+                ) : (
+                    <div className="flex justify-center items-center p-8">
+                        <p>Booking Comming Soon</p>
+                    </div>
+                )}
             </DialogContent>
         </Dialog>
     );

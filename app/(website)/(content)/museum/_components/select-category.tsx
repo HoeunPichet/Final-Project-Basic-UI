@@ -2,12 +2,14 @@
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useTranslations } from "use-intl";
 
 type CategoryProps = {
     museumCategoryId: string;
     name: string;
 }
 export const SelectCategory: React.FC<{ items: CategoryProps[] }> = ({ items }) => {
+    const t = useTranslations("museumPage")
     const router = useRouter();
     const pathname = usePathname();
     const searchParams = useSearchParams();
@@ -34,7 +36,7 @@ export const SelectCategory: React.FC<{ items: CategoryProps[] }> = ({ items }) 
                     <SelectValue placeholder="All catetories" />
                 </SelectTrigger>
                 <SelectContent>
-                    <SelectItem value="all">All catetories</SelectItem>
+                    <SelectItem value="all">{t("catego")}</SelectItem>
                     {items && items.map(item => (
                         <SelectItem key={item.museumCategoryId} value={item.museumCategoryId}>{item.name}</SelectItem>
                     ))}
