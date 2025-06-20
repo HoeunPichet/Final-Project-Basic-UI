@@ -1,14 +1,20 @@
 import React from "react";
 import { ArrowLeft2 } from "iconsax-reactjs";
 import Link from "next/link";
-import { BookingPopup } from "../feature/dialog/booking-popup";
 import { MuseumDetailProps } from "@/types/museum";
 import StarRating from "../feature/lib/star-rating";
 import { SmartImage } from "../feature/fallback/smart-image";
 import Favorite from "../feature/button/favorite";
+import { BookingPopup } from "../feature/dialog/booking-server";
+import { apiRequest } from "@/utils/api";
+import { ApiResponse } from "@/types/response";
+import { TicketInfoProps } from "@/types/ticket";
 
-export const MuseumHeader: React.FC<{ visitorId: string | null, payload: MuseumDetailProps | null }> = ({ visitorId, payload }) => {
+export const MuseumHeader: React.FC<{ visitorId: string | null, payload: MuseumDetailProps | null }> =  async ({ visitorId, payload }) => {
+    const response = await apiRequest<ApiResponse<TicketInfoProps>>(`/tickets/${payload?.museumId}`);
+    const ticket = response?.payload || null;
     const museumId = payload?.museumId || "";
+    console.log("payload" , payload)
 
     return (
         <header className="grid w-full relative mb-20">
@@ -41,7 +47,7 @@ export const MuseumHeader: React.FC<{ visitorId: string | null, payload: MuseumD
                         {visitorId &&
                             <Favorite id={museumId} isFavorite={payload?.isFavorite || false} visitorId={visitorId} isButton={true} />
                         }
-                        <BookingPopup buttonSize="default" buttonVariant="default" buttonText="Booking Tickets" textClassName="text-btn-md rounded-sm" />
+                        <BookingPopup buttonSize="default" buttonVariant="default" buttonText="Booking Tickets" textClassName="text-btn-md rounded-sm" museumId={museumId} Foreigner={String(ticket?.foreignPrice || 0)} Local={String(ticket?.localPrice || 0)}/>
                     </div>
                 </div>
             </section>

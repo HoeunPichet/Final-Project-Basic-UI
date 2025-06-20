@@ -20,7 +20,7 @@ import { Label } from "@/components/ui/label"
 import { Key, Link, MoneyForbidden, User, TickCircle } from "iconsax-reactjs"
 import Image from "next/image"
 import { toast } from "sonner"
-import { webillAction } from "@/action/webill/webill.-action"
+import { webillAction } from "@/action/webill/webill-action"
 
 // Zod validation schema
 const webillSchema = z.object({

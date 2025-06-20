@@ -11,10 +11,11 @@ import ExploreSkeleton from "./_components/explore-skeleton";
 import { MuseumEventGroup } from "./_components/museum-event-group";
 import { MuseumEventSkeleton } from "./_components/museum-event-skeleton";
 import { AnimatedSection } from "@/components/feature/animation/animation-section";
-import { getMessages, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 
 export default async function ExplorePage() {
     const t = await getTranslations("explore");
+    
     return (
         <>
             <Suspense fallback={<ExploreSkeleton />}>
