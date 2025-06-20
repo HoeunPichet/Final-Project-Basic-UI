@@ -14,11 +14,6 @@ interface  bookingParams {
 }
 
 export const bookingIndividualTicketAction = async ({ ticketPrice, slotAmount , bookingDate , typeBooking , museumId , typeTicket}: bookingParams) => {
-    console.log("ticketPrice" , ticketPrice)
-    console.log("slotAmount" , slotAmount)
-    console.log("bookingDate" , bookingDate)
-    console.log("typeBooking" , typeBooking)
-    console.log("museumId" , museumId)
   try {
     if (!ticketPrice || !slotAmount || !bookingDate) {
       toast.error("ticketPrice and slotAmount and ticketPrice  are required");
