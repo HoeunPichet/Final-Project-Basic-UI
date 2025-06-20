@@ -44,9 +44,16 @@ export default async function MusuemDetailPage({
         <>
             <Breadcrumb main="User Management" items={breadcrumbs} />
             <Maincard>
-                {currentStatus == "request" && <MuseumRequest />}
+                {currentStatus == "request" && (
+                    <MuseumRequest museum={museum} />
+                )}
                 {currentStatus == "approve" && (
-                    <MuseumApprove museum={museum} events={events} schedules={schedules || []} tickets={tickets} />
+                    <MuseumApprove
+                        museum={museum}
+                        events={events}
+                        schedules={schedules || []}
+                        tickets={tickets}
+                    />
                 )}
             </Maincard>
         </>

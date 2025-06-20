@@ -2,13 +2,14 @@ import ScheduleMuseum from "@/app/(admin)/museum-owner/museum/_components/schedu
 import Innercard from "@/components/feature/card/inner-card";
 import TrendCard from "@/components/feature/card/trend-card";
 import { SmartImage } from "@/components/feature/fallback/smart-image";
+import { MarkMap } from "@/components/feature/lib/mark-map";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { EventProps } from "@/types/events";
 import { Museum } from "@/types/museum";
 import { SchedulesProps } from "@/types/schedules";
 import { TicketInfoProps } from "@/types/ticket";
-import { formatDate } from "@/utils/format";
+import { formatDate, formatPhoneNumber } from "@/utils/format";
 import {
     Call,
     Location,
@@ -25,8 +26,12 @@ type MuseumApproveProps = {
     tickets: TicketInfoProps | null;
 };
 
-export const MuseumApprove: React.FC<MuseumApproveProps> = ({ museum, events, schedules, tickets }) => {
-
+export const MuseumApprove: React.FC<MuseumApproveProps> = ({
+    museum,
+    events,
+    schedules,
+    tickets,
+}) => {
     const safeEvents = Array.isArray(events) ? events : [];
 
     return (
@@ -109,7 +114,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = ({ museum, events, sc
                                     Created:
                                 </dt>
                                 <dd className="text-p2 text-primary-700">
-                                    {formatDate(museum?.createdAt || "")}
+                                    {formatDate(museum?.createdAt || "N/A")}
                                 </dd>
                             </dl>
                             <dl className="flex gap-2">
@@ -117,7 +122,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = ({ museum, events, sc
                                     Last Updated:
                                 </dt>
                                 <dd className="text-p2 text-primary-700">
-                                    {formatDate(museum?.updatedAt || "")}
+                                    {formatDate(museum?.updatedAt || "N/A")}
                                 </dd>
                             </dl>
                         </div>
@@ -148,7 +153,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = ({ museum, events, sc
                                         {formatDate(event?.startDate || "")}
                                         {formatDate(event?.endDate || "")}
                                     </span>
-                                    <p className="text-p1 text-grey-800">
+                                    <p className="text-p1 text-grey-800 line-clamp-5">
                                         {event.accessibilityNote}
                                     </p>
                                     <div className="ml-auto w-fit rounded-md bg-primary-50 px-6 py-3">
@@ -284,34 +289,14 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = ({ museum, events, sc
                         </h5>
                         {/* Opening Hours */}
                         <h6 className="text-p2 text-grey-600">Opening Hours</h6>
-                        {/* <div className="px-5 py-3 rounded-md border border-grey-400 grid gap-2">
-                            <div className="flex w-full items-center justify-between">
-                                <p className="text-p1 text-grey-900">
-                                    Tuesday - Saturday{" "}
-                                </p>
-                                <p className="text-p1 text-grey-900">
-                                    <span className="text-primary-700">9</span>{" "}
-                                    AM -{" "}
-                                    <span className="text-primary-700">6</span>{" "}
-                                    PM
-                                </p>
-                            </div>
-                            <div className="flex w-full items-center justify-between">
-                                <p className="text-p1 text-grey-900">
-                                    Sunday - Monday{" "}
-                                </p>
-                                <p className="text-p1 text-primary-700">
-                                    Closed
-                                </p>
-                            </div>
-                        </div> */}
-                        <ScheduleMuseum items={schedules || []}/>
+                        <ScheduleMuseum items={schedules || []} />
                         {/* Ticket Prices */}
                         <h6 className="text-p2 text-grey-600">Ticket Prices</h6>
                         <div className="px-5 py-3 rounded-md border border-grey-400 grid gap-2">
                             <div className="flex w-full items-center justify-between">
                                 <p className="text-p1 text-grey-900">
-                                {(tickets?.foreignPrice || 0)*4000} riels / ${tickets?.foreignPrice}
+                                    {(tickets?.foreignPrice || 0) * 4000} riels
+                                    / ${tickets?.foreignPrice}
                                 </p>
                                 <p className="text-p1 text-grey-900">
                                     Foreigner
@@ -319,7 +304,8 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = ({ museum, events, sc
                             </div>
                             <div className="flex w-full items-center justify-between">
                                 <p className="text-p1 text-grey-900">
-                                {(tickets?.localPrice || 0)*4000} riels / ${tickets?.localPrice}
+                                    {(tickets?.localPrice || 0) * 4000} riels /
+                                    ${tickets?.localPrice}
                                 </p>
                                 <p className="text-p1 text-grey-900">Local</p>
                             </div>
@@ -337,7 +323,10 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = ({ museum, events, sc
                                 className="[&>*]:stroke-primary-700"
                             />
                             <p className="text-p1 text-grey-900">
-                                (+855) 12 345 678
+                                (+855){" "}
+                                {formatPhoneNumber(
+                                    museum?.contactNumber || "N/A"
+                                )}
                             </p>
                         </div>
                         <div className="flex items-center gap-3">
@@ -366,11 +355,23 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = ({ museum, events, sc
             <Innercard className="gap-5">
                 <h5 className="text-h5 text-grey-900">Museum Location</h5>
                 <div className="w-full h-[26rem] rounded-sm border border-grey-400 overflow-hidden">
-                    <iframe
-                        className="w-full h-full"
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3908.8046230935715!2d104.92657147452695!3d11.565859544137748!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109514824227a9d%3A0xb8be437d2b4aa725!2sNational%20Museum%20of%20Cambodia!5e0!3m2!1sen!2skh!4v1747831834460!5m2!1sen!2skh"
-                        loading="lazy"
-                    ></iframe>
+                    <MarkMap
+                        center={{
+                            lat: museum?.lat || 0,
+                            lng: museum?.lng || 0,
+                        }}
+                        zoom={15}
+                        markers={[
+                            {
+                                id: museum?.museumId || "",
+                                position: {
+                                    lat: museum?.lat || 0,
+                                    lng: museum?.lng || 0,
+                                },
+                                title: museum?.name || "",
+                            },
+                        ]}
+                    />
                 </div>
             </Innercard>
         </>

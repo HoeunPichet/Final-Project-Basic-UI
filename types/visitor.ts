@@ -40,3 +40,10 @@ export type appUserRegister = {
     createdAt: string;
     updatedAt: string | null;
 };
+
+export type VisitorBookingPorps = {
+    fullName: string;
+    email: string;
+    totalBookings?: number | null;
+    totalTickets?: number | null;
+};
