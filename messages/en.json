@@ -34,7 +34,8 @@
       "museum": "Museum",
      "event": "Event",
      "aboutUs": "About us",
-     "faq": "FAQ"
+     "faq": "FAQ",
+     "readmore":"Read more"
 
 
 
@@ -56,7 +57,12 @@
    "express":"Discover thousands of artworks spanning centuries of human creativity and expression.",
    "distance":"Distance:",
    "noMuseum":"No museums found",
-   "desc":"Try adjusting your search location or distance"
+   "desc":"Try adjusting your search location or distance",
+   "pop":"Popular",
+   "las":"Lastest",
+   "search1":"Search for",
+   "placeholder":" Search by title...",
+   "catego":"All catetories"
    
   },
   "aboutUsPage":{

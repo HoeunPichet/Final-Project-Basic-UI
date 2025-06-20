@@ -73,7 +73,7 @@ export default async function ExplorePage() {
                                     className="w-fit text-primary-700 flex gap-2 group"
                                 >
                                     <span className="text-p1 transition-all group-hover:font-bold">
-                                        Read more
+                                        {t("readmore")}
                                     </span>
                                     <ArrowRight
                                         size={24}
