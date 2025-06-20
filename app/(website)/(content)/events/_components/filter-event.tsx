@@ -2,6 +2,7 @@
 
 import { DatePicker } from '@/components/ui/date-picker';
 import { formatDate } from '@/utils/format';
+import { useTranslations } from 'next-intl';
 import { useRouter, useSearchParams } from 'next/navigation';
 import React from 'react';
 
@@ -17,6 +18,7 @@ const hasTarget = (obj: any): obj is { target: { value?: string } } => {
 };
 
 export const FilterEvent: React.FC<FilterEventProps> = ({ filterKey, dateValue }) => {
+    const t = useTranslations("eventPage")
     const router = useRouter();
     const searchParams = useSearchParams();
 
@@ -50,7 +52,7 @@ export const FilterEvent: React.FC<FilterEventProps> = ({ filterKey, dateValue }
 
     return (
         <div className="flex items-center justify-between">
-            <h6 className="text-s2 text-grey-900">Filter Date</h6>
+            <h6 className="text-s2 text-grey-900">{t("filter")}</h6>
             <DatePicker
                 className="w-sm"
                 value={dateValue || ""}

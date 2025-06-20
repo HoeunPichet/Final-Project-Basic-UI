@@ -24,8 +24,8 @@ export const GuideTable: React.FC<{ tour: TourProps | null }> = ({ tour }) => {
                     {guides && guides.length > 0 && guides.map((item, idx) => (
                         <tr key={idx}>
                             <td className="text-center">{idx + 1}</td>
-                            <td>{item?.guideName || "N/A"}</td>
-                            <td className="text-center">{formatPhoneNumber(item.contactNumber || "") || "N/A"}</td>
+                            <td>{item?.guide?.guideName || "N/A"}</td>
+                            <td className="text-center">{formatPhoneNumber(item?.guide?.contactNumber || "") || "N/A"}</td>
                         </tr>
                     ))}
                     {(!guides || guides.length == 0) && <EmptyTable colspan={3} />}
