@@ -11,12 +11,12 @@ export const Showing: React.FC = () => {
 
     const handleChange = (value: string) => {
         const params = new URLSearchParams(searchParams.toString());
-        params.set("size", value); // Update size param
+        params.set("show", value); // Update size param
         params.set("page", "1");   // Reset to first page when size changes
         router.push(`?${params.toString()}`);
     };
 
-    const currentSize = searchParams.get("size") || "10";
+    const currentSize = searchParams.get("show") || "10";
 
     return (
         <form className="flex gap-3 items-center">
