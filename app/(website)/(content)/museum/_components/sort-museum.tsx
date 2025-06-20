@@ -2,12 +2,11 @@
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { FC, useTransition } from "react";
+import { FC } from "react";
 
 export const SortMuseum: FC = () => {
-    const t =  useTranslations("museumPage")
+    const t = useTranslations("museumPage")
     const router = useRouter();
     const pathname = usePathname();
     const searchParams = useSearchParams();
