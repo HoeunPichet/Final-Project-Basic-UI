@@ -70,13 +70,12 @@ export default function AboutUsPage(): JSX.Element {
                         ></div>
                         <h1>
                             <span className="text-red-700 text-h4">
-                                {/* Global Reach{" "} */}
+                        
                                 {t("goal1")}
                             </span>
                             <span className="text-h6 text-grey-900">
                                 {t("desc1")}
-                                {/* : Showcasing museums from every corner of the
-                                world{" "} */}
+                           
                             </span>
                         </h1>
                     </div>
@@ -90,7 +89,7 @@ export default function AboutUsPage(): JSX.Element {
                         ></div>
                         <h1>
                             <span className="text-red-700 text-h4">
-                                {/* Knowledge{" "} */}
+            
                                 {t("goal2")}
 
                             </span>
@@ -109,7 +108,7 @@ export default function AboutUsPage(): JSX.Element {
                         ></div>
                         <h1>
                             <span className="text-red-700 text-h4">
-                                {/* Stewardship */}
+                               
                                 {t("goal3")}
                             </span>
                             <span className="text-h6 text-grey-900">
@@ -151,11 +150,10 @@ export default function AboutUsPage(): JSX.Element {
                         ></div>
                         <h1>
                             <span className="text-red-700 text-h4">
-                                Seamless Tech
+                                {t("goal4")}
                             </span>
                             <span className="text-h6 text-grey-900">
-                                : Showcasing museums from every corner of the
-                                world
+                              {t("desc4")}
                             </span>
                         </h1>
                     </div>
@@ -168,10 +166,11 @@ export default function AboutUsPage(): JSX.Element {
                         ></div>
                         <h1>
                             <span className="text-red-700 text-h4">
-                                Knowledge
+                            {t("goal5")}
                             </span>
                             <span className="text-h6 text-grey-900">
-                                : Innovate for universal accessibility
+                              {t("desc5")}
+                                
                             </span>
                         </h1>
                     </div>
@@ -184,10 +183,12 @@ export default function AboutUsPage(): JSX.Element {
                         ></div>
                         <h1>
                             <span className="text-red-700 text-h4">
-                                Stewardship
+                              {t("goal6")}
+                            
                             </span>
                             <span className="text-h6 text-grey-900">
-                                : Technology that uplifts, not overwhelms
+                              {t("desc6")}
+                                
                             </span>
                         </h1>
                     </div>
@@ -225,9 +226,7 @@ export default function AboutUsPage(): JSX.Element {
             </div>
             <div className="mt-10">
                 <h1 className="text-center text-h6 text-grey-900">
-                    Our approach combines rigorous research, technological
-                    innovation, and museum partnerships to create the definitive
-                    museum resource:
+                   {t("approach")}
                 </h1>
                 <div className="pd-screen container mt-10">
                     <div>
@@ -237,14 +236,11 @@ export default function AboutUsPage(): JSX.Element {
                             </span>
                             <div></div>
                             <h1 className="text-red-700 text-h4">
-                                Comprehensive Coverage
+                                {t("header1")}
                             </h1>
                         </div>
                         <h1 className="pd-screen ml-4 text-h6 text-grey-900">
-                            We&apos;re methodically documenting every museum
-                            worldwide, from major institutions to niche
-                            collections, ensuring no cultural gem goes
-                            undiscovered.
+                          {t("title1")}
                         </h1>
                     </div>
                     <div>
@@ -254,13 +250,13 @@ export default function AboutUsPage(): JSX.Element {
                             </span>
                             <div></div>
                             <h1 className="text-red-700 text-h4">
-                                Authentic Representation
+                                {t("header2")}
+                                
                             </h1>
                         </div>
                         <h1 className="pd-screen ml-4 text-h6 text-grey-900">
-                            We work directly with museums to ensure information
-                            is accurate and presentations reflect each
-                            institution&apos;s unique character and mission.
+                          {t("title2")}
+                            
                         </h1>
                     </div>
                     <div>
@@ -270,13 +266,13 @@ export default function AboutUsPage(): JSX.Element {
                             </span>
                             <div></div>
                             <h1 className="text-red-700 text-h4">
-                                Visitor-Centric Design
+                            {t("header3")}
+
                             </h1>
                         </div>
                         <h1 className="pd-screen ml-4 text-h6 text-grey-900">
-                            Every feature is developed based on extensive
-                            visitor research, making cultural trip planning
-                            effortless and enjoyable.
+                          {t("title3")}
+                            
                         </h1>
                     </div>
                 </div>

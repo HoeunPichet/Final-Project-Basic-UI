@@ -104,7 +104,21 @@
     "goal2":"Knowledge",
     "desc2":": Verified information you can trust",
     "goal3":" Stewardship",
-    "desc3":": Supporting museums through visibility"
+    "desc3":": Supporting museums through visibility",
+    "goal4":"Seamless Tech",
+    "desc4":": Showcasing museums from every corner of the world",
+    "goal5":"Knowledge",
+    "desc5":": Innovate for universal accessibility",
+    "goal6":"Stewardship",
+    "desc6":" : Technology that uplifts, not overwhelms",
+    "approach":"  Our approach combines rigorous research, technological innovation, and museum partnerships to create the definitive museum resource:",
+    "header1":"Comprehensive Coverage",
+    "title1":" We're methodically documenting every museum worldwide, from major institutions to niche collections, ensuring no cultural gem goes undiscovered.",
+    "header2":" Authentic Representation",
+    "title2":"  We work directly with museums to ensure information is accurate and presentations reflect each institution's unique character and mission.",
+    "header3":"Visitor-Centric Design",
+    "title3":" Every feature is developed based on extensive visitor research, making cultural trip planning effortless and enjoyable."
+
   },
    "eventPage":{
    "onGoing":{
