@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Key, Sms, User } from 'iconsax-reactjs';
 import Link from 'next/link';
-import React, { FC, useState } from 'react';
+import React, { FC, useState, useTransition } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from 'next/navigation';
@@ -18,8 +18,10 @@ import { registerAction } from '@/action/auth/register-action';
 import LoginGoogle from './login-google';
 import Image from 'next/image';
 import { toast } from 'sonner';
+import { useTranslations } from 'next-intl';
 
 export const RegisterForm: FC = () => {
+    const t = useTranslations("registerPage")
     const [isLoading, setIsLoading] = useState(false);
     const router = useRouter();
     const {
@@ -77,10 +79,10 @@ const handleRegister = async (data: RegisterFormData) => {
             <form onSubmit={handleSubmit(handleRegister)} className="mx-auto w-[33.5rem]">
                 <div className="flex flex-col gap-1">
                     <h1 className="text-h4 lg:text-h4 text-primary-700">
-                        Registration
+                        {t("title")}
                     </h1>
                     <p className="text-p1 text-grey-900">
-                        Enter your details to register
+                       {t("details")}
                     </p>
                 </div>
 
@@ -88,7 +90,7 @@ const handleRegister = async (data: RegisterFormData) => {
                     {/* Full Name Field */}
                     <div className="flex flex-col w-full gap-2">
                         <Label htmlFor="fullName">
-                            Full Name
+                         {t("fname")}
                         </Label>
                         <Input
                             id="fullName"
@@ -105,7 +107,7 @@ const handleRegister = async (data: RegisterFormData) => {
                     {/* Email Field */}
                     <div className="flex flex-col w-full gap-2">
                         <Label htmlFor="email">
-                            Email Address
+                           {t("email")}
                         </Label>
                         <Input
                             id="email"
@@ -122,7 +124,7 @@ const handleRegister = async (data: RegisterFormData) => {
                     {/* Password Field */}
                     <div className="flex flex-col w-full gap-2">
                         <Label htmlFor="password">
-                            Password
+                           {t("pass")}
                         </Label>
                         <Input
                             id="password"
@@ -153,19 +155,19 @@ const handleRegister = async (data: RegisterFormData) => {
                     <div className="flex flex-col w-full gap-5">
                         <div className="flex items-center justify-center gap-2">
                             <span className="text-gray-900">
-                                Already have an account?
+                                {t("already")}
                             </span>
                             <Link
                                 href="/login"
                                 className="text-red-700 hover:underline"
                             >
-                                Login
+                                {t("login")}
                             </Link>
                         </div>
 
                         <div className="flex flex-col gap-2">
                             <p className="text-s2 text-grey-900">
-                                Or continue with
+                                {t("continue")}
                             </p>
                             <LoginGoogle />
                         </div>
