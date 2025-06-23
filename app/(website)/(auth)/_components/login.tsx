@@ -14,11 +14,14 @@ import LoginGoogle from "./login-google";
 import { toast } from "sonner";
 import { signOut } from "next-auth/react";
 import LoadingForm from "@/components/feature/loading/loading-form";
+import { useTranslations } from "next-intl";
 
 
 export const LoginForm: FC = () => {
+    const t = useTranslations("loginPage")
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
+
 
 
   const {
@@ -81,9 +84,9 @@ export const LoginForm: FC = () => {
     >
       <div className="flex flex-col">
         <h2 className="text-h4 md:text-4xl text-primary-700">
-          Welcome to SelaMonty!
+          {t("welcome")}
         </h2>
-        <h1 className="text-h4 pt-2 text-grey-900">Login</h1>
+        <h1 className="text-h4 pt-2 text-grey-900">{t("login")}</h1>
       </div>
 
       <fieldset className="flex flex-col gap-8 mt-5 relative z-10">

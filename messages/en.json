@@ -181,5 +181,11 @@
       "question": "Are digital museums accessible for people with disabilities?",
       "answer": "Many digital museums follow accessibility guidelines by offering screen reader support, subtitles, audio descriptions, and adjustable text sizes to enhance inclusivity."
     }
+   },
+   "loginPage":{
+         "welcome":"Welcome to SelaMonty!",
+         "login":"Login"
+
+      }
    }
-  }
+  
