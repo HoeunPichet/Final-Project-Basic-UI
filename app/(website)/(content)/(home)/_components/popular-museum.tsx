@@ -52,7 +52,7 @@ export const PopularMuseum: FC = async () => {
                                 </div>
                             </div>
                             <div className={`relative basis-1/3 px-6 pt-5 sm:pt-0 lg:pt-5 xl:pt-0 text-white border-dashed border-white grid content-start gap-3 sm:gap-10 lg:gap-3 xl:gap-10 ${border}`}>
-                                <h5 className="text-p1 text-center">Information</h5>
+                                <h5 className="text-s2 text-center">Information</h5>
                                 <div className="flex flex-col gap-1">
                                     <div className="flex items-start gap-2">
                                         <Location size={15} className="shrink-0" />
@@ -65,13 +65,13 @@ export const PopularMuseum: FC = async () => {
                                 </div>
                                 {isLeft ? (
                                     <>
-                                        <Image src="/card/white-romdol.svg" className="absolute bottom-0 left-4" width={40} height={40} alt="Romdol" />
-                                        <Image src="/card/white-romdol.svg" className="absolute -top-2 right-0" width={40} height={40} alt="Romdol" />
+                                        <Image src="/card/white-romdol.svg" className="hidden sm:block absolute bottom-0 left-4" width={40} height={40} alt="Romdol" />
+                                        <Image src="/card/white-romdol.svg" className="hidden sm:block absolute -top-2 right-0" width={40} height={40} alt="Romdol" />
                                     </>
                                 ) : (
                                     <>
-                                        <Image src="/card/white-romdol.svg" className="absolute bottom-0 right-4" width={40} height={40} alt="Romdol" />
-                                        <Image src="/card/white-romdol.svg" className="absolute -top-2 left-0" width={40} height={40} alt="Romdol" />
+                                        <Image src="/card/white-romdol.svg" className="hidden sm:block absolute bottom-0 right-4" width={40} height={40} alt="Romdol" />
+                                        <Image src="/card/white-romdol.svg" className="hidden sm:block absolute -top-2 left-0" width={40} height={40} alt="Romdol" />
                                     </>
                                 )}
                                 <div className="absolute -left-6 -top-6 sm:-top-12 lg:-top-6 xl:-top-12 bg-white rounded-full w-12 h-12"></div>
