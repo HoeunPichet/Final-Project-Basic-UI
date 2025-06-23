@@ -15,8 +15,8 @@ export const TableSkeleton: React.FC<{ column?: number, row?: number }> = ({ col
                     {[...Array(row)].map((_, index) => (
                         <tr key={index}>
                             {[...Array(column)].map((_, idx) => (
-                                <td key={idx} className={`px-1 py-3 ${index % 2 != 0 ? "[&>*]:bg-grey-100/50" : "[&>*]:bg-grey-100"}`}>
-                                    <div className="w-full h-5 rounded-md"></div>
+                                <td key={idx} className={`px-1 py-4 ${index % 2 != 0 ? "[&>*]:bg-grey-100/50" : "[&>*]:bg-grey-100"}`}>
+                                    <div className={`h-4 rounded-md ${index % 2 != 0 ? "w-full" : "w-4/5"}`}></div>
                                 </td>
                             ))}
                         </tr>

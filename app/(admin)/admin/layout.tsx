@@ -1,7 +1,6 @@
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/ui/app-sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Suspense } from "react";
 import { RightDrawer } from "@/components/layout/right-drawer";
 import Image from "next/image";
 import { getUserRole } from "@/utils/session";
@@ -40,9 +39,7 @@ export default async function DashboardLayout({
                             showForRoles={["ADMIN"]}
                             autoRequestDelay={3000}
                         />
-                        <Suspense fallback={null}>
-                            {children}
-                        </Suspense>
+                        {children}
                     </main>
                 </SidebarProvider>
             )}
