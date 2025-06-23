@@ -192,8 +192,42 @@
    },
     "loginPage":{
          "welcome":"សូមស្វាគមន៏មកកាន់សិលាមន្ទីរ​",
-         "login":"ចុះឈ្មោះ"
-
+         "login":"ចុះឈ្មោះ",
+         "login1":"ចូលគណនី",
+         "email":"បញ្ចូលអុីមែល",
+         "password":"បញ្ចូលពាក្យសម្ងាត់",
+         "forgot":"ភ្លេចពាក្យសម្ងាត់?",
+         "register":"មិនទាន់មានគណនី?",
+         "register1":"ចុះឈ្មោះ",
+         "continue":"រឺបន្តជាមួយ",
+         "continue1":"បន្តចុះឈ្មោះជាមួយ Google"
+   },
+    "forgotPage":{
+    "back":"ត្រឡប់​ដើម្បីចូលគណនី​",
+    "forgotPass":"ភ្លេចពាក្យសម្ងាត់របស់អ្នក?",
+    "help":"កុំបារម្ភ, យើងនឹងដោះស្រាយបញ្ហារបស់អ្នក.",
+    "help1":"សូមបញ្ចូលអ៊ីមែល ដើម្បីយកពាក្យសម្ងាត់របស់អ្នក",
+    "email":"អាស័យដ្ឋានអុីមែល",
+    "submit":"បញ្ជូន",
+    "continue":"រឺបន្តជាមួយ"
+   },
+    "rolePage":{
+    "pick":"ជ្រើសរើសតួនាទីរបស់អ្នកដើម្បីចាប់ផ្តើម",
+    "visitor":"អ្នកទស្សនា",
+    "explore":"ស្វែងរកអ្វីដែលថ្មី",
+    "owner":"ម្ចាស់សារមន្ទីរ",
+    "museumOwner":"គ្រប់គ្រងសារមន្ទីររបស់អ្នក",
+    "next":"បន្ទាប់"
+   },
+     "registerPage":{
+    "title":" Registration",
+    "details":" Enter your details to register",
+    "fname":"Full Name",
+    "email":"Email Address",
+    "pass": "Password",
+    "already":"Already have an account?",
+    "login":" Login",
+    "continue":"Or continue with" 
    }
 
 }

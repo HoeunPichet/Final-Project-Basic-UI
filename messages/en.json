@@ -184,8 +184,43 @@
    },
    "loginPage":{
          "welcome":"Welcome to SelaMonty!",
-         "login":"Login"
-
-      }
+         "login":"Login",
+         "login1":"Login",
+         "email":"Email Address",
+         "password":"Password",
+         "forgot":"Forgot password?",
+         "register":"Don't have an account?",
+         "register1":"Register",
+         "continue":"Or continue with",
+         "continue1":"Or Continue With Google"
+         
+   },
+   "forgotPage":{
+    "back":"Back login",
+    "forgotPass":"Forgot your password?",
+    "help":"Don’t worry, happens to all of us.",
+    "help1":"Enter your email below to recover your password",
+    "email":"Email Address",
+    "submit":"Submit",
+    "continue":"Or continue with"
+   },
+   "rolePage":{
+    "pick":" Pick Your Role to Start",
+    "visitor":"Visitor",
+    "owner":"Museum owner",
+    "explore":"Explore new things",
+    "museumOwner":"Control your museum",
+    "next":"Next"
+   },
+   "registerPage":{
+    "title":" Registration",
+    "details":" Enter your details to register",
+    "fname":"Full Name",
+    "email":"Email Address",
+    "pass": "Password",
+    "already":"Already have an account?",
+    "login":" Login",
+    "continue":"Or continue with" 
    }
+  }
   
