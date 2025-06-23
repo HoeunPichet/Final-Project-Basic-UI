@@ -5,11 +5,13 @@ import { SmartImage } from "@/components/feature/fallback/smart-image";
 import { MarkMap } from "@/components/feature/lib/mark-map";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { BookingAnalyticProps } from "@/types/booking";
 import { EventProps } from "@/types/events";
 import { Museum, MuseumStatProps } from "@/types/museum";
 import { ApiResponse } from "@/types/response";
 import { SchedulesProps } from "@/types/schedules";
 import { TicketInfoProps } from "@/types/ticket";
+import { ArtifactZoneProps } from "@/types/zone";
 import { apiRequest } from "@/utils/api";
 import { formatDate, formatPhoneNumber } from "@/utils/format";
 import {
@@ -39,6 +41,17 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
     const response = await apiRequest<ApiResponse<MuseumStatProps>>(
         `/favorites/stat/${museum?.museumId}`
     );
+
+    const responseArtifactZone = await apiRequest<
+        ApiResponse<ArtifactZoneProps>
+    >(`/zones/admin/museum/${museum?.museumId}`);
+
+    const responseBookingAnalytic = await apiRequest<
+        ApiResponse<BookingAnalyticProps>
+    >(`/bookings/admin/museum/${museum?.museumId}`);
+
+    const artifactZone = responseArtifactZone?.payload || null;
+    const bookingAnalytic = responseBookingAnalytic?.payload || null;
 
     const stat = response?.payload || null;
 
@@ -105,14 +118,16 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                                 <dt className="text-s2 text-grey-900">
                                     Zones:
                                 </dt>
-                                <dd className="text-p2 text-primary-700">13</dd>
+                                <dd className="text-p2 text-primary-700">
+                                    {artifactZone?.zones || 0}
+                                </dd>
                             </dl>
                             <dl className="flex gap-2">
                                 <dt className="text-s2 text-grey-900">
                                     Artifacts:
                                 </dt>
                                 <dd className="text-p2 text-primary-700">
-                                    156
+                                    {artifactZone?.artifacts || 0}
                                 </dd>
                             </dl>
                         </div>
@@ -209,11 +224,17 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                                         Local Visitors
                                     </p>
                                     <span className="text-p3 text-grey-600">
-                                        May 25, 2025
+                                        {formatDate(
+                                            bookingAnalytic?.localVisitors
+                                                ?.bookingDate || "N/A"
+                                        )}
                                     </span>
                                 </div>
                                 <p className="text-p2 text-grey-900">
-                                    <span className="text-primary-700">12</span>{" "}
+                                    <span className="text-primary-700">
+                                        {bookingAnalytic?.localVisitors
+                                            ?.countVisitors || 0}
+                                    </span>{" "}
                                     visitors
                                 </p>
                             </div>
@@ -224,11 +245,17 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                                         Foreigner Visitors
                                     </p>
                                     <span className="text-p3 text-grey-600">
-                                        May 24, 2025
+                                        {formatDate(
+                                            bookingAnalytic?.foreignerVisitors
+                                                ?.bookingDate || "N/A"
+                                        )}
                                     </span>
                                 </div>
                                 <p className="text-p2 text-grey-900">
-                                    <span className="text-primary-700">12</span>{" "}
+                                    <span className="text-primary-700">
+                                        {bookingAnalytic?.foreignerVisitors
+                                            ?.countVisitors || 0}
+                                    </span>{" "}
                                     visitors
                                 </p>
                             </div>
@@ -239,11 +266,17 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                                         Tour Visitors
                                     </p>
                                     <span className="text-p3 text-grey-600">
-                                        May 22, 2025
+                                        {formatDate(
+                                            bookingAnalytic?.tourVisitors
+                                                ?.bookingDate || "N/A"
+                                        )}
                                     </span>
                                 </div>
                                 <p className="text-p2 text-grey-900">
-                                    <span className="text-primary-700">12</span>{" "}
+                                    <span className="text-primary-700">
+                                        {bookingAnalytic?.tourVisitors
+                                            ?.countVisitors || 0}
+                                    </span>{" "}
                                     visitors
                                 </p>
                             </div>
@@ -257,7 +290,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                             <div className="bg-slate-light rounded-md px-5 py-3 flex flex-col items-center justify-center gap-2">
                                 <p className="text-p2 text-grey-600">Local</p>
                                 <span className="text-h6 text-primary-700">
-                                    1245
+                                    {bookingAnalytic?.totalLocals || 0}
                                 </span>
                             </div>
                             <div className="bg-slate-light rounded-md px-5 py-3 flex flex-col items-center justify-center gap-2">
@@ -265,7 +298,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                                     Foreigner
                                 </p>
                                 <span className="text-h6 text-primary-700">
-                                    325
+                                    {bookingAnalytic?.totalForeigners || 0}
                                 </span>
                             </div>
                         </div>
@@ -276,7 +309,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                             <div className="bg-slate-light rounded-md px-5 py-3 flex flex-col items-center justify-center gap-2">
                                 <p className="text-p2 text-grey-600">Tour</p>
                                 <span className="text-h6 text-primary-700">
-                                    15
+                                    {bookingAnalytic?.totalTours || 0}
                                 </span>
                             </div>
                             <div className="bg-slate-light rounded-md px-5 py-3 flex flex-col items-center justify-center gap-2">
@@ -284,7 +317,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                                     Individual
                                 </p>
                                 <span className="text-h6 text-primary-700">
-                                    225
+                                    {bookingAnalytic?.totalIndividuals || 0}
                                 </span>
                             </div>
                         </div>

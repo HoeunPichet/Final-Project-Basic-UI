@@ -52,3 +52,22 @@ export type Pagination = {
     firstPage: number;
     lastPage: number;
 };
+
+export type BookingAnalyticProps = {
+    localVisitors?: {
+        bookingDate?: string;
+        countVisitors?: number;
+    };
+    foreignerVisitors?: {
+        bookingDate?: string;
+        countVisitors?: number;
+    };
+    tourVisitors?: {
+        bookingDate?: string;
+        countVisitors?: number;
+    };
+    totalLocals?: number;
+    totalForeigners?: number;
+    totalTours?: number;
+    totalIndividuals?: number;
+};
