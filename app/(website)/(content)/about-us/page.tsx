@@ -54,8 +54,8 @@ export default function AboutUsPage(): JSX.Element {
             </section>
             <div className="pd-screen mt-20 text-center">
                 <HeadingTitle titleKey="ourMission.title" highlightKey="ourMission.highlight"
-                first={true}
-                namespace="aboutUsPage"
+                    first={true}
+                    namespace="aboutUsPage"
                 />
             </div>
             <section className="pd-screen container mt-20 grid grid-cols-5 gap-5  ">
@@ -70,12 +70,12 @@ export default function AboutUsPage(): JSX.Element {
                         ></div>
                         <h1>
                             <span className="text-red-700 text-h4">
-                        
+
                                 {t("goal1")}
                             </span>
                             <span className="text-h6 text-grey-900">
                                 {t("desc1")}
-                           
+
                             </span>
                         </h1>
                     </div>
@@ -89,7 +89,7 @@ export default function AboutUsPage(): JSX.Element {
                         ></div>
                         <h1>
                             <span className="text-red-700 text-h4">
-            
+
                                 {t("goal2")}
 
                             </span>
@@ -108,7 +108,7 @@ export default function AboutUsPage(): JSX.Element {
                         ></div>
                         <h1>
                             <span className="text-red-700 text-h4">
-                               
+
                                 {t("goal3")}
                             </span>
                             <span className="text-h6 text-grey-900">
@@ -128,8 +128,8 @@ export default function AboutUsPage(): JSX.Element {
             </section>
             <div className="pd-screen container mt-20 text-center">
                 <HeadingTitle titleKey="ourVision.title" highlightKey="ourVision.highlight"
-                first={true}
-                namespace="aboutUsPage"
+                    first={true}
+                    namespace="aboutUsPage"
                 />
             </div>
             <section className="pd-screen container mt-20 grid grid-cols-5   ">
@@ -153,7 +153,7 @@ export default function AboutUsPage(): JSX.Element {
                                 {t("goal4")}
                             </span>
                             <span className="text-h6 text-grey-900">
-                              {t("desc4")}
+                                {t("desc4")}
                             </span>
                         </h1>
                     </div>
@@ -166,11 +166,11 @@ export default function AboutUsPage(): JSX.Element {
                         ></div>
                         <h1>
                             <span className="text-red-700 text-h4">
-                            {t("goal5")}
+                                {t("goal5")}
                             </span>
                             <span className="text-h6 text-grey-900">
-                              {t("desc5")}
-                                
+                                {t("desc5")}
+
                             </span>
                         </h1>
                     </div>
@@ -183,12 +183,12 @@ export default function AboutUsPage(): JSX.Element {
                         ></div>
                         <h1>
                             <span className="text-red-700 text-h4">
-                              {t("goal6")}
-                            
+                                {t("goal6")}
+
                             </span>
                             <span className="text-h6 text-grey-900">
-                              {t("desc6")}
-                                
+                                {t("desc6")}
+
                             </span>
                         </h1>
                     </div>
@@ -220,13 +220,13 @@ export default function AboutUsPage(): JSX.Element {
 
             <div className="pd-screen  mt-20 text-center">
                 <HeadingTitle titleKey="ourStrategy.title" highlightKey="ourStrategy.highlight"
-                first={true}
-                namespace="aboutUsPage"
+                    first={true}
+                    namespace="aboutUsPage"
                 />
             </div>
             <div className="mt-10">
                 <h1 className="text-center text-h6 text-grey-900">
-                   {t("approach")}
+                    {t("approach")}
                 </h1>
                 <div className="pd-screen container mt-10">
                     <div>
@@ -240,7 +240,7 @@ export default function AboutUsPage(): JSX.Element {
                             </h1>
                         </div>
                         <h1 className="pd-screen ml-4 text-h6 text-grey-900">
-                          {t("title1")}
+                            {t("title1")}
                         </h1>
                     </div>
                     <div>
@@ -251,12 +251,12 @@ export default function AboutUsPage(): JSX.Element {
                             <div></div>
                             <h1 className="text-red-700 text-h4">
                                 {t("header2")}
-                                
+
                             </h1>
                         </div>
                         <h1 className="pd-screen ml-4 text-h6 text-grey-900">
-                          {t("title2")}
-                            
+                            {t("title2")}
+
                         </h1>
                     </div>
                     <div>
@@ -266,21 +266,21 @@ export default function AboutUsPage(): JSX.Element {
                             </span>
                             <div></div>
                             <h1 className="text-red-700 text-h4">
-                            {t("header3")}
+                                {t("header3")}
 
                             </h1>
                         </div>
                         <h1 className="pd-screen ml-4 text-h6 text-grey-900">
-                          {t("title3")}
-                            
+                            {t("title3")}
+
                         </h1>
                     </div>
                 </div>
             </div>
             <div className="pd-screen  mt-20 text-center">
                 <HeadingTitle titleKey="ourMentors.title" highlightKey="ourMentors.highlight"
-                first={true}
-                namespace="aboutUsPage"
+                    first={true}
+                    namespace="aboutUsPage"
                 />
             </div>
 
@@ -307,23 +307,16 @@ export default function AboutUsPage(): JSX.Element {
             </section>
 
             <div className="pd-screen mt-20 text-center">
-                <HeadingTitle titleKey="ourTeamMember.title" highlightKey="ourTeamMember.highlight" 
-                first={true}
-                namespace="aboutUsPage"
+                <HeadingTitle titleKey="ourTeamMember.title" highlightKey="ourTeamMember.highlight"
+                    first={true}
+                    namespace="aboutUsPage"
                 />
             </div>
-            <section className="mt-20 grid grid-cols-3 w-full pd-screen container gap-8">
-                {MEMBERS.map((data, index) => (
+            <section className="mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full pd-screen container gap-8">
+                {MEMBERS.map((data) => (
                     <div
                         key={data.id}
-                        className={
-                            MEMBERS.length % 3 !== 0 &&
-                                index === MEMBERS.length - 1
-                                ? "col-span-3 flex justify-center items-center px-8 [&>*]:w-1/3"
-                                // ? "col-span-3 flex justify-center items-center"
-                                : ""
-                        }
-                    >
+                        className="">
                         <MemberCard
                             name={data.name}
                             roles={data.roles}

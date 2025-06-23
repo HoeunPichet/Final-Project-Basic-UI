@@ -19,7 +19,7 @@ export const PopularMuseum: FC = async () => {
     const rborder: string = "border-r-0 sm:border-r lg:border-r-0 xl:border-r border-t sm:border-t-0 lg:border-t xl:border-t-0";
     const response = await apiRequest<ApiResponse<{ items: MuseumDetailProps[] }>>(`/museums/filter?page=1&size=4&status=APPROVED&museumSort=popular`);
     const museums = response?.payload?.items || [];
-    
+
     return (
         <>
             {museums && museums.map((museum, idx) => {
@@ -29,25 +29,25 @@ export const PopularMuseum: FC = async () => {
                     <AnimatedSection key={museum.museumId} className="h-full" animation="zoom-in">
                         <div className={`relative h-full flex flex-col sm:flex-row lg:flex-col xl:flex-row bg-primary-700 rounded-md py-6`}>
                             <div className={`basis-2/3 flex flex-col sm:flex-row gap-5 pb-5 sm:pb-0 lg:pb-5 xl:pb-0 pl-6 ${isLeft ? "" : "sm:order-last lg:order-first xl:order-last"}`}>
-                                <div className="flex pr-5 sm:pr-0 w-full sm:w-[8.25rem] h-56 sm:h-[11rem] shrink-0">
+                                <div className="flex pr-5 sm:pr-0 w-full sm:w-[8.25rem] h-56 sm:h-[10.5rem] shrink-0">
                                     <SmartImage src={museum?.logoLink || ""} className="rounded-sm w-full h-full object-cover" width={133} height={189} alt="National Museum of Cambodia" />
                                 </div>
                                 <div className="flex flex-col gap-4 text-white pr-3">
                                     <div className="flex items-center gap-2.5">
                                         <div className="flex gap-1">
-                                            <StarRating rating={museum?.review?.averageRating} />
+                                            <StarRating size={18} rating={museum?.review?.averageRating} />
                                         </div>
-                                        <p className="text-p1">({museum?.review?.totalReviews} {(museum?.review?.totalReviews || 0) > 1 ? "reviews" : "review"})</p>
+                                        <p className="text-p3">({museum?.review?.totalReviews} {(museum?.review?.totalReviews || 0) > 1 ? "reviews" : "review"})</p>
                                     </div>
-                                    <h4 className="text-p4 line-clamp-1">{museum?.name}</h4>
-                                    <p className="text-p5 h-13 line-clamp-3">{museum?.description}</p>
+                                    <h4 className="text-h6 line-clamp-1">{museum?.name}</h4>
+                                    <p className="text-p3 h-11 line-clamp-2">{museum?.description}</p>
                                     <nav className="flex gap-5">
                                         <Link href={`/museum/${museum?.museumId}`}>
                                             <Button variant={"outlineWhite"} size={"sm"}>
                                                 <span className="text-p3 px-3">Explore</span>
                                             </Button>
                                         </Link>
-                                        <BookingPopup museumId={museum?.museumId} Foreigner={museum?.foreignPrice || ""} Local={museum?.localPrice || ""}/>
+                                        <BookingPopup museumId={museum?.museumId} Foreigner={museum?.foreignPrice || ""} Local={museum?.localPrice || ""} />
                                     </nav>
                                 </div>
                             </div>

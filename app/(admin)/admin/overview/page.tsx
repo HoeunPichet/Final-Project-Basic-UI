@@ -40,7 +40,7 @@ export default async function OverviewPage({ searchParams }: PageProps) {
         <>
             <Breadcrumb main="Dashboard" items={breadcrumbs} />
             <Maincard>
-                <div className="grid w-full grid-cols-2 xl:grid-cols-3 gap-7">
+                <div className="grid w-full grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-7">
                     <TrendCard
                         title="New Visitor"
                         amount={statisVisitor?.newVisitors?.value || 0}
