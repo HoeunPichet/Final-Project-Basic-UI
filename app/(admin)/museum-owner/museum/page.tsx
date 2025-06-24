@@ -20,7 +20,7 @@ import { formatDate } from '@/utils/format';
 import { CategoryProps } from '@/app/(website)/(content)/museum/_components/museum-collection';
 import { getMuseumId } from '@/utils/session';
 import { SchedulesProps } from '@/types/schedules';
-import { LocationMapWithEdit } from './_components/Location-map-edit';
+import { InputLocation } from './_components/input-location';
 
 export default async function MuseumPage() {
     const breadcrumbs = ["Home", "Museum"];
@@ -35,6 +35,7 @@ export default async function MuseumPage() {
             }
         }
     });
+    
     const responseCategory = await apiRequest<ApiResponse<CategoryProps[]>>("/museum/categories/museum-category");
     const responseSchedule = await apiRequest<ApiResponse<SchedulesProps[]>>(`/museum/schedule/grouped/${museumId}`);
     const responseScheduleDetail = await apiRequest<ApiResponse<SchedulesProps[]>>(`/museum/schedule/detail`);
@@ -42,9 +43,28 @@ export default async function MuseumPage() {
     const categories = responseCategory?.payload || [];
     const profile = responseProfile?.payload || null;
     const tickets = response?.payload || null;
-    console.log("tickets", tickets);
     const schedules = responseSchedule?.payload || [];
     const scheduleDetails = responseScheduleDetail?.payload || [];
+    
+    // Prepare initial location data from profile
+    const initialLocationData = profile?.lat && profile?.lng && profile?.address ? {
+        address: profile.address,
+        coords: {
+            lat: profile.lat,
+            lng: profile.lng
+        }
+    } : null;
+    
+    // Generate map URL based on current location or default - this will show a marker
+    const mapUrl = profile?.lat && profile?.lng 
+        ? `https://maps.google.com/maps?q=${profile.lat},${profile.lng}&hl=en&z=15&output=embed`
+        : "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3908.8046230935715!2d104.92657147452695!3d11.565859544137748!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109514824227a9d%3A0xb8be437d2b4aa725!2sNational%20Museum%20of%20Cambodia!5e0!3m2!1sen!2skh!4v1747831834460!5m2!1sen!2skh";
+
+    console.log("profile", profile);
+    console.log("profile.lat", profile?.lat);
+    console.log("profile.lng", profile?.lng);
+    console.log("profile.address", profile?.address);
+    console.log("initialLocationData", initialLocationData);
 
     return (
         <>
@@ -78,7 +98,7 @@ export default async function MuseumPage() {
                                 </dl>
                             </div>
                             <div className="flex w-full justify-end">
-                                <EditMuseum categories={categories} description={profile?.description || ""} name={profile?.name || ""} categoryId={profile?.museumCategory.museumCategoryId}/>
+                                <EditMuseum categories={categories} description={profile?.description || ""} name={profile?.name || ""} categoryId={profile?.museumCategory?.museumCategoryId || ""}/>
                             </div>
                         </Innercard>
                         <div className="grid grid-cols-3 gap-7">
@@ -177,8 +197,23 @@ export default async function MuseumPage() {
                 {/* WeBill 365 */}
                 <WebillForm />
 
-                {/* Google Map - Using client component for interactivity */}
-                <LocationMapWithEdit initialAddress={profile?.address} />
+                {/* Museum Location with existing data */}
+                <Innercard className="gap-5">
+                    <h5 className="text-h5 text-grey-900">Museum Location</h5>
+                      
+                    <div className="w-full h-[26rem] rounded-sm border border-grey-400 overflow-hidden">
+                        <iframe 
+                            className="w-full h-full" 
+                            src={mapUrl}
+                            loading="lazy"
+                        ></iframe>
+                    </div>
+                    
+                    {/* Pass existing location data to InputLocation */}
+                    <InputLocation 
+                        initialValue={initialLocationData || undefined}
+                    />
+                </Innercard>
             </Maincard>
         </>
     )

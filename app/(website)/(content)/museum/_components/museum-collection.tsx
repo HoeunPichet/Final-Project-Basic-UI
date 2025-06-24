@@ -26,13 +26,13 @@ export const MuseumCollection: React.FC<PageProps> = async ({ searchParams }) =>
     return (
         <div className="grid gap-12 w-full pd-screen">
             {/* Museum Collections */}
-            <section className="grid gap-10">
-                <HeadingTitle titleKey="museumCollection.title" highlightKey="museumCollection.highlight" 
-                first={true}
-                namespace="museumPage"
+            <section className="grid gap-5 sm:gap-10">
+                <HeadingTitle titleKey="museumCollection.title" highlightKey="museumCollection.highlight"
+                    first={true}
+                    namespace="museumPage"
                 />
-                <div className="flex flex-col gap-8">
-                    <div className="flex flex-wrap md:flex-nowrap gap-8">
+                <div className="flex flex-col gap-5 sm:gap-8">
+                    <div className="flex flex-wrap md:flex-nowrap gap-5 sm:gap-8">
                         <div className="flex flex-col w-full md::w-3/5 gap-2">
                             <Searching />
                         </div>
