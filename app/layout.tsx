@@ -61,6 +61,14 @@ export const metadata: Metadata = {
         images: ["/logo.svg"],
     },
 
+    // Verfication with browser
+    verification: {
+        google: `${process.env.GOOGLE_VERIFICATION_CODE}`,
+        other: {
+            "msvalidate.01": `${process.env.MS_VERIFICATION_CODE}`,
+        },
+    },
+
     // Application icon
     icons: {
         icon: "/logo.svg",
