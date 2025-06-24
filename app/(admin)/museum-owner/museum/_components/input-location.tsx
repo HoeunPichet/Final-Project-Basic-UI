@@ -94,9 +94,8 @@ export function InputLocation({
                     setIsOpen(false);
                     
                     // Show success message
-                    toast.success(result.message);
+                    toast.success(result?.message);
                     
-                    console.log('Location saved:', selectedLocation);
                 } else {
                     toast.error(result?.error?.message);
                 }
