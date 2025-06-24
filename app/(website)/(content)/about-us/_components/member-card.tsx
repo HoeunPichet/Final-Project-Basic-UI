@@ -10,8 +10,8 @@ export interface MemberCardProps {
 }
 const MemberCard = ({ name, roles, image, description }: MemberCardProps) => {
     return (
-        <div className="bg-gray-50 shadow-md min-h-[435px] rounded-2xl flex flex-col items-center justify-center relative">
-            <div>
+        <div className="bg-slate-50 shadow-md min-h-[435px] overflow-hidden rounded-2xl flex flex-col items-center justify-center relative">
+            <div className="w-fit h-fit">
                 <Image
                     src={`/images/${image}`}
                     alt="profile"
@@ -30,12 +30,12 @@ const MemberCard = ({ name, roles, image, description }: MemberCardProps) => {
                     return (
                         <h1
                             className={`${role === "Project Leader" ||
-                                    role === "Leader-Fronted" ||
-                                    role === "Frontend"
-                                    ? "text-red-700 text-p4 bg-primary-50 px-2"
-                                    : role.includes("Backend")
-                                        ? "text-blue-700 text-p4 bg-light-blue px-2"
-                                        : "text-green-700 text-p4 bg-light-green px-2"
+                                role === "Leader-Fronted" ||
+                                role === "Frontend"
+                                ? "text-red-700 text-p4 bg-primary-50 px-2"
+                                : role.includes("Backend")
+                                    ? "text-blue-700 text-p4 bg-light-blue px-2"
+                                    : "text-green-700 text-p4 bg-light-green px-2"
                                 }  p-1 rounded-lg`}
                             key={index}
                         // className={`text-${role.includes("Frontend") ? "blue" : role.includes("Backend") ? "green" : "red"}-700 bg-${role.includes("Frontend") ? "blue" : role.includes("Backend") ? "green" : "red"}-200 p-1 rounded-lg`}
@@ -46,7 +46,7 @@ const MemberCard = ({ name, roles, image, description }: MemberCardProps) => {
                 })}
             </div>
 
-            <h1 className="text-grey-800 justify-center px-25 mt-5 text-p1 text-center">
+            <h1 className="text-grey-800 justify-center px-5 mt-5 text-p1 text-center">
                 {description}
             </h1>
 
@@ -76,7 +76,7 @@ const MemberCard = ({ name, roles, image, description }: MemberCardProps) => {
                     }}
                 ></Link>
             </div>
-        </div>
+        </div >
     );
 };
 

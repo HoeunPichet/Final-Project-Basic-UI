@@ -15,7 +15,7 @@ import { getTranslations } from "next-intl/server";
 
 export default async function ExplorePage() {
     const t = await getTranslations("explore");
-    
+
     return (
         <>
             <Suspense fallback={<ExploreSkeleton />}>
@@ -82,7 +82,7 @@ export default async function ExplorePage() {
                                     />
                                 </Link>
                             </div>
-                            <div className="grid lg:grid-cols-2 gap-x-6 gap-y-10">
+                            <div className="grid lg:grid-cols-2 gap-6">
                                 <Suspense fallback={<PopularMuseumSkeleton />}>
                                     <PopularMuseum />
                                 </Suspense>

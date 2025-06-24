@@ -43,13 +43,13 @@ export const MuseumItem: React.FC<PageProps> = async ({ searchParams }) => {
 
     const visitorId = await getVisitorId();
 
-    const responseMuseum = await apiRequest<ApiResponse<MuseumComponentProps>>(`/museums/filter?page=${page}&size=10&search=${search}&museumCategoryId=${category}&status=APPROVED&museumSort=${sort}`);
+    const responseMuseum = await apiRequest<ApiResponse<MuseumComponentProps>>(`/museums/filter?page=${page}&size=12&search=${search}&museumCategoryId=${category}&status=APPROVED&museumSort=${sort}`);
     const museums = responseMuseum?.payload?.items || [];
     const paging = responseMuseum?.payload?.pagination;
 
     return (
         <>
-            <div className="flex w-full justify-between items-center">
+            <div className="flex flex-col sm:flex-row w-full justify-between sm:items-center">
                 <ShowAmount paging={paging} />
                 <SortMuseum />
             </div>
@@ -61,8 +61,8 @@ export const MuseumItem: React.FC<PageProps> = async ({ searchParams }) => {
                         {museums.map(item => (
                             <AnimatedSection key={item?.museumId} animation="zoom-in">
                                 <div className="overflow-hidden rounded-md relative bg-white shadow-400">
-                                    <div className="h-52">
-                                        <SmartImage src={item?.logoLink} className="w-full h-full object-cover" width={400} height={200} alt={item?.name} />
+                                    <div className="h-48 sm:h-52">
+                                        <SmartImage src={item?.logoLink || ""} className="!bg-grey-50 w-full h-full object-cover" width={400} height={200} alt={item?.name} />
                                     </div>
                                     {visitorId &&
                                         <div className="absolute right-3 top-3">
@@ -70,7 +70,7 @@ export const MuseumItem: React.FC<PageProps> = async ({ searchParams }) => {
                                         </div>
                                     }
                                     <div className="flex flex-col gap-2 p-5">
-                                        <h6 className="text-h6 line-clamp-1 pr-12">{item?.name}</h6>
+                                        <h6 className="text-h6 line-clamp-1">{item?.name}</h6>
                                         <div className="rounded-full bg-primary-700 h-1 w-16"></div>
                                         <p className="text-p1 text-grey-800 h-12 line-clamp-2">{item?.description}</p>
                                         <div className="flex items-center justify-between gap-3">

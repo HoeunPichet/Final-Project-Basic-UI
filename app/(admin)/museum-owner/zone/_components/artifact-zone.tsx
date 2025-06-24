@@ -28,9 +28,9 @@ export const ArtifactZone: React.FC<PageProps & { zoneId: string }> = async ({ s
         <>
             {
                 artifacts.map((artifact) => (
-                    <section key={artifact.artifactId} className="flex gap-5">
-                        <div className="flex border-1 border-grey-400 gap-15 p-4 rounded-md">
-                            <div className="">
+                    <section key={artifact.artifactId} className="flex gap-5 w-full">
+                        <div className="grow-1 flex border-1 border-grey-400 gap-15 p-4 rounded-md">
+                            <div className="w-full">
                                 <h1 className="text-s2 text-grey-900 mb-2">
                                     {artifact?.title || ""}
                                 </h1>

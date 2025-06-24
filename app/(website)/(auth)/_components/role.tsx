@@ -1,11 +1,13 @@
 "use client";
 import { Button } from '@/components/ui/button';
 import { ArrowRight, UserTag } from 'iconsax-reactjs';
-import React, { FC, useState } from 'react';
+import React, { FC, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
+import { useTranslations } from 'use-intl';
 
 export const RoleComponent: FC = () => {
+  const t = useTranslations("rolePage")
   const [selectedRole, setSelectedRole] = useState<string | null>(null);
   const router = useRouter();
   
@@ -35,7 +37,7 @@ export const RoleComponent: FC = () => {
     <div className="text-center lg:text-left flex flex-col items-center lg:items-start gap-10 mx-auto">
       <form onSubmit={handleSubmit} className="w-full">
         <h1 className="text-h5 lg:text-h4 text-primary-700 mb-6">
-          Pick Your Role to Start
+          {t("pick")}
         </h1>
         
         {/* Role Cards */}
@@ -65,9 +67,9 @@ export const RoleComponent: FC = () => {
                 />
               </div>
               <h3 className="text-h5 text-grey-900 mb-2">
-                Visitor
+                {t("visitor")}
               </h3>
-              <p className="text-grey-800">Explore new things</p>
+              <p className="text-grey-800">{t("explore")}</p>
             </div>
           </label>
           
@@ -96,9 +98,9 @@ export const RoleComponent: FC = () => {
                 />
               </div>
               <h3 className="text-h5 text-grey-900 mb-2">
-                Museum owner
+               {t("owner")}
               </h3>
-              <p className="text-grey-800">Control your museum</p>
+              <p className="text-grey-800">{t("museumOwner")}</p>
             </div>
           </label>
         </div>
@@ -108,7 +110,7 @@ export const RoleComponent: FC = () => {
           className="w-full" 
           type="submit"
         >
-          <span>Next</span>
+          <span>{t("next")}</span>
           <ArrowRight className='[&>*]:stroke-2' />
         </Button>
       </form>

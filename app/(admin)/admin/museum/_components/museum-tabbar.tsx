@@ -22,32 +22,18 @@ type MuseumTabbarProps = {
 
 export const MuseumTabbar: FC<MuseumTabbarProps> = ({ tabCounts = { all: 0, request: 0, approve: 0 } }) => {
     const searchParams = useSearchParams();
-    const currentTab = searchParams.get('tab') || "all";
+    const currentTab = searchParams.get('tab') || "ALL";
 
     const tabbarItems: tabbarItem[] = [
-        { name: "All Museums", href: "/admin/museum", tab: "all" },
-        { name: "New Requests", href: "/admin/museum?tab=request", tab: "request" },
-        { name: "Approvals", href: "/admin/museum?tab=approve", tab: "approve" },
+        { name: "All Museums", href: "/admin/museum", tab: "ALL" },
+        { name: "New Requests", href: "/admin/museum?tab=REQUEST", tab: "REQUEST" },
+        { name: "Approvals", href: "/admin/museum?tab=APPROVED", tab: "APPROVED" },
     ];
-
-    const getTabCount = (tab: string): number => {
-        switch (tab) {
-            case "all":
-                return tabCounts.all;
-            case "request":
-                return tabCounts.request;
-            case "approve":
-                return tabCounts.approve;
-            default:
-                return 0;
-        }
-    };
 
     return (
         <nav className="border-b border-grey-100 w-full flex gap-8">
             {tabbarItems.map((item) => {
                 const isActive: boolean = item.name == "All Museums" ? item.tab == currentTab : item.tab.startsWith(currentTab);
-                const count = getTabCount(item.tab);
 
                 return (
                     <Link
@@ -60,9 +46,9 @@ export const MuseumTabbar: FC<MuseumTabbarProps> = ({ tabCounts = { all: 0, requ
                     >
                         {item.name}
                         {/* Show count for all tabs, but make it more prominent for requests */}
-                        {item.tab == "request" && (
+                        {item.tab == "REQUEST" && (
                             <div className="absolute top-1 right-0 px-2 py-px rounded-2xl flex items-center justify-center bg-primary-700">
-                                <span className="text-c3 text-white pt-px">{count > 99 ? "99+" : count}</span>
+                                <span className="text-c3 text-white pt-px">{tabCounts?.request > 99 ? "99+" : tabCounts?.request}</span>
                             </div>
                         )}
                     </Link>

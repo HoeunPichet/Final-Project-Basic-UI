@@ -51,7 +51,7 @@ const CustomTooltip = ({ active, payload, label }: TooltipProps) => {
     return null;
 };
 
-export const ChartOverview = ({visitorData, museumData }: ChartOverviewProps) => {
+export const ChartOverview = ({ visitorData, museumData }: ChartOverviewProps) => {
 
     const router = useRouter();
     const searchParams = useSearchParams();
@@ -70,7 +70,7 @@ export const ChartOverview = ({visitorData, museumData }: ChartOverviewProps) =>
         params.set("booking", value);
         router.push(`?${params.toString()}`);
     };
-    
+
     const transformedMuseumData = React.useMemo(() => {
         if (!museumData) {
             return [
@@ -104,7 +104,7 @@ export const ChartOverview = ({visitorData, museumData }: ChartOverviewProps) =>
     return (
         <div className="grid grid-cols-5 gap-7">
             {/* Area Chart */}
-            <Innercard className="col-span-3">
+            <Innercard className="col-span-full lg:col-span-3">
                 <div className="mb-5 flex items-center justify-between">
                     <div className="flex gap-2">
                         <ChartArea
@@ -190,7 +190,7 @@ export const ChartOverview = ({visitorData, museumData }: ChartOverviewProps) =>
             </Innercard>
 
             {/* Donut Chart */}
-            <Innercard className="col-span-2">
+            <Innercard className="col-span-full lg:col-span-2">
                 <div className="flex items-center justify-between">
                     <div className="flex gap-2">
                         <ChartArea

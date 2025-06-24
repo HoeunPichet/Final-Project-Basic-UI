@@ -1,3 +1,7 @@
+table:not(.default) {
+    @apply w-full;
+}
+
 table:not(.default) > thead > tr {
     @apply bg-primary-700;
 }
@@ -13,7 +17,7 @@ table:not(.default) > tbody > tr td:last-child {
 }
 
 table:not(.default) > thead > tr th {
-    @apply p-4 h-[46px] text-white text-base font-bold;
+    @apply p-4 h-[46px] text-white text-base font-bold whitespace-nowrap;
 }
 
 table:not(.default) > tbody > tr {

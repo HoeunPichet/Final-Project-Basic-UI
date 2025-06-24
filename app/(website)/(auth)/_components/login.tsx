@@ -93,7 +93,7 @@ export const LoginForm: FC = () => {
         {/* Email Field */}
         <div className="flex flex-col w-full gap-2">
           <Label htmlFor="email">
-            Email Address
+            {t("email")}
           </Label>
           <Input
             id="email"
@@ -114,7 +114,7 @@ export const LoginForm: FC = () => {
         {/* Password Field */}
         <div className="flex flex-col w-full gap-2">
           <Label htmlFor="password">
-            Password
+            {t("password")}
           </Label>
           <Input
             id="password"
@@ -136,7 +136,7 @@ export const LoginForm: FC = () => {
             href="/forgot-password"
             className="self-end text-primary-700 hover:underline"
           >
-            Forgot password?
+            {t("forgot")}
           </Link>
         </div>
 
@@ -146,29 +146,29 @@ export const LoginForm: FC = () => {
           className="w-full text-white"
           disabled={isLoading}
         >
-          {isLoading ? <LoadingForm title="Logining..."/> : "Login"}
+          {isLoading ? <LoadingForm title="Logining..."/> : `${t("login1")}`}
         </Button>
 
         {/* Registration and Google Sign-in */}
         <div className="flex flex-col w-full gap-5">
           <div className="flex items-center justify-center gap-2">
             <span className="text-grey-900">
-              Don&apos;t have an account?
+              {t("register")}
             </span>
             <Link
               href="/register"
               className="text-primary-700 hover:underline"
             >
-              Register
+              {t("register1")}
             </Link>
           </div>
 
           {/* Updated Google Sign-in Button */}
           <div className="flex flex-col gap-2">
             <p className="text-s2 text-grey-900">
-              Or continue with
+              {t("continue")}
             </p>
-            <LoginGoogle />
+            <LoginGoogle/>
           </div>
         </div>
       </fieldset>

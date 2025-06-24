@@ -28,8 +28,8 @@ export const SortMuseum: FC = () => {
 
     return (
         <>
-            <div className="flex items-center gap-5">
-                <label htmlFor="sortby" className="text-p1">Sort by:</label>
+            <div className="flex items-center gap-5 w-fit order-first sm:order-none mb-3 sm:mb-0">
+                <label htmlFor="sortby" className="text-p1 shrink-0">Sort by:</label>
                 <Select name="sortby" value={sortValue} onValueChange={(value) => handleChange(value)}>
                     <SelectTrigger className="w-48">
                         <SelectValue placeholder="Latest" />

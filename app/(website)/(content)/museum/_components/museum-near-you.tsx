@@ -13,20 +13,20 @@ export const MuseumNearYou: React.FC<PageProps> = async ({ searchParams }) => {
         <div className="grid gap-12 w-full pd-screen">
             {/* Museum Near You */}
             <section className="grid gap-10">
-                <HeadingTitle titleKey="museumNearyou.title" 
-                highlightKey="museumNearyou.highlight" 
-                first={true}
-                namespace="museumPage" 
+                <HeadingTitle titleKey="museumNearyou.title"
+                    highlightKey="museumNearyou.highlight"
+                    first={true}
+                    namespace="museumPage"
                 />
                 <MapPicker />
             </section>
 
             {/* Museum in your area */}
             <section className="grid gap-10">
-                <HeadingTitle titleKey="museumInyourArea.title" 
-                highlightKey="museumInyourArea.highlight"
-                first={true}
-                namespace="museumPage"
+                <HeadingTitle titleKey="museumInyourArea.title"
+                    highlightKey="museumInyourArea.highlight"
+                    first={true}
+                    namespace="museumPage"
                 />
                 <Suspense key={suspenseKey} fallback={<MuseumAreaSkeleton />}>
                     <MuseumArea searchParams={searchParams} />

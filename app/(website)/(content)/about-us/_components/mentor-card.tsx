@@ -34,7 +34,6 @@ const MentorCard = ({
                                         backgroundImage: `url('${image}')`,
                                     }}
                                 >
-                                    {/* <span className="text-2xl font-bold text-blue-600">MD</span> */}
                                 </div>
                             </div>
                             {/* Name and Title */}
