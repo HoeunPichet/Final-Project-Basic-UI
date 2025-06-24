@@ -194,6 +194,19 @@
     html {
         scroll-behavior: smooth;
     }
+
+    #reader {
+        @apply flex flex-col justify-center !py-5;
+    }
+    #reader__dashboard_section {
+        @apply flex flex-col gap-5;
+    }
+    #reader__scan_region img {
+        @apply mx-auto;
+    }
+    #html5-qrcode-anchor-scan-type-change {
+        @apply text-white px-5 py-2 rounded-md bg-primary-700 hover:bg-primary-800 !no-underline;
+    }
 }
 
 @layer components {
