@@ -24,12 +24,14 @@ import { registerMuseumAction, registerMuseumWithImageAction, uploadMuseumImageA
 import { useRouter } from "next/navigation";
 import LoginGoogleMuseumOwner from "./login-google-museum-owner";
 import LoadingForm from "@/components/feature/loading/loading-form";
+import { useTranslations } from "next-intl";
 
 interface RoleProps {
     role: "visitor" | "museum-owner" | "";
 }
 
 export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
+    const t = useTranslations("loginMuseumDetailPage")
     const [currentStep, setCurrentStep] = useState(1);
     const [uploadedImageUrl, setUploadedImageUrl] = useState<string>("");
     const [isUploading, setIsUploading] = useState(false);
@@ -247,23 +249,23 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
         <form className="mx-auto w-[33.5rem] justify-content-center" onSubmit={step1Form.handleSubmit(onStep1Submit)}>
             <div className="flex flex-col gap-1">
                 <h1 className="text-h4 lg:text-h4 text-primary-700">
-                    Museum Details
+                    {t("title")}
                 </h1>
                 <p className="text-p1 text-grey-900">
-                    Enter your personal details to register
+                  {t("subtitle")}
                 </p>
             </div>
 
             <fieldset className="flex flex-col gap-8 mt-5 relative z-10 w-full">
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="museumName">
-                        Museum Name
+                     {t("label1")}
                     </Label>
                     <Input
                         id="museumName"
                         type="text"
                         startIcon={<Building className="h-5 w-5 text-grey-400" />}
-                        placeholder="Museum Name"
+                        placeholder={t("placeholder1")}
                         {...step1Form.register("museumName")}
                     />
                     {step1Form.formState.errors.museumName && (
@@ -275,12 +277,12 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
 
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="email">
-                        Email Address
+                      {t("label2")}
                     </Label>
                     <Input
                         id="email"
                         type="email"
-                        placeholder="Email Address"
+                        placeholder={t("placeholder2")}
                         startIcon={<Sms className="h-5 w-5 text-gray-400" />}
                         {...step1Form.register("email")}
                     />
@@ -293,12 +295,12 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
 
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="password">
-                        Password
+                       {t("label3")}
                     </Label>
                     <Input
                         id="password"
                         type="password"
-                        placeholder="Enter password"
+                        placeholder={t("placeholder3")}
                         startIcon={<Key className="h-5 w-5 text-gray-400" />}
                         togglePassword={true}
                         {...step1Form.register("password")}
@@ -311,24 +313,24 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                 </div>
 
                 <Button type="submit" disabled={!step1Form.formState.isValid || isPending}>
-                    <span>Next</span>
+                    <span>{t("next")}</span>
                 </Button>
 
                 <div className="flex flex-col w-full gap-5">
                     <div className="flex items-center justify-center gap-2">
                         <span className="text-gray-900">
-                            Already have an account?
+                           {t("already")}
                         </span>
                         <Link
                             href="/login"
                             className="text-red-700 hover:underline"
                         >
-                            Login
+                            {t("login")}
                         </Link>
                     </div>
                     <div className="flex flex-col gap-2">
                         <p className="text-s2 text-grey-900">
-                            Or continue with
+                            {t("continue")}
                         </p>
                         <LoginGoogleMuseumOwner role={role} />
                     </div>
