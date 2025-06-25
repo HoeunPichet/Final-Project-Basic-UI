@@ -96,7 +96,7 @@ const handleRegister = async (data: RegisterFormData) => {
                             id="fullName"
                             type="text"
                             startIcon={<User className="h-5 w-5 text-gray-400" />}
-                            placeholder="Full Name"
+                            placeholder={t("inputFname")}
                             {...register("fullName")}
                         />
                         {errors.fullName && (
@@ -112,7 +112,7 @@ const handleRegister = async (data: RegisterFormData) => {
                         <Input
                             id="email"
                             type="email"
-                            placeholder="Email Address"
+                            placeholder={t("inputEmail")}
                             startIcon={<Sms className="h-5 w-5 text-gray-400" />}
                             {...register("email")}
                         />
@@ -129,7 +129,7 @@ const handleRegister = async (data: RegisterFormData) => {
                         <Input
                             id="password"
                             type="password"
-                            placeholder="Enter password"
+                            placeholder={t("inputPass")}
                             startIcon={<Key className="h-5 w-5 text-gray-400" />}
                             togglePassword={true}
                             {...register("password")}

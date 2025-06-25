@@ -223,7 +223,10 @@
     "pass": "Password",
     "already":"Already have an account?",
     "login":" Login",
-    "continue":"Or continue with" 
+    "continue":"Or continue with",
+    "inputFname":"Full Name",
+    "inputEmail":"Email Address",
+    "inputPass":"Enter password"
    }
   }
   
