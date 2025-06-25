@@ -15,7 +15,7 @@
             "title": "ព្រឹតិ្តការណ៍",
             "highlight": "សារមន្ទីរ"
         },
-        "stepInto": "ឆ្ពោះទៅកាន់សារមន្ទី",
+        "stepInto": "ឆ្ពោះទៅកាន់សារមន្ទីរ",
         "with": "ជាមួយ",
         "selaMonty": "សិលាមន្ទីរ",
         "copyright": "រក្សាសិទ្ធគ្រប់យ៉ាងដោយ​​ | © 2025 Korea Software HRD Center ",
@@ -182,7 +182,9 @@
         "register": "មិនទាន់មានគណនី?",
         "register1": "ចុះឈ្មោះ",
         "continue": "រឺបន្តជាមួយ",
-        "continue1": "បន្តចុះឈ្មោះជាមួយ Google"
+        "continue1": "បន្តចុះឈ្មោះជាមួយ Google",
+        "placeEmail":"អុីមែល...",
+        "placePass":"ពាក្យសម្ងាត់"
     },
     "forgotPage": {
         "back": "ត្រឡប់​ដើម្បីចូលគណនី​",
