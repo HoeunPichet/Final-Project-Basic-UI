@@ -36,9 +36,6 @@
      "aboutUs": "About us",
      "faq": "FAQ",
      "readmore":"Read more"
-
-
-
   },
   "museumPage":{
    "museumNearyou":{
@@ -192,7 +189,7 @@
          "register":"Don't have an account?",
          "register1":"Register",
          "continue":"Or continue with",
-         "continue1":"Or Continue With Google",
+         "continue1":"Continue With Google",
          "placeEmail":"Email...",
          "placePass":"Enter password"
 
@@ -228,5 +225,5 @@
     "inputEmail":"Email Address",
     "inputPass":"Enter password"
    }
-  }
+}
   
