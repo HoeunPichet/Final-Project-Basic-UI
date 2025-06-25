@@ -224,6 +224,24 @@
     "inputFname":"Full Name",
     "inputEmail":"Email Address",
     "inputPass":"Enter password"
+   },
+   "loginMuseumDetailPage":{
+    "title":"Museum Details",
+    "subtitle":" Enter your personal details to register",
+    "label1":" Museum Name",
+    "placeholder1":"Museum Name",
+    "label2":" Email Address",
+    "placeholder2":"Email Address",
+    "label3":" Password",
+    "placeholder3":"Enter password",
+    "next":"Next",
+    "already":"Already have an account?",
+    "login":"Login",
+    "continue":"  Or continue with"
+   
+   },
+   "googleSignin":{
+
    }
 }
   
