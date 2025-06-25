@@ -9,6 +9,7 @@ export type VisitorProps = {
         updatedAt: string | null;
     };
     fullName: string;
+    email?: string;
     contactNumber: string | null;
     gender: string | null;
     dob: string | null;

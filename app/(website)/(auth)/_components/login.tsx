@@ -98,7 +98,7 @@ export const LoginForm: FC = () => {
           <Input
             id="email"
             type="email"
-            placeholder="Email..."
+            placeholder={t("placeEmail")}
             startIcon={<Sms className="h-5 w-5 text-grey-400" />}
             {...register("email")}
             className={errors.email ? "border-primary-500" : ""}
@@ -119,7 +119,7 @@ export const LoginForm: FC = () => {
           <Input
             id="password"
             type="password"
-            placeholder="Enter password"
+            placeholder={t("placePass")}
             startIcon={<Key className="h-5 w-5 text-gre y-400" />}
             togglePassword={true}
             {...register("password")}
