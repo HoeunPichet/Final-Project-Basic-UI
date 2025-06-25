@@ -230,7 +230,7 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
                 <h1 className="text-p2 text-primary-700 border-b-2 border-b-primary-700 w-fit mb-6">
                     Edit Profile
                     {isGoogleUser && (
-                        <span className="text-sm text-blue-600 ml-2">(Google Account)</span>
+                        <span className="text-sm text-primary-50 ml-2">(Google Account)</span>
                     )}
                 </h1>
 

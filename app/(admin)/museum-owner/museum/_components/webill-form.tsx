@@ -1,39 +1,35 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useState } from "react";
 import Innercard from "@/components/feature/card/inner-card";
 import { CloseCircle, EmptyWallet, TickCircle } from "iconsax-reactjs";
 import { AddAccount } from "./add-account";
+import { webillDeleteAction } from "@/action/webill/webill-delete-action";
+import { toast } from "sonner";
 
 export function WebillForm() {
     const [isConnected, setIsConnected] = useState(false);
-    const router = useRouter();
-    const searchParams = useSearchParams();
-
-    // Initialize connection status from URL parameter
-    useEffect(() => {
-        const connected = searchParams.get('webill_connected');
-        setIsConnected(connected === 'true');
-    }, [searchParams]);
 
     // Handle successful connection
     const handleConnectionSuccess = () => {
         setIsConnected(true);
-        // Update URL to reflect connection status
-        const params = new URLSearchParams(searchParams);
-        params.set('webill_connected', 'true');
-        router.push(`?${params.toString()}`, { scroll: false });
     };
 
     // Handle disconnection
-    const handleDisconnect = () => {
-        setIsConnected(false);
-        // Remove connection parameter from URL
-        const params = new URLSearchParams(searchParams);
-        params.delete('webill_connected');
-        const newUrl = params.toString() ? `?${params.toString()}` : window.location.pathname;
-        router.push(newUrl, { scroll: false });
+    const handleDisconnect = async () => {
+        try {
+            const response = await webillDeleteAction();
+            console.log("response" , response)
+            if (response?.status === "OK") {
+                setIsConnected(false);
+                toast.success("WeBill365 account disconnected successfully!");
+            } else {
+                toast.error(response?.message || "Failed to disconnect WeBill365 account");
+            }
+        } catch (error) {
+            toast.error("Failed to disconnect WeBill365 account");
+            console.error("Error:", error);
+        }
     };
 
     return (

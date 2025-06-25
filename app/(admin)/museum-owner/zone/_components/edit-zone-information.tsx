@@ -33,7 +33,7 @@ export const EditZoneInformation: React.FC<{ zoneId: string, payload: ZoneProps 
     const [open, setOpen] = useState<boolean>(false);
     const [defaultImage, setDefaultImage] = useState<{ url: string }[]>(payload?.pictureLink ? [{ url: payload.pictureLink }] : []);
     const uploadImage = payload?.pictureLink || "";
-
+    
     const {
         register,
         handleSubmit,
@@ -73,12 +73,11 @@ export const EditZoneInformation: React.FC<{ zoneId: string, payload: ZoneProps 
             if (imageLink?.payload?.fileUrl) {
                 await deleteFile(uploadImage || "");
             }
-
             toast.success("Zone updated successfully!");
             router.refresh();
             setOpen(false);
         } else {
-            toast.error(response?.errors?.message || "Failed to update zone.");
+            toast.error(response?.errors?.message ||  response?.errors?.landscapeLink && "Not accpect for this .webp"||"Failed to update zone." );
         }
         setIsSubmit(false);
     }

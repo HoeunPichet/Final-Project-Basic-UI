@@ -31,7 +31,8 @@ const MuseumEvent: React.FC<MuseumEventsProps> = ({ ...item }) => {
                     {item?.imageLinks?.images?.filter((_, idx) => idx === 0).map((img, idx) => (
                         <div key={idx} className={`rounded-md ${item?.imageLinks?.images.length != 1 ? "h-44" : "h-full"}`}>
                             <SmartImage
-                                src={img}
+                                src={img || ""}
+                                fallbackSrc={`https://placehold.co/500x500/f3f3f3/a1a1a1?text=${item?.title || ""}`}
                                 className={`w-full h-full object-cover rounded-md`}
                                 width={550}
                                 height={180}
@@ -60,9 +61,9 @@ const MuseumEvent: React.FC<MuseumEventsProps> = ({ ...item }) => {
             </div>
 
             <article className="w-full lg:w-1/2 pt-6 md:pt-10 flex flex-col gap-5">
-                <h3 className="text-h3 text-grey-900 line-clamp-2">{item?.title}</h3>
-                <h5 className="text-h5 text-grey-900 line-clamp-2">{item?.subTitle}</h5>
-                <p className="text-p1 text-grey-800 line-clamp-4">{item?.content}</p>
+                <h3 className="text-h3 text-grey-900 line-clamp-2">{item?.title || ""}</h3>
+                <h5 className="text-h5 text-grey-900 line-clamp-2">{item?.subTitle || ""}</h5>
+                <p className="text-p1 text-grey-800 line-clamp-4">{item?.content || ""}</p>
                 <div className="w-full">
                     <div className="flex items-start gap-2 border-b pb-5">
                         <Clock size={20} className="[&>*]:stroke-primary-700" />
