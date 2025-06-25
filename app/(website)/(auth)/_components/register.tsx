@@ -148,7 +148,7 @@ const handleRegister = async (data: RegisterFormData) => {
                         {isLoading ? (
                             <Image src={loadingImage} className="w-7 h-7 object-cover" alt="loading" />
                         ) : (
-                            <span>Register</span>
+                            <span>{t("title")}</span>
                         )}
                     </Button>
 
