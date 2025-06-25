@@ -61,6 +61,14 @@ export const metadata: Metadata = {
         images: ["/logo.svg"],
     },
 
+    // Verfication with browser
+    verification: {
+        google: `${process.env.GOOGLE_VERIFICATION_CODE}`,
+        other: {
+            "msvalidate.01": `${process.env.MS_VERIFICATION_CODE}`,
+        },
+    },
+
     // Application icon
     icons: {
         icon: "/logo.svg",
@@ -81,9 +89,11 @@ export const metadata: Metadata = {
         },
     },
 
-    // App information
+    // App information'
+    category: "Education",
+    classification: "Museum",
     applicationName: "Sela Monty",
-    authors: [{ name: "BTB Class Team", url: `${siteUrl}/about-us` }],
+    authors: [{ name: "BTB Class Team", url: `${siteUrl}/about-us` }, { name: "SelaMonty Team" }],
     generator: "Next.js",
     keywords: [
         "សិលាមន្ទីរ",
@@ -95,8 +105,31 @@ export const metadata: Metadata = {
         "3D artifacts",
         "online art gallery",
         "interactive history",
-        "cultural heritage",
+        "cultural heritage", "virtual museum tour",
+        "cambodian artifacts",
+        "digital art collection",
+        "museum online",
+        "cultural preservation",
+        "heritage site",
+        "archaeological finds",
+        "historical artifacts",
+        "art exhibition online",
+        "educational resources",
+        "phnom penh museum",
+        "southeast asian culture",
+        "angkor artifacts",
+        "traditional art",
+        "modern art cambodia"
     ],
+
+    other: {
+        "apple-mobile-web-app-capable": "yes",
+        "apple-mobile-web-app-status-bar-style": "black-translucent",
+        "format-detection": "telephone=no",
+        "mobile-web-app-capable": "yes",
+        "msapplication-TileColor": "#ffffff",
+        "theme-color": "#ffffff",
+    },
 };
 
 // Viewport settings

@@ -116,3 +116,8 @@ export type MuseumStatProps = {
         percentageChange?: number;
     };
 };
+
+export type MusuemCategoryProps = {
+    museumCategoryId: string;
+    name: string;
+};
