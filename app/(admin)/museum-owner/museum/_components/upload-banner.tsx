@@ -20,7 +20,7 @@ import { uploadFile } from "@/action/upload/file-action"
 import { deleteFile } from "@/action/upload/file-action"
 import { toast } from "sonner"
 import { editBannerAction } from "@/action/profile/update-museum-banner"
-
+ 
 // Define the Zod schema for validation (simplified to check only file type)
 const editBannerSchema = z.object({
     bannerLink: z.instanceof(File).optional(),
@@ -154,7 +154,7 @@ export function UploadBanner({ bannerLink }: BannerImageProps) {
                                     defaultImages={defaultImage}
                                     required
                                     onFileUpload={(files) => {
-                                        onChange(files[0]) // Pass single file since multiple={false}
+                                        onChange(files[0]) 
                                     }}
                                     onDefaultImagesChange={handleDefaultImagesChange}
                                 />
