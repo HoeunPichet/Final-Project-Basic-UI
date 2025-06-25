@@ -6,6 +6,8 @@ import { signIn } from "next-auth/react";
 import { toast } from "sonner";
 import LoadingForm from "@/components/feature/loading/loading-form";
 import loadingImageGrey from "../../../../public/loading/loading-grey.svg";
+import { getTranslations } from "next-intl/server";
+import { useTranslations } from "use-intl";
 
 interface LoginGoogleProps {
     role: "visitor" | "museum-owner" | "";
@@ -17,7 +19,9 @@ const LoginGoogle: FC<LoginGoogleProps> = ({
     isLoading = false
 }) => {
     const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+    const t = useTranslations("googleSignin")
     const handleGoogleLogin = async () => {
+        const t = getTranslations("googleSignin")
         setIsGoogleLoading(true);
         try {
             // Use state parameter to pass role (this is the proper way)
@@ -55,7 +59,7 @@ const LoginGoogle: FC<LoginGoogleProps> = ({
                         alt="Google"
                     />
                     <span className="text-s1 text-grey-700">
-                        Sign in with Google
+                       {t("title")}
                     </span>
                 </>
             )}
