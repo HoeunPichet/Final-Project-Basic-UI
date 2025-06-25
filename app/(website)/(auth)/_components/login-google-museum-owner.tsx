@@ -21,7 +21,6 @@ const LoginGoogle: FC<LoginGoogleProps> = ({
     const [isGoogleLoading, setIsGoogleLoading] = useState(false);
     const t = useTranslations("googleSignin")
     const handleGoogleLogin = async () => {
-        const t = getTranslations("googleSignin")
         setIsGoogleLoading(true);
         try {
             // Use state parameter to pass role (this is the proper way)
