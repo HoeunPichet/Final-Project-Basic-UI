@@ -19,7 +19,9 @@ export type ProfileMuseumProps = {
     lng: number,
     logoLink: string | null,
     bannerLink: string | null,
-    landscapeLink: [],
+    landscapeLink: {
+      images? : []
+    },
     description: string,
     isApproved: boolean,
     schedule: [

@@ -55,8 +55,8 @@ const LoginGoogle: FC<LoginGoogleProps> = ({ isLoading = false }) => {
                             height={24}
                             alt="Google"
                         />
-                        <span className="text-s1 text-grey-700">
-                          {t("continue1")}
+                        <span className="text-s2 text-grey-700">
+                            {t("continue1")}
                         </span>
                     </>
                 )}
