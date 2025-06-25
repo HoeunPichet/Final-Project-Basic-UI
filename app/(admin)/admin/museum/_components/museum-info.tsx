@@ -63,7 +63,7 @@ export const MuseumInfo: React.FC<PageProps> = async ({ searchParams }) => {
                         >
                             <div className="w-45 h-52 shrink-0">
                                 <SmartImage
-                                    src={item?.bannerLink || ""}
+                                    src={item?.logoLink || ""}
                                     className="!bg-grey-50 rounded-md w-full h-full object-cover"
                                     width={180}
                                     height={200}

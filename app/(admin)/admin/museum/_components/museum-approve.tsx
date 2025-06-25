@@ -58,17 +58,28 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
     return (
         <>
             {/* Museum Banner */}
-            <div className="grid w-full bg-white shadow-600 relative overflow-hidden rounded-md">
+            <div className="grid w-full bg-white shadow-600 relative rounded-md">
                 <div className="absolute z-10 top-0 left-0 w-full h-full bg-black/30 flex items-center justify-center drop-shadow-600">
                     <h3 className="text-h3 text-white">{museum?.name || ""}</h3>
                 </div>
                 <div className="w-full h-62">
                     <SmartImage
                         src={museum?.bannerLink || ""}
+                        fallbackSrc={`https://placehold.co/500x500/f3f3f3/a1a1a1?text=${museum?.name || ""}`}
                         className="w-full rounded-md h-full object-center object-cover"
                         width={1440}
                         height={400}
                         alt="Museum Banner"
+                    />
+                </div>
+                <div className="absolute left-5 -bottom-5 w-36 h-36 z-20">
+                    <SmartImage
+                        src={museum?.logoLink || ""}
+                        fallbackSrc="/profile/default.jpg"
+                        width={200}
+                        height={200}
+                        alt="Profile"
+                        className="rounded-full border-4 w-36 h-36 object-cover"
                     />
                 </div>
             </div>
@@ -102,7 +113,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                         <h6 className="text-s1 text-grey-900">
                             About the Museum
                         </h6>
-                        <p className="text-p1 text-grey-800 line-clamp-5">
+                        <p className="text-p1 text-grey-800 whitespace-pre-line">
                             {museum?.description || ""}
                         </p>
                         <div className="flex gap-7 w-full">
