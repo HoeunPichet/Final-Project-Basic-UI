@@ -30,7 +30,7 @@ const editLogoSchema = z.object({
 type EditLogoZod = z.infer<typeof editLogoSchema>
 
 type LogoImageProps = {
-    logoLink: string
+    logoLink: string | ""
 }
 
 export function UploadLogo({ logoLink }: LogoImageProps) {
