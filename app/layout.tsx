@@ -176,11 +176,8 @@ export const metadata: Metadata = {
         "apple-mobile-web-app-title": "SelaMonty",
         "format-detection": "telephone=no",
         "mobile-web-app-capable": "yes",
-        "msapplication-TileColor": "#ffffff",
         "msapplication-TileImage": "/logo.png",
         "msapplication-config": "/browserconfig.xml",
-        "theme-color": "#ffffff",
-        "color-scheme": "light dark",
     },
 };
 
