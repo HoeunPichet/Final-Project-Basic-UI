@@ -301,7 +301,7 @@ export const MapPicker: React.FC<MapPickerProps> = ({ onLocationSelect }) => {
         placesServiceRef.current.getPlacePredictions(
             {
                 input,
-                componentRestrictions: { country: 'kh' },
+                // componentRestrictions: { country: 'kh' },
                 types: ['establishment', 'geocode'],
             },
             (predictions, status) => {

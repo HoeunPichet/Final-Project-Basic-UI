@@ -57,9 +57,6 @@ const ViewArtifact = ({
                     <div style={{ fontSize: '18px', marginBottom: '4px', color: '#b50000' }}>
                         No Model Source
                     </div>
-                    <div style={{ fontSize: '14px', opacity: 1, color: '#4b4b4b' }}>
-                        Please provide a valid model URL
-                    </div>
                 </div>
             </div>
         );
