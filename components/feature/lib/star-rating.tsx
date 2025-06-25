@@ -4,9 +4,10 @@ import React from "react";
 type StarRatingProps = {
     rating: number | undefined;
     size?: number;
+    className?: string;
 };
 
-const StarRating: React.FC<StarRatingProps> = ({ rating = 0, size = 24 }) => {
+const StarRating: React.FC<StarRatingProps> = ({ rating = 0, size = 24, className = "text-slate-light-active [&>*]:stroke-slate-light-active" }) => {
     const stars = [];
 
     const fullStars = Math.floor(rating);
@@ -43,7 +44,7 @@ const StarRating: React.FC<StarRatingProps> = ({ rating = 0, size = 24 }) => {
                     key={`empty-${i}`}
                     size={size}
                     variant="Outline"
-                    className="text-slate-light-active [&>*]:stroke-slate-light-active"
+                    className={className}
                 />
             );
         }
