@@ -85,14 +85,14 @@ export function UploadLogo({ logoLink }: LogoImageProps) {
             const response = await editLogoAction({
                 logoLink: finalBannerUrl,
             })
-
+            console.log("response" , response)
             if (response?.status === "OK") {
                 toast.success("logo images updated successfully!")
                 setOpen(false)
             } else {
                 toast.error(
                     response?.errors?.message ||
-                    (response?.errors?.landscapeLink ? "WebP files are not accepted." : "Failed to update landscape images.")
+                    (response?.errors?.logoLink ? "WebP files are not accepted." : "Failed to update landscape images.")
                 )
             }
         } catch (error) {
