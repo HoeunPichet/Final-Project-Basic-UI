@@ -173,8 +173,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                                         {event?.title || "N/A"}
                                     </h6>
                                     <span className="text-p5 text-grey-600">
-                                        {formatDate(event?.startDate || "")}
-                                        {formatDate(event?.endDate || "")}
+                                        {formatDate(event?.startDate || "")} - {formatDate(event?.endDate || "")}
                                     </span>
                                     <p className="text-p1 text-grey-800 line-clamp-5">
                                         {event.accessibilityNote}

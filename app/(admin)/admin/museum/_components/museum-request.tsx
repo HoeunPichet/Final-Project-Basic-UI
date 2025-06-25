@@ -55,8 +55,9 @@ export const MuseumRequest: FC<MuseumRequestProps> = ({ museum }) => {
                                     Last Updated:
                                 </dt>
                                 <dd className="text-p2 text-primary-700">
-                                    {formatDate(museum?.updatedAt || "") ||
-                                        "N/A"}
+                                    {formatPhoneNumber(
+                                        museum?.updatedAt || ""
+                                    ) || "N/A"}
                                 </dd>
                             </dl>
                         </div>
@@ -93,10 +94,8 @@ export const MuseumRequest: FC<MuseumRequestProps> = ({ museum }) => {
                                 className="[&>*]:stroke-primary-700"
                             />
                             <p className="text-p1 text-grey-900">
-                                (+855){" "}
-                                {formatPhoneNumber(
-                                    museum?.contactNumber || "N/A"
-                                )}
+                                {formatDate(museum?.contactNumber || "") ||
+                                    "N/A"}
                             </p>
                         </div>
                         <div className="flex items-center gap-3">

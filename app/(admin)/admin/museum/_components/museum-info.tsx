@@ -88,7 +88,7 @@ export const MuseumInfo: React.FC<PageProps> = async ({ searchParams }) => {
                                             Created Date:
                                         </dt>
                                         <dd className="text-p4 text-primary-700">
-                                            {formatDate(item?.createdAt || "")}
+                                            {formatDate(item?.createdAt || "") || "N/A"}
                                         </dd>
                                     </dl>
                                 </div>
@@ -102,11 +102,10 @@ export const MuseumInfo: React.FC<PageProps> = async ({ searchParams }) => {
                                             Tel:
                                         </dt>
                                         <dd className="text-p4 text-primary-700">
-                                            <span>(+855) </span>
                                             <span className="text-grey-900">
                                                 {formatPhoneNumber(
-                                                    item.contactNumber || ""
-                                                )}
+                                                    item?.contactNumber || ""
+                                                ) || "N/A"}
                                             </span>
                                         </dd>
                                     </dl>
