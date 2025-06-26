@@ -22,7 +22,7 @@ type BookingPopupProps = {
 export const BookingPopup: FC<BookingPopupProps> = async ({
     buttonText = "Book now",
     buttonIcon,
-    buttonVariant = "white",
+    buttonVariant = "outline",
     buttonSize = "sm",
     textClassName = "text-p3",
     showDialogIcon = true,

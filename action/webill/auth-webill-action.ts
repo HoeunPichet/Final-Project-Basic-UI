@@ -17,8 +17,6 @@ type authTokenProps = {
 }
 
 export const authWebillAction = async ({ client_id, client_secret }: webillParams) => {
-  console.log("client_id", client_id);
-  console.log("client_secret", client_secret);
   
   try {
     if (!client_id || !client_secret) {
@@ -39,7 +37,5 @@ export const authWebillAction = async ({ client_id, client_secret }: webillParam
     
     return response;
   } catch (error) {
-    // toast.error(error instanceof Error ? error.message : "webill auth failed");
-    // throw error; // Optional: re-throw the error so calling code can handle it
   }
 };

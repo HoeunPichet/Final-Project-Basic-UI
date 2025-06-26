@@ -45,7 +45,7 @@ const MuseumArea: React.FC<PageProps> = async ({ searchParams }) => {
                         <AnimatedSection key={item?.museumId} animation="zoom-in" className="grid overflow-hidden rounded-md bg-white shadow-400">
                             <div className="w-full flex items-start sm:items-start lg:items-start xl:items-center gap-0 sm:gap-5 lg:gap-2 xl:gap-8 h-full">
                                 <div className="w-44 sm:w-50 lg:w-44 xl:w-50 h-44 sm:h-50 lg:h-44 xl:h-50 shrink-0 p-4 sm:p-0 lg:p-4 xl:p-0">
-                                    <SmartImage src={item?.logoLink} className="w-full h-full rounded-lg sm:rounded-none lg:rounded-lg xl:rounded-none object-cover" width={200} height={200} alt={item?.name} />
+                                    <SmartImage src={item?.logoLink} className="w-full h-full rounded-lg sm:rounded-none lg:rounded-lg xl:rounded-none object-cover !bg-grey-50" width={200} height={200} alt={item?.name} />
                                 </div>
                                 <div className="basis-full h-full flex flex-col gap-2 xl:gap-2.5 relative py-5 pr-5">
                                     {visitorId &&

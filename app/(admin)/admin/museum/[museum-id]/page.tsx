@@ -11,13 +11,10 @@ import { TicketInfoProps } from "@/types/ticket";
 
 export default async function MusuemDetailPage({
     params,
-    searchParams,
 }: PageProps) {
     const resolvedParams = await params;
-    const resolvedSearchParams = await searchParams;
 
     const museumId = resolvedParams?.["museum-id"] || "";
-    const currentStatus = (resolvedSearchParams?.status as string) || "request";
 
     const breadcrumbs = ["Home", "Museum", "Detail"];
 
@@ -44,10 +41,8 @@ export default async function MusuemDetailPage({
         <>
             <Breadcrumb main="User Management" items={breadcrumbs} />
             <Maincard>
-                {currentStatus == "request" && (
-                    <MuseumRequest museum={museum} />
-                )}
-                {currentStatus == "approve" && (
+                {!museum?.isApproved && <MuseumRequest museum={museum} />}
+                {museum?.isApproved && (
                     <MuseumApprove
                         museum={museum}
                         events={events}
