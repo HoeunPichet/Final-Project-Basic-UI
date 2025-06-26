@@ -6,8 +6,11 @@ import { TicketTable } from './_components/ticket-table';
 import PriceSlot from './_components/price-slot';
 import { QRCode } from './_components/qr-code';
 
-export default function TicketPage(): JSX.Element {
+export default async function TicketPage({ searchParams, }: {
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
 
+    const params = await searchParams;
     const breadcrumbs = ["Home", "Ticket"];
 
     return (
@@ -19,7 +22,7 @@ export default function TicketPage(): JSX.Element {
                     <PriceSlot />
                     <QRCode />
                 </div>
-                <TicketTable />
+                <TicketTable searchParams={searchParams} />
             </Maincard>
         </>
     )
