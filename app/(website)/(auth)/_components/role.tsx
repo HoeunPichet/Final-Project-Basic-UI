@@ -28,7 +28,7 @@ export const RoleComponent: FC = () => {
                 router.push('/register/museum-owner?role=museum_owner');
             }
         } else {
-            toast.error("Please select a role to continue");
+            toast.error(`${t("required")}`);
         }
     };
 

@@ -1,248 +1,238 @@
-
-  {
+{
   "navigation": {
-        "explore": "탐색",
-        "museum": "박물관",
-        "event": "이벤트",
-        "about us": "소개",
-        "faq": "자주 묻는 질문"
-    },
-  "explore" :{
-     "popularMuseum" : {
-        "title" : "인기",
-        "highlight":"박물관"
-     },
-     "museumEvent" : {
-        "title" : "박물관",
-        "highlight":"이벤트"
-     },
-      "stepInto":"박물관에 들어서세요",
-      "with":"와 함께",
-      "selaMonty":" 셀라몬티",
-      "copyright":"© 2025 한국소프트웨어인재개발원 | 모든 권리 보유",
-      "Explore":"탐색",
-      "address":"주소",
-      "sponsor":"후원사",
-      "contact":"연락처",
-      "meaning":"예술이 감정과 만나고 시간이 멈추는 곳.",
-      "buttonEx":"탐색하기",
-      "searching":"무엇을 찾으시나요?",
-      "museumNotFound":"박물관을 찾을 수 없습니다",
-      "noEventFound":"이벤트를 찾을 수 없습니다",
-      "address1":"캄보디아 프놈펜 툴코크구 보응칵II상카트 323번길 12번지",
-      "rock":"견고한 돌, 영원한 기억",
-      "home":"홈",
-      "museum": "박물관",
-     "event": "이벤트",
-     "aboutUs": "소개",
-     "faq": "자주 묻는 질문",
-     "readmore":"더 읽기"
+    "explore": "탐색",
+    "museum": "박물관",
+    "event": "이벤트",
+    "about us": "소개",
+    "faq": "자주 묻는 질문"
   },
-  "museumPage":{
-   "museumNearyou":{
-      "title":"주변",
-      "highlight":"박물관"
-   },
-   "museumInyourArea":{
-      "title":"지역 내",
-      "highlight":"박물관"
-   },
-   "museumCollection":{
-      "title":"박물관",
-      "highlight":"컬렉션"
-   },
-   "exploreCollection":"우리의 컬렉션 탐색하기",
-   "express":"수 세기에 걸친 인간의 창의성과 표현을 담은 수천 점의 예술작품을 발견하세요.",
-   "distance":"거리:",
-   "noMuseum":"박물관을 찾을 수 없습니다",
-   "desc":"검색 위치나 거리를 조정해 보세요",
-   "pop":"인기",
-   "las":"최신",
-   "search1":"검색",
-   "placeholder":" 제목으로 검색...",
-   "catego":"모든 카테고리",
-   "catego1":"카테고리"
-   
+  "explore": {
+    "popularMuseum": {
+      "title": "인기",
+      "highlight": "박물관"
+    },
+    "museumEvent": {
+      "title": "박물관",
+      "highlight": "이벤트"
+    },
+    "stepInto": "박물관에 들어서세요",
+    "with": "와 함께",
+    "selaMonty": " 셀라몬티",
+    "copyright": "© 2025 한국소프트웨어인재개발원 | 모든 권리 보유",
+    "Explore": "탐색",
+    "address": "주소",
+    "sponsor": "후원사",
+    "contact": "연락처",
+    "meaning": "예술이 감정과 만나고 시간이 멈추는 곳.",
+    "buttonEx": "탐색하기",
+    "searching": "무엇을 찾고 계신가요?",
+    "museumNotFound": "박물관을 찾을 수 없습니다",
+    "noEventFound": "이벤트를 찾을 수 없습니다",
+    "address1": "캄보디아 프놈펜 툴코크구 보응칵II상카트 323번길 12번지",
+    "rock": "견고한 돌, 영원한 기억",
+    "home": "홈",
+    "museum": "박물관",
+    "event": "이벤트",
+    "aboutUs": "소개",
+    "faq": "자주 묻는 질문",
+    "readmore": "더 읽기"
   },
-  "aboutUsPage":{
-   "ourMission":{
-      "title":"우리의",
-      "highlight":"사명"
-   },
-   "ourVision":
-    {
-      "title":"우리의",
-      "highlight":"비전"
+  "museumPage": {
+    "museumNearyou": {
+      "title": "주변",
+      "highlight": "박물관"
     },
-    "ourStrategy":{
-      "title":"우리의",
-      "highlight":"전략"
+    "museumInyourArea": {
+      "title": "지역 내",
+      "highlight": "박물관"
     },
-    "ourMentors":
-    {
-      "title":"우리의",
-      "highlight":"멘토"
+    "museumCollection": {
+      "title": "박물관",
+      "highlight": "컬렉션"
     },
-    "ourTeamMember":
-    {
-      "title":"우리의",
-      "highlight":"팀 멤버"
-    },
-    "btbClass":"BTB 클래스 멤버",
-    "p1":"Coming Together is a beginning. Keeping together is ",
-    "p2":"progress. Working together is success",
-    "class":"Class of 2025",
-    "heading":"A Few Words About Us",
-    "para1":"Selamonty is an innovative digital platform created to bring together museums and cultural experiences from around the world in one accessible space. Our mission is to help people explore and appreciate the richness of global history, art, and heritage, no matter where they are.",
-    "para2":"The project is developed by a dedicated team of seven, passionate members, supported and mentored by three experienced instructors from the  Korea Software HRD Center (KSHRD). Together, we aim to bridge the gap between cultural institutions and curious minds by providing a centralized hub where users can discover treasures, learn about different cultures, and deepen their understanding of the world's diverse civilizations.",
-    "para3":"At Selamonty, we believe that museums are more than just buildings; they are windows into the past, present, and future of humanity. Through   our platform, visitors can explore museum profiles, view cultural highlights, and gain insights into traditions and innovations across continents.",
-    "para4":" Whether you&apos;re planning a visit, conducting research, or simply exploring out of curiosity, Selamonty is your gateway to the world's culture.",
-    "goal1":"Global Reach",
-    "desc1":" : Showcasing museums from every corner of the world",
-    "goal2":"Knowledge",
-    "desc2":": Verified information you can trust",
-    "goal3":" Stewardship",
-    "desc3":": Supporting museums through visibility",
-    "goal4":"Seamless Tech",
-    "desc4":": Showcasing museums from every corner of the world",
-    "goal5":"Knowledge",
-    "desc5":": Innovate for universal accessibility",
-    "goal6":"Stewardship",
-    "desc6":" : Technology that uplifts, not overwhelms",
-    "approach":"  Our approach combines rigorous research, technological innovation, and museum partnerships to create the definitive museum resource:",
-    "header1":"Comprehensive Coverage",
-    "title1":" We're methodically documenting every museum worldwide, from major institutions to niche collections, ensuring no cultural gem goes undiscovered.",
-    "header2":" Authentic Representation",
-    "title2":"  We work directly with museums to ensure information is accurate and presentations reflect each institution's unique character and mission.",
-    "header3":"Visitor-Centric Design",
-    "title3":" Every feature is developed based on extensive visitor research, making cultural trip planning effortless and enjoyable."
-
+    "exploreCollection": "우리의 컬렉션 탐색하기",
+    "express": "수 세기에 걸친 인간의 창의성과 표현을 담은 수천 점의 예술작품을 발견하세요.",
+    "distance": "거리:",
+    "noMuseum": "박물관을 찾을 수 없습니다",
+    "desc": "검색 위치나 거리를 조정해 보세요",
+    "pop": "인기",
+    "las": "최신",
+    "search1": "검색",
+    "placeholder": " 제목으로 검색...",
+    "catego": "모든 카테고리",
+    "catego1": "카테고리"
   },
-   "eventPage":{
-   "onGoing":{
-      "title":"Events",
-      "highlight":"Ongoing"
-   },
-   "upComing":{
-      "title":"Events",
-      "highlight":"Upcoming"
-   },
-   "filter":"Filter Date",
-   "holder":"Select date",
-    "noEvent":"No events found",
-    "desc":"Try adjusting your search criteria or filters." 
-
-
-   },
-   "faqPage":{
-      "questions":{
-         "title":"Frequently Asked Questions"
-      },
-      "qcm":"Find answers to the most common questions about visiting the museum, exhibits, and collections. Planning a visit and can’t find what you’re looking for? Our visitor services team is here to help.",
-       "q1": {
-      "question": "What is a digital museum?",
-      "answer": "A digital museum is a virtual space that provides online access to digitized collections, exhibits, and educational resources, allowing users to explore cultural and historical artifacts remotely."
+  "aboutUsPage": {
+    "ourMission": {
+      "title": "우리의",
+      "highlight": "사명"
+    },
+    "ourVision": {
+      "title": "우리의",
+      "highlight": "비전"
+    },
+    "ourStrategy": {
+      "title": "우리의",
+      "highlight": "전략"
+    },
+    "ourMentors": {
+      "title": "우리의",
+      "highlight": "멘토"
+    },
+    "ourTeamMember": {
+      "title": "우리의",
+      "highlight": "팀 멤버"
+    },
+    "btbClass": "BTB 클래스 멤버",
+    "p1": "함께 모이는 것은 시작입니다. 함께 머무는 것은 ",
+    "p2": "진보입니다. 함께 일하는 것은 성공입니다",
+    "class": "2025년 클래스",
+    "heading": "우리에 대한 몇 마디",
+    "para1": "셀라몬티는 전 세계의 박물관과 문화 경험을 하나의 접근 가능한 공간에 모으기 위해 만들어진 혁신적인 디지털 플랫폼입니다. 우리의 사명은 사람들이 어디에 있든 세계의 역사, 예술, 유산의 풍부함을 탐험하고 감상할 수 있도록 돕는 것입니다.",
+    "para2": "이 프로젝트는 한국소프트웨어인재개발원(KSHRD)의 세 명의 경험 많은 강사들의 지원과 멘토링을 받는, 열정적인 일곱 명의 팀원들에 의해 개발되었습니다. 우리는 함께 사용자들이 보물을 발견하고, 다양한 문화에 대해 배우고, 세계의 다양한 문명에 대한 이해를 깊게 할 수 있는 중앙 집중식 허브를 제공함으로써 문화 기관과 호기심 많은 마음 사이의 격차를 해소하는 것을 목표로 합니다.",
+    "para3": "셀라몬티에서 우리는 박물관이 단순한 건물 이상이라고 믿습니다. 박물관은 인류의 과거, 현재, 미래를 들여다보는 창문입니다. 우리 플랫폼을 통해 방문자들은 박물관 프로필을 탐색하고, 문화적 하이라이트를 보고, 대륙 전반에 걸친 전통과 혁신에 대한 통찰을 얻을 수 있습니다.",
+    "para4": "방문을 계획하거나, 연구를 수행하거나, 단순히 호기심으로 탐험하든, 셀라몬티는 세계 문화로의 관문입니다.",
+    "goal1": "글로벌 도달",
+    "desc1": " : 세계 모든 곳의 박물관 전시",
+    "goal2": "지식",
+    "desc2": ": 신뢰할 수 있는 검증된 정보",
+    "goal3": " 관리",
+    "desc3": ": 가시성을 통한 박물관 지원",
+    "goal4": "원활한 기술",
+    "desc4": ": 세계 모든 곳의 박물관 전시",
+    "goal5": "지식",
+    "desc5": ": 보편적 접근성을 위한 혁신",
+    "goal6": "관리",
+    "desc6": " : 압도하지 않고 향상시키는 기술",
+    "approach": "  우리의 접근법은 엄격한 연구, 기술 혁신, 박물관 파트너십을 결합하여 최고의 박물관 리소스를 만듭니다:",
+    "header1": "포괄적 범위",
+    "title1": " 우리는 주요 기관부터 틈새 컬렉션까지 전 세계 모든 박물관을 체계적으로 문서화하여 어떤 문화적 보석도 발견되지 않은 채로 남지 않도록 합니다.",
+    "header2": " 진정한 표현",
+    "title2": "  우리는 박물관과 직접 협력하여 정보가 정확하고 각 기관의 독특한 특성과 사명을 반영하는 프레젠테이션을 보장합니다.",
+    "header3": "방문객 중심 설계",
+    "title3": " 모든 기능은 광범위한 방문객 연구를 바탕으로 개발되어 문화 여행 계획을 쉽고 즐겁게 만듭니다."
+  },
+  "eventPage": {
+    "onGoing": {
+      "title": "진행 중인",
+      "highlight": "이벤트"
+    },
+    "upComing": {
+      "title": "예정된",
+      "highlight": "이벤트"
+    },
+    "filter": "날짜 필터",
+    "holder": "날짜 선택",
+    "noEvent": "이벤트를 찾을 수 없습니다",
+    "desc": "검색 조건이나 필터를 조정해 보세요."
+  },
+  "faqPage": {
+    "questions": {
+      "title": "자주 묻는 질문"
+    },
+    "qcm": "박물관 방문, 전시, 컬렉션에 대한 가장 일반적인 질문에 대한 답변을 찾아보세요. 방문을 계획하고 있는데 찾는 정보가 없나요? 우리 방문객 서비스 팀이 도와드리겠습니다.",
+    "q1": {
+      "question": "디지털 박물관이란 무엇인가요?",
+      "answer": "디지털 박물관은 디지털화된 컬렉션, 전시, 교육 자료에 온라인으로 접근할 수 있는 가상 공간으로, 사용자가 원격으로 문화 및 역사적 유물을 탐험할 수 있게 합니다."
     },
     "q2": {
-      "question": "How do digital museums differ from traditional museums?",
-      "answer": "Unlike traditional museums, digital museums are accessible online, often without physical constraints. They allow global access to exhibits using multimedia tools, interactive content, and virtual reality technologies."
+      "question": "디지털 박물관은 전통적인 박물관과 어떻게 다른가요?",
+      "answer": "전통적인 박물관과 달리, 디지털 박물관은 온라인으로 접근 가능하며 종종 물리적 제약이 없습니다. 멀티미디어 도구, 상호작용 콘텐츠, 가상 현실 기술을 사용하여 전시에 대한 글로벌 접근을 허용합니다."
     },
     "q3": {
-      "question": "Are digital museums free to access?",
-      "answer": "Many digital museums offer free access to their collections and exhibitions, although some may provide premium or subscription-based features for enhanced experiences."
+      "question": "디지털 박물관은 무료로 이용할 수 있나요?",
+      "answer": "많은 디지털 박물관이 컬렉션과 전시에 무료로 접근할 수 있도록 하지만, 일부는 향상된 경험을 위한 프리미엄 또는 구독 기반 기능을 제공할 수 있습니다."
     },
     "q4": {
-      "question": "Can I experience virtual tours in digital museums?",
-      "answer": "Yes, many digital museums offer virtual tours using 360-degree views, augmented reality (AR), and virtual reality (VR) to simulate the experience of walking through a real museum."
+      "question": "디지털 박물관에서 가상 투어를 경험할 수 있나요?",
+      "answer": "네, 많은 디지털 박물관이 360도 뷰, 증강 현실(AR), 가상 현실(VR)을 사용하여 실제 박물관을 걷는 경험을 시뮬레이션하는 가상 투어를 제공합니다."
     },
     "q5": {
-      "question": "Which are some famous digital museums?",
-      "answer": "Examples include Google Arts & Culture, The Louvre's online collection, Smithsonian Online Exhibitions, and the British Museum's virtual tours."
+      "question": "유명한 디지털 박물관에는 어떤 것들이 있나요?",
+      "answer": "예시로는 구글 아트 앤 컬처, 루브르 온라인 컬렉션, 스미소니언 온라인 전시, 대영박물관의 가상 투어 등이 있습니다."
     },
     "q6": {
-      "question": "How are artifacts digitized for digital museums?",
-      "answer": "Artifacts are digitized using high-resolution imaging, 3D scanning, photogrammetry, and metadata tagging to preserve detail and context for online presentation."
+      "question": "디지털 박물관을 위해 유물은 어떻게 디지털화되나요?",
+      "answer": "유물은 고해상도 이미징, 3D 스캐닝, 포토그래메트리, 메타데이터 태깅을 사용하여 디지털화되어 온라인 프레젠테이션을 위한 세부 사항과 맥락을 보존합니다."
     },
     "q7": {
-      "question": "Do digital museums offer educational resources?",
-      "answer": "Yes, most digital museums provide lesson plans, interactive learning modules, videos, and downloadable resources tailored for students, educators, and researchers."
+      "question": "디지털 박물관은 교육 자료를 제공하나요?",
+      "answer": "네, 대부분의 디지털 박물관은 학생, 교육자, 연구자를 위해 맞춤화된 수업 계획, 상호작용 학습 모듈, 비디오, 다운로드 가능한 자료를 제공합니다."
     },
     "q8": {
-      "question": "Can I contribute to a digital museum?",
-      "answer": "Some digital museums accept user contributions such as photos, stories, oral histories, or even crowd-sourced transcriptions to enrich their collections."
+      "question": "디지털 박물관에 기여할 수 있나요?",
+      "answer": "일부 디지털 박물관은 사진, 이야기, 구술 역사, 심지어 크라우드소싱 전사와 같은 사용자 기여를 받아 컬렉션을 풍부하게 합니다."
     },
     "q9": {
-      "question": "Is it possible to interact with curators in a digital museum?",
-      "answer": "Some platforms allow live sessions, Q&A forums, webinars, or comment sections where visitors can interact directly with curators or experts."
+      "question": "디지털 박물관에서 큐레이터와 상호작용할 수 있나요?",
+      "answer": "일부 플랫폼은 방문객이 큐레이터나 전문가와 직접 상호작용할 수 있는 라이브 세션, Q&A 포럼, 웹세미나, 댓글 섹션을 허용합니다."
     },
     "q10": {
-      "question": "Are digital museums accessible for people with disabilities?",
-      "answer": "Many digital museums follow accessibility guidelines by offering screen reader support, subtitles, audio descriptions, and adjustable text sizes to enhance inclusivity."
+      "question": "디지털 박물관은 장애인도 접근할 수 있나요?",
+      "answer": "많은 디지털 박물관이 포용성을 높이기 위해 스크린 리더 지원, 자막, 음성 설명, 조정 가능한 텍스트 크기를 제공하여 접근성 가이드라인을 따릅니다."
     }
-   },
-   "loginPage":{
-         "welcome":"Welcome to SelaMonty!",
-         "login":"Login",
-         "login1":"Login",
-         "email":"Email Address",
-         "password":"Password",
-         "forgot":"Forgot password?",
-         "register":"Don't have an account?",
-         "register1":"Register",
-         "continue":"Or continue with",
-         "continue1":"Continue With Google",
-         "placeEmail":"Email...",
-         "placePass":"Enter password"
-
-         
-   },
-   "forgotPage":{
-    "back":"Back login",
-    "forgotPass":"Forgot your password?",
-    "help":"Don’t worry, happens to all of us.",
-    "help1":"Enter your email below to recover your password",
-    "email":"Email Address",
-    "submit":"Submit",
-    "continue":"Or continue with"
-   },
-   "rolePage":{
-    "pick":" Pick Your Role to Start",
-    "visitor":"Visitor",
-    "owner":"Museum owner",
-    "explore":"Explore new things",
-    "museumOwner":"Control your museum",
-    "next":"Next"
-   },
-   "registerPage":{
-    "title":" Registration",
-    "details":" Enter your details to register",
-    "fname":"Full Name",
-    "email":"Email Address",
-    "pass": "Password",
-    "already":"Already have an account?",
-    "login":" Login",
-    "continue":"Or continue with",
-    "inputFname":"Full Name",
-    "inputEmail":"Email Address",
-    "inputPass":"Enter password"
-   },
-   "loginMuseumDetailPage":{
-    "title":"Museum Details",
-    "subtitle":" Enter your personal details to register",
-    "label1":" Museum Name",
-    "placeholder1":"Museum Name",
-    "label2":" Email Address",
-    "placeholder2":"Email Address",
-    "label3":" Password",
-    "placeholder3":"Enter password",
-    "next":"Next",
-    "already":"Already have an account?",
-    "login":"Login",
-    "continue":"  Or continue with"
-   
-   },
-   "googleSignin":{
-    "title":"Sign in with Google"
-   }
+  },
+  "loginPage": {
+    "welcome": "셀라몬티에 오신 것을 환영합니다!",
+    "login": "로그인",
+    "login1": "로그인",
+    "email": "이메일 주소",
+    "password": "비밀번호",
+    "forgot": "비밀번호를 잊으셨나요?",
+    "register": "계정이 없으신가요?",
+    "register1": "회원가입",
+    "continue": "또는 다음으로 계속",
+    "continue1": "구글로 계속하기",
+    "placeEmail": "이메일...",
+    "placePass": "비밀번호 입력"
+  },
+  "forgotPage": {
+    "back": "로그인으로 돌아가기",
+    "forgotPass": "비밀번호를 잊으셨나요?",
+    "help": "걱정하지 마세요, 누구에게나 일어날 수 있는 일입니다.",
+    "help1": "비밀번호를 복구하려면 아래에 이메일을 입력하세요",
+    "email": "이메일 주소",
+    "submit": "제출",
+    "continue": "또는 다음으로 계속",
+    "placeholder":"이메일..."
+  },
+  "rolePage": {
+    "pick": " 시작할 역할을 선택하세요",
+    "visitor": "방문객",
+    "owner": "박물관 소유자",
+    "explore": "새로운 것들 탐험하기",
+    "museumOwner": "박물관 관리하기",
+    "next": "다음",
+    "required":"계속하려면 역할을 선택하세요"
+  },
+  "registerPage": {
+    "title": " 회원가입",
+    "details": " 가입하려면 세부 정보를 입력하세요",
+    "fname": "전체 이름",
+    "email": "이메일 주소",
+    "pass": "비밀번호",
+    "already": "이미 계정이 있으신가요?",
+    "login": " 로그인",
+    "continue": "또는 다음으로 계속",
+    "inputFname": "전체 이름",
+    "inputEmail": "이메일 주소",
+    "inputPass": "비밀번호 입력"
+  },
+  "loginMuseumDetailPage": {
+    "title": "박물관 세부 정보",
+    "subtitle": " 등록하려면 개인 정보를 입력하세요",
+    "label1": " 박물관명",
+    "placeholder1": "박물관명",
+    "label2": " 이메일 주소",
+    "placeholder2": "이메일 주소",
+    "label3": " 비밀번호",
+    "placeholder3": "비밀번호 입력",
+    "next": "다음",
+    "already": "이미 계정이 있으신가요?",
+    "login": "로그인",
+    "continue": "  또는 다음으로 계속"
+  },
+  "googleSignin": {
+    "title": "구글로 로그인"
+  }
 }
-  

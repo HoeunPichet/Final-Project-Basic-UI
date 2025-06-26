@@ -202,7 +202,8 @@
     "help1":"Enter your email below to recover your password",
     "email":"Email Address",
     "submit":"Submit",
-    "continue":"Or continue with"
+    "continue":"Or continue with",
+    "placeholder":"Email..."
    },
    "rolePage":{
     "pick":" Pick Your Role to Start",
@@ -210,7 +211,8 @@
     "owner":"Museum owner",
     "explore":"Explore new things",
     "museumOwner":"Control your museum",
-    "next":"Next"
+    "next":"Next",
+    "required":"Please select a role to continue"
    },
    "registerPage":{
     "title":" Registration",
