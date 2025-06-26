@@ -337,7 +337,7 @@ const Model = ({
     // Use a slower rotation speed and only rotate when needed
     useFrame((state, delta) => {
         if (isMove && groupRef.current) {
-            groupRef.current.rotation.y += delta * 0.2; // Use delta for consistent rotation
+            groupRef.current.rotation.y += delta * 0.15; // Use delta for consistent rotation
         }
     });
 
@@ -377,8 +377,6 @@ const FallbackError = () => {
                 padding: '20px 24px',
                 borderRadius: '12px',
                 border: '2px solid #ff6b6b',
-                boxShadow: '0 4px 20px rgba(255, 107, 107, 0.2)',
-                backdropFilter: 'blur(10px)',
                 pointerEvents: 'none',
                 userSelect: 'none',
                 minWidth: '200px'
