@@ -5,9 +5,11 @@ import { usePathname } from "next/navigation";
 
 import { SearchInput } from "../feature/input/search-input";
 import { Avatar, AvatarImage } from "@radix-ui/react-avatar";
-import { Facebook, NotificationBing, SmsTracking } from "iconsax-reactjs";
+import { Facebook, SmsTracking } from "iconsax-reactjs";
 import { SwitchLanguage } from "../feature/button/switch-language";
 import Image from "next/image";
+import { NotificationProvider } from "@/components/feature/notification/notification-provider";
+import { NotificationBadge } from "@/components/feature/notification/notification-badge";
 
 // Define the navigation item type
 type NavItem = {
@@ -23,7 +25,7 @@ const navigationItems: NavItem[] = [
     { name: "FAQ", href: "/faq" },
 ];
 
-export const VisitorHeaderLogin: FC = () => {
+function VisitorHeaderContent() {
     const pathname = usePathname();
 
     return (
@@ -67,10 +69,7 @@ export const VisitorHeaderLogin: FC = () => {
                                 })}
                             </nav>
                             <div className="flex gap-8 items-center">
-                                <div className="relative w-fit pt-1">
-                                    <NotificationBing variant="Outline" size={26} />
-                                    <span className="absolute -top-0.5 -right-4 text-xs rounded-full px-1 text-white bg-primary-700">99+</span>
-                                </div>
+                                <NotificationBadge />
                                 <div className="flex items-center gap-2 rounded-full pr-3 py-1 bg-[#F3F3F3]">
                                     <Avatar>
                                         <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" className="w-10 h-10 object-fit-cover rounded-full" />
@@ -83,5 +82,13 @@ export const VisitorHeaderLogin: FC = () => {
                 </div>
             </header>
         </>
+    );
+}
+
+export const VisitorHeaderLogin: FC = () => {
+    return (
+        <NotificationProvider>
+            <VisitorHeaderContent />
+        </NotificationProvider>
     );
 };

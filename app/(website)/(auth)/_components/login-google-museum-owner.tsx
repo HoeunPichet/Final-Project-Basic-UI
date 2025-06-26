@@ -53,6 +53,7 @@ const LoginGoogle: FC<LoginGoogleProps> = ({
                         width={24}
                         height={24}
                         alt="Google"
+                        style={{ width: 24, height: 'auto' }}
                     />
                     <span className="text-s1 text-grey-700">
                         Sign in with Google

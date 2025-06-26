@@ -1,0 +1,142 @@
+"use client";
+
+import { useNotificationContext } from "./notification-provider";
+import { Notification } from "@/hooks/use-notifications";
+import { ProfileCircle, Warning2, Ticket, ArchiveAdd, TickCircle, HeartTick, ShopAdd, NotificationBing } from "iconsax-reactjs";
+
+interface NotificationListProps {
+    className?: string;
+    maxHeight?: string;
+}
+
+function getNotificationIcon(type: string) {
+    switch (type) {
+        case "new":
+        case "register":
+            return <ProfileCircle size={22} className="[&>*]:stroke-primary-700 shrink-0" />;
+        case "warning":
+            return <Warning2 size={22} className="[&>*]:stroke-primary-700 shrink-0" />;
+        case "ticket":
+        case "booking":
+            return <Ticket size={22} className="[&>*]:stroke-primary-700 shrink-0" />;
+        case "request":
+        case "tour":
+            return <ArchiveAdd size={22} className="[&>*]:stroke-primary-700 shrink-0" />;
+        case "paid":
+        case "success":
+            return <TickCircle size={22} className="[&>*]:stroke-primary-700 shrink-0" />;
+        case "event":
+            return <HeartTick size={22} className="[&>*]:stroke-primary-700 shrink-0" />;
+        case "shop":
+            return <ShopAdd size={22} className="[&>*]:stroke-primary-700 shrink-0" />;
+        default:
+            return <ProfileCircle size={22} className="[&>*]:stroke-primary-700 shrink-0" />;
+    }
+}
+
+function NotificationItem({ notification, onMarkAsRead }: { 
+    notification: Notification; 
+    onMarkAsRead: (id: number) => void;
+}) {
+    return (
+        <div 
+            className={`px-6 py-4 rounded border-b border-b-grey-100 relative cursor-pointer transition-colors duration-200 hover:bg-grey-50 ${
+                !notification.isRead ? "bg-grey-50" : ""
+            }`}
+            onClick={() => !notification.isRead && onMarkAsRead(notification.id)}
+        >
+            {/* Unread indicator */}
+            {!notification.isRead && (
+                <>
+                    <div className="absolute top-0 left-0 w-1 rounded-tl rounded-bl h-full bg-primary-700"></div>
+                    <div className="absolute top-3 right-3 w-2.5 h-2.5 rounded-full bg-primary-700"></div>
+                </>
+            )}
+            
+            <div className="flex items-center w-full gap-5">
+                {getNotificationIcon(notification.type)}
+                
+                <div className="flex flex-col gap-1 flex-1">
+                    <p className="text-p2 line-clamp-1 font-medium">
+                        {notification.title}
+                    </p>
+                    <p className="text-p3 text-grey-900 line-clamp-2">
+                        {notification.description}
+                    </p>
+                    <p className="text-c2 text-grey-500">
+                        {notification.time}
+                    </p>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+export function NotificationList({ className = "", maxHeight = "max-h-screen" }: NotificationListProps) {
+    const { 
+        notifications, 
+        isLoading, 
+        error, 
+        markAsRead,
+        fetchRecentNotifications 
+    } = useNotificationContext();
+
+    if (isLoading) {
+        return (
+            <div className={`grid w-full px-5 gap-1 ${maxHeight} overflow-auto hidden-scroll ${className}`}>
+                {[...Array(5)].map((_, index) => (
+                    <div key={index} className="px-6 py-4 rounded border-b border-b-grey-100 animate-pulse">
+                        <div className="flex items-center gap-5">
+                            <div className="w-6 h-6 bg-grey-200 rounded"></div>
+                            <div className="flex flex-col gap-2 flex-1">
+                                <div className="h-4 bg-grey-200 rounded w-3/4"></div>
+                                <div className="h-3 bg-grey-200 rounded w-full"></div>
+                                <div className="h-3 bg-grey-200 rounded w-1/2"></div>
+                            </div>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        );
+    }
+
+    if (error) {
+        return (
+            <div className={`flex flex-col items-center justify-center p-8 ${className}`}>
+                <div className="text-red-500 mb-4">
+                    <Warning2 size={48} />
+                </div>
+                <p className="text-grey-600 text-center mb-4">{error}</p>
+                <button 
+                    onClick={fetchRecentNotifications}
+                    className="px-4 py-2 bg-primary-700 text-white rounded-md hover:bg-primary-800 transition-colors"
+                >
+                    Retry
+                </button>
+            </div>
+        );
+    }
+
+    if (notifications.length === 0) {
+        return (
+            <div className={`flex flex-col items-center justify-center p-8 ${className}`}>
+                <div className="text-grey-400 mb-4">
+                    <NotificationBing size={48} />
+                </div>
+                <p className="text-grey-600 text-center">No notifications yet</p>
+            </div>
+        );
+    }
+
+    return (
+        <div className={`grid w-full px-5 gap-1 ${maxHeight} overflow-auto hidden-scroll ${className}`}>
+            {notifications.map((notification) => (
+                <NotificationItem 
+                    key={notification.id} 
+                    notification={notification}
+                    onMarkAsRead={markAsRead}
+                />
+            ))}
+        </div>
+    );
+} 
