@@ -42,7 +42,7 @@ export const Artifacts: React.FC<PageProps & { zoneId: string }> = async ({ sear
                                 </div>
                                 <div className="w-2/6 h-full">
                                     <Suspense fallback={null}>
-                                        <ViewArtifact src={item?.thirdDModelLink || ""} modelId={"primary"} maxDistance={30} isMove={false} />
+                                        <ViewArtifact src={item?.thirdDModelLink || ""} modelId={`model-${item.artifactId}`} maxDistance={30} isMove={false} />
                                     </Suspense>
                                 </div>
                             </div>
