@@ -134,7 +134,7 @@ export const MuseumRequest: FC<MuseumRequestProps> = ({ museum }) => {
                             Museum Approval
                         </h6>
                         <div className="flex items-center gap-5">
-                            <ConfirmApproval />
+                            <ConfirmApproval museumId={museum?.museumId || ""} />
                             <ConfirmRequest />
                         </div>
                     </Innercard>
