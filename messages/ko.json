@@ -221,7 +221,14 @@
     "continue": "또는 다음으로 계속",
     "inputFname": "전체 이름",
     "inputEmail": "이메일 주소",
-    "inputPass": "비밀번호 입력"
+    "inputPass": "비밀번호 입력",
+    "fullNameRequired": "전체 이름은 필수입니다",
+    "fullNameMaxLength": "전체 이름은 50자 미만이어야 합니다",
+    "emailRequired": "이메일은 필수입니다",
+    "emailInvalid": "유효하지 않은 이메일 주소입니다",
+    "passwordEmpty": "비밀번호는 비워둘 수 없습니다",
+    "passwordMinLength": "비밀번호는 최소 8자 이상이어야 합니다",
+    "passwordMaxLength": "비밀번호는 20자를 초과할 수 없습니다"
   },
   "loginMuseumDetailPage": {
     "title": "박물관 세부 정보",

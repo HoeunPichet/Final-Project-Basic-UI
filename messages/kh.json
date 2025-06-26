@@ -221,7 +221,14 @@
         "continue": "ឬបន្តជាមួយ",
         "inputFname":"បញ្ចូលឈ្មោះពេញ",
         "inputEmail":"បញ្ចូលអុីមែល",
-        "inputPass":"បញ្ចូលពាក្យសម្ងាត់"
+        "inputPass":"បញ្ចូលពាក្យសម្ងាត់",
+         "fullNameRequired": "ទាមទារឈ្មោះពេញ",
+        "fullNameMaxLength": "ឈ្មោះពេញត្រូវតែតិចជាង 50 តួអក្សរ",
+        "emailRequired": "អ៊ីមែលត្រូវបានទាមទារ",
+        "emailInvalid": "អាសយដ្ឋានអ៊ីមែលមិនត្រឹមត្រូវ",
+        "passwordEmpty": "ពាក្យសម្ងាត់មិនអាចទទេបានទេ",
+        "passwordMinLength": "ពាក្យសម្ងាត់ត្រូវតែមានយ៉ាងហោចណាស់ 8 តួអក្សរ",
+        "passwordMaxLength": "ពាក្យសម្ងាត់មិនអាចលើសពី 20 តួអក្សរបានទេ"
     },
     "loginMuseumDetailPage":{
     "title":"ព័ត៌មានលម្អិតអំពីសារមន្ទីរ",

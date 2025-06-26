@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+//create function for take parameter  
 export const createLoginSchema = (t: (key: string) => string) => {
   return z.object({
     email: z
@@ -26,6 +27,25 @@ export const loginSchema = z.object({
     .min(8, "Password must have at least 8 characters")
     .max(20, "Password cannot exceed 20 characters"),
 });
+
+
+//new function
+export const createRegisterSchema = (t: (key: string) => string) => {
+  return z.object({
+    fullName: z.string()
+      .min(1, t("fullNameRequired"))
+      .max(50, t("fullNameMaxLength")),
+    email: z
+      .string()
+      .min(1, t("emailRequired"))
+      .email(t("emailInvalid")),
+    password: z
+      .string()
+      .min(1, t("passwordEmpty"))
+      .min(8, t("passwordMinLength"))
+      .max(20, t("passwordMaxLength")),
+  });
+};
 
 // Regular user registration schema
 export const registerSchema = z.object({

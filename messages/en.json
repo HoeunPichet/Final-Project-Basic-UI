@@ -231,7 +231,14 @@
     "continue":"Or continue with",
     "inputFname":"Full Name",
     "inputEmail":"Email Address",
-    "inputPass":"Enter password"
+    "inputPass":"Enter password",
+     "fullNameRequired": "Full name is required",
+    "fullNameMaxLength": "Full name must be less than 50 characters",
+    "emailRequired": "Email is required",
+    "emailInvalid": "Invalid email address",
+    "passwordEmpty": "Password cannot be empty",
+    "passwordMinLength": "Password must have at least 8 characters",
+    "passwordMaxLength": "Password cannot exceed 20 characters"
    },
    "loginMuseumDetailPage":{
     "title":"Museum Details",
