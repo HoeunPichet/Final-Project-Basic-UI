@@ -1,10 +1,10 @@
 
   {
   "navigation": {
-        "explore": "탐색하다",
+        "explore": "탐색",
         "museum": "박물관",
         "event": "이벤트",
-        "about us": "회사 소개",
+        "about us": "소개",
         "faq": "자주 묻는 질문"
     },
   "explore" :{
@@ -14,52 +14,52 @@
      },
      "museumEvent" : {
         "title" : "박물관",
-        "highlight":"행사"
+        "highlight":"이벤트"
      },
-      "stepInto":"박물관에 들어가보세요",
-      "with":"~와 함께",
+      "stepInto":"박물관에 들어서세요",
+      "with":"와 함께",
       "selaMonty":" 셀라몬티",
       "copyright":"© 2025 한국소프트웨어인재개발원 | 모든 권리 보유",
-      "Explore":"탐구하다",
+      "Explore":"탐색",
       "address":"주소",
-      "sponsor":"스폰서",
+      "sponsor":"후원사",
       "contact":"연락처",
-      "meaning":"예술과 감정이 만나 시간이 느리게 흐르는 곳.",
-      "buttonEx":"탐색",
+      "meaning":"예술이 감정과 만나고 시간이 멈추는 곳.",
+      "buttonEx":"탐색하기",
       "searching":"무엇을 찾으시나요?",
-      "museumNotFound":"박물관을 찾을 수 없습니다.",
-      "noEventFound":"이벤트를 찾을 수 없습니다.",
-      "address1":"캄보디아 프놈펜 칸툴콕 상캇 보응칵 2세 거리 323번지 12번지.",
-      "rock":"영원한 기억을 담은 견고한 돌",
+      "museumNotFound":"박물관을 찾을 수 없습니다",
+      "noEventFound":"이벤트를 찾을 수 없습니다",
+      "address1":"캄보디아 프놈펜 툴코크구 보응칵II상카트 323번길 12번지",
+      "rock":"견고한 돌, 영원한 기억",
       "home":"홈",
       "museum": "박물관",
      "event": "이벤트",
-     "aboutUs": "회사 소개",
-     "faq": "FAQ",
-     "readmore":"더 보기"
+     "aboutUs": "소개",
+     "faq": "자주 묻는 질문",
+     "readmore":"더 읽기"
   },
   "museumPage":{
    "museumNearyou":{
-      "title":"박물관",
-      "highlight":"내 주변"
+      "title":"주변",
+      "highlight":"박물관"
    },
    "museumInyourArea":{
-      "title":"박물관",
-      "highlight":"내 지역"
+      "title":"지역 내",
+      "highlight":"박물관"
    },
    "museumCollection":{
       "title":"박물관",
       "highlight":"컬렉션"
    },
-   "exploreCollection":"저희 컬렉션을 둘러보세요",
-   "express":"수 세기 동안 인류의 창의성과 표현을 담아낸 수천 점의 예술 작품을 만나보세요.",
+   "exploreCollection":"우리의 컬렉션 탐색하기",
+   "express":"수 세기에 걸친 인간의 창의성과 표현을 담은 수천 점의 예술작품을 발견하세요.",
    "distance":"거리:",
-   "noMuseum":"박물관을 찾을 수 없습니다.",
-   "desc":"검색 위치 또는 거리를 조정해 보세요.",
+   "noMuseum":"박물관을 찾을 수 없습니다",
+   "desc":"검색 위치나 거리를 조정해 보세요",
    "pop":"인기",
    "las":"최신",
-   "search1":"검색 대상",
-   "placeholder":"제목으로 검색...",
+   "search1":"검색",
+   "placeholder":" 제목으로 검색...",
    "catego":"모든 카테고리",
    "catego1":"카테고리"
    
@@ -81,14 +81,14 @@
     "ourMentors":
     {
       "title":"우리의",
-      "highlight":"MENTORS"
+      "highlight":"멘토"
     },
     "ourTeamMember":
     {
-      "title":"OUR",
-      "highlight":"TEAM MEMBERS"
+      "title":"우리의",
+      "highlight":"팀 멤버"
     },
-    "btbClass":"BTB CLASS MEMBER",
+    "btbClass":"BTB 클래스 멤버",
     "p1":"Coming Together is a beginning. Keeping together is ",
     "p2":"progress. Working together is success",
     "class":"Class of 2025",
