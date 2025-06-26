@@ -5,11 +5,13 @@ import { SmartImage } from "@/components/feature/fallback/smart-image";
 import { MarkMap } from "@/components/feature/lib/mark-map";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { BookingAnalyticProps } from "@/types/booking";
 import { EventProps } from "@/types/events";
 import { Museum, MuseumStatProps } from "@/types/museum";
 import { ApiResponse } from "@/types/response";
 import { SchedulesProps } from "@/types/schedules";
 import { TicketInfoProps } from "@/types/ticket";
+import { ArtifactZoneProps } from "@/types/zone";
 import { apiRequest } from "@/utils/api";
 import { formatDate, formatPhoneNumber } from "@/utils/format";
 import {
@@ -40,22 +42,44 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
         `/favorites/stat/${museum?.museumId}`
     );
 
+    const responseArtifactZone = await apiRequest<
+        ApiResponse<ArtifactZoneProps>
+    >(`/zones/admin/museum/${museum?.museumId}`);
+
+    const responseBookingAnalytic = await apiRequest<
+        ApiResponse<BookingAnalyticProps>
+    >(`/bookings/admin/museum/${museum?.museumId}`);
+
+    const artifactZone = responseArtifactZone?.payload || null;
+    const bookingAnalytic = responseBookingAnalytic?.payload || null;
+
     const stat = response?.payload || null;
 
     return (
         <>
             {/* Museum Banner */}
-            <div className="grid w-full bg-white shadow-600 relative overflow-hidden rounded-md">
+            <div className="grid w-full bg-white shadow-600 relative rounded-md">
                 <div className="absolute z-10 top-0 left-0 w-full h-full bg-black/30 flex items-center justify-center drop-shadow-600">
                     <h3 className="text-h3 text-white">{museum?.name || ""}</h3>
                 </div>
                 <div className="w-full h-62">
                     <SmartImage
                         src={museum?.bannerLink || ""}
+                        fallbackSrc={`https://placehold.co/500x500/f3f3f3/a1a1a1?text=${museum?.name || ""}`}
                         className="w-full rounded-md h-full object-center object-cover"
                         width={1440}
                         height={400}
                         alt="Museum Banner"
+                    />
+                </div>
+                <div className="absolute left-5 -bottom-5 w-36 h-36 z-20">
+                    <SmartImage
+                        src={museum?.logoLink || ""}
+                        fallbackSrc="/profile/default.jpg"
+                        width={200}
+                        height={200}
+                        alt="Profile"
+                        className="rounded-full border-4 w-36 h-36 object-cover"
                     />
                 </div>
             </div>
@@ -89,7 +113,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                         <h6 className="text-s1 text-grey-900">
                             About the Museum
                         </h6>
-                        <p className="text-p1 text-grey-800 line-clamp-5">
+                        <p className="text-p1 text-grey-800 whitespace-pre-line">
                             {museum?.description || ""}
                         </p>
                         <div className="flex gap-7 w-full">
@@ -105,14 +129,16 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                                 <dt className="text-s2 text-grey-900">
                                     Zones:
                                 </dt>
-                                <dd className="text-p2 text-primary-700">13</dd>
+                                <dd className="text-p2 text-primary-700">
+                                    {artifactZone?.zones || 0}
+                                </dd>
                             </dl>
                             <dl className="flex gap-2">
                                 <dt className="text-s2 text-grey-900">
                                     Artifacts:
                                 </dt>
                                 <dd className="text-p2 text-primary-700">
-                                    156
+                                    {artifactZone?.artifacts || 0}
                                 </dd>
                             </dl>
                         </div>
@@ -146,7 +172,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                     </Innercard>
                     {/* Events */}
                     <Innercard className="gap-5">
-                        <h5 className="text-h5 text-grey-900">Latest Events</h5>
+                        <h5 className="text-s1 text-grey-900">Latest Events</h5>
 
                         {safeEvents.length > 0 ? (
                             safeEvents.slice(0, 2).map((event, index) => (
@@ -158,8 +184,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                                         {event?.title || "N/A"}
                                     </h6>
                                     <span className="text-p5 text-grey-600">
-                                        {formatDate(event?.startDate || "")}
-                                        {formatDate(event?.endDate || "")}
+                                        {formatDate(event?.startDate || "")} - {formatDate(event?.endDate || "")}
                                     </span>
                                     <p className="text-p1 text-grey-800 line-clamp-5">
                                         {event.accessibilityNote}
@@ -179,7 +204,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                     </Innercard>
                     {/* Message to Museum */}
                     <Innercard className="gap-5">
-                        <h5 className="text-h5 text-grey-900">
+                        <h5 className="text-s1 text-grey-900">
                             Message to Museum
                         </h5>
                         <Input placeholder="Send direct message to museum" />
@@ -194,7 +219,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                 <div className="col-span-2 grid gap-7 content-start">
                     {/* Booking Analytics */}
                     <Innercard className="gap-5">
-                        <h5 className="text-h5 text-grey-900">
+                        <h5 className="text-s1 text-grey-900">
                             Booking Analytics
                         </h5>
                         {/* Recent Bookings */}
@@ -209,11 +234,17 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                                         Local Visitors
                                     </p>
                                     <span className="text-p3 text-grey-600">
-                                        May 25, 2025
+                                        {formatDate(
+                                            bookingAnalytic?.localVisitors
+                                                ?.bookingDate || "N/A"
+                                        )}
                                     </span>
                                 </div>
                                 <p className="text-p2 text-grey-900">
-                                    <span className="text-primary-700">12</span>{" "}
+                                    <span className="text-primary-700">
+                                        {bookingAnalytic?.localVisitors
+                                            ?.countVisitors || 0}
+                                    </span>{" "}
                                     visitors
                                 </p>
                             </div>
@@ -224,11 +255,17 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                                         Foreigner Visitors
                                     </p>
                                     <span className="text-p3 text-grey-600">
-                                        May 24, 2025
+                                        {formatDate(
+                                            bookingAnalytic?.foreignerVisitors
+                                                ?.bookingDate || "N/A"
+                                        )}
                                     </span>
                                 </div>
                                 <p className="text-p2 text-grey-900">
-                                    <span className="text-primary-700">12</span>{" "}
+                                    <span className="text-primary-700">
+                                        {bookingAnalytic?.foreignerVisitors
+                                            ?.countVisitors || 0}
+                                    </span>{" "}
                                     visitors
                                 </p>
                             </div>
@@ -239,11 +276,17 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                                         Tour Visitors
                                     </p>
                                     <span className="text-p3 text-grey-600">
-                                        May 22, 2025
+                                        {formatDate(
+                                            bookingAnalytic?.tourVisitors
+                                                ?.bookingDate || "N/A"
+                                        )}
                                     </span>
                                 </div>
                                 <p className="text-p2 text-grey-900">
-                                    <span className="text-primary-700">12</span>{" "}
+                                    <span className="text-primary-700">
+                                        {bookingAnalytic?.tourVisitors
+                                            ?.countVisitors || 0}
+                                    </span>{" "}
                                     visitors
                                 </p>
                             </div>
@@ -257,7 +300,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                             <div className="bg-slate-light rounded-md px-5 py-3 flex flex-col items-center justify-center gap-2">
                                 <p className="text-p2 text-grey-600">Local</p>
                                 <span className="text-h6 text-primary-700">
-                                    1245
+                                    {bookingAnalytic?.totalLocals || 0}
                                 </span>
                             </div>
                             <div className="bg-slate-light rounded-md px-5 py-3 flex flex-col items-center justify-center gap-2">
@@ -265,7 +308,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                                     Foreigner
                                 </p>
                                 <span className="text-h6 text-primary-700">
-                                    325
+                                    {bookingAnalytic?.totalForeigners || 0}
                                 </span>
                             </div>
                         </div>
@@ -276,7 +319,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                             <div className="bg-slate-light rounded-md px-5 py-3 flex flex-col items-center justify-center gap-2">
                                 <p className="text-p2 text-grey-600">Tour</p>
                                 <span className="text-h6 text-primary-700">
-                                    15
+                                    {bookingAnalytic?.totalTours || 0}
                                 </span>
                             </div>
                             <div className="bg-slate-light rounded-md px-5 py-3 flex flex-col items-center justify-center gap-2">
@@ -284,7 +327,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                                     Individual
                                 </p>
                                 <span className="text-h6 text-primary-700">
-                                    225
+                                    {bookingAnalytic?.totalIndividuals || 0}
                                 </span>
                             </div>
                         </div>
@@ -292,7 +335,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
 
                     {/* Schedule & Price */}
                     <Innercard className="gap-5">
-                        <h5 className="text-h5 text-grey-900">
+                        <h5 className="text-s1 text-grey-900">
                             Schedule & Price
                         </h5>
                         {/* Opening Hours */}
@@ -361,7 +404,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
 
             {/* Google Map */}
             <Innercard className="gap-5">
-                <h5 className="text-h5 text-grey-900">Museum Location</h5>
+                <h5 className="text-s1 text-grey-900">Museum Location</h5>
                 <div className="w-full h-[26rem] rounded-sm border border-grey-400 overflow-hidden">
                     <MarkMap
                         center={{

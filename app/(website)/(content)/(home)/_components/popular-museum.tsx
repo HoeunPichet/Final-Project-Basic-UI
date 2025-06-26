@@ -11,6 +11,7 @@ import { AnimatedSection } from "../../../../../components/feature/animation/ani
 import { MuseumDetailProps } from "@/types/museum";
 import { BookingPopup } from "@/components/feature/dialog/booking-server";
 import { getTranslations } from "next-intl/server";
+import { formatPhoneNumber } from "@/utils/format";
 
 
 export const PopularMuseum: FC = async () => {
@@ -26,24 +27,24 @@ export const PopularMuseum: FC = async () => {
                 const isLeft = idx % 2 == 0;
                 const border: string = isLeft ? lborder : rborder;
                 return (
-                    <AnimatedSection key={museum.museumId} className="h-full" animation="zoom-in">
-                        <div className={`relative h-full flex flex-col sm:flex-row lg:flex-col xl:flex-row bg-primary-700 rounded-md py-6`}>
-                            <div className={`basis-2/3 flex flex-col sm:flex-row gap-5 pb-5 sm:pb-0 lg:pb-5 xl:pb-0 pl-6 ${isLeft ? "" : "sm:order-last lg:order-first xl:order-last"}`}>
-                                <div className="flex pr-5 sm:pr-0 w-full sm:w-[8.25rem] h-56 sm:h-[10.5rem] shrink-0">
-                                    <SmartImage src={museum?.logoLink || ""} className="rounded-sm w-full h-full object-cover" width={133} height={189} alt="National Museum of Cambodia" />
+                    <AnimatedSection key={museum.museumId} className="h-full overflow-hidden" animation="zoom-in">
+                        <div className={`relative border border-grey-100 h-full flex flex-col sm:flex-row lg:flex-col xl:flex-row bg-gradient-to-r from-primary-50/50 via-white to-primary-50/50 rounded-md py-5`}>
+                            <div className={`grow-1 flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-5 pb-5 sm:pb-0 lg:pb-5 xl:pb-0 pl-5 ${isLeft ? "sm:pr-5 xl:pr-0" : "sm:order-last lg:order-first xl:order-last sm:pr-5"}`}>
+                                <div className={`flex pr-5 sm:pr-0 w-full sm:w-[11rem] lg:w-full xl:w-[9rem] 2xl:w-[13.5rem] h-56 sm:h-[13rem] lg:h-[15rem] xl:h-[13rem] shrink-0 ${isLeft ? "" : "sm:order-last lg:order-first xl:order-last"}`}>
+                                    <SmartImage src={museum?.logoLink || ""} className="border-3 border-white rounded-lg w-full h-full object-cover" width={133} height={189} alt="National Museum of Cambodia" />
                                 </div>
-                                <div className="flex flex-col gap-4 text-white pr-3">
+                                <div className={`grow-1 flex flex-col gap-4 text-grey-900 ${isLeft ? "pr-3" : ""}`}>
                                     <div className="flex items-center gap-2.5">
                                         <div className="flex gap-1">
-                                            <StarRating size={18} rating={museum?.review?.averageRating} />
+                                            <StarRating size={18} rating={museum?.review?.averageRating} className="[&>*]:stroke-grey-200" />
                                         </div>
                                         <p className="text-p3">({museum?.review?.totalReviews} {(museum?.review?.totalReviews || 0) > 1 ? "reviews" : "review"})</p>
                                     </div>
                                     <h4 className="text-h6 line-clamp-1">{museum?.name}</h4>
-                                    <p className="text-p3 h-11 line-clamp-2">{museum?.description}</p>
+                                    <p className="text-p3 h-20 line-clamp-2 sm:line-clamp-4">{museum?.description}</p>
                                     <nav className="flex gap-5">
                                         <Link href={`/museum/${museum?.museumId}`}>
-                                            <Button variant={"outlineWhite"} size={"sm"}>
+                                            <Button size={"sm"}>
                                                 <span className="text-p3 px-3">Explore</span>
                                             </Button>
                                         </Link>
@@ -51,7 +52,7 @@ export const PopularMuseum: FC = async () => {
                                     </nav>
                                 </div>
                             </div>
-                            <div className={`relative basis-1/3 px-6 pt-5 sm:pt-0 lg:pt-5 xl:pt-0 text-white border-dashed border-white grid content-start gap-3 sm:gap-10 lg:gap-3 xl:gap-10 ${border}`}>
+                            <div className={`relative w-full sm:w-45 lg:w-full xl:w-45 shrink-0 px-5 pt-5 sm:pt-0 lg:pt-5 xl:pt-0 text-grey-900 border-dashed border-primary-200 grid content-start gap-3 sm:gap-10 lg:gap-3 xl:gap-10 ${border}`}>
                                 <h5 className="text-s2 text-center">Information</h5>
                                 <div className="flex flex-col gap-1">
                                     <div className="flex items-start gap-2">
@@ -60,24 +61,24 @@ export const PopularMuseum: FC = async () => {
                                     </div>
                                     <div className="flex items-start gap-2">
                                         <Call size={15} className="shrink-0" />
-                                        <p className="text-p5">{museum.contactNumber}</p>
+                                        <p className="text-p5">{formatPhoneNumber(museum.contactNumber || "") || "N/A"}</p>
                                     </div>
                                 </div>
                                 {isLeft ? (
                                     <>
-                                        <Image src="/card/white-romdol.svg" className="hidden sm:block absolute bottom-0 left-4" width={40} height={40} alt="Romdol" />
-                                        <Image src="/card/white-romdol.svg" className="hidden sm:block absolute -top-2 right-0" width={40} height={40} alt="Romdol" />
+                                        <Image src="/auth/romdol.svg" className="hidden sm:block absolute bottom-0 left-4" width={40} height={40} alt="Romdol" />
+                                        <Image src="/auth/romdol.svg" className="hidden sm:block absolute -top-2 right-0" width={40} height={40} alt="Romdol" />
                                     </>
                                 ) : (
                                     <>
-                                        <Image src="/card/white-romdol.svg" className="hidden sm:block absolute bottom-0 right-4" width={40} height={40} alt="Romdol" />
-                                        <Image src="/card/white-romdol.svg" className="hidden sm:block absolute -top-2 left-0" width={40} height={40} alt="Romdol" />
+                                        <Image src="/auth/romdol.svg" className="hidden sm:block absolute bottom-0 right-4" width={40} height={40} alt="Romdol" />
+                                        <Image src="/auth/romdol.svg" className="hidden sm:block absolute -top-2 left-0" width={40} height={40} alt="Romdol" />
                                     </>
                                 )}
-                                <div className="absolute -left-6 -top-6 sm:-top-12 lg:-top-6 xl:-top-12 bg-white rounded-full w-12 h-12"></div>
-                                <div className="absolute -left-6 -bottom-12 bg-white rounded-full w-12 h-12"></div>
-                                <div className="absolute -right-6 -top-6 sm:-top-12 lg:-top-6 xl:-top-12 bg-white rounded-full w-12 h-12"></div>
-                                <div className="absolute -right-6 -bottom-12 bg-white rounded-full w-12 h-12"></div>
+                                <div className="border border-grey-100 absolute -left-6 -top-6 sm:-top-12 lg:-top-6 xl:-top-12 bg-white rounded-full w-12 h-12"></div>
+                                <div className="border border-grey-100 absolute -left-6 -bottom-12 bg-white rounded-full w-12 h-12"></div>
+                                <div className="border border-grey-100 absolute -right-6 -top-6 sm:-top-12 lg:-top-6 xl:-top-12 bg-white rounded-full w-12 h-12"></div>
+                                <div className="border border-grey-100 absolute -right-6 -bottom-12 bg-white rounded-full w-12 h-12"></div>
                             </div>
                         </div>
                     </AnimatedSection>

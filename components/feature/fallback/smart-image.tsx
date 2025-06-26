@@ -70,7 +70,7 @@ export const SmartImage: React.FC<SmartImageProps> = ({
 
             <Image
                 {...props}
-                src={currentSrc}
+                src={currentSrc.trimEnd()}
                 alt={alt}
                 priority={priority}
                 onLoad={handleLoad}

@@ -36,9 +36,6 @@
      "aboutUs": "About us",
      "faq": "FAQ",
      "readmore":"Read more"
-
-
-
   },
   "museumPage":{
    "museumNearyou":{
@@ -192,7 +189,10 @@
          "register":"Don't have an account?",
          "register1":"Register",
          "continue":"Or continue with",
-         "continue1":"Or Continue With Google"
+         "continue1":"Continue With Google",
+         "placeEmail":"Email...",
+         "placePass":"Enter password"
+
          
    },
    "forgotPage":{
@@ -220,7 +220,28 @@
     "pass": "Password",
     "already":"Already have an account?",
     "login":" Login",
-    "continue":"Or continue with" 
+    "continue":"Or continue with",
+    "inputFname":"Full Name",
+    "inputEmail":"Email Address",
+    "inputPass":"Enter password"
+   },
+   "loginMuseumDetailPage":{
+    "title":"Museum Details",
+    "subtitle":" Enter your personal details to register",
+    "label1":" Museum Name",
+    "placeholder1":"Museum Name",
+    "label2":" Email Address",
+    "placeholder2":"Email Address",
+    "label3":" Password",
+    "placeholder3":"Enter password",
+    "next":"Next",
+    "already":"Already have an account?",
+    "login":"Login",
+    "continue":"  Or continue with"
+   
+   },
+   "googleSignin":{
+    "title":"Sign in with Google"
    }
-  }
+}
   
