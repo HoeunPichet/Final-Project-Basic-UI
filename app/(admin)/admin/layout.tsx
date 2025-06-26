@@ -1,23 +1,17 @@
-"use client";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/ui/app-sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { RightDrawer } from "@/components/layout/right-drawer";
 import Image from "next/image";
-import { useSession } from "next-auth/react";
+import { getUserRole } from "@/utils/session";
+import DirectNotificationPermission from "@/components/feature/onesignal/DirectNotificationPermissionProps";
 
-export default function DashboardLayout({
+export default async function DashboardLayout({
     children,
 }: Readonly<{
     children: React.ReactNode;
 }>) {
-    const { data: session, status } = useSession();
-    const jwtToken =
-        session?.user?.payload?.token ||
-        (session as any)?.accessToken ||
-        session?.user?.accessToken;
-
-    // TODO: If you need role-based rendering, fetch role client-side or pass as prop
+    const role = await getUserRole();
 
     return (
         <>
@@ -37,17 +31,15 @@ export default function DashboardLayout({
                                     <h6 className="text-btn-sm">Super Admin</h6>
                                 </div>
                             </div>
-
-                            <DirectNotificationPermission
-                                appId={
-                                    process.env.NEXT_PUBLIC_ONESIGNAL_APP_ID!
-                                }
-                                userRole="ADMIN"
-                                showForRoles={["ADMIN"]}
-                                autoRequestDelay={3000}
-                            />
-                            {children}
                         </div>
+
+                        <DirectNotificationPermission
+                            appId={process.env.NEXT_PUBLIC_ONESIGNAL_APP_ID!}
+                            userRole="ADMIN"
+                            showForRoles={["ADMIN"]}
+                            autoRequestDelay={3000}
+                        />
+                        {children}
                     </main>
                 </SidebarProvider>
             )}
