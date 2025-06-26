@@ -1,85 +1,86 @@
-{
+
+  {
   "navigation": {
-    "explore": "Explore",
-    "museum": "Museum",
-    "event": "Event",
-    "about us": "About us",
-     "faq": "FAQ"
-  },
+        "explore": "탐색하다",
+        "museum": "박물관",
+        "event": "이벤트",
+        "about us": "회사 소개",
+        "faq": "자주 묻는 질문"
+    },
   "explore" :{
      "popularMuseum" : {
-        "title" : "Popular",
-        "highlight":"Museum"
+        "title" : "인기",
+        "highlight":"박물관"
      },
      "museumEvent" : {
-        "title" : "Museum's",
-        "highlight":"Event"
+        "title" : "박물관",
+        "highlight":"행사"
      },
-      "stepInto":"Step into the museum",
-      "with":"with",
-      "selaMonty":" SelaMonty",
-      "copyright":"© 2025 Korea Software HRD Center | All Rights Reserved",
-      "Explore":"Explore",
-      "address":"Address",
-      "sponsor":"Sponsor",
-      "contact":"Contact",
-      "meaning":"Where art meets emotion and time slows down.",
-      "buttonEx":"Explore",
-      "searching":"What are you looking for?",
-      "museumNotFound":"No museums found",
-      "noEventFound":"No events found",
-      "address1":"#12, St 323, Sangkat Boeung Kak II, Khan Toul Kork, Phnom Penh, Cambodia.",
-      "rock":"Solid Stone, Eternal Memory",
-      "home":"Home",
-      "museum": "Museum",
-     "event": "Event",
-     "aboutUs": "About us",
+      "stepInto":"박물관에 들어가보세요",
+      "with":"~와 함께",
+      "selaMonty":" 셀라몬티",
+      "copyright":"© 2025 한국소프트웨어인재개발원 | 모든 권리 보유",
+      "Explore":"탐구하다",
+      "address":"주소",
+      "sponsor":"스폰서",
+      "contact":"연락처",
+      "meaning":"예술과 감정이 만나 시간이 느리게 흐르는 곳.",
+      "buttonEx":"탐색",
+      "searching":"무엇을 찾으시나요?",
+      "museumNotFound":"박물관을 찾을 수 없습니다.",
+      "noEventFound":"이벤트를 찾을 수 없습니다.",
+      "address1":"캄보디아 프놈펜 칸툴콕 상캇 보응칵 2세 거리 323번지 12번지.",
+      "rock":"영원한 기억을 담은 견고한 돌",
+      "home":"홈",
+      "museum": "박물관",
+     "event": "이벤트",
+     "aboutUs": "회사 소개",
      "faq": "FAQ",
-     "readmore":"Read more"
+     "readmore":"더 보기"
   },
   "museumPage":{
    "museumNearyou":{
-      "title":"Museum",
-      "highlight":"Near You"
+      "title":"박물관",
+      "highlight":"내 주변"
    },
    "museumInyourArea":{
-      "title":"Museum",
-      "highlight":"In Your Area"
+      "title":"박물관",
+      "highlight":"내 지역"
    },
    "museumCollection":{
-      "title":"Museum",
-      "highlight":"Collections"
+      "title":"박물관",
+      "highlight":"컬렉션"
    },
-   "exploreCollection":"Explore Our Collection",
-   "express":"Discover thousands of artworks spanning centuries of human creativity and expression.",
-   "distance":"Distance:",
-   "noMuseum":"No museums found",
-   "desc":"Try adjusting your search location or distance",
-   "pop":"Popular",
-   "las":"Lastest",
-   "search1":"Search for",
-   "placeholder":" Search by title...",
-   "catego":"All catetories",
-   "catego1":"Category"
+   "exploreCollection":"저희 컬렉션을 둘러보세요",
+   "express":"수 세기 동안 인류의 창의성과 표현을 담아낸 수천 점의 예술 작품을 만나보세요.",
+   "distance":"거리:",
+   "noMuseum":"박물관을 찾을 수 없습니다.",
+   "desc":"검색 위치 또는 거리를 조정해 보세요.",
+   "pop":"인기",
+   "las":"최신",
+   "search1":"검색 대상",
+   "placeholder":"제목으로 검색...",
+   "catego":"모든 카테고리",
+   "catego1":"카테고리"
    
   },
   "aboutUsPage":{
    "ourMission":{
-      "title":"OUR",
-      "highlight":"MISSION"
+      "title":"우리의",
+      "highlight":"사명"
    },
    "ourVision":
     {
-      "title":"OUR",
-      "highlight":"VISION"
+      "title":"우리의",
+      "highlight":"비전"
     },
     "ourStrategy":{
-      "title":"OUR",
-      "highlight":"STRATEGY"
+      "title":"우리의",
+      "highlight":"전략"
     },
     "ourMentors":
     {
-      "title":"OUR",
+      "title":"우리의",
       "highlight":"MENTORS"
     },
     "ourTeamMember":
