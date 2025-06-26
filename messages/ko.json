@@ -1,0 +1,247 @@
+{
+  "navigation": {
+    "explore": "Explore",
+    "museum": "Museum",
+    "event": "Event",
+    "about us": "About us",
+     "faq": "FAQ"
+  },
+  "explore" :{
+     "popularMuseum" : {
+        "title" : "Popular",
+        "highlight":"Museum"
+     },
+     "museumEvent" : {
+        "title" : "Museum's",
+        "highlight":"Event"
+     },
+      "stepInto":"Step into the museum",
+      "with":"with",
+      "selaMonty":" SelaMonty",
+      "copyright":"© 2025 Korea Software HRD Center | All Rights Reserved",
+      "Explore":"Explore",
+      "address":"Address",
+      "sponsor":"Sponsor",
+      "contact":"Contact",
+      "meaning":"Where art meets emotion and time slows down.",
+      "buttonEx":"Explore",
+      "searching":"What are you looking for?",
+      "museumNotFound":"No museums found",
+      "noEventFound":"No events found",
+      "address1":"#12, St 323, Sangkat Boeung Kak II, Khan Toul Kork, Phnom Penh, Cambodia.",
+      "rock":"Solid Stone, Eternal Memory",
+      "home":"Home",
+      "museum": "Museum",
+     "event": "Event",
+     "aboutUs": "About us",
+     "faq": "FAQ",
+     "readmore":"Read more"
+  },
+  "museumPage":{
+   "museumNearyou":{
+      "title":"Museum",
+      "highlight":"Near You"
+   },
+   "museumInyourArea":{
+      "title":"Museum",
+      "highlight":"In Your Area"
+   },
+   "museumCollection":{
+      "title":"Museum",
+      "highlight":"Collections"
+   },
+   "exploreCollection":"Explore Our Collection",
+   "express":"Discover thousands of artworks spanning centuries of human creativity and expression.",
+   "distance":"Distance:",
+   "noMuseum":"No museums found",
+   "desc":"Try adjusting your search location or distance",
+   "pop":"Popular",
+   "las":"Lastest",
+   "search1":"Search for",
+   "placeholder":" Search by title...",
+   "catego":"All catetories",
+   "catego1":"Category"
+   
+  },
+  "aboutUsPage":{
+   "ourMission":{
+      "title":"OUR",
+      "highlight":"MISSION"
+   },
+   "ourVision":
+    {
+      "title":"OUR",
+      "highlight":"VISION"
+    },
+    "ourStrategy":{
+      "title":"OUR",
+      "highlight":"STRATEGY"
+    },
+    "ourMentors":
+    {
+      "title":"OUR",
+      "highlight":"MENTORS"
+    },
+    "ourTeamMember":
+    {
+      "title":"OUR",
+      "highlight":"TEAM MEMBERS"
+    },
+    "btbClass":"BTB CLASS MEMBER",
+    "p1":"Coming Together is a beginning. Keeping together is ",
+    "p2":"progress. Working together is success",
+    "class":"Class of 2025",
+    "heading":"A Few Words About Us",
+    "para1":"Selamonty is an innovative digital platform created to bring together museums and cultural experiences from around the world in one accessible space. Our mission is to help people explore and appreciate the richness of global history, art, and heritage, no matter where they are.",
+    "para2":"The project is developed by a dedicated team of seven, passionate members, supported and mentored by three experienced instructors from the  Korea Software HRD Center (KSHRD). Together, we aim to bridge the gap between cultural institutions and curious minds by providing a centralized hub where users can discover treasures, learn about different cultures, and deepen their understanding of the world's diverse civilizations.",
+    "para3":"At Selamonty, we believe that museums are more than just buildings; they are windows into the past, present, and future of humanity. Through   our platform, visitors can explore museum profiles, view cultural highlights, and gain insights into traditions and innovations across continents.",
+    "para4":" Whether you&apos;re planning a visit, conducting research, or simply exploring out of curiosity, Selamonty is your gateway to the world's culture.",
+    "goal1":"Global Reach",
+    "desc1":" : Showcasing museums from every corner of the world",
+    "goal2":"Knowledge",
+    "desc2":": Verified information you can trust",
+    "goal3":" Stewardship",
+    "desc3":": Supporting museums through visibility",
+    "goal4":"Seamless Tech",
+    "desc4":": Showcasing museums from every corner of the world",
+    "goal5":"Knowledge",
+    "desc5":": Innovate for universal accessibility",
+    "goal6":"Stewardship",
+    "desc6":" : Technology that uplifts, not overwhelms",
+    "approach":"  Our approach combines rigorous research, technological innovation, and museum partnerships to create the definitive museum resource:",
+    "header1":"Comprehensive Coverage",
+    "title1":" We're methodically documenting every museum worldwide, from major institutions to niche collections, ensuring no cultural gem goes undiscovered.",
+    "header2":" Authentic Representation",
+    "title2":"  We work directly with museums to ensure information is accurate and presentations reflect each institution's unique character and mission.",
+    "header3":"Visitor-Centric Design",
+    "title3":" Every feature is developed based on extensive visitor research, making cultural trip planning effortless and enjoyable."
+
+  },
+   "eventPage":{
+   "onGoing":{
+      "title":"Events",
+      "highlight":"Ongoing"
+   },
+   "upComing":{
+      "title":"Events",
+      "highlight":"Upcoming"
+   },
+   "filter":"Filter Date",
+   "holder":"Select date",
+    "noEvent":"No events found",
+    "desc":"Try adjusting your search criteria or filters." 
+
+
+   },
+   "faqPage":{
+      "questions":{
+         "title":"Frequently Asked Questions"
+      },
+      "qcm":"Find answers to the most common questions about visiting the museum, exhibits, and collections. Planning a visit and can’t find what you’re looking for? Our visitor services team is here to help.",
+       "q1": {
+      "question": "What is a digital museum?",
+      "answer": "A digital museum is a virtual space that provides online access to digitized collections, exhibits, and educational resources, allowing users to explore cultural and historical artifacts remotely."
+    },
+    "q2": {
+      "question": "How do digital museums differ from traditional museums?",
+      "answer": "Unlike traditional museums, digital museums are accessible online, often without physical constraints. They allow global access to exhibits using multimedia tools, interactive content, and virtual reality technologies."
+    },
+    "q3": {
+      "question": "Are digital museums free to access?",
+      "answer": "Many digital museums offer free access to their collections and exhibitions, although some may provide premium or subscription-based features for enhanced experiences."
+    },
+    "q4": {
+      "question": "Can I experience virtual tours in digital museums?",
+      "answer": "Yes, many digital museums offer virtual tours using 360-degree views, augmented reality (AR), and virtual reality (VR) to simulate the experience of walking through a real museum."
+    },
+    "q5": {
+      "question": "Which are some famous digital museums?",
+      "answer": "Examples include Google Arts & Culture, The Louvre's online collection, Smithsonian Online Exhibitions, and the British Museum's virtual tours."
+    },
+    "q6": {
+      "question": "How are artifacts digitized for digital museums?",
+      "answer": "Artifacts are digitized using high-resolution imaging, 3D scanning, photogrammetry, and metadata tagging to preserve detail and context for online presentation."
+    },
+    "q7": {
+      "question": "Do digital museums offer educational resources?",
+      "answer": "Yes, most digital museums provide lesson plans, interactive learning modules, videos, and downloadable resources tailored for students, educators, and researchers."
+    },
+    "q8": {
+      "question": "Can I contribute to a digital museum?",
+      "answer": "Some digital museums accept user contributions such as photos, stories, oral histories, or even crowd-sourced transcriptions to enrich their collections."
+    },
+    "q9": {
+      "question": "Is it possible to interact with curators in a digital museum?",
+      "answer": "Some platforms allow live sessions, Q&A forums, webinars, or comment sections where visitors can interact directly with curators or experts."
+    },
+    "q10": {
+      "question": "Are digital museums accessible for people with disabilities?",
+      "answer": "Many digital museums follow accessibility guidelines by offering screen reader support, subtitles, audio descriptions, and adjustable text sizes to enhance inclusivity."
+    }
+   },
+   "loginPage":{
+         "welcome":"Welcome to SelaMonty!",
+         "login":"Login",
+         "login1":"Login",
+         "email":"Email Address",
+         "password":"Password",
+         "forgot":"Forgot password?",
+         "register":"Don't have an account?",
+         "register1":"Register",
+         "continue":"Or continue with",
+         "continue1":"Continue With Google",
+         "placeEmail":"Email...",
+         "placePass":"Enter password"
+
+         
+   },
+   "forgotPage":{
+    "back":"Back login",
+    "forgotPass":"Forgot your password?",
+    "help":"Don’t worry, happens to all of us.",
+    "help1":"Enter your email below to recover your password",
+    "email":"Email Address",
+    "submit":"Submit",
+    "continue":"Or continue with"
+   },
+   "rolePage":{
+    "pick":" Pick Your Role to Start",
+    "visitor":"Visitor",
+    "owner":"Museum owner",
+    "explore":"Explore new things",
+    "museumOwner":"Control your museum",
+    "next":"Next"
+   },
+   "registerPage":{
+    "title":" Registration",
+    "details":" Enter your details to register",
+    "fname":"Full Name",
+    "email":"Email Address",
+    "pass": "Password",
+    "already":"Already have an account?",
+    "login":" Login",
+    "continue":"Or continue with",
+    "inputFname":"Full Name",
+    "inputEmail":"Email Address",
+    "inputPass":"Enter password"
+   },
+   "loginMuseumDetailPage":{
+    "title":"Museum Details",
+    "subtitle":" Enter your personal details to register",
+    "label1":" Museum Name",
+    "placeholder1":"Museum Name",
+    "label2":" Email Address",
+    "placeholder2":"Email Address",
+    "label3":" Password",
+    "placeholder3":"Enter password",
+    "next":"Next",
+    "already":"Already have an account?",
+    "login":"Login",
+    "continue":"  Or continue with"
+   
+   },
+   "googleSignin":{
+    "title":"Sign in with Google"
+   }
+}
+  
