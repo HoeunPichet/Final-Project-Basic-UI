@@ -191,7 +191,13 @@
          "continue":"Or continue with",
          "continue1":"Continue With Google",
          "placeEmail":"Email...",
-         "placePass":"Enter password"
+         "placePass":"Enter password",
+          "emailRequired": "Email is required",
+          "emailInvalid": "Invalid email address",
+          "passwordRequired": "Password is required",
+          "passwordMinLength": "Password must have at least 8 characters",
+          "passwordMaxLength": "Password cannot exceed 20 characters"
+        
 
          
    },

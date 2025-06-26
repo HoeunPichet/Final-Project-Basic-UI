@@ -1,5 +1,19 @@
 import { z } from "zod";
 
+export const createLoginSchema = (t: (key: string) => string) => {
+  return z.object({
+    email: z
+      .string()
+      .min(1, t("emailRequired"))
+      .email(t("emailInvalid")),
+    password: z
+      .string()
+      .min(1, t("passwordRequired"))
+      .min(8, t("passwordMinLength"))
+      .max(20, t("passwordMaxLength")),
+  });
+};
+
 // Login Schema
 export const loginSchema = z.object({
   email: z

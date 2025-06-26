@@ -184,7 +184,12 @@
         "continue": "ឬបន្តជាមួយ",
         "continue1": "បន្តចុះឈ្មោះជាមួយ Google",
         "placeEmail":"អុីមែល...",
-        "placePass":"ពាក្យសម្ងាត់"
+        "placePass":"ពាក្យសម្ងាត់",
+        "emailRequired": "អ៊ីមែលត្រូវបានទាមទារ",
+        "emailInvalid": "អាសយដ្ឋានអ៊ីមែលមិនត្រឹមត្រូវ",
+        "passwordRequired": "ទាមទារពាក្យសម្ងាត់",
+        "passwordMinLength": "ពាក្យសម្ងាត់ត្រូវតែមានយ៉ាងហោចណាស់ 8 តួអក្សរ",
+        "passwordMaxLength": "ពាក្យសម្ងាត់មិនអាចលើសពី 20 តួអក្សរបានទេ។"
     },
     "forgotPage": {
         "back": "ត្រឡប់​ដើម្បីចូលគណនី​",
