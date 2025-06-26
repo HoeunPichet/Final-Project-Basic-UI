@@ -337,7 +337,7 @@ const Model = ({
     // Use a slower rotation speed and only rotate when needed
     useFrame((state, delta) => {
         if (isMove && groupRef.current) {
-            groupRef.current.rotation.y += delta * 0.5; // Use delta for consistent rotation
+            groupRef.current.rotation.y += delta * 0.2; // Use delta for consistent rotation
         }
     });
 
