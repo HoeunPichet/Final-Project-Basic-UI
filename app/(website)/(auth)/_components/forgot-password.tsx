@@ -7,7 +7,7 @@ import { ArrowLeft2, Sms } from "iconsax-reactjs";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ForgotPasswordFormData, forgotPasswordSchema } from "../_lib/validators";
+import { createforgotPasswordSchema, ForgotPasswordFormData } from "../_lib/validators";
 import { forgotPasswordAction } from "@/action/auth/forgot-password-action";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
@@ -16,6 +16,7 @@ import LoadingForm from "@/components/feature/loading/loading-form";
 import { useTranslations } from "next-intl";
 export const ForgotPasswordForm: FC = () => {
     const t = useTranslations("forgotPage")
+    const forgotPasswordSchema = createforgotPasswordSchema(t);
     const [isLoading, setIsLoading] = useState(false);
     const router = useRouter();
     const {
