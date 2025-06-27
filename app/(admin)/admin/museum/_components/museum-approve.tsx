@@ -172,7 +172,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                     </Innercard>
                     {/* Events */}
                     <Innercard className="gap-5">
-                        <h5 className="text-h5 text-grey-900">Latest Events</h5>
+                        <h5 className="text-s1 text-grey-900">Latest Events</h5>
 
                         {safeEvents.length > 0 ? (
                             safeEvents.slice(0, 2).map((event, index) => (
@@ -204,7 +204,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                     </Innercard>
                     {/* Message to Museum */}
                     <Innercard className="gap-5">
-                        <h5 className="text-h5 text-grey-900">
+                        <h5 className="text-s1 text-grey-900">
                             Message to Museum
                         </h5>
                         <Input placeholder="Send direct message to museum" />
@@ -219,7 +219,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                 <div className="col-span-2 grid gap-7 content-start">
                     {/* Booking Analytics */}
                     <Innercard className="gap-5">
-                        <h5 className="text-h5 text-grey-900">
+                        <h5 className="text-s1 text-grey-900">
                             Booking Analytics
                         </h5>
                         {/* Recent Bookings */}
@@ -335,7 +335,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
 
                     {/* Schedule & Price */}
                     <Innercard className="gap-5">
-                        <h5 className="text-h5 text-grey-900">
+                        <h5 className="text-s1 text-grey-900">
                             Schedule & Price
                         </h5>
                         {/* Opening Hours */}
@@ -404,7 +404,7 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
 
             {/* Google Map */}
             <Innercard className="gap-5">
-                <h5 className="text-h5 text-grey-900">Museum Location</h5>
+                <h5 className="text-s1 text-grey-900">Museum Location</h5>
                 <div className="w-full h-[26rem] rounded-sm border border-grey-400 overflow-hidden">
                     <MarkMap
                         center={{

@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/dialog"
 import { CloseCircle } from "iconsax-reactjs"
 
-export function ConfirmRequest() {
+export const ConfirmRequest = () => {
     return (
         <Dialog>
             <DialogTrigger asChild>
