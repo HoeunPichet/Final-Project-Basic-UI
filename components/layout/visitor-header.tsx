@@ -63,8 +63,12 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
             <header className={`bg-primary-700 ${sticky ? "sticky top-0 z-50" : ""}`}>
                 <article className="container h-10 flex items-center w-full justify-between pd-screen">
                     <div className="flex items-center gap-3">
-                        <Facebook color="#ffffff" size={24} />
-                        <SmsTracking color="#ffffff" size={24} />
+                        <Link href={"https://www.facebook.com/selamonty"} target="_blank">
+                            <Facebook color="#ffffff" size={24} />
+                        </Link>
+                        <Link href={"mailto:selamonty.team@gmail.com"}>
+                            <SmsTracking color="#ffffff" size={24} />
+                        </Link>
                     </div>
                     <div className="flex items-center gap-4">
                         <SwitchLanguage color={"text-white"} />

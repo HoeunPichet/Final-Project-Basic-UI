@@ -93,7 +93,7 @@ export const NavbarItems: React.FC<NavbarItemProps> = ({ mobile = false, visitor
 
                     <div ref={bgRef} className="hidden top-0 left-0 z-60 bg-black/30 w-full h-screen" onClick={toggleNabbar}></div>
 
-                    <nav ref={contentRef} className={`py-5 transition-all duration-500 fixed z-60 h-screen overflow-y-auto overflow-x-hidden top-0 right-0 w-0 max-w-[85vw] bg-white shadow`}>
+                    <nav ref={contentRef} className={`py-5 transition-all duration-500 fixed z-60 h-screen max-h-screen overflow-hidden top-0 right-0 w-0 max-w-[85vw] bg-white shadow`}>
                         {visitorId ? (
                             <div className="px-5 w-full">
                                 <Link href={"/profile"} className="flex items-center gap-3 px-3 py-2 rounded-lg bg-grey-50 hover:bg-grey-100">
