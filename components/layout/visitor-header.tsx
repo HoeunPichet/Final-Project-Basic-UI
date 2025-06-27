@@ -9,21 +9,23 @@ import { Button } from "../ui/button";
 import { SearchInput } from "../feature/input/search-input";
 import { VisitorDrawer } from "./visitor-drawer";
 import { NavbarItems } from "./navbar-items";
-import { auth } from "@/auth";
 import { apiRequest } from "@/utils/api";
 import { ApiResponse } from "@/types/response";
 import defaultimage from "../../public/profile/default.jpg";
+import { getSession, getVisitorId } from "@/utils/session";
 interface VisitorHeaderProps {
     sticky?: boolean;
 }
 
 export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) => {
-    const session = await auth();
+    const session = await getSession();
+    const visitorId = await getVisitorId();
+
     // Initialize profileData as null
     let profileData = null;
 
     // Only fetch profile if user is logged in
-    if (session?.user) {
+    if (session) {
         try {
             const profileResponse = await apiRequest<ApiResponse<any>>(
                 `/profile/visitor`,
@@ -46,8 +48,6 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
             // Extract profile data from the response
             if (profileResponse?.success && profileResponse?.payload) {
                 profileData = profileResponse.payload;
-                console.log("Profile data extracted:", profileData);
-                console.log("DOB from profile:", profileData.dob); // This should show "2001-06-10"
             }
         } catch (error) {
             console.log("Error fetching profile:", error);
@@ -82,7 +82,7 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
                             <NavbarItems />
                             <div className="flex items-center gap-5">
                                 {
-                                    (session?.user as any)?.status === "OK" || session?.user?.image ? (
+                                    session?.status === "OK" && visitorId ? (
                                         <>
                                             <div className="flex gap-8 items-center">
                                                 <div className="relative w-fit pt-1">
@@ -96,12 +96,12 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
                                                                 <Image
                                                                     src={
                                                                         profileData?.profileImageLink ||
-                                                                        session?.user?.image ||
+                                                                        session?.image ||
                                                                         defaultimage
                                                                     }
                                                                     alt={
                                                                         profileData?.fullName ||
-                                                                        session?.user?.name ||
+                                                                        session?.name ||
                                                                         "User"
                                                                     }
                                                                     fill

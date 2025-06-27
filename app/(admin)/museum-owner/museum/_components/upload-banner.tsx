@@ -123,7 +123,7 @@ export function UploadBanner({ bannerLink }: BannerImageProps) {
     return (
         <Dialog open={open} onOpenChange={handleOpenChange}>
             <DialogTrigger asChild>
-                <Camera size={24} className="cursor-pointer" color="#FFFFFF"/>
+                <Camera size={24} className="cursor-pointer z-10" color="#FFFFFF"/>
             </DialogTrigger>
             <DialogContent
                 className="max-h-[90vh] overflow-auto sm:max-w-2xl bg-white [&>button]:hidden"

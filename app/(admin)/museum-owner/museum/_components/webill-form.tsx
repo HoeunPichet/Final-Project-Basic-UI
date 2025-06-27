@@ -17,7 +17,7 @@ export function WebillForm() {
         const checkConnectionStatus = async () => {
             try {
                 const response = await webillGetAction();
-                
+
                 // Check if the response has payload data (means connected)
                 if (response?.success && response?.payload && response?.status === "OK") {
                     // Check if required fields exist in payload
@@ -54,7 +54,6 @@ export function WebillForm() {
             } else {
                 toast.error(response?.message || "Failed to disconnect WeBill365 account");
             }
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         } catch (error) {
             toast.error("Failed to disconnect WeBill365 account");
         }

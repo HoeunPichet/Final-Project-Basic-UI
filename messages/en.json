@@ -254,7 +254,16 @@
     "next":"Next",
     "already":"Already have an account?",
     "login":"Login",
-    "continue":"  Or continue with"
+    "continue":"  Or continue with",
+    "museumNameRequired": "Museum name is required",
+    "museumNameMinLength":"Museum name must be at least 2 characters",
+    "museumNameMaxLength":"Museum name cannot exceed 100 characters",
+    "emailRequired": "Email is required",
+    "emailInvalid": "Invalid email address",
+    "passwordRequired":"Password is required",
+    "passwordMinLength":"Password must have at least 8 characters",
+    "passwordMaxLength":"Password cannot exceed 20 characters",
+    "passwordComplexity":" Password must contain at least one uppercase letter, one lowercase letter, and one number"
    
    },
    "googleSignin":{
