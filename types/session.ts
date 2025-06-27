@@ -26,6 +26,7 @@ export type SessionResponse = {
     timestamp?: string;
     id?: string;
     name?: string;
+    image?: string;
     museumId?: string;
     appUserRegister?: {
         userId?: string;

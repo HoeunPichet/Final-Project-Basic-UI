@@ -23,8 +23,6 @@ type EventPros = {
 };
 
 export const EventDetail: React.FC<{ eventId: string }> = async ({ eventId }) => {
-    console.log("Event Id: ", eventId);
-
     const responseEvent = await apiRequest<ApiResponse<EventPros>>(
         `/events/${eventId}`);
     const event = responseEvent?.payload;

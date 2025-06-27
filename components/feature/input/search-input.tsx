@@ -148,7 +148,7 @@ export const SearchInput: FC<SearchInputProps> = ({
 
     return (
         <form className="relative z-50" onSubmit={handleSubmit}>
-            <div className="bg-grey-50 relative rounded-sm h-12 hidden sm:flex items-center px-1">
+            <div className="bg-grey-50 relative rounded-sm h-12 flex items-center px-1">
                 <input
                     ref={inputRef}
                     type="text"
