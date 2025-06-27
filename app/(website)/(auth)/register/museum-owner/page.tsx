@@ -10,9 +10,10 @@ interface RoleProps {
 export default async function MuseumOwnerRegisterPage({ searchParams }: RoleProps) {
     const resolvedSearchParams = await searchParams;
     const roles = resolvedSearchParams?.role || "";
+
     return (
         <>
-            <AuthHeader />
+            <AuthHeader isWhite={true} />
             <div className="grid grid-cols-12 min-h-screen overflow-hidden">
                 <div className="col-span-5 bg-primary-700 relative min-h-screen">
                     <div className="absolute bottom-0 right-[80%] w-fit h-[70px] overflow-hidden hidden lg:block">
