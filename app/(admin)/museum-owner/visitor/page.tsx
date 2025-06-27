@@ -4,6 +4,8 @@ import { Breadcrumb } from "@/components/layout/breadcrumb";
 import { VisitorTabbar } from "./_components/visitor-tabbar";
 import { TotalVisitor } from "./_components/total-visitor";
 import { VisitorEngagement } from "./_components/visitor-engagement";
+import Approval from "@/components/feature/admin-approval/approval";
+import { getSession } from "@/utils/session";
 
 export default async function VisitorsPage({
     searchParams,
@@ -12,9 +14,11 @@ export default async function VisitorsPage({
 }) {
     const params = await searchParams;
     const currentStatus = (params.tab as string) || "total";
-
     const breadcrumbs = ["Home", "Visitor"];
-
+   const session = await getSession();
+       if (session && !session.isApproved) {
+           return (<Approval />);
+       }
     return (
         <>
             <Breadcrumb main="Musuem Management" items={breadcrumbs} />

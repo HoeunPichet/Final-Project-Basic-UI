@@ -39,7 +39,6 @@ const CustomTooltip = ({ active, payload, label }: TooltipProps) => {
 };
 
 export const ChartOverview = ({followerData , bookingData} : ChartOverviewProps) => {
-    console.log("bookingData" ,bookingData)
     return (
         <div className="grid grid-cols-2 gap-7">
             {/* Area Chart */}

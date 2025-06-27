@@ -12,7 +12,6 @@ import { useRouter } from "next/navigation";
 import { LoginFormData, createLoginSchema } from "../_lib/validators";
 import LoginGoogle from "./login-google";
 import { toast } from "sonner";
-import { signOut } from "next-auth/react";
 import LoadingForm from "@/components/feature/loading/loading-form";
 import { useTranslations } from "next-intl";
 
@@ -43,15 +42,10 @@ export const LoginForm: FC = () => {
     try {
       // Use your existing server action
       const result = await loginAction(data);
-      console.log("result", result)
       console.log(result)
       if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_MUSEUM_OWNER" && result?.data?.payload?.user?.isApproved === false) {
-        toast.message("Waiting for admin approval...");
-        await signOut({
-          redirect: false, // Prevent automatic redirect
-        });
-        router.push("/");
-
+        router.push("/museum-owner/overview");
+        toast.success(result?.data?.message);
       } else if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_MUSEUM_OWNER" && result?.data?.payload?.user?.isApproved === true) {
         router.push("/museum-owner/overview");
         toast.success(result?.data?.message);
