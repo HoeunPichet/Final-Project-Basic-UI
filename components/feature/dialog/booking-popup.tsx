@@ -32,7 +32,7 @@ export const BookingPopupClient: FC<BookingPopupClientProps> = ({
     const [open, setOpen] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const [token, setToken] = useState<string | null>(null);
-    
+    console.log("museumId" ,museumId)
     const handleCloseDialog = () => {
         setOpen(false);
         // Reset token when dialog closes
@@ -47,13 +47,14 @@ export const BookingPopupClient: FC<BookingPopupClientProps> = ({
                 museumId: museumId.toString() 
             });
             
+            
             const tokenWebill = await authWebillAction({
                 client_id: result?.payload?.clientId,
                 client_secret: result?.payload?.clientSecret
             });
-            
+          
             const accessToken = tokenWebill?.data?.access_token;
-            
+            console.log("accessToken" , accessToken)
             if (accessToken) {
                 setToken(accessToken);
             } else {
