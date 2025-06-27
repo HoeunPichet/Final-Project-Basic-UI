@@ -32,11 +32,11 @@ export default async function PriceSlot() {
             <div className="grid grid-cols-2 gap-5">
                 <dl className="rounded-md bg-grey-50 p-3 flex flex-col gap-2">
                     <dt className="text-p2 text-grey-900">Local</dt>
-                    <dd className="text-p1 text-grey-900">{(tickets?.localPrice || 0)*4000} riels / ${tickets?.localPrice}</dd>
+                    <dd className="text-p1 text-grey-900">{tickets?.localPrice ? `${tickets.localPrice * 4000} riels / $${tickets.localPrice}` : "N/A"}</dd>
                 </dl>
                 <dl className="rounded-md bg-grey-50 p-3 flex flex-col gap-2">
                     <dt className="text-p2 text-grey-900">Foreigner</dt>
-                    <dd className="text-p1 text-grey-900">{(tickets?.foreignPrice || 0)*4000} riels / ${tickets?.foreignPrice}</dd>
+                    <dd className="text-p1 text-grey-900">{tickets?.foreignPrice ? `${tickets.foreignPrice * 4000} riels / $${tickets.foreignPrice}` : "N/A"}</dd>
                 </dl>
             </div>
             <p className="text-p2 text-grey-600">Ticket Slots</p>

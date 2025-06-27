@@ -23,6 +23,7 @@ import { SchedulesProps } from '@/types/schedules';
 import { InputLocation } from './_components/input-location';
 import { UploadLogo } from './_components/upload-logo';
 import { SmartImage } from '@/components/feature/fallback/smart-image';
+import Approval from '@/components/feature/admin-approval/approval';
 
 export default async function MuseumPage() {
     const breadcrumbs = ["Home", "Museum"];
@@ -38,6 +39,7 @@ export default async function MuseumPage() {
         }
     });
 
+
     const responseCategory = await apiRequest<ApiResponse<CategoryProps[]>>("/museum/categories/museum-category");
     const responseSchedule = await apiRequest<ApiResponse<SchedulesProps[]>>(`/museum/schedule/grouped/${museumId}`);
     const responseScheduleDetail = await apiRequest<ApiResponse<SchedulesProps[]>>(`/museum/schedule/detail`);
@@ -47,7 +49,6 @@ export default async function MuseumPage() {
     const tickets = response?.payload || null;
     const schedules = responseSchedule?.payload || [];
     const scheduleDetails = responseScheduleDetail?.payload || [];
-    console.log("profile", profile)
     // Prepare initial location data from profile
     const initialLocationData = profile?.lat && profile?.lng && profile?.address ? {
         address: profile.address,
@@ -61,12 +62,10 @@ export default async function MuseumPage() {
     const mapUrl = profile?.lat && profile?.lng
         ? `https://maps.google.com/maps?q=${profile.lat},${profile.lng}&hl=en&z=15&output=embed`
         : "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3908.8046230935715!2d104.92657147452695!3d11.565859544137748!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109514824227a9d%3A0xb8be437d2b4aa725!2sNational%20Museum%20of%20Cambodia!5e0!3m2!1sen!2skh!4v1747831834460!5m2!1sen!2skh";
-
-    console.log("profile", profile);
-    console.log("profile.lat", profile?.lat);
-    console.log("profile.lng", profile?.lng);
-    console.log("profile.address", profile?.address);
-    console.log("initialLocationData", initialLocationData);
+    // Check if profile exists and is not approved
+    if (profile && !profile.isApproved) {
+        return (<Approval />);
+    }
 
     return (
         <>
@@ -218,7 +217,6 @@ export default async function MuseumPage() {
                 {/* Museum Location with existing data */}
                 <Innercard className="gap-5">
                     <h5 className="text-s1 text-grey-900">Museum Location</h5>
-
                     <div className="w-full h-[26rem] rounded-sm border border-grey-400 overflow-hidden">
                         <iframe
                             className="w-full h-full"
