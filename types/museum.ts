@@ -48,6 +48,8 @@ export type FavoriteMuseumProps = {
     logoLink: string;
     museumAddress: string | null;
     isFavorite: boolean;
+    localPrice:string;
+    foreignPrice:string;
     favoriteMuseumSchedule: [];
 };
 

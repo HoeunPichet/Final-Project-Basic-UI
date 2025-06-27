@@ -20,7 +20,6 @@ import { Key, Link, MoneyForbidden, User } from "iconsax-reactjs";
 import Image from "next/image";
 import { toast } from "sonner";
 import { webillAction } from "@/action/webill/webill-action";
-import { webillDeleteAction } from "@/action/webill/webill-delete-action";
 
 // Zod validation schema
 const webillSchema = z.object({
@@ -94,19 +93,9 @@ export function AddAccount({ isConnected, onConnectionSuccess, onDisconnect }: A
     };
 
     // Handle disconnect button click
-    const handleDisconnectClick = async () => {
-        try {
-            const response = await webillDeleteAction();
-            if (response?.status === "OK") {
-                toast.success("WeBill365 account disconnected successfully!");
-                onDisconnect(); // Notify parent
-            } else {
-                toast.error(response?.message || "Failed to disconnect WeBill365 account");
-            }
-        } catch (error) {
-            toast.error("Failed to disconnect WeBill365 account");
-            console.error("Error:", error);
-        }
+    const handleDisconnectClick = () => {
+        onDisconnect(); // Notify parent
+        toast.error("WeBill365 account disconnected");
     };
 
     return (

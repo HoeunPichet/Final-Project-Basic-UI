@@ -48,7 +48,7 @@ export const ForgotPasswordForm: FC = () => {
                 toast.success(result?.data?.errors?.message);
             }else{
                 toast.success(result?.data?.message);
-                router.push(`forgot-password/otp-forgot-password?${queryParams.toString()}`);
+                router.push(`/forgot-password/otp-forgot-password?${queryParams.toString()}`);
             }
             
             // eslint-disable-next-line @typescript-eslint/no-unused-vars
