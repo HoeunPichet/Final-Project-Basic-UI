@@ -63,6 +63,30 @@ export const registerSchema = z.object({
     .max(20, "Password cannot exceed 20 characters"),
 });
 
+
+export const createRegistrationStep1Schema = (t: (key: string) => string) => {
+  return z.object({
+    museumName: z.string()
+      .min(1, t("museumNameRequired"))
+      .min(2, t("museumNameMinLength"))
+      .max(100, t("museumNameMaxLength")),
+    email: z
+      .string()
+      .min(1, t("emailRequired"))
+      .email(t("emailInvalid")),
+    password: z
+      .string()
+      .min(1, t("passwordRequired"))
+      .min(8, t("passwordMinLength"))
+      .max(20, t("passwordMaxLength"))
+      .regex(
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/,
+        t("passwordComplexity")
+      ),
+  });
+};
+ 
+
 // Museum Owner Registration Schemas - Step by Step
 export const museumRegistrationStep1Schema = z.object({
   museumName: z.string()
@@ -84,6 +108,7 @@ export const museumRegistrationStep1Schema = z.object({
     ),
 });
 
+// Museum Registration Step 2 Schema
 export const museumRegistrationStep2Schema = z.object({
   museumImage: z
     .any()
@@ -113,6 +138,7 @@ export const museumRegistrationStep2Schema = z.object({
 export const completeMuseumRegistrationSchema = museumRegistrationStep1Schema.merge(
   museumRegistrationStep2Schema
 );
+
 //new function
 export const createforgotPasswordSchema = (t: (key: string) => string) => {
   return z.object({

@@ -18,7 +18,8 @@ import {
     type MuseumRegistrationStep1Data,
     type MuseumRegistrationStep2Data,
     type CompleteMuseumRegistrationData,
-    type LocationData
+    type LocationData,
+    createRegistrationStep1Schema
 } from "../_lib/validators";
 import { registerMuseumAction, registerMuseumWithImageAction, uploadMuseumImageAction } from "@/action/auth/logo-museum-action";
 import { useRouter } from "next/navigation";
@@ -32,6 +33,7 @@ interface RoleProps {
 
 export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
     const t = useTranslations("loginMuseumDetailPage")
+    const museumRegistrationStep1Schema = createRegistrationStep1Schema(t)
     const [currentStep, setCurrentStep] = useState(1);
     const [uploadedImageUrl, setUploadedImageUrl] = useState<string>("");
     const [isUploading, setIsUploading] = useState(false);
