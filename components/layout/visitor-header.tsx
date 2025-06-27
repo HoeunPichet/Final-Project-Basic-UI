@@ -54,6 +54,10 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
         }
     }
 
+    const profile = profileData?.profileImageLink || session?.image || defaultimage;
+    const username = profileData?.fullName || session?.name || "User";
+    const email = profileData?.appUserRegister?.email || session?.payload?.user?.appUserRegister?.email || "";
+
     return (
         <>
             <header className={`bg-primary-700 ${sticky ? "sticky top-0 z-50" : ""}`}>
@@ -77,33 +81,25 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
                                 alt="Logo"
                             />
                         </Link>
-                        <section className="flex items-center gap-5 md:gap-10 xl:gap-20">
+                        <section className="flex items-center gap-2 sm:gap-5 md:gap-10 xl:gap-20">
                             <SearchInput />
                             <NavbarItems />
-                            <div className="flex items-center gap-5">
+                            <div className="flex items-center gap-3 sm:gap-5">
                                 {
                                     session?.status === "OK" && visitorId ? (
                                         <>
-                                            <div className="flex gap-8 items-center">
+                                            <div className="flex gap-3 sm:gap-8 items-center">
                                                 <div className="relative w-fit pt-1">
                                                     <VisitorDrawer />
                                                 </div>
 
-                                                <div className="relative group">
+                                                <div className="hidden sm:block relative group">
                                                     <Link href={"/profile"}>
                                                         <div className="rounded-full transition-colors">
                                                             <div className="relative w-10 h-10 shrink-0">
                                                                 <Image
-                                                                    src={
-                                                                        profileData?.profileImageLink ||
-                                                                        session?.image ||
-                                                                        defaultimage
-                                                                    }
-                                                                    alt={
-                                                                        profileData?.fullName ||
-                                                                        session?.name ||
-                                                                        "User"
-                                                                    }
+                                                                    src={profile}
+                                                                    alt={username}
                                                                     fill
                                                                     className="rounded-full object-cover"
                                                                 />
@@ -115,7 +111,7 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
                                         </>
                                     ) : (
                                         <>
-                                            <div className="flex gap-5">
+                                            <div className="hidden md:flex gap-5">
                                                 <Link href={"/register"}>
                                                     <Button size={"md"} className="w-22 sm:w-26" variant={"outline"}>
                                                         Sign up
@@ -131,7 +127,7 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
                                     )
                                 }
 
-                                <NavbarItems mobile={true} />
+                                <NavbarItems mobile={true} visitorId={visitorId} profile={profile} username={username} email={email} />
                             </div>
                         </section>
                     </div>
