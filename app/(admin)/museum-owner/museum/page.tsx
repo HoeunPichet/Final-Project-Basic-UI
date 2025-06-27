@@ -1,7 +1,7 @@
 import Innercard from '@/components/feature/card/inner-card';
 import Maincard from '@/components/feature/card/main-card';
 import { Breadcrumb } from '@/components/layout/breadcrumb'
-import { Call , Category2, I3Dcube, Layer, Location, Message } from 'iconsax-reactjs';
+import { Call, Category2, I3Dcube, Layer, Location, Message } from 'iconsax-reactjs';
 import Image from 'next/image';
 import React from 'react'
 import { UploadBanner } from './_components/upload-banner';
@@ -22,6 +22,7 @@ import { getMuseumId } from '@/utils/session';
 import { SchedulesProps } from '@/types/schedules';
 import { InputLocation } from './_components/input-location';
 import { UploadLogo } from './_components/upload-logo';
+import { SmartImage } from '@/components/feature/fallback/smart-image';
 
 export default async function MuseumPage() {
     const breadcrumbs = ["Home", "Museum"];
@@ -73,20 +74,15 @@ export default async function MuseumPage() {
             <Maincard>
                 {/* Museum Banner */}
                 <div className="grid w-full bg-white shadow-600 relative rounded-md z-10">
-                    <div className="absolute top-0 left-0 w-full h-full bg-black/30 rounded-md flex items-center justify-center drop-shadow-600">
+                    <div className="absolute top-0 left-0 z-10 w-full h-full bg-black/30 rounded-md flex items-center justify-center drop-shadow-600">
                         <h3 className="text-h3 text-white">{profile?.name}</h3>
                     </div>
                     <div className="absolute left-5 -bottom-5 z-20">
                         <div className="relative group">
-                            <Image
-                                src={profile?.logoLink || ""}
-                                width={200}
-                                height={200}
-                                alt="profile"
-                                className="rounded-full w-36 h-36 object-cover"
-                            />
+                            <SmartImage src={profile?.logoLink || ""} className="rounded-full w-36 h-36 object-cover" width={200}
+                                height={200} alt="Museum Banner" />
                             <div className="p-2 w-fit rounded-full absolute bottom-3 right-0">
-                                <UploadLogo logoLink={profile?.logoLink || ""}/>
+                                <UploadLogo logoLink={profile?.logoLink || ""} />
                             </div>
 
                             <input
@@ -98,10 +94,10 @@ export default async function MuseumPage() {
 
                         </div>
                     </div>
-                    <div className="absolute right-5 bottom-5">
-                        <UploadBanner bannerLink={profile?.bannerLink || ""}/>
+                    <div className="absolute right-5 bottom-5 z-10">
+                        <UploadBanner bannerLink={profile?.bannerLink || ""} />
                     </div>
-                    <Image src={profile?.bannerLink || ""} className="w-full rounded-md h-62 object-center object-cover" width={1440} height={400} alt="Museum Banner" />
+                    <SmartImage src={profile?.bannerLink || ""} className="w-full rounded-md h-62 object-center object-cover" width={1440} height={400} alt="Museum Banner" />
                 </div>
 
                 <div className="grid grid-cols-5 w-full gap-7 content-start">
@@ -121,7 +117,7 @@ export default async function MuseumPage() {
                                 </dl>
                             </div>
                             <div className="flex w-full justify-end">
-                                <EditMuseum categories={categories} description={profile?.description || ""} name={profile?.name || ""} categoryId={profile?.museumCategory?.museumCategoryId || ""} />
+                                <EditMuseum categories={categories} description={profile?.description || "Not descripition"} name={profile?.name || "Not name"} categoryId={profile?.museumCategory?.museumCategoryId || ""} />
                             </div>
                         </Innercard>
                         <div className="grid grid-cols-3 gap-7">
@@ -203,14 +199,14 @@ export default async function MuseumPage() {
                             </div>
                             <div className="flex items-center gap-3">
                                 <Message size={16} className="[&>*]:stroke-primary-700" />
-                                <p className="text-p1 text-grey-900">{profile?.appUserRegister?.email}</p>
+                                <p className="text-p1 text-grey-900">{profile?.appUserRegister?.email || "Not email"}</p>
                             </div>
                             <div className="flex items-center gap-3">
                                 <Location size={16} className="[&>*]:stroke-primary-700" />
                                 <p className="text-p1 text-grey-900">{profile?.address || "N/A"}</p>
                             </div>
                             <div className="flex w-full justify-end">
-                                <EditContact currentContactNumber={profile?.contactNumber || ""} />
+                                <EditContact currentContactNumber={profile?.contactNumber || "N/A"} />
                             </div>
                         </Innercard>
                     </div>
