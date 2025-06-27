@@ -9,7 +9,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginAction } from "@/action/auth/login-action";
 import { useRouter } from "next/navigation";
-import { LoginFormData, loginSchema } from "../_lib/validators";
+import { LoginFormData, createLoginSchema } from "../_lib/validators";
 import LoginGoogle from "./login-google";
 import { toast } from "sonner";
 import { signOut } from "next-auth/react";
@@ -19,6 +19,7 @@ import { useTranslations } from "next-intl";
 
 export const LoginForm: FC = () => {
     const t = useTranslations("loginPage")
+    const loginSchema = createLoginSchema(t); // <-- Add this line
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
 

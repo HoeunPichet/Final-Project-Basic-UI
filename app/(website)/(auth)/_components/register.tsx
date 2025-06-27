@@ -5,15 +5,13 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Key, Sms, User } from 'iconsax-reactjs';
 import Link from 'next/link';
-import React, { FC, useState, useTransition } from 'react';
+import React, { FC, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from 'next/navigation';
 import loadingImage from "../../../../public/loading/loading.svg"
-
-
 // Import your schema and types (you'll need to define these)
-import { registerSchema, RegisterFormData } from '../_lib/validators';
+import { createRegisterSchema , RegisterFormData } from '../_lib/validators';
 import { registerAction } from '@/action/auth/register-action';
 import LoginGoogle from './login-google';
 import Image from 'next/image';
@@ -22,6 +20,7 @@ import { useTranslations } from 'next-intl';
 
 export const RegisterForm: FC = () => {
     const t = useTranslations("registerPage")
+    const registerSchema = createRegisterSchema(t);
     const [isLoading, setIsLoading] = useState(false);
     const router = useRouter();
     const {

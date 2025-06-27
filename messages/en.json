@@ -191,7 +191,13 @@
          "continue":"Or continue with",
          "continue1":"Continue With Google",
          "placeEmail":"Email...",
-         "placePass":"Enter password"
+         "placePass":"Enter password",
+          "emailRequired": "Email is required",
+          "emailInvalid": "Invalid email address",
+          "passwordRequired": "Password is required",
+          "passwordMinLength": "Password must have at least 8 characters",
+          "passwordMaxLength": "Password cannot exceed 20 characters"
+        
 
          
    },
@@ -202,7 +208,8 @@
     "help1":"Enter your email below to recover your password",
     "email":"Email Address",
     "submit":"Submit",
-    "continue":"Or continue with"
+    "continue":"Or continue with",
+    "placeholder":"Email..."
    },
    "rolePage":{
     "pick":" Pick Your Role to Start",
@@ -210,7 +217,8 @@
     "owner":"Museum owner",
     "explore":"Explore new things",
     "museumOwner":"Control your museum",
-    "next":"Next"
+    "next":"Next",
+    "required":"Please select a role to continue"
    },
    "registerPage":{
     "title":" Registration",
@@ -223,7 +231,14 @@
     "continue":"Or continue with",
     "inputFname":"Full Name",
     "inputEmail":"Email Address",
-    "inputPass":"Enter password"
+    "inputPass":"Enter password",
+     "fullNameRequired": "Full name is required",
+    "fullNameMaxLength": "Full name must be less than 50 characters",
+    "emailRequired": "Email is required",
+    "emailInvalid": "Invalid email address",
+    "passwordEmpty": "Password cannot be empty",
+    "passwordMinLength": "Password must have at least 8 characters",
+    "passwordMaxLength": "Password cannot exceed 20 characters"
    },
    "loginMuseumDetailPage":{
     "title":"Museum Details",
