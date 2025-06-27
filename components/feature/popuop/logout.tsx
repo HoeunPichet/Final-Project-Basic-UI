@@ -15,7 +15,7 @@ export function Logout({ isButton = false }: { isButton?: boolean }) {
 
     const handleLogout = async () => {
         await signOut({
-            callbackUrl: '/',
+            callbackUrl: '/login',
             redirect: true
         })
     };
