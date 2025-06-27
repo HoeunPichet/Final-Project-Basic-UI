@@ -57,7 +57,7 @@ export const BookingPopupClient: FC<BookingPopupClientProps> = ({
             if (accessToken) {
                 setToken(accessToken);
             } else {
-                toast.info("Comming Soon");
+                toast.warning("No booking yet?");
                 return;
             }
             
@@ -98,7 +98,7 @@ export const BookingPopupClient: FC<BookingPopupClientProps> = ({
                     />
                 ) : (
                     <div className="flex justify-center items-center p-8">
-                        <p>Booking Comming Soon</p>
+                        <p>No booking yet?</p>
                     </div>
                 )}
             </DialogContent>

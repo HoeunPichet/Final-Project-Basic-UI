@@ -243,7 +243,7 @@ export default async function RootLayout({
         contactPoint: {
             "@type": "ContactPoint",
             contactType: "Customer Service",
-            availableLanguage: ["English", "Khmer"],
+            availableLanguage: ["English", "Khmer", "Korean"],
             url: `${siteUrl}/about-us`,
         },
         offers: {
@@ -280,7 +280,7 @@ export default async function RootLayout({
             educationalRole: "student"
         },
         educationalUse: ["Cultural Education", "Historical Research", "Art Appreciation"],
-        inLanguage: ["en", "km"],
+        inLanguage: ["en", "km", "ko"],
         sameAs: [
             // Add your social profiles when available
             // "https://facebook.com/selamonty",

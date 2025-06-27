@@ -21,6 +21,7 @@ type BookingHistoryComponentProps = {
 };
 
 const BookingHistory: React.FC<BookingHistoryComponentProps> = ({ items }) => {
+    console.log("items")
     return (
         <>
             <div className="grid lg:grid-cols-1 w-full gap-4 xl:gap-10">
@@ -53,7 +54,7 @@ const BookingHistory: React.FC<BookingHistoryComponentProps> = ({ items }) => {
                                             Booking Details
                                         </Button>
                                     </Link>
-                                    <BookingPopup buttonSize="md" buttonVariant="outline" buttonText="Booking again" textClassName="text-btb-sm" museumId={item?.museumId} />
+                                    <BookingPopup buttonSize="md" buttonVariant="outline" buttonText="Booking again" textClassName="text-btb-sm" museumId={item?.museumId}/>
                                 </div>
                             </div>
                         </div>
