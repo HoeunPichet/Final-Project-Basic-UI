@@ -88,7 +88,7 @@ export const ForgotPasswordForm: FC = () => {
                     <Input
                         id="email"
                         type="email"
-                        placeholder="Email..."
+                        placeholder={t("placeholder")}
                         startIcon={<Sms className="h-5 w-5 text-gray-400" />}
                         {...register("email")}
                         className={errors.email ? "border-primary-500" : ""}
