@@ -6,8 +6,8 @@ import { FC } from "react"
 export const VisitorFooter: FC = () => {
     const t = useTranslations("explore")
     return (
-        <footer className="bg-white pt-20 w-full">
-            <section className="container pd-screen grid sm:grid-cols-2 lg:grid-cols-9 2xl:lg:grid-cols-8 gap-12 lg:gap-5">
+        <footer className="bg-white pt-10 w-full">
+            <section className="container pd-screen pt-10 border-t border-grey-50 grid sm:grid-cols-2 lg:grid-cols-9 2xl:lg:grid-cols-8 gap-12 lg:gap-5">
                 {/* Logo */}
                 <div className="lg:col-span-2 flex flex-col gap-2">
                     <Image src="/logo.svg" width={79} height={92} alt="Logo" />

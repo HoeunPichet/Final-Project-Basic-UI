@@ -31,7 +31,7 @@ const HeadingTitle: React.FC<HeadingTitleProps> = ({
     const locale = useLocale();
 
     return (
-        <h1 className={`text-h4 ${className}`}>
+        <h1 className={`text-2xl sm:text-[1.75rem] font-bold leading-[2.125rem] ${className}`}>
             {first && (
                 <>
                     <span className="text-grey-900">{displayTitle}</span>{locale == 'kh' ? '' : ' '}

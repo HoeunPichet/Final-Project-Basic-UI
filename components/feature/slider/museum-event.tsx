@@ -89,7 +89,7 @@ const MuseumEventCarousel: React.FC<{ events: MuseumEventsProps[] }> = ({ events
                 ))}
             </div>
 
-            <div className="my-10 flex justify-center gap-2">
+            <div className="mt-5 flex justify-center gap-2">
                 {loaded && instanceRef.current && (
                     <div className="flex gap-4">
                         {[...Array(instanceRef.current.track.details.slides.length).keys()].map((idx) => (
