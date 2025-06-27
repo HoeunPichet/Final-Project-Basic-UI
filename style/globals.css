@@ -223,7 +223,7 @@
     }
 
     .pd-screen {
-        @apply px-5 sm:px-10;
+        @apply px-5 md:px-10;
     }
 }
 
