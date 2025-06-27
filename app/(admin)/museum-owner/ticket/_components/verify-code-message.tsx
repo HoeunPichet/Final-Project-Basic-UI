@@ -1,27 +1,30 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import {
     Dialog,
-    DialogClose,
     DialogContent,
-    DialogFooter,
     DialogHeader,
-    DialogTitle
+    DialogTitle,
+    DialogClose,
+    DialogFooter,
 } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
+import { CloseCircle, TickCircle } from "iconsax-reactjs";
 import { useEffect, useState, useCallback } from "react";
 import { verifyCode } from "@/action/code/verify-code";
-import { CloseCircle, TickCircle } from "iconsax-reactjs";
 
+// VerifyCodeMessage Component
 type VerifyCodeMessageProps = {
     code: string;
     open: boolean;
+    scan: boolean;
     onOpenChange: (value: boolean) => void;
+    onScanAnother: () => void;
 };
 
-export const VerifyCodeMessage = ({ code, open, onOpenChange }: VerifyCodeMessageProps) => {
+export const VerifyCodeMessage = ({ code, open, scan, onOpenChange, onScanAnother }: VerifyCodeMessageProps) => {
     const [loading, setLoading] = useState(false);
-    const [successFlag, setSuccessFlag] = useState<boolean | null>(null); // null means not yet verified
+    const [successFlag, setSuccessFlag] = useState<boolean | null>(null);
     const [message, setMessage] = useState<string | null>(null);
 
     const handleVerifyCode = useCallback(async () => {
@@ -32,7 +35,7 @@ export const VerifyCodeMessage = ({ code, open, onOpenChange }: VerifyCodeMessag
         }
 
         setLoading(true);
-        setSuccessFlag(null); // Reset previous result
+        setSuccessFlag(null);
         setMessage(null);
 
         try {
@@ -51,7 +54,7 @@ export const VerifyCodeMessage = ({ code, open, onOpenChange }: VerifyCodeMessag
         if (open) {
             handleVerifyCode();
         }
-    }, [open, handleVerifyCode]); // Now safe to include handleVerifyCode
+    }, [open, handleVerifyCode]);
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
@@ -62,7 +65,7 @@ export const VerifyCodeMessage = ({ code, open, onOpenChange }: VerifyCodeMessag
             >
                 <DialogHeader className="flex flex-col justify-center items-center gap-3 pb-2">
                     {loading ? null : successFlag === true ? (
-                        <TickCircle size="60" color="var(--color-dark-green)" variant="Bold" />
+                        <TickCircle size="60" color="var(--color-green)" variant="Bold" />
                     ) : successFlag === false ? (
                         <CloseCircle size="60" color="var(--color-primary-700)" variant="Bold" />
                     ) : null}
@@ -86,10 +89,17 @@ export const VerifyCodeMessage = ({ code, open, onOpenChange }: VerifyCodeMessag
                 </div>
 
                 <DialogFooter>
-                    <DialogClose asChild>
-                        <div className="w-full flex justify-center pt-2">
+                    <div className="w-full flex justify-center gap-2 pt-2">
+                        { !loading &&
+                            <Button variant="outline" size="md"
+                                    className={`px-7 text-s2 ${successFlag ? "text-green border-green hover:text-white hover:bg-green" : "text-primary-700"}`}
+                                    onClick={onScanAnother} disabled={loading} >
+                                { scan ? "Scan Another" : "Find Another" }
+                            </Button>
+                        }
+                        <DialogClose asChild>
                             <Button
-                                size={'md'}
+                                size="md"
                                 className={`px-7 text-s2 ${
                                     successFlag === true
                                         ? "bg-green hover:bg-dark-green"
@@ -101,8 +111,8 @@ export const VerifyCodeMessage = ({ code, open, onOpenChange }: VerifyCodeMessag
                             >
                                 {loading ? "Loading..." : successFlag ? "Done" : "Close"}
                             </Button>
-                        </div>
-                    </DialogClose>
+                        </DialogClose>
+                    </div>
                 </DialogFooter>
             </DialogContent>
         </Dialog>
