@@ -113,7 +113,15 @@ export const museumRegistrationStep2Schema = z.object({
 export const completeMuseumRegistrationSchema = museumRegistrationStep1Schema.merge(
   museumRegistrationStep2Schema
 );
-
+//new function
+export const createforgotPasswordSchema = (t: (key: string) => string) => {
+  return z.object({
+    email: z
+    .string()
+    .min(1, t("emailRequired"))
+    .email(t("emailInvalid")),
+  })
+}
 // Password reset schemas
 export const forgotPasswordSchema = z.object({
   email: z
