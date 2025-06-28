@@ -28,6 +28,9 @@
     --color-grey-800: #4b4b4b;
     --color-grey-900: #3a3a3a;
 
+    --color-charcoal: #4a4a4a;
+    --color-bright-green: #2ecc71;
+
     /* Define slate color for project */
     --color-slate-light: #f4f6f8;
     --color-slate-light-hover: #eff1f4;
@@ -223,7 +226,16 @@
     }
 
     .pd-screen {
-        @apply px-5 sm:px-10;
+        @apply px-5 md:px-10;
+    }
+
+    .scrollbar-hide {
+        -ms-overflow-style: none;  /* Internet Explorer 10+ */
+        scrollbar-width: none;  /* Firefox */
+    }
+    
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;  /* Safari and Chrome */
     }
 }
 

@@ -9,20 +9,18 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginAction } from "@/action/auth/login-action";
 import { useRouter } from "next/navigation";
-import { LoginFormData, loginSchema } from "../_lib/validators";
+import { LoginFormData, createLoginSchema } from "../_lib/validators";
 import LoginGoogle from "./login-google";
 import { toast } from "sonner";
-import { signOut } from "next-auth/react";
 import LoadingForm from "@/components/feature/loading/loading-form";
 import { useTranslations } from "next-intl";
 
 
 export const LoginForm: FC = () => {
-    const t = useTranslations("loginPage")
+  const t = useTranslations("loginPage")
+  const loginSchema = createLoginSchema(t); // <-- Add this line
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
-
-
 
   const {
     register,
@@ -42,30 +40,28 @@ export const LoginForm: FC = () => {
     try {
       // Use your existing server action
       const result = await loginAction(data);
-      console.log("result" ,result)
       console.log(result)
       if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_MUSEUM_OWNER" && result?.data?.payload?.user?.isApproved === false) {
-        toast.message("Waiting for admin approval...");
-        await signOut({
-              redirect: false, // Prevent automatic redirect
-            });
-        router.push("/");
-
+        router.push("/museum-owner/overview");
+        toast.success(result?.data?.message);
       } else if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_MUSEUM_OWNER" && result?.data?.payload?.user?.isApproved === true) {
-      router.push("/museum-owner/overview");
-       toast.success(result?.data?.message);
+        router.push("/museum-owner/overview");
+        toast.success(result?.data?.message);
 
-      }  else if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_VISITOR") {
+      } else if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_VISITOR") {
         toast.success(result?.data?.message);
         router.push("/");
-      } 
+      }
       else if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_ADMIN") {
         toast.success(result?.data?.message);
         router.push("/admin/overview");
       } else {
         toast.error(
-          result?.data?.errors?.password ||
-          result?.data?.errors?.message
+          result?.data?.errors?.password
+            ? "Invalid password. Please try again."
+            : result?.data?.errors?.message
+              ? "Login failed. Invalid password or email"
+              : "An unexpected error occurred. Please try again later."
         );
       }
 
@@ -146,7 +142,7 @@ export const LoginForm: FC = () => {
           className="w-full text-white"
           disabled={isLoading}
         >
-          {isLoading ? <LoadingForm title="Logining..."/> : `${t("login1")}`}
+          {isLoading ? <LoadingForm title="Logining..." /> : `${t("login1")}`}
         </Button>
 
         {/* Registration and Google Sign-in */}
@@ -168,7 +164,7 @@ export const LoginForm: FC = () => {
             <p className="text-s2 text-grey-900">
               {t("continue")}
             </p>
-            <LoginGoogle/>
+            <LoginGoogle />
           </div>
         </div>
       </fieldset>

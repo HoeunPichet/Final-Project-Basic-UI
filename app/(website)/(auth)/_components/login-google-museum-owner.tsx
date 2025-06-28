@@ -58,7 +58,7 @@ const LoginGoogle: FC<LoginGoogleProps> = ({
                         style={{ width: 24, height: 'auto' }}
                     />
                     <span className="text-s1 text-grey-700">
-                       {t("title")}
+                        {t("title")}
                     </span>
                 </>
             )}

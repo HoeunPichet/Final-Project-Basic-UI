@@ -1,5 +1,20 @@
 import { z } from "zod";
 
+//create function for take parameter  
+export const createLoginSchema = (t: (key: string) => string) => {
+  return z.object({
+    email: z
+      .string()
+      .min(1, t("emailRequired"))
+      .email(t("emailInvalid")),
+    password: z
+      .string()
+      .min(1, t("passwordRequired"))
+      .min(8, t("passwordMinLength"))
+      .max(20, t("passwordMaxLength")),
+  });
+};
+
 // Login Schema
 export const loginSchema = z.object({
   email: z
@@ -12,6 +27,25 @@ export const loginSchema = z.object({
     .min(8, "Password must have at least 8 characters")
     .max(20, "Password cannot exceed 20 characters"),
 });
+
+
+//new function
+export const createRegisterSchema = (t: (key: string) => string) => {
+  return z.object({
+    fullName: z.string()
+      .min(1, t("fullNameRequired"))
+      .max(50, t("fullNameMaxLength")),
+    email: z
+      .string()
+      .min(1, t("emailRequired"))
+      .email(t("emailInvalid")),
+    password: z
+      .string()
+      .min(1, t("passwordEmpty"))
+      .min(8, t("passwordMinLength"))
+      .max(20, t("passwordMaxLength")),
+  });
+};
 
 // Regular user registration schema
 export const registerSchema = z.object({
@@ -28,6 +62,30 @@ export const registerSchema = z.object({
     .min(8, "Password must have at least 8 characters")
     .max(20, "Password cannot exceed 20 characters"),
 });
+
+
+export const createRegistrationStep1Schema = (t: (key: string) => string) => {
+  return z.object({
+    museumName: z.string()
+      .min(1, t("museumNameRequired"))
+      .min(2, t("museumNameMinLength"))
+      .max(100, t("museumNameMaxLength")),
+    email: z
+      .string()
+      .min(1, t("emailRequired"))
+      .email(t("emailInvalid")),
+    password: z
+      .string()
+      .min(1, t("passwordRequired"))
+      .min(8, t("passwordMinLength"))
+      .max(20, t("passwordMaxLength"))
+      .regex(
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/,
+        t("passwordComplexity")
+      ),
+  });
+};
+ 
 
 // Museum Owner Registration Schemas - Step by Step
 export const museumRegistrationStep1Schema = z.object({
@@ -50,6 +108,7 @@ export const museumRegistrationStep1Schema = z.object({
     ),
 });
 
+// Museum Registration Step 2 Schema
 export const museumRegistrationStep2Schema = z.object({
   museumImage: z
     .any()
@@ -80,6 +139,15 @@ export const completeMuseumRegistrationSchema = museumRegistrationStep1Schema.me
   museumRegistrationStep2Schema
 );
 
+//new function
+export const createforgotPasswordSchema = (t: (key: string) => string) => {
+  return z.object({
+    email: z
+    .string()
+    .min(1, t("emailRequired"))
+    .email(t("emailInvalid")),
+  })
+}
 // Password reset schemas
 export const forgotPasswordSchema = z.object({
   email: z

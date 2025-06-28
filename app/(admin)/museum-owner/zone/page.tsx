@@ -11,13 +11,18 @@ import { Plus } from 'lucide-react';
 import Link from 'next/link';
 import React, { JSX, Suspense } from 'react'
 import { ZoneSkeleton } from './_components/zone-skeleton';
+import { getSession } from '@/utils/session';
+import Approval from '@/components/feature/admin-approval/approval';
 
 export default async function ZonePage({ searchParams }: PageProps): Promise<JSX.Element> {
     const breadcrumbs = ["Home", "Zone"];
     const param = await searchParams;
     const suspenseKey = `${param?.category || ''}-${param?.page || '1'}-${param?.search || ''}`;
+    const session = await getSession();
+    if (session && !session.isApproved) {
+        return (<Approval />);
 
-
+    }
 
     return (
         <>

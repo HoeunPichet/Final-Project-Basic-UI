@@ -13,12 +13,12 @@ import { InputLocation } from "./input-location";
 import { toast } from "sonner";
 
 import {
-    museumRegistrationStep1Schema,
     museumRegistrationStep2Schema,
     type MuseumRegistrationStep1Data,
     type MuseumRegistrationStep2Data,
     type CompleteMuseumRegistrationData,
-    type LocationData
+    type LocationData,
+    createRegistrationStep1Schema
 } from "../_lib/validators";
 import { registerMuseumAction, registerMuseumWithImageAction, uploadMuseumImageAction } from "@/action/auth/logo-museum-action";
 import { useRouter } from "next/navigation";
@@ -32,6 +32,7 @@ interface RoleProps {
 
 export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
     const t = useTranslations("loginMuseumDetailPage")
+    const museumRegistrationStep1Schema = createRegistrationStep1Schema(t)
     const [currentStep, setCurrentStep] = useState(1);
     const [uploadedImageUrl, setUploadedImageUrl] = useState<string>("");
     const [isUploading, setIsUploading] = useState(false);
@@ -129,7 +130,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
 
                 // Call server action that uses your registration service
                 const result = await registerMuseumAction(registrationData);
-                console.log("result" , result)
+                console.log("result", result)
                 if (result?.data?.status === "CREATED") {
                     toast.success('message' in result && result.message ? result.message : "Museum registration completed successfully!");
 
@@ -252,14 +253,14 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                     {t("title")}
                 </h1>
                 <p className="text-p1 text-grey-900">
-                  {t("subtitle")}
+                    {t("subtitle")}
                 </p>
             </div>
 
             <fieldset className="flex flex-col gap-8 mt-5 relative z-10 w-full">
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="museumName">
-                     {t("label1")}
+                        {t("label1")}
                     </Label>
                     <Input
                         id="museumName"
@@ -277,7 +278,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
 
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="email">
-                      {t("label2")}
+                        {t("label2")}
                     </Label>
                     <Input
                         id="email"
@@ -295,7 +296,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
 
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="password">
-                       {t("label3")}
+                        {t("label3")}
                     </Label>
                     <Input
                         id="password"
@@ -319,7 +320,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                 <div className="flex flex-col w-full gap-5">
                     <div className="flex items-center justify-center gap-2">
                         <span className="text-gray-900">
-                           {t("already")}
+                            {t("already")}
                         </span>
                         <Link
                             href="/login"

@@ -21,7 +21,7 @@ type FavoriteMuseumComponentProps = {
 
 const FavoriteMuseum: React.FC<FavoriteMuseumComponentProps> = async ({ items }) => {
     const visitorId = await getVisitorId();
-
+    
     // Don't filter here - let the Favorite component handle the display state
     // The filtering should happen at the API level or parent component level
     const favoriteItems = items; // Remove the filter

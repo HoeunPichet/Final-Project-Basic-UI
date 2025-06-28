@@ -22,10 +22,12 @@ export type SessionResponse = {
             role: string;
         };
     };
+    isApproved:string;
     status?: string;
     timestamp?: string;
     id?: string;
     name?: string;
+    image?: string;
     museumId?: string;
     appUserRegister?: {
         userId?: string;

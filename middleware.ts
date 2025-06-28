@@ -135,14 +135,12 @@ function handleStrictAdminAccess(
     console.log(`❌ Unauthenticated attempt to access admin route: ${pathname}`)
     return redirectToLogin(req.nextUrl)
   }
-
   // ONLY ROLE_ADMIN can access admin routes
   if (userRole !== 'ROLE_ADMIN') {
     console.log(`🚫 BLOCKED: ${userRole} attempted to access admin route: ${pathname}`)
     const dashboardUrl = getRoleDashboard(userRole)
     return NextResponse.redirect(new URL(dashboardUrl, req.nextUrl))
   }
-
   console.log(`✅ Admin access granted: ${userRole} accessing ${pathname}`)
   return NextResponse.next()
 }
@@ -166,7 +164,6 @@ function handleStrictMuseumOwnerAccess(
     const dashboardUrl = getRoleDashboard(userRole)
     return NextResponse.redirect(new URL(dashboardUrl, req.nextUrl))
   }
-
   console.log(`✅ Museum Owner access granted: ${userRole} accessing ${pathname}`)
   return NextResponse.next()
 }
