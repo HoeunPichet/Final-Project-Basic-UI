@@ -39,7 +39,6 @@ const items = [
 export function AppSidebarVisitor() {
     const pathname = usePathname();
 
-
     // Function to check if a menu item is active
     const isActiveRoute = (itemUrl: string) => {
         // Normalize paths by removing trailing slashes
@@ -55,9 +54,9 @@ export function AppSidebarVisitor() {
     };
 
     return (
-        <Sidebar className="border-none rounded-md fixed top-0 left-0">
-            <SidebarContent className="mt-40">
-                <SidebarGroup className="flex flex-col justify-between h-full gap-3.5">
+        <Sidebar className="border-none rounded-md h-full bg-white shadow-sm" collapsible="icon">
+            <SidebarContent className="pt-4 pb-4 overflow-auto h-full">
+                <SidebarGroup className="flex flex-col justify-between h-full gap-3.5 sm:mt-0 md:mt-0 lg:mt-30">
                     <SidebarGroupContent>
                         <SidebarMenu>
                             {items
