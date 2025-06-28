@@ -8,7 +8,9 @@ import { QRCode } from './_components/qr-code';
 import Approval from '@/components/feature/admin-approval/approval';
 import { getSession } from '@/utils/session';
 
-export default async function TicketPage() {
+export default async function TicketPage({ searchParams }: {
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
 
     const breadcrumbs = ["Home", "Ticket"];
    const session = await getSession();
@@ -24,7 +26,7 @@ export default async function TicketPage() {
                     <PriceSlot />
                     <QRCode />
                 </div>
-                <TicketTable />
+                <TicketTable searchParams={searchParams} />
             </Maincard>
         </>
     )

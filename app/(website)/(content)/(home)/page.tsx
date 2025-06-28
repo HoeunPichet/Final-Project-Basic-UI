@@ -21,10 +21,10 @@ export default async function ExplorePage() {
             <Suspense fallback={<ExploreSkeleton />}>
                 <div className="grid w-full gap-12">
                     {/* Banner Section */}
-                    <section className="bg-white relative h-[32rem] overflow-hidden">
+                    <section className="bg-white relative lg:h-[32rem] overflow-hidden pd-screen pt-10 lg:pt-0">
                         <ParticlesComponent />
-                        <div className="absolute z-10 top-1/2 left-10 lg:left-1/10 -translate-y-1/2 flex flex-col gap-5">
-                            <h2 className="flex flex-col gap-2 text-grey-900 text-h1">
+                        <div className="lg:absolute z-10 top-1/2 left-10 lg:left-1/10 lg:-translate-y-1/2 flex flex-col gap-5">
+                            <h2 className="flex flex-col gap-2 text-grey-900 text-[2rem] sm:text-[3rem] font-bold leading-[3.25rem] sm:leading-[3.625rem]">
                                 <AnimatedSection>
                                     <p>{t("stepInto")}</p>
                                     <span>
@@ -52,8 +52,8 @@ export default async function ExplorePage() {
                                 </Link>
                             </AnimatedSection>
                         </div>
-                        <div className="absolute top-1/2 right-1/2 min-[880px]:right-1/10 -translate-y-1/2 translate-x-1/2 min-[880px]:translate-x-0 opacity-60 min-[880px]:opacity-100">
-                            <div className="w-96 h-[32rem]">
+                        <div className="lg:absolute top-1/2 right-1/2 lg:right-1/10 lg:-translate-y-1/2">
+                            <div className="w-4/5 lg:w-96 h-[26rem] lg:h-[32rem] mx-auto">
                                 <ViewArtifact src="/artifact/buddha-naga.glb" />
                             </div>
                         </div>
@@ -61,7 +61,7 @@ export default async function ExplorePage() {
 
                     <div className="container grid gap-12">
                         {/* Popular Museum Section */}
-                        <section className="flex flex-col gap-12 w-full pd-screen">
+                        <section className="flex flex-col gap-7 sm:gap-12 w-full pd-screen">
                             <div className="flex w-full items-center justify-between gap-5">
                                 <HeadingTitle
                                     titleKey="popularMuseum.title"
@@ -90,7 +90,7 @@ export default async function ExplorePage() {
                         </section>
 
                         {/* Museum Event Section */}
-                        <section className="flex flex-col gap-12 w-full pd-screen">
+                        <section className="flex flex-col gap-7 sm:gap-12 w-full pd-screen">
                             <div className="flex w-full items-center justify-between gap-5">
                                 <HeadingTitle
                                     titleKey="museumEvent.title"
