@@ -1,9 +1,7 @@
 // @/types/response.ts
 export type ApiResponse<T> = {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    error?: any;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    errors?: any;
+    error?: string | Record<string, unknown>;
+    errors?: string[] | Record<string, unknown>[];
     success?: boolean;
     message?: string;
     payload?: T;

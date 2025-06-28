@@ -4,7 +4,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { RightDrawer } from "@/components/layout/right-drawer";
 import Image from "next/image";
 import { getUserRole } from "@/utils/session";
-import DirectNotificationPermission from "@/components/feature/onesignal/DirectNotificationPermissionProps";
+import DirectNotificationPermission from "@/components/feature/onesignal/direct-notification-permission-props";
+import { NotificationProvider } from "@/components/feature/notification/notification-provider";
 
 export default async function DashboardLayout({
     children,
@@ -14,34 +15,40 @@ export default async function DashboardLayout({
     const role = await getUserRole();
 
     return (
-        <>
+        <NotificationProvider>
             {role == "ROLE_ADMIN" && (
-                <SidebarProvider>
-                    <AppSidebar />
-                    <main className="w-full">
-                        <div className="w-full flex justify-between py-5 items-center px-7">
-                            <SidebarTrigger />
-                            <div className="flex gap-8">
-                                <RightDrawer isAdmin={true} />
-                                <div className="inline-flex items-center gap-2">
-                                    <Avatar>
-                                        <AvatarImage src="https://github.com/shadcn.png" />
-                                        <AvatarFallback>CN</AvatarFallback>
-                                    </Avatar>
-                                    <h6 className="text-btn-sm">Super Admin</h6>
+                <>
+                    <SidebarProvider>
+                        <AppSidebar />
+                        <main className="w-full">
+                            <div className="w-full flex justify-between py-5 items-center px-7">
+                                <SidebarTrigger />
+                                <div className="flex gap-8">
+                                    <RightDrawer isAdmin={true} />
+                                    <div className="inline-flex items-center gap-2">
+                                        <Avatar>
+                                            <AvatarImage src="https://github.com/shadcn.png" />
+                                            <AvatarFallback>CN</AvatarFallback>
+                                        </Avatar>
+                                        <h6 className="text-btn-sm">
+                                            Super Admin
+                                        </h6>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <DirectNotificationPermission
-                            appId={process.env.NEXT_PUBLIC_ONESIGNAL_APP_ID!}
-                            userRole="ADMIN"
-                            showForRoles={["ADMIN"]}
-                            autoRequestDelay={3000}
-                        />
-                        {children}
-                    </main>
-                </SidebarProvider>
+                            <DirectNotificationPermission
+                                appId={
+                                    process.env.NEXT_PUBLIC_ONESIGNAL_APP_ID!
+                                }
+                                userRole="ADMIN"
+                                showForRoles={["ADMIN"]}
+                                autoRequestDelay={3000}
+                            />
+                            {children}
+                        </main>
+                    </SidebarProvider>
+                </>
             )}
             {role != "ROLE_ADMIN" && (
                 <div className="w-full h-screen flex flex-col gap-3 items-center justify-center">
@@ -61,6 +68,6 @@ export default async function DashboardLayout({
                     />
                 </div>
             )}
-        </>
+        </NotificationProvider>
     );
 }

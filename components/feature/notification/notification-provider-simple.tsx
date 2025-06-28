@@ -4,6 +4,18 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import { useNotificationsSimple, Notification } from "@/hooks/use-notifications-simple";
 import { useSession } from "next-auth/react";
 
+interface SessionUser {
+    payload?: {
+        token?: string;
+    };
+    accessToken?: string;
+}
+
+interface ExtendedSession {
+    user?: SessionUser;
+    accessToken?: string;
+}
+
 interface NotificationContextType {
     unreadCount: number;
     notifications: Notification[];
@@ -46,17 +58,18 @@ function NotificationProviderContent({ children }: NotificationProviderProps) {
         }
         
         if (status === "authenticated") {
+            const extendedSession = session as ExtendedSession;
             // Try different possible token locations based on auth structure
             const token = 
-                session?.user?.payload?.token || // From credentials login
-                (session as any)?.accessToken || // From session accessToken
-                session?.user?.accessToken; // Alternative location
+                extendedSession.user?.payload?.token || // From credentials login
+                extendedSession.accessToken || // From session accessToken
+                extendedSession.user?.accessToken; // Alternative location
             
             console.log("NotificationProvider: Token found:", token ? "Yes" : "No");
             console.log("NotificationProvider: Token location:", 
-                session?.user?.payload?.token ? 'payload.token' : 
-                (session as any)?.accessToken ? 'session.accessToken' : 
-                session?.user?.accessToken ? 'user.accessToken' : 'none'
+                extendedSession.user?.payload?.token ? 'payload.token' : 
+                extendedSession.accessToken ? 'session.accessToken' : 
+                extendedSession.user?.accessToken ? 'user.accessToken' : 'none'
             );
             
             if (token) {

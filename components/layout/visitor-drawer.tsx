@@ -6,15 +6,15 @@ import {
     SheetTitle,
     SheetTrigger,
 } from "@/components/ui/sheet"
-import { NotificationBing, SmsStar } from "iconsax-reactjs";
-import { FC } from "react";
-import { NotificationProvider } from "@/components/feature/notification/notification-provider";
+import { NotificationBing } from "iconsax-reactjs";
+import { FC, useState } from "react";
 import { NotificationStatus } from "@/components/feature/notification/notification-status";
-import { NotificationList } from "@/components/feature/notification/notification-list";
+import { VisitorNotification } from "@/components/feature/card/visitor-notification";
 import { useNotificationContext } from "@/components/feature/notification/notification-provider";
 
 function VisitorNotificationContent() {
     const { unreadCount } = useNotificationContext();
+    const [isRead, setIsRead] = useState(false);
 
     return (
         <Sheet>
@@ -31,11 +31,11 @@ function VisitorNotificationContent() {
             <SheetContent className="py-5 max-w-9/10 min-[450px]:max-w-sm sm:max-w-md w-full [&>button]:hidden rounded-tl-md rounded-bl-md">
                 <SheetHeader className="p-0">
                     <SheetTitle className="sr-only">Notifications</SheetTitle>
-                    <NotificationStatus />
+                    <NotificationStatus onMarkAllAsRead={() => setIsRead(true)} />
                 </SheetHeader>
 
                 <div className="mt-4">
-                    <NotificationList maxHeight="max-h-[60vh]" />
+                    <VisitorNotification mark={isRead} />
                 </div>
             </SheetContent>
         </Sheet>
@@ -43,9 +43,5 @@ function VisitorNotificationContent() {
 }
 
 export const VisitorDrawer: FC = () => {
-    return (
-        <NotificationProvider>
-            <VisitorNotificationContent />
-        </NotificationProvider>
-    );
+    return <VisitorNotificationContent />;
 }

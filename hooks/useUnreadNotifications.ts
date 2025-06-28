@@ -29,7 +29,7 @@ export function useUnreadNotifications(jwtToken: string) {
 
         stompClient.activate();
 
-        // CLEANUP: just return a function, not an async function or a Promise!
+        // CLEANUP: just return a function, not an async fun    ction or a Promise!
         return () => {
             stompClient.deactivate();
         };

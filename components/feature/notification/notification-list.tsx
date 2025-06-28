@@ -3,6 +3,8 @@
 import { useNotificationContext } from "./notification-provider";
 import { Notification } from "@/hooks/use-notifications";
 import { ProfileCircle, Warning2, Ticket, ArchiveAdd, TickCircle, HeartTick, ShopAdd, NotificationBing } from "iconsax-reactjs";
+import { useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 
 interface NotificationListProps {
     className?: string;
@@ -38,12 +40,21 @@ function NotificationItem({ notification, onMarkAsRead }: {
     notification: Notification; 
     onMarkAsRead: (id: number) => void;
 }) {
+    const router = useRouter();
+    const handleClick = () => {
+        if (!notification.isRead) {
+            onMarkAsRead(notification.id);
+        }
+        if (notification.redirectLink) {
+            router.push(notification.redirectLink);
+        }
+    };
     return (
         <div 
             className={`px-6 py-4 rounded border-b border-b-grey-100 relative cursor-pointer transition-colors duration-200 hover:bg-grey-50 ${
                 !notification.isRead ? "bg-grey-50" : ""
             }`}
-            onClick={() => !notification.isRead && onMarkAsRead(notification.id)}
+            onClick={handleClick}
         >
             {/* Unread indicator */}
             {!notification.isRead && (
@@ -77,9 +88,23 @@ export function NotificationList({ className = "", maxHeight = "max-h-screen" }:
         notifications, 
         isLoading, 
         error, 
+        isConnected,
         markAsRead,
-        fetchRecentNotifications 
+        fetchRecentNotifications,
+        subscribeToAllNotifications
     } = useNotificationContext();
+
+    const hasRequestedRef = useRef(false);
+
+    // Auto-request notifications when connected (only once)
+    useEffect(() => {
+        if (isConnected && notifications.length === 0 && !hasRequestedRef.current) {
+            console.log("🔄 Auto-requesting notifications...");
+            hasRequestedRef.current = true;
+            fetchRecentNotifications();
+            subscribeToAllNotifications();
+        }
+    }, [isConnected, notifications.length]); // Removed function dependencies
 
     if (isLoading) {
         return (
@@ -107,12 +132,28 @@ export function NotificationList({ className = "", maxHeight = "max-h-screen" }:
                     <Warning2 size={48} />
                 </div>
                 <p className="text-grey-600 text-center mb-4">{error}</p>
+                <div className="flex flex-col gap-2 text-sm text-grey-500">
+                    <p>Connection Status: {isConnected ? 'Connected' : 'Disconnected'}</p>
+                    <p>Try refreshing the page or check your connection.</p>
+                </div>
                 <button 
                     onClick={fetchRecentNotifications}
-                    className="px-4 py-2 bg-primary-700 text-white rounded-md hover:bg-primary-800 transition-colors"
+                    className="px-4 py-2 bg-primary-700 text-white rounded-md hover:bg-primary-800 transition-colors mt-4"
                 >
                     Retry
                 </button>
+            </div>
+        );
+    }
+
+    if (!isConnected) {
+        return (
+            <div className={`flex flex-col items-center justify-center p-8 ${className}`}>
+                <div className="text-orange-500 mb-4">
+                    <Warning2 size={48} />
+                </div>
+                <p className="text-grey-600 text-center mb-4">Connecting to notification service...</p>
+                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary-700"></div>
             </div>
         );
     }
@@ -124,6 +165,7 @@ export function NotificationList({ className = "", maxHeight = "max-h-screen" }:
                     <NotificationBing size={48} />
                 </div>
                 <p className="text-grey-600 text-center">No notifications yet</p>
+                <p className="text-grey-500 text-sm mt-2">You're all caught up!</p>
             </div>
         );
     }

@@ -324,11 +324,25 @@ export default async function RootLayout({
                 {/* DNS prefetch for performance */}
                 <link rel="dns-prefetch" href="https://www.google-analytics.com" />
 
+                {/* OneSignal Configuration - Prevent Auto-Init */}
+                <script
+                    dangerouslySetInnerHTML={{
+                        __html: `
+                            window.OneSignal = window.OneSignal || [];
+                            window.OneSignal.push(function() {
+                                console.log("🔔 OneSignal SDK loaded, preventing auto-initialization");
+                            });
+                        `
+                    }}
+                />
+
                 {/* OneSignal SDK */}
                 <script
                     src="https://cdn.onesignal.com/sdks/OneSignalSDK.js"
                     async
                     defer
+                    data-init="false"
+                    data-auto-init="false"
                 />
 
                 {/* Enhanced structured data */}

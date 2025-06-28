@@ -1,109 +1,158 @@
-import { ProfileCircle, Warning2 } from "iconsax-reactjs";
+"use client";
 
-type NotificationProps = {
-    id: number;
-    title: string;
-    description: string;
-    time: string;
-    type: string;
-    isRead: boolean;
-}
-
-const notificationData: NotificationProps[] = [
-    {
-        id: 1,
-        title: "Suspicious Activity Detected",
-        description: "Multiple failed login attempts detected on admin account.",
-        time: "Just now",
-        type: "warning",
-        isRead: false
-    },
-    {
-        id: 2,
-        title: "New Museum Registration",
-        description: "A new museum owner has registered and is awaiting approval.",
-        time: "Just now",
-        type: "new",
-        isRead: true
-    },
-    {
-        id: 3,
-        title: "Suspicious Activity Detected",
-        description: "Multiple failed login attempts detected on admin account.",
-        time: "Just now",
-        type: "warning",
-        isRead: false
-    },
-    {
-        id: 4,
-        title: "New Museum Registration",
-        description: "A new museum owner has registered and is awaiting approval.",
-        time: "Just now",
-        type: "new",
-        isRead: true
-    },
-    {
-        id: 5,
-        title: "Suspicious Activity Detected",
-        description: "Multiple failed login attempts detected on admin account.",
-        time: "Just now",
-        type: "warning",
-        isRead: false
-    },
-    {
-        id: 6,
-        title: "New Museum Registration",
-        description: "A new museum owner has registered and is awaiting approval.",
-        time: "Just now",
-        type: "new",
-        isRead: false
-    },
-    {
-        id: 7,
-        title: "Suspicious Activity Detected",
-        description: "Multiple failed login attempts detected on admin account.",
-        time: "Just now",
-        type: "warning",
-        isRead: false
-    },
-    {
-        id: 8,
-        title: "New Museum Registration",
-        description: "A new museum owner has registered and is awaiting approval.",
-        time: "Just now",
-        type: "new",
-        isRead: false
-    },
-];
+import { ProfileCircle, Warning2, NotificationBing } from "iconsax-reactjs";
+import { useNotificationContext } from "@/components/feature/notification/notification-provider";
+import { useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 
 export const AdminNotification: React.FC<{ mark: boolean }> = ({ mark }) => {
-    const items: NotificationProps[] = [];
-    Array.from(notificationData).forEach(item => {
-        if (mark) {
-            item.isRead = true;
-            items.push(item);
-        } else {
-            items.push(item);
+    const { 
+        notifications, 
+        isLoading, 
+        error, 
+        isConnected,
+        markAsRead,
+        fetchRecentNotifications,
+        subscribeToAllNotifications
+    } = useNotificationContext();
+    const router = useRouter();
+    const hasRequestedRef = useRef(false);
+
+    // Auto-request notifications when connected (only once)
+    useEffect(() => {
+        if (isConnected && notifications.length === 0 && !hasRequestedRef.current) {
+            console.log("🔄 Auto-requesting admin notifications...");
+            hasRequestedRef.current = true;
+            fetchRecentNotifications();
+            subscribeToAllNotifications();
         }
-    })
+    }, [isConnected, notifications.length]); // Removed function dependencies
+
+    // Mark all as read when mark prop changes
+    useEffect(() => {
+        if (mark && notifications.length > 0) {
+            notifications.forEach(notification => {
+                if (!notification.isRead) {
+                    markAsRead(notification.id);
+                }
+            });
+        }
+    }, [mark, notifications, markAsRead]);
+
+    const handleNotificationClick = async (notification: any) => {
+        try {
+            console.log("🖱️ Clicking notification:", notification.id, notification.title);
+            
+            if (!notification.isRead) {
+                console.log("📝 Marking notification as read:", notification.id);
+                await markAsRead(notification.id);
+                console.log("✅ Notification marked as read successfully");
+            } else {
+                console.log("ℹ️ Notification already read");
+            }
+            
+            if (notification.redirectLink) {
+                console.log("🔗 Redirecting to:", notification.redirectLink);
+                router.push(notification.redirectLink);
+            } else {
+                console.log("ℹ️ No redirect link provided");
+            }
+        } catch (error) {
+            console.error("❌ Error handling notification click:", error);
+        }
+    };
+
+    if (isLoading) {
+        return (
+            <div className="grid w-full px-5 gap-1 max-h-screen overflow-auto hidden-scroll">
+                {[...Array(5)].map((_, index) => (
+                    <div key={`loading-skeleton-${index}`} className="px-6 py-4 rounded border-b border-b-grey-100 animate-pulse">
+                        <div className="flex items-center gap-5">
+                            <div className="w-6 h-6 bg-grey-200 rounded"></div>
+                            <div className="flex flex-col gap-2 flex-1">
+                                <div className="h-4 bg-grey-200 rounded w-3/4"></div>
+                                <div className="h-3 bg-grey-200 rounded w-full"></div>
+                                <div className="h-3 bg-grey-200 rounded w-1/2"></div>
+                            </div>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        );
+    }
+
+    if (error) {
+        return (
+            <div className="flex flex-col items-center justify-center p-8">
+                <div className="text-red-500 mb-4">
+                    <Warning2 size={48} />
+                </div>
+                <p className="text-grey-600 text-center mb-4">{error}</p>
+                <div className="flex flex-col gap-2 text-sm text-grey-500">
+                    <p>Connection Status: {isConnected ? 'Connected' : 'Disconnected'}</p>
+                </div>
+            </div>
+        );
+    }
+
+    if (!isConnected) {
+        return (
+            <div className="flex flex-col items-center justify-center p-8">
+                <div className="text-orange-500 mb-4">
+                    <Warning2 size={48} />
+                </div>
+                <p className="text-grey-600 text-center mb-4">Connecting to notification service...</p>
+                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary-700"></div>
+            </div>
+        );
+    }
+
+    if (notifications.length === 0) {
+        return (
+            <div className="flex flex-col items-center justify-center p-8">
+                <div className="text-grey-400 mb-4">
+                    <NotificationBing size={48} />
+                </div>
+                <p className="text-grey-600 text-center">No notifications yet</p>
+                <p className="text-grey-500 text-sm mt-2">You're all caught up!</p>
+            </div>
+        );
+    }
 
     return (
         <div className="grid w-full px-5 gap-1 max-h-screen overflow-auto hidden-scroll">
-            {items && items.map(item => (
-                <div key={item.id} className={`px-6 py-4 rounded border-b border-b-grey-100 relative ${!item.isRead ? "bg-grey-50" : ""}`}>
-                    {!item.isRead && <div className="absolute top-0 left-0 w-1 rounded-tl rounded-bl h-full bg-primary-700"></div>}
-                    {!item.isRead && <div className="absolute top-3 right-3 w-2.5 h-2.5 rounded-full bg-primary-700"></div>}
-                    <div className="flex items-center w-full gap-5">
-                        {item.type == "new" && (<ProfileCircle size={22} className="[&>*]:stroke-primary-700 shrink-0" />)}
-                        {item.type == "warning" && (<Warning2 size={22} className="[&>*]:stroke-primary-700 shrink-0" />)}
-                        <div className="flex flex-col gap-1">
-                            <p className="text-p2 line-clamp-1">{item.title}</p>
-                            <p className="text-p3 text-grey-900 line-clamp-2">{item.description}</p>
-                            <p className="text-c2 text-grey-500">{item.time}</p>
+            {notifications.map((notification) => (
+                <div 
+                    key={notification.id} 
+                    className={`px-6 py-4 rounded border-b border-b-grey-100 relative cursor-pointer transition-colors duration-200 hover:bg-grey-50 ${
+                        !notification.isRead ? "bg-grey-50" : ""
+                    }`}
+                    onClick={() => handleNotificationClick(notification)}
+                >
+                    {/* Unread indicator */}
+                    {!notification.isRead && (
+                        <>
+                            <div className="absolute top-0 left-0 w-1 rounded-tl rounded-bl h-full bg-primary-700"></div>
+                            <div className="absolute top-3 right-3 w-2.5 h-2.5 rounded-full bg-primary-700"></div>
+                        </>
+                    )}
+                    
+                    <div className="flex items-center gap-5">
+                        <ProfileCircle size={22} className="[&>*]:stroke-primary-700 shrink-0" />
+                        <div className="flex flex-col gap-1 flex-1">
+                            <p className="text-p2 line-clamp-1 font-medium">
+                                {notification.title}
+                            </p>
+                            <p className="text-p3 text-grey-900 line-clamp-2">
+                                {notification.description}
+                            </p>
+                            <p className="text-c2 text-grey-500">
+                                {notification.time}
+                            </p>
                         </div>
                     </div>
                 </div>
             ))}
         </div>
     );
-}
+};

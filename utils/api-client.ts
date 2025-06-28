@@ -40,8 +40,10 @@ export const apiRequestClient = async <T>(
     if (!endpoint.startsWith('/')) {
         endpoint = '/' + endpoint;
     }
+    // Remove double slashes (except after http(s):)
+    const url = (API_BASE_URL + endpoint).replace(/([^:]\/)\/+/, '$1/');
     
-    console.log('🌐 API Request:', `${API_BASE_URL}${endpoint}`);
+    console.log('🌐 API Request:', url);
     console.log('Method:', method);
     console.log('Options:', fetchOptions);
     
@@ -69,7 +71,7 @@ export const apiRequestClient = async <T>(
     }
     
     try {
-        const response = await fetch(`${API_BASE_URL}${endpoint}`, options);
+        const response = await fetch(url, options);
         
         console.log('Response status:', response.status);
         console.log('Response headers:', Object.fromEntries(response.headers.entries()));
@@ -84,6 +86,9 @@ export const apiRequestClient = async <T>(
         console.log('Response data:', data);
         return data;
     } catch (err) {
+        if (err instanceof TypeError && err.message === 'Failed to fetch') {
+            console.error('❌ Network error or CORS issue. Check if backend is running and CORS is configured.');
+        }
         console.error('API request failed:', err);
         // Handle errors consistently
         const errorMessage =

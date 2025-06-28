@@ -1,39 +1,172 @@
-import { HeartTick, ShopAdd, Warning2 } from "iconsax-reactjs";
+"use client";
 
-type NotificationProps = {
-    id: number;
-    name: string;
-    text: string;
-    time: string;
-    type: string;
-    isRead: boolean;
-}
+import { HeartTick, ShopAdd, Warning2, NotificationBing } from "iconsax-reactjs";
+import { useNotificationContext } from "@/components/feature/notification/notification-provider";
+import { useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 
-export const VisitorNotification: React.FC<{ items: NotificationProps[] }> = ({ items }) => {
+export const VisitorNotification: React.FC<{ mark: boolean }> = ({ mark }) => {
+    const { 
+        notifications, 
+        isLoading, 
+        error, 
+        isConnected,
+        markAsRead,
+        fetchRecentNotifications,
+        subscribeToAllNotifications
+    } = useNotificationContext();
+
+    const hasRequestedRef = useRef(false);
+    const router = useRouter();
+
+    // Auto-request notifications when connected (only once)
+    useEffect(() => {
+        if (isConnected && notifications.length === 0 && !hasRequestedRef.current) {
+            console.log("🔄 Auto-requesting visitor notifications...");
+            hasRequestedRef.current = true;
+            fetchRecentNotifications();
+            subscribeToAllNotifications();
+        }
+    }, [isConnected, notifications.length]); // Removed function dependencies
+
+    // Mark all as read when mark prop changes
+    useEffect(() => {
+        if (mark && notifications.length > 0) {
+            notifications.forEach(notification => {
+                if (!notification.isRead) {
+                    markAsRead(notification.id);
+                }
+            });
+        }
+    }, [mark, notifications, markAsRead]);
+
+    const handleNotificationClick = async (notification: any) => {
+        try {
+            console.log("🖱️ Clicking visitor notification:", notification.id, notification.title);
+            
+            if (!notification.isRead) {
+                console.log("📝 Marking visitor notification as read:", notification.id);
+                await markAsRead(notification.id);
+                console.log("✅ Visitor notification marked as read successfully");
+            } else {
+                console.log("ℹ️ Visitor notification already read");
+            }
+            
+            if (notification.redirectLink) {
+                console.log("🔗 Redirecting visitor to:", notification.redirectLink);
+                router.push(notification.redirectLink);
+            } else {
+                console.log("ℹ️ No redirect link provided for visitor");
+            }
+        } catch (error) {
+            console.error("❌ Error handling visitor notification click:", error);
+        }
+    };
+
+    const getNotificationIcon = (type: string) => {
+        switch (type) {
+            case "register":
+                return <ShopAdd size={22} className="[&>*]:stroke-primary-700 shrink-0" />;
+            case "warning":
+                return <Warning2 size={22} className="[&>*]:stroke-primary-700 shrink-0" />;
+            case "event":
+                return <HeartTick size={22} className="[&>*]:stroke-primary-700 shrink-0" />;
+            default:
+                return <ShopAdd size={22} className="[&>*]:stroke-primary-700 shrink-0" />;
+        }
+    };
+
+    if (isLoading) {
+        return (
+            <div className="grid w-full px-5 gap-1 max-h-screen overflow-auto hidden-scroll">
+                {[...Array(5)].map((_, index) => (
+                    <div key={`loading-skeleton-${index}`} className="px-6 py-4 rounded border-b border-b-grey-100 animate-pulse">
+                        <div className="flex items-center gap-5">
+                            <div className="w-6 h-6 bg-grey-200 rounded"></div>
+                            <div className="flex flex-col gap-2 flex-1">
+                                <div className="h-4 bg-grey-200 rounded w-3/4"></div>
+                                <div className="h-3 bg-grey-200 rounded w-full"></div>
+                                <div className="h-3 bg-grey-200 rounded w-1/2"></div>
+                            </div>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        );
+    }
+
+    if (error) {
+        return (
+            <div className="flex flex-col items-center justify-center p-8">
+                <div className="text-red-500 mb-4">
+                    <Warning2 size={48} />
+                </div>
+                <p className="text-grey-600 text-center mb-4">{error}</p>
+                <div className="flex flex-col gap-2 text-sm text-grey-500">
+                    <p>Connection Status: {isConnected ? 'Connected' : 'Disconnected'}</p>
+                </div>
+            </div>
+        );
+    }
+
+    if (!isConnected) {
+        return (
+            <div className="flex flex-col items-center justify-center p-8">
+                <div className="text-orange-500 mb-4">
+                    <Warning2 size={48} />
+                </div>
+                <p className="text-grey-600 text-center mb-4">Connecting to notification service...</p>
+                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary-700"></div>
+            </div>
+        );
+    }
+
+    if (notifications.length === 0) {
+        return (
+            <div className="flex flex-col items-center justify-center p-8">
+                <div className="text-grey-400 mb-4">
+                    <NotificationBing size={48} />
+                </div>
+                <p className="text-grey-600 text-center">No notifications yet</p>
+                <p className="text-grey-500 text-sm mt-2">You're all caught up!</p>
+            </div>
+        );
+    }
 
     return (
         <div className="grid w-full px-5 gap-1 max-h-screen overflow-auto hidden-scroll">
-            {items && items.map(item => (
-                <div key={item.id} className={`px-6 py-4 rounded border-b border-b-grey-100 relative ${!item.isRead ? "bg-grey-50" : ""}`}>
-                    {!item.isRead && <div className="absolute top-0 left-0 w-1 h-full rounded-tl rounded-bl bg-primary-700"></div>}
-                    {!item.isRead && <div className="absolute top-3 right-3 w-2.5 h-2.5 rounded-full bg-primary-700"></div>}
+            {notifications.map((notification) => (
+                <div 
+                    key={notification.id} 
+                    className={`px-6 py-4 rounded border-b border-b-grey-100 relative cursor-pointer transition-colors duration-200 hover:bg-grey-50 ${
+                        !notification.isRead ? "bg-grey-50" : ""
+                    }`}
+                    onClick={() => handleNotificationClick(notification)}
+                >
+                    {/* Unread indicator */}
+                    {!notification.isRead && (
+                        <>
+                            <div className="absolute top-0 left-0 w-1 rounded-tl rounded-bl h-full bg-primary-700"></div>
+                            <div className="absolute top-3 right-3 w-2.5 h-2.5 rounded-full bg-primary-700"></div>
+                        </>
+                    )}
+                    
                     <div className="flex items-center gap-5">
-                        {item.type == "register" && (<ShopAdd size={22} className="[&>*]:stroke-primary-700 shrink-0" />)}
-                        {item.type == "warning" && (<Warning2 size={22} className="[&>*]:stroke-primary-700 shrink-0" />)}
-                        {item.type == "event" && (<HeartTick size={22} className="[&>*]:stroke-primary-700 shrink-0" />)}
-                        <div className="flex flex-col gap-3">
-                            <div className="inline text-grey-900">
-                                <span className="text-s2">{item.name}</span>
-                                {item.type == "register" && (<span className="text-p1"> was registered in </span>)}
-                                {item.type == "warning" && (<span className="text-p1"> visit is due in </span>)}
-                                {item.type == "event" && (<span className="text-p1"> has hosted a </span>)}
-                                <span className="text-s2">{item.text}</span>
-                            </div>
-                            <span className="text-c2 text-grey-500">{item.time}</span>
+                        {getNotificationIcon(notification.type)}
+                        <div className="flex flex-col gap-1 flex-1">
+                            <p className="text-p2 line-clamp-1 font-medium">
+                                {notification.title}
+                            </p>
+                            <p className="text-p3 text-grey-900 line-clamp-2">
+                                {notification.description}
+                            </p>
+                            <p className="text-c2 text-grey-500">
+                                {notification.time}
+                            </p>
                         </div>
                     </div>
                 </div>
             ))}
         </div>
     );
-}
+}; 

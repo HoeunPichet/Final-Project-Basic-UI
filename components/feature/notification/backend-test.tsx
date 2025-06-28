@@ -9,15 +9,26 @@ interface BackendTestProps {
     show?: boolean;
 }
 
+interface TestResult {
+    success: boolean;
+    data?: unknown;
+    error?: string;
+    timestamp: string;
+}
+
+interface TestResults {
+    [key: string]: TestResult;
+}
+
 export function BackendTest({ show = false }: BackendTestProps) {
-    const [results, setResults] = useState<Record<string, any>>({});
+    const [results, setResults] = useState<TestResults>({});
     const [isLoading, setIsLoading] = useState<Record<string, boolean>>({});
 
-    const testEndpoint = async (name: string, endpoint: string, method: string = "GET", body?: any) => {
+    const testEndpoint = async (name: string, endpoint: string, method: string = "GET", body?: Record<string, unknown>) => {
         setIsLoading(prev => ({ ...prev, [name]: true }));
         try {
             const response = await apiRequest(endpoint, {
-                method: method as any,
+                method: method as "GET" | "POST" | "PUT" | "DELETE" | "PATCH",
                 body: body
             });
             setResults(prev => ({ 
@@ -47,6 +58,7 @@ export function BackendTest({ show = false }: BackendTestProps) {
             testEndpoint("Unread Count", "/notification/realtime/count"),
             testEndpoint("Recent Notifications", "/notification/realtime/recent"),
             testEndpoint("Mark All Read", "/notification", "PATCH", { markAllAsRead: true }),
+            testEndpoint("Mark Individual Read", "/notification/1", "PATCH", { isRead: true }),
         ]);
     };
 
@@ -107,6 +119,15 @@ export function BackendTest({ show = false }: BackendTestProps) {
                                 disabled={isLoading["Mark All Read"]}
                             >
                                 {isLoading["Mark All Read"] ? "Testing..." : "Test Mark All Read"}
+                            </Button>
+                            
+                            <Button 
+                                onClick={() => testEndpoint("Mark Individual Read", "/notification/1", "PATCH", { isRead: true })}
+                                variant="outline"
+                                size="sm"
+                                disabled={isLoading["Mark Individual Read"]}
+                            >
+                                {isLoading["Mark Individual Read"] ? "Testing..." : "Test Mark Individual Read"}
                             </Button>
                         </div>
                     </div>

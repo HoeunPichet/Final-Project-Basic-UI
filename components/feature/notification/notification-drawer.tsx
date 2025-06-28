@@ -10,7 +10,6 @@ import {
 import { NotificationBadge } from "./notification-badge";
 import { NotificationStatus } from "./notification-status";
 import { NotificationList } from "./notification-list";
-import { useNotificationContext } from "./notification-provider";
 
 interface NotificationDrawerProps {
     className?: string;
@@ -23,7 +22,6 @@ export function NotificationDrawer({
     maxHeight = "max-h-[70vh]",
     showConnectionStatus = true
 }: NotificationDrawerProps) {
-    const { unreadCount } = useNotificationContext();
 
     return (
         <Sheet>

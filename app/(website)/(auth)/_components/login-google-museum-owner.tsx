@@ -6,7 +6,6 @@ import { signIn } from "next-auth/react";
 import { toast } from "sonner";
 import LoadingForm from "@/components/feature/loading/loading-form";
 import loadingImageGrey from "../../../../public/loading/loading-grey.svg";
-import { getTranslations } from "next-intl/server";
 import { useTranslations } from "use-intl";
 
 interface LoginGoogleProps {
