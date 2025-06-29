@@ -1,9 +1,8 @@
-import { SidebarProvider } from "@/components/ui/sidebar";
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebarVisitor } from "@/components/ui/app-sidebar-visitor";
 import { VisitorHeader } from "@/components/layout/visitor-header";
 import { getUserRole } from "@/utils/session";
 import NotFoundPage from "@/app/not-found";
-
 
 export default async function DashboardVisitorLayout({
     children,
@@ -24,10 +23,14 @@ export default async function DashboardVisitorLayout({
                     <div className="flex-1 flex">
                         <SidebarProvider>
                             <AppSidebarVisitor />
-                            <main className="flex-1 min-h-0">
+                            <main className="flex-1 min-h-0 w-full">
+                                {/* Mobile sidebar trigger - only visible on mobile */}
+                                <div className="lg:hidden p-4">
+                                    <SidebarTrigger />
+                                </div>
                                 {/* Main content area with responsive padding */}
-                                <div className="container h-full p-3 sm:p-4 md:p-6 lg:p-5 bg-[#F6F7FA]">
-                                    <section className='bg-white p-6 rounded-[10px]'>
+                                <div className="h-full p-2 sm:p-3 md:p-4 lg:p-6 bg-[#F6F7FA]">
+                                    <section className='bg-white p-3 sm:p-4 md:p-6 rounded-[10px] h-full overflow-auto'>
                                         {children}
                                     </section>
                                 </div>
