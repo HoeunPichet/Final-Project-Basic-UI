@@ -13,6 +13,7 @@ import { apiRequest } from "@/utils/api";
 import { ApiResponse } from "@/types/response";
 import defaultimage from "../../public/profile/default.jpg";
 import { getSession, getVisitorId } from "@/utils/session";
+
 interface VisitorHeaderProps {
     sticky?: boolean;
 }
