@@ -1,6 +1,4 @@
 import Innercard from "@/components/feature/card/inner-card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Call, Location, Message, Timer1 } from "iconsax-reactjs";
 import { FC } from "react";
 import { ConfirmApproval } from "./confirm-approval";
@@ -9,6 +7,7 @@ import { Museum } from "@/types/museum";
 import { SmartImage } from "@/components/feature/fallback/smart-image";
 import { formatDate, formatPhoneNumber } from "@/utils/format";
 import { MarkMap } from "@/components/feature/lib/mark-map";
+import { SendMessage } from "./send-message";
 
 type MuseumRequestProps = {
     museum: Museum | null;
@@ -80,18 +79,7 @@ export const MuseumRequest: FC<MuseumRequestProps> = ({ museum }) => {
                         </div>
                     </Innercard>
                     {/* Message to Museum */}
-                    <Innercard className="space-y-5">
-                        <h5 className="text-s1 text-grey-900">
-                            Message to Museum
-                        </h5>
-                        <Input placeholder="Send direct message to museum" />
-                        <div className="ml-auto">
-                            <Button>
-                                <Message size={24} color="#fff" />
-                                Send Message
-                            </Button>
-                        </div>
-                    </Innercard>
+                    <SendMessage museumEmail={museum?.appUserRegister?.email} museumName={museum?.name}/>
                 </div>
                 <div className="col-span-2 grid gap-7 content-start">
                     {/* Contact Information */}

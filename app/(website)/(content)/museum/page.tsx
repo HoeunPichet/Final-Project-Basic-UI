@@ -16,10 +16,10 @@ export default function MuseumPage({ searchParams }: PageProps): JSX.Element {
                 <div className="absolute top-0 left-0 z-10 w-full h-full bg-black/30"></div>
                 <div className="absolute z-20 top-1/2 left-1/2 -translate-1/2 flex flex-col gap-6 items-center p-5 w-full">
                     <AnimatedSection animation="fade-up">
-                        <h1 className="text-h1 drop-shadow-500 text-white text-center">{t("exploreCollection")}</h1>
+                        <h1 className="text-3xl sm:text-5xl font-bold drop-shadow-500 text-white text-center">{t("exploreCollection")}</h1>
                     </AnimatedSection>
                     <AnimatedSection animation="fade-up" delay={200}>
-                        <p className="text-h5 drop-shadow-500 text-white text-center max-w-3xl">{t("express")}</p>
+                        <p className="text-h5 font-medium drop-shadow-500 text-white text-center max-w-3xl">{t("express")}</p>
                     </AnimatedSection>
                 </div>
             </section >
