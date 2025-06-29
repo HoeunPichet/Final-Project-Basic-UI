@@ -3,6 +3,7 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /museum-owner/
+Disallow: /profile/
 
 # Host
 Host: https://www.selamonty.art

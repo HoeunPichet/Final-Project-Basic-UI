@@ -9,12 +9,13 @@ module.exports = {
     changefreq: "daily",
     priority: 0.7,
     sitemapSize: 5000,
-    exclude: ["/admin/**", "/museum-owner/**"], // add any private routes here
+    exclude: ["/admin/**", "/museum-owner/**", "/profile/**"], // add any private routes here
     robotsTxtOptions: {
         policies: [
             {
                 userAgent: "*",
                 allow: "/",
+                disallow: ["/admin/", "/museum-owner/", "/profile/"],
             },
         ],
     },
