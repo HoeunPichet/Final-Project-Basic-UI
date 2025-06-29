@@ -359,6 +359,8 @@ export default async function RootLayout({
                 <link rel="preconnect" href="https://www.google-analytics.com" />
                 <link rel="preconnect" href="https://www.googletagmanager.com" />
 
+                <meta name="google-site-verification" content={process.env.GOOGLE_VERIFICATION_CODE} />
+
                 {/* DNS prefetch for additional performance */}
                 <link rel="dns-prefetch" href="https://www.google-analytics.com" />
                 <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
