@@ -207,18 +207,6 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                         )}
                     </Innercard>
                     {/* Message to Museum */}
-                    {/* <Innercard className="gap-5">
-                        <h5 className="text-s1 text-grey-900">
-                            Message to Museum
-                        </h5>
-                        <Input placeholder="Send direct message to museum" />
-                        <div className="ml-auto">
-                            <Button>
-                                <Message size={24} color="#fff" />
-                                Send Message
-                            </Button>
-                        </div>
-                    </Innercard> */}
                     
                     <SendMessage museumEmail={museum?.appUserRegister?.email} museumName={museum?.name}/>
                 </div>
