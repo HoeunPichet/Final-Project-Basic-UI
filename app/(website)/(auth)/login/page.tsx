@@ -27,15 +27,6 @@ export default function LoginPage(): JSX.Element {
                     alt="Angkor"
                 />
             </div>
-            <div className="absolute top-1/9 -left-12 w-fit h-fit hidden lg:block">
-                <Image
-                    src="/auth/romdol.svg"
-                    className="object-cover"
-                    width={160}
-                    height={160}
-                    alt="Romdom"
-                />
-            </div>
             <div className="absolute top-1/7 right-10 lg:right-10 w-fit h-fit">
                 <Image
                     src="/auth/romdol.svg"
