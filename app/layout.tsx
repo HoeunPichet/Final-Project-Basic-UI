@@ -34,11 +34,11 @@ export const metadata: Metadata = {
         locale: "en_US",
         images: [
             {
-                url: `${siteUrl}/logo.jpg`, // Create a dedicated OG image
+                url: `${siteUrl}/logo.png`,
                 width: 1200,
                 height: 630,
                 alt: 'SelaMonty Digital Museum - 3D Artifacts Experience',
-                type: 'image/jpeg',
+                type: 'image/png',
             },
             {
                 url: `${siteUrl}/logo.png`,
@@ -85,13 +85,13 @@ export const metadata: Metadata = {
     // Application icons
     icons: {
         icon: [
-            { url: "/logo.svg", sizes: "16x16", type: "image/svg+xml" },
-            { url: "/logo.svg", sizes: "32x32", type: "image/svg+xml" },
-            { url: "/logo.svg", sizes: "96x96", type: "image/svg+xml" },
+            { url: "/logo.png", sizes: "16x16", type: "image/png" },
+            { url: "/logo.png", sizes: "32x32", type: "image/png" },
+            { url: "/logo.png", sizes: "96x96", type: "image/png" },
         ],
-        shortcut: "/logo.svg",
+        shortcut: "/logo.png",
         apple: [
-            { url: "/logo.svg", sizes: "180x180", type: "image/svg+xml" },
+            { url: "/logo.png", sizes: "180x180", type: "image/png" },
         ],
         other: [
             {
@@ -283,7 +283,7 @@ export default async function RootLayout({
         inLanguage: ["en", "km", "ko"],
         sameAs: [
             // Add your social profiles when available
-            // "https://facebook.com/selamonty",
+            "https://facebook.com/selamonty",
             // "https://twitter.com/btbteam",
             // "https://instagram.com/selamonty",
         ],
@@ -364,7 +364,7 @@ export default async function RootLayout({
                 <meta name="DC.description" content="Interactive digital museum showcasing art, science and historical artifacts" />
             </head>
             <SessionWrapper>
-                <body className={`text-p1 bg-white ${fontClassName}`}>
+                <body className={`text-p1 bg-white ${fontClassName} antialiased`}>
                     <NextIntlClientProvider messages={messages} locale={locale}>
                         <Providers>{children}</Providers>
                     </NextIntlClientProvider>
