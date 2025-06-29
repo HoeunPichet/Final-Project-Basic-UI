@@ -4,13 +4,15 @@ import { FC } from "react"
 
 export const MuseumFooter: FC = () => {
     return (
-        <footer className="bg-white pt-20 w-full">
-            <section className="container pd-screen grid gap-10">
+        <footer className="bg-white pt-12 sm:pt-16 lg:pt-20 w-full">
+            <section className="container pd-screen grid gap-6 sm:gap-8 lg:gap-10">
                 <h4 className="text-h4 text-center text-grey-900">CONTACT MUSEUM</h4>
-                <div className="flex flex-wrap w-full justify-center gap-x-20 gap-y-16">
+                
+                {/* Contact Cards */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-12 lg:gap-16">
                     {/* Email */}
-                    <div className="basis-auto flex flex-col items-center gap-4">
-                        <div className="w-22 h-22 rounded-full bg-primary-700 flex items-center justify-center">
+                    <div className="flex flex-col items-center gap-4">
+                        <div className="w-16 h-16 sm:w-20 sm:h-20 lg:w-22 lg:h-22 rounded-full bg-primary-700 flex items-center justify-center">
                             <Sms size={40} color="white" />
                         </div>
                         <h5 className="text-s1 text-grey-900">EMAIL (DIRECT MESSAGE)</h5>
@@ -19,9 +21,10 @@ export const MuseumFooter: FC = () => {
                             <p className="text-p1 text-grey-900">info@museum.com</p>
                         </div>
                     </div>
+                    
                     {/* Phone */}
-                    <div className="basis-auto flex flex-col items-center gap-4">
-                        <div className="w-22 h-22 rounded-full bg-primary-700 flex items-center justify-center">
+                    <div className="flex flex-col items-center gap-4">
+                        <div className="w-16 h-16 sm:w-20 sm:h-20 lg:w-22 lg:h-22 rounded-full bg-primary-700 flex items-center justify-center">
                             <Call size={40} color="white" />
                         </div>
                         <h5 className="text-s1 text-grey-900">PHONE (LANDLINE)</h5>
@@ -30,9 +33,10 @@ export const MuseumFooter: FC = () => {
                             <p className="text-p1 text-grey-900">+855 12 345 678</p>
                         </div>
                     </div>
+                    
                     {/* Location */}
-                    <div className="basis-auto flex flex-col items-center gap-4">
-                        <div className="w-22 h-22 rounded-full bg-primary-700 flex items-center justify-center">
+                    <div className="flex flex-col items-center gap-4 sm:col-span-2 lg:col-span-1">
+                        <div className="w-16 h-16 sm:w-20 sm:h-20 lg:w-22 lg:h-22 rounded-full bg-primary-700 flex items-center justify-center">
                             <Location size={40} color="white" />
                         </div>
                         <h5 className="text-s1 text-grey-900">LOCATION (MUSEUM)</h5>
@@ -45,7 +49,7 @@ export const MuseumFooter: FC = () => {
             </section>
 
             {/* Footer Image */}
-            <div className="container mt-12 w-full max-w-full overflow-hidden flex justify-between">
+            <div className="container mt-8 sm:mt-10 lg:mt-12 w-full max-w-full overflow-hidden flex justify-between">
                 <Image
                     src="/footer/footer.svg"
                     className="mx-auto w-full object-cover"
@@ -56,8 +60,10 @@ export const MuseumFooter: FC = () => {
             </div>
 
             {/* All Rights Reserved */}
-            <div className="h-12 bg-primary-700 flex items-center justify-center">
-                <p className="text-p1 text-white text-center px-2">© 2025 Korea Software HRD Center | All Rights Reserved</p>
+            <div className="h-10 sm:h-12 bg-primary-700 flex items-center justify-center">
+                <p className="text-p1 text-white text-center px-2">
+                    © 2025 Korea Software HRD Center | All Rights Reserved
+                </p>
             </div>
         </footer>
     )

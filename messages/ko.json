@@ -256,6 +256,14 @@
      "passwordComplexity": "비밀번호는 대문자, 소문자, 숫자를 각각 최소 1개씩 포함해야 합니다"
   },
   "googleSignin": {
-    "title": "구글로 로그인"
+    "title": "Google로 로그인"
+  },
+  "permissionPopup": {
+    "title": "로그인 필요",
+    "description": "이 기능에 접근하고 티켓을 예약하려면 로그인해 주세요",
+    "contentDescription": "티켓을 예약하고 독점 기능에 접근하려면 계정에 로그인해야 합니다.",
+    "loginButton": "계속하려면 로그인",
+    "registerButton": "새 계정 만들기",
+    "additionalInfo": "계정이 없으신가요? 등록은 무료이며 몇 분만 걸립니다."
   }
 }

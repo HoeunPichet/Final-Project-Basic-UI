@@ -137,7 +137,7 @@
       "questions":{
          "title":"Frequently Asked Questions"
       },
-      "qcm":"Find answers to the most common questions about visiting the museum, exhibits, and collections. Planning a visit and can’t find what you’re looking for? Our visitor services team is here to help.",
+      "qcm":"Find answers to the most common questions about visiting the museum, exhibits, and collections. Planning a visit and can't find what you're looking for? Our visitor services team is here to help.",
        "q1": {
       "question": "What is a digital museum?",
       "answer": "A digital museum is a virtual space that provides online access to digitized collections, exhibits, and educational resources, allowing users to explore cultural and historical artifacts remotely."
@@ -204,7 +204,7 @@
    "forgotPage":{
     "back":"Back login",
     "forgotPass":"Forgot your password?",
-    "help":"Don’t worry, happens to all of us.",
+    "help":"Don't worry, happens to all of us.",
     "help1":"Enter your email below to recover your password",
     "email":"Email Address",
     "submit":"Submit",
@@ -268,6 +268,14 @@
    },
    "googleSignin":{
     "title":"Sign in with Google"
+   },
+   "permissionPopup":{
+    "title":"Login Required",
+    "description":"Please log in to access this feature and book your tickets",
+    "contentDescription":"To book tickets and access exclusive features, you need to be logged in to your account.",
+    "loginButton":"Login to Continue",
+    "registerButton":"Create New Account",
+    "additionalInfo":"Do not have an account? Registration is free and takes only a few minutes."
    }
 }
   

@@ -22,8 +22,6 @@ export const LoginForm: FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
 
-
-
   const {
     register,
     handleSubmit,
