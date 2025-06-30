@@ -29,19 +29,19 @@ const nextConfig: NextConfig = {
         },
     },
     reactStrictMode: true,
-    trailingSlash: true,
+    trailingSlash: false,
     async headers() {
         return [
             {
-                source: '/:path*',
+                source: "/:path*",
                 headers: [
                     {
-                        key: 'X-Forwarded-Proto',
-                        value: 'https'
-                    }
+                        key: "X-Forwarded-Proto",
+                        value: "https",
+                    },
                 ],
             },
-        ]
+        ];
     },
 };
 
