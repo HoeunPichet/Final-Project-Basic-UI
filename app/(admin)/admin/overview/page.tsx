@@ -106,7 +106,7 @@ export default async function OverviewPage({ searchParams }: PageProps) {
                                         <td className="inline-flex h-full items-center gap-2">
                                             <div className="w-8 h-8 shrink-0">
                                                 <SmartImage
-                                                    src={"/profile/default.jpg"}
+                                                    src={visitor?.profileImageLink || ""}
                                                     fallbackSrc="/profile/default.jpg"
                                                     className="w-full h-full rounded-full object-cover border-2 border-grey-100"
                                                     width={25}
@@ -115,17 +115,17 @@ export default async function OverviewPage({ searchParams }: PageProps) {
                                                 />
                                             </div>
                                             <span className="text-p1 whitespace-nowrap">
-                                                {visitor.fullName}
+                                                {visitor?.fullName || "N/A"}
                                             </span>
                                         </td>
                                         <td>{visitor.email}</td>
                                         <td className="text-center">
-                                            {visitor.totalBookings}
+                                            {visitor?.totalBookings || 0}
                                         </td>
-                                        <td className="text-center">{visitor.totalTickets}</td>
+                                        <td className="text-center">{visitor?.totalTickets || 0}</td>
                                         <td className="text-center">
                                             <Link
-                                                href={`/admin/visitor/${index + 1}`}
+                                                href={`/admin/visitor/${visitor?.visitorId}`}
                                                 className="mx-auto flex w-fit"
                                             >
                                                 <InfoCircle
