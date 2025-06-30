@@ -17,11 +17,11 @@ export const ReviewTab: React.FC<ReviewParamProps> = async ({ searchParams, muse
     const review = response?.payload || null;
 
     return (
-        <div className="grid w-full mt-10 gap-12">
+        <div className="grid w-full mt-6 sm:mt-8 md:mt-10 gap-6 sm:gap-8 md:gap-12">
             {/* Title */}
             <HeadingTitle title="Reviews" />
 
-            <div className="grid w-full gap-7">
+            <div className="grid w-full gap-6 sm:gap-7">
                 {/* Submit Review */}
                 <SubmitReview visitorId={visitorId} payload={review} />
                 {/* Review Detail */}

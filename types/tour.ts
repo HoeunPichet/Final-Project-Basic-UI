@@ -22,6 +22,11 @@ export type TourProps = {
         updatedAt?: string;
     };
     slotAmount?: number;
+    bookingId?: string;
+    museumName?: string;
+    museumContactNumber?: string;
+    bookingType?: string;
+    museumEmail?: string;
     bookingDate?: string;
     expiryDate?: string;
     ticketStatus?: string;

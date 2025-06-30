@@ -13,7 +13,7 @@ import {
 import { Edit } from "iconsax-reactjs"
 import { MapPickerMuseumRegister } from "@/app/(website)/(auth)/_components/map-picker-museum"
 import { toast } from "sonner"
-import { editLcationAction } from "@/action/locaton/update-location-action"
+import { editLcationAction } from "@/action/location/update-location-action"
 
 type LatLng = {
     lat: number;

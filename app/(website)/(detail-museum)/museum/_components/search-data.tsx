@@ -17,10 +17,10 @@ export const SearchData: FC = () => {
         e.preventDefault();
 
         const formData = new FormData(e.currentTarget);
-        const search = formData.get("search") as string;
+        const search = formData.get("search") as string || "";
 
         // Navigate with updated query
-        router.push(`${pathname}?tab=${tab}${zoneId ? "&zone-id=" + zoneId : ""}&search=${encodeURIComponent(search)}`, { scroll: false });
+        router.push(`${pathname}?tab=${tab}${zoneId ? "&zone-id=" + zoneId : ""}${search ? "&search=" + encodeURIComponent(search) : ""}`, { scroll: false });
     };
 
     return (
