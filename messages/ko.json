@@ -287,6 +287,10 @@
     "passwordMaxLength":"비밀번호는 20자를 초과할 수 없습니다",
     "passwordsDontMatch":"비밀번호가 일치하지 않습니다",
     "confirmPassword":"비밀번호 확인"
-    }
+    },
+    "navButtons":{
+    "signUp":"가입",
+    "login":"로그인"
+   }
 
 }

@@ -298,6 +298,10 @@
     "passwordMaxLength":"Password cannot exceed 20 characters",
     "passwordsDontMatch":"Passwords don't match",
     "confirmPassword":"confirmPassword"
+   },
+   "navButtons":{
+    "signUp":"Sign Up",
+    "login":"Login"
    }
 }
   

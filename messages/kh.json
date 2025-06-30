@@ -289,5 +289,9 @@
     "passwordMaxLength":"ពាក្យសម្ងាត់មិនអាចលើស ២០ តួអក្សរបានទេ",
     "passwordsDontMatch":"ពាក្យសម្ងាត់មិនត្រូវគ្នាទេ",
     "confirmPassword":"បញ្ជាក់ពាក្យសម្ងាត់"
-}
+},
+ "navButtons":{
+    "signUp":"ចុះឈ្មោះ",
+    "login":"ចូល"
+   }
 }
