@@ -13,6 +13,7 @@ export type SessionResponse = {
                 isVerified?: boolean;
             };
             fullName?: string;
+            name?: string;
             contactNumber?: string | null;
             gender?: string | null;
             dob?: string | null;
@@ -22,7 +23,7 @@ export type SessionResponse = {
             role: string;
         };
     };
-    isApproved:string;
+    isApproved: string;
     status?: string;
     timestamp?: string;
     id?: string;

@@ -5,12 +5,13 @@ import {
     Dialog,
     DialogClose,
     DialogContent,
+    DialogDescription,
     DialogFooter,
     DialogHeader,
     DialogTitle,
     DialogTrigger,
 } from "@/components/ui/dialog"
-import { LogoutCurve, Warning2, CloseCircle } from "iconsax-reactjs"
+import { LogoutCurve } from "iconsax-reactjs"
 
 export function Logout({ isButton = false }: { isButton?: boolean }) {
 
@@ -42,24 +43,21 @@ export function Logout({ isButton = false }: { isButton?: boolean }) {
                 onEscapeKeyDown={(e) => e.preventDefault()}
             >
                 <DialogHeader>
-                    <div className="flex items-center justify-center gap-3 pb-3">
-                        <DialogTitle className="text-grey-900 text-center">Are you sure you want to log out ?</DialogTitle>
+                    <div className="flex items-center justify-center w-14 h-14 rounded-full bg-primary-700 mx-auto">
+                        <LogoutCurve size={24} className="[&>*]:stroke-2 [&>*]:stroke-white" />
                     </div>
+                    <DialogTitle className="text-s1 text-center text-grey-900 py-3">Confirmation</DialogTitle>
+                    <DialogDescription className="text-p1 text-center text-grey-800">Are you sure you want to logout?</DialogDescription>
                 </DialogHeader>
-                <div className="flex items-center justify-center">
-                    <Warning2 size={96} color="#B50000" className="bg-red-100 p-6 rounded-full"/>
-                </div>
 
                 <DialogFooter className="flex gap-3 mt-3 mx-auto">
                     <DialogClose asChild>
                         <Button size={"md"} variant={"outline"}>
-                            <CloseCircle size={20} className="mr-2" />
                             Cancel
                         </Button>
                     </DialogClose>
                     <DialogClose asChild>
                         <Button size={"md"} className="px-6" onClick={handleLogout}>
-                            <LogoutCurve size={22} className="mr-2" />
                             Logout
                         </Button>
                     </DialogClose>
