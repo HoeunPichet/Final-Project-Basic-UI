@@ -9,11 +9,10 @@ import { useRouter } from "next/navigation"
 // Add your resend action import here
 // import { resendOtpAction } from "@/action/auth/resend-otp-action"
 import { toast } from "sonner"
-import Image from "next/image"
-import loadingImage from "../../../../public/loading/loading.svg"
 import { forgotPasswordAction } from "@/action/auth/forgot-password-action"
 import { verifyForgotPasswordAction } from "@/action/auth/verify-forgot-password-action"
 import { verifyExpirationAction } from "@/action/auth/verify-expiration-action"
+import LoadingForm from "@/components/feature/loading/loading-form"
 
 interface OtpFormData {
   otp: string;
@@ -23,25 +22,29 @@ export const OtpForgotPasswordForm: React.FC<{ email: string, expiration: string
   const [isLoading, setIsLoading] = useState(false);
   const [isResending, setIsResending] = useState(false);
   const [remainingTime, setRemainingTime] = useState<number>(0);
-
+  const [lastResendTime, setLastResendTime] = useState<number>(0);
+  const [currentExpiration, setCurrentExpiration] = useState<string>(expiration);
+  
+  const RESEND_COOLDOWN = 60; // 60 seconds cooldown between resends
+  const DEFAULT_OTP_DURATION = 120; // 2 minutes default for new OTP
   const router = useRouter();
 
-  // Helper function to calculate remaining time from expiration
-  const calculateRemainingTime = (exp: string | number): number => {
+  useEffect(() => {
+    // Handle different expiration formats
     let initialTime: number;
 
-    if (typeof exp === 'string') {
+    if (typeof currentExpiration === 'string') {
       // Try to parse as number first
-      initialTime = parseInt(exp, 10);
+      initialTime = parseInt(currentExpiration, 10);
 
       // If it's still NaN, it might be a date string
       if (isNaN(initialTime)) {
-        const expirationDate = new Date(exp);
+        const expirationDate = new Date(currentExpiration);
         const now = new Date();
         initialTime = Math.floor((expirationDate.getTime() - now.getTime()) / 1000);
       }
-    } else if (typeof exp === 'number') {
-      initialTime = exp;
+    } else if (typeof currentExpiration === 'number') {
+      initialTime = currentExpiration;
     } else {
       initialTime = 0;
     }
@@ -51,14 +54,10 @@ export const OtpForgotPasswordForm: React.FC<{ email: string, expiration: string
       initialTime = 0;
     }
 
-    return initialTime;
-  };
+    // Set initial remaining time
+    setRemainingTime(initialTime);
 
-  // Function to start countdown timer
-  const startCountdown = (timeInSeconds: number) => {
-    setRemainingTime(timeInSeconds);
-
-    if (timeInSeconds <= 0) return; // no need to start timer if already expired
+    if (initialTime <= 0) return; // no need to start timer if already expired
 
     const interval = setInterval(() => {
       setRemainingTime(prev => {
@@ -70,13 +69,8 @@ export const OtpForgotPasswordForm: React.FC<{ email: string, expiration: string
       });
     }, 1000);
 
-    return interval;
-  };
-
-  useEffect(() => {
-    const initialTime = calculateRemainingTime(expiration);
-    startCountdown(initialTime);
-  }, [expiration]);
+    return () => clearInterval(interval);
+  }, [currentExpiration]); // Listen to currentExpiration changes
 
   const formatTime = (seconds: number): string => {
     // Handle invalid numbers
@@ -145,17 +139,17 @@ export const OtpForgotPasswordForm: React.FC<{ email: string, expiration: string
     try {
       const result = await forgotPasswordAction({ email });
       if (result?.data?.status === "OK") {
+        setLastResendTime(Date.now()); // Set cooldown timer
+        toast.success(result?.data?.message);
+        
+        // Reset the form when new OTP is sent
+        reset();
+        
         // Get the new expiration time
         const otpExpiration = await verifyExpirationAction({email});
-        const newExpiration = otpExpiration?.data?.payload?.expiration;
-
-        // Calculate and start new countdown with the fresh expiration
-        if (newExpiration) {
-          const newRemainingTime = calculateRemainingTime(newExpiration);
-          startCountdown(newRemainingTime);
-        }
-        toast.success(result?.data?.message);
-        reset(); // Reset the OTP input field
+        const newExpiration = otpExpiration?.data?.payload?.expiration || DEFAULT_OTP_DURATION.toString();
+        setCurrentExpiration(newExpiration);
+        
       } else {
         toast.error(
           result?.data?.errors?.message ||
@@ -172,6 +166,16 @@ export const OtpForgotPasswordForm: React.FC<{ email: string, expiration: string
 
   // Check if OTP has expired
   const isExpired = remainingTime <= 0;
+  
+  // Check if user can resend (cooldown logic)
+  const timeSinceLastResend = Date.now() - lastResendTime;
+  const canResendDueToCooldown = timeSinceLastResend > RESEND_COOLDOWN * 1000;
+  
+  // Allow resend only when cooldown period has passed (regardless of expiration)
+  const canResend = canResendDueToCooldown;
+  
+  // Calculate remaining cooldown time
+  const cooldownRemaining = Math.max(0, RESEND_COOLDOWN - Math.floor(timeSinceLastResend / 1000));
 
   return (
     <form
@@ -208,6 +212,7 @@ export const OtpForgotPasswordForm: React.FC<{ email: string, expiration: string
                 maxLength={6}
                 pattern={REGEXP_ONLY_DIGITS}
                 autoComplete="one-time-code"
+                disabled={isExpired} // Disable input when expired
               >
                 <InputOTPGroup>
                   {[0, 1, 2, 3, 4, 5].map((i) => (
@@ -240,23 +245,31 @@ export const OtpForgotPasswordForm: React.FC<{ email: string, expiration: string
         <Button
           className="w-36"
           type="submit"
-          disabled={isLoading}
+          disabled={isLoading || isExpired} // Disable verify button when expired
         >
-          {isLoading ? <Image src={loadingImage} className="w-7 h-7 object-cover" alt="loading" /> : "Verify"}
+          {isLoading ? <LoadingForm title="Verifying..."/> : "Verify"}
         </Button>
 
-        {/* Resend button - enabled only when expired and not currently resending */}
+        {/* Resend button with improved logic */}
         <button
           type="button"
           onClick={handleResendOtp}
-          disabled={!isExpired || isResending}
-          className={`text-p1 font-normal underline underline-offset-3 transition-colors duration-200 ${!isExpired || isResending
-            ? 'text-grey-400 cursor-not-allowed'
-            : 'text-grey-600 hover:text-grey-700 cursor-pointer'
-            }`}
+          disabled={!canResend || isResending}
+          className={`text-p1 font-normal underline underline-offset-3 transition-colors duration-200 ${
+            !canResend || isResending
+              ? 'text-grey-400 cursor-not-allowed'
+              : 'text-grey-600 hover:text-grey-700 cursor-pointer'
+          }`}
         >
           {isResending ? "Resending..." : "Resend OTP"}
         </button>
+
+        {/* Show cooldown message if applicable */}
+        {!canResend && cooldownRemaining > 0 && (
+          <p className="text-sm text-grey-500 text-center">
+            You can resend OTP in {cooldownRemaining} seconds
+          </p>
+        )}
       </div>
     </form>
   )

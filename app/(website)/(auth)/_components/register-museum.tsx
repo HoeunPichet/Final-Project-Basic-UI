@@ -20,7 +20,7 @@ import {
     type LocationData,
     createRegistrationStep1Schema
 } from "../_lib/validators";
-import { registerMuseumAction, registerMuseumWithImageAction, uploadMuseumImageAction } from "@/action/auth/logo-museum-action";
+import { registerMuseumAction, uploadMuseumImageAction } from "@/action/auth/logo-museum-action";
 import { useRouter } from "next/navigation";
 import LoginGoogleMuseumOwner from "./login-google-museum-owner";
 import LoadingForm from "@/components/feature/loading/loading-form";
@@ -35,11 +35,9 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
     const t = useTranslations("loginMuseumDetailPage")
     const museumRegistrationStep1Schema = createRegistrationStep1Schema(t)
     const [currentStep, setCurrentStep] = useState(1);
-    const [uploadedImageUrl, setUploadedImageUrl] = useState<string>("");
-    const [isUploading, setIsUploading] = useState(false);
+    const [defaultImage, setDefaultImage] = useState<{ url: string }[]>([]);
     const [isPending, startTransition] = useTransition();
     const router = useRouter();
-
 
     // Form hooks with Zod validation
     const step1Form = useForm<MuseumRegistrationStep1Data>({
@@ -68,37 +66,16 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
     // Store form data to persist between steps
     const [formData, setFormData] = useState<Partial<CompleteMuseumRegistrationData>>({});
 
-    // Handle file upload using Server Action
-    const handleFileUpload = useCallback(async (files: File[]) => {
+    // Handle file selection (no immediate upload)
+    const handleFileSelection = useCallback((files: File[]) => {
         if (files.length === 0) return;
         const file = files[0]; // Take only the first file for single upload
-        setIsUploading(true);
-        try {
-
-            // Create FormData for server action
-            const formData = new FormData();
-            formData.append('file', file);
-
-            // Call server action
-            const result = await uploadMuseumImageAction(formData);
-
-            if (result.success && result.data) {
-                setUploadedImageUrl(result.data.fileUrl);
-                // Update form value
-                step2Form.setValue('museumImage', [file], { shouldValidate: true });
-                toast.success("Image uploaded successfully!");
-            } else {
-                throw new Error(result.error || 'Upload failed');
-            }
-
-        } catch (error) {
-            console.error('❌ Client: File upload error:', error);
-            const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-            toast.error(`File upload failed: ${errorMessage}`);
-            setUploadedImageUrl("");
-        } finally {
-            setIsUploading(false);
-        }
+        
+        // Just update the form value without uploading
+        step2Form.setValue('museumImage', [file], { shouldValidate: true });
+        
+        // Clear any previous default images since we have a new file
+        setDefaultImage([]);
     }, [step2Form]);
 
     // Handle step 1 submission (going to next step)
@@ -109,6 +86,15 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
 
     // Handle step 2 submission using your museum registration service
     const onStep2Submit: SubmitHandler<MuseumRegistrationStep2Data> = useCallback(async (data) => {
+        // Check if there are no images at all (following your concept)
+        if (defaultImage.length === 0 && (!data.museumImage || data.museumImage.length === 0)) {
+            step2Form.setError("museumImage", {
+                type: "manual",
+                message: "Museum logo is required"
+            });
+            return;
+        }
+
         const completeData: CompleteMuseumRegistrationData = {
             ...formData as MuseumRegistrationStep1Data,
             ...data,
@@ -117,6 +103,28 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
         // Use transition for server action
         startTransition(async () => {
             try {
+                // Get the image URL from defaultImage or upload new file
+                let imageUrl = "";
+                
+                if (defaultImage.length > 0) {
+                    // Use existing uploaded image
+                    imageUrl = defaultImage[0].url;
+                } else if (data.museumImage && data.museumImage.length > 0) {
+                    // Upload new file
+                    const fileToUpload = Array.isArray(data.museumImage) ? data.museumImage[0] : data.museumImage;
+                    
+                    // Create FormData for upload
+                    const uploadFormData = new FormData();
+                    uploadFormData.append('file', fileToUpload);
+                    
+                    const uploadResult = await uploadMuseumImageAction(uploadFormData);
+                    if (uploadResult.success && uploadResult.data) {
+                        imageUrl = uploadResult.data.fileUrl;
+                    } else {
+                        throw new Error(uploadResult.error || 'Image upload failed');
+                    }
+                }
+
                 // Prepare data for your museum registration service
                 const registrationData = {
                     museumName: completeData.museumName,
@@ -126,7 +134,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                     latitude: completeData.location.coords.lat,
                     longitude: completeData.location.coords.lng,
                     description: completeData.description,
-                    imageUrl: uploadedImageUrl, // Logo link from uploaded image
+                    imageUrl: imageUrl, // Logo link from uploaded image
                 };
 
                 // Call server action that uses your registration service
@@ -139,7 +147,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                     step1Form.reset();
                     step2Form.reset();
                     setFormData({});
-                    setUploadedImageUrl("");
+                    setDefaultImage([]);
                     setCurrentStep(1);
                     router.push("")
 
@@ -166,50 +174,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
             }
         });
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [formData, step1Form, step2Form, uploadedImageUrl]);
-
-    // Alternative: Handle form submission with combined action (FormData approach)
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const handleCombinedFormSubmission = useCallback((event: React.FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
-
-        const formElement = event.currentTarget;
-        const formData = new FormData(formElement);
-
-        // Add step 1 data to FormData
-        const step1Data = step1Form.getValues();
-        formData.append('museumName', step1Data.museumName);
-        formData.append('email', step1Data.email);
-        formData.append('password', step1Data.password);
-
-        // Add location data
-        const locationData = step2Form.getValues('location');
-        formData.append('locationAddress', locationData.address);
-        formData.append('latitude', locationData.coords.lat.toString());
-        formData.append('longitude', locationData.coords.lng.toString());
-
-        startTransition(async () => {
-            try {
-                const result = await registerMuseumWithImageAction(formData);
-
-                if (result.success) {
-                    toast.success('message' in result && result.message ? result.message : "Museum registration completed successfully!");
-
-                    // Reset forms and state
-                    step1Form.reset();
-                    step2Form.reset();
-                    setFormData({});
-                    setUploadedImageUrl("");
-                    setCurrentStep(1);
-                } else {
-                    toast.error(result.error || "Registration failed");
-                }
-            } catch (error) {
-                console.error("❌ Client: Combined registration error:", error);
-                toast.error("Registration failed");
-            }
-        });
-    }, [step1Form, step2Form]);
+    }, [formData, step1Form, step2Form, defaultImage]);
 
     // Handle back button click
     const handleBackClick = useCallback((e: { preventDefault: () => void; stopPropagation: () => void; }) => {
@@ -385,7 +350,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                                     required={true}
                                     onFileUpload={(files) => {
                                         onChange(files);
-                                        handleFileUpload(files);
+                                        handleFileSelection(files);
                                     }}
                                 />
                             )}
@@ -437,7 +402,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                     <Button
                         type="submit"
                         className="w-full"
-                        disabled={!step2Form.formState.isValid || isUploading || isPending}
+                        disabled={!step2Form.formState.isValid || isPending}
                     >
                         <span>{isPending ? <LoadingForm title="Registering..." /> : "Register Museum"}</span>
                     </Button>
