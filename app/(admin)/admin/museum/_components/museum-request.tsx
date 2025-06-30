@@ -2,7 +2,7 @@ import Innercard from "@/components/feature/card/inner-card";
 import { Call, Location, Message, Timer1 } from "iconsax-reactjs";
 import { FC } from "react";
 import { ConfirmApproval } from "./confirm-approval";
-import { ConfirmRequest } from "./confirm-request";
+import { ConfirmReject } from "./confirm-reject";
 import { Museum } from "@/types/museum";
 import { SmartImage } from "@/components/feature/fallback/smart-image";
 import { formatDate, formatPhoneNumber } from "@/utils/format";
@@ -79,7 +79,7 @@ export const MuseumRequest: FC<MuseumRequestProps> = ({ museum }) => {
                         </div>
                     </Innercard>
                     {/* Message to Museum */}
-                    <SendMessage museumEmail={museum?.appUserRegister?.email} museumName={museum?.name}/>
+                    <SendMessage museumEmail={museum?.appUserRegister?.email} museumName={museum?.name} />
                 </div>
                 <div className="col-span-2 grid gap-7 content-start">
                     {/* Contact Information */}
@@ -123,7 +123,7 @@ export const MuseumRequest: FC<MuseumRequestProps> = ({ museum }) => {
                         </h6>
                         <div className="flex items-center gap-5">
                             <ConfirmApproval museumId={museum?.museumId || ""} />
-                            <ConfirmRequest />
+                            <ConfirmReject museumId={museum?.museumId || ""} />
                         </div>
                     </Innercard>
                 </div>

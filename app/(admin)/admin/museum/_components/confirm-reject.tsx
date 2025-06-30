@@ -1,5 +1,6 @@
 "use client"
 
+import { rejectMuseum } from "@/action/museum/museum-action";
 import { Button } from "@/components/ui/button"
 import {
     Dialog,
@@ -12,10 +13,31 @@ import {
     DialogTrigger,
 } from "@/components/ui/dialog"
 import { CloseCircle } from "iconsax-reactjs"
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { toast } from "sonner";
 
-export const ConfirmRequest = () => {
+export const ConfirmReject: React.FC<{ museumId: string }> = ({ museumId }) => {
+    const router = useRouter();
+    const [isReject, setisReject] = useState<boolean>(false);
+    const [isOpen, setIsOpen] = useState<boolean>(false);
+
+    const handleReject = async () => {
+        setisReject(true);
+        const response = await rejectMuseum({ museumId });
+
+        if (response.status === "OK") {
+            toast.success("Museum rejected successfully!");
+            router.push("/admin/museum");
+            setIsOpen(true);
+        } else {
+            toast.error(response?.errors?.message || "Failed to reject museum.");
+            setisReject(false);
+        }
+    };
+
     return (
-        <Dialog>
+        <Dialog open={isOpen} onOpenChange={setIsOpen}>
             <DialogTrigger asChild>
                 <Button size={"md"}>
                     <CloseCircle size={24} />
@@ -38,9 +60,14 @@ export const ConfirmRequest = () => {
                     <DialogClose asChild>
                         <Button size={"md"} variant={"outline"} className="w-full">No</Button>
                     </DialogClose>
-                    <DialogClose asChild>
-                        <Button size={"md"} className="px-6 w-full">Yes</Button>
-                    </DialogClose>
+                    <Button
+                        size={"md"}
+                        className="px-6 w-full"
+                        onClick={handleReject}
+                        disabled={isReject}
+                    >
+                        {isReject ? "Rejecting..." : "Yes"}
+                    </Button>
                 </DialogFooter>
             </DialogContent>
         </Dialog>
