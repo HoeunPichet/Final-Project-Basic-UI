@@ -43,7 +43,7 @@ export default async function MusuemDetailPage({ searchParams, params }: PagePro
                     </div>
                 </div>
             </main>
-            <MuseumFooter />
+            <MuseumFooter payload={museums} />
         </div>
     );
 }

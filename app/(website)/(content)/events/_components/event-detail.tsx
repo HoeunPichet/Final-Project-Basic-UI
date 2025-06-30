@@ -34,11 +34,11 @@ export const EventDetail: React.FC<{ eventId: string }> = async ({ eventId }) =>
     const [endDay, ...endRest] = formattedEndDate.split(" ");
 
     return (
-        <section className="col-span-2 grid gap-10">
+        <section className="col-span-2 grid gap-10 content-start">
             <div className="grid gap-5">
                 {/* Title */}
                 <div className="flex flex-col gap-1.5">
-                    <h3 className="text-h3 text-grey-900">{event?.title}</h3>
+                    <h3 className="text-h3 text-grey-900">{event?.title || "N/A"}</h3>
                     <p className="text-p3 text-grey-800">Managed by <span className="text-p4 text-primary-700">{event?.curator}</span></p>
                 </div>
 
@@ -50,8 +50,8 @@ export const EventDetail: React.FC<{ eventId: string }> = async ({ eventId }) =>
 
             {/* Content Detail */}
             <article className="grid gap-5 w-full">
-                <h5 className="text-h5 text-grey-900">{event?.subTitle}</h5>
-                <p className="text-p1 text-grey-800">{event?.content}</p>
+                <h5 className="text-h5 text-grey-900">{event?.subTitle || "N/A"}</h5>
+                <p className="text-p1 text-grey-800">{event?.content || "N/A"}</p>
             </article>
 
             {/* Date and Location */}
@@ -102,13 +102,15 @@ export const EventDetail: React.FC<{ eventId: string }> = async ({ eventId }) =>
             </section>
 
             {/* Accessibility Note */}
-            <article className="grid gap-5 w-full">
-                <div className="flex items-center gap-3">
-                    <InfoCircle size={24} className="[&>*]:stroke-primary-700" />
-                    <h5 className="text-h5 text-grey-900">Accessibility Note</h5>
-                </div>
-                <p className="text-p1 text-grey-800">{event?.accessibilityNote}</p>
-            </article>
+            {event?.accessibilityNote &&
+                <article className="grid gap-5 w-full">
+                    <div className="flex items-center gap-3">
+                        <InfoCircle size={24} className="[&>*]:stroke-primary-700" />
+                        <h5 className="text-h5 text-grey-900">Accessibility Note</h5>
+                    </div>
+                    <p className="text-p1 text-grey-800">{event?.accessibilityNote || ""}</p>
+                </article>
+            }
         </section>
     );
 

@@ -187,14 +187,12 @@ export const metadata: Metadata = {
     // Additional meta tags
     other: {
         "apple-mobile-web-app-capable": "yes",
-        // "apple-mobile-web-app-status-bar-style": "black-translucent",
         "apple-mobile-web-app-title": siteName,
         "format-detection": "telephone=no",
         "mobile-web-app-capable": "yes",
         "msapplication-TileImage": "/logo.png",
         "msapplication-config": "/browserconfig.xml",
         "theme-color": "#ffff00",
-        // "color-scheme": "light dark",
     },
 };
 
@@ -209,7 +207,6 @@ export const viewport: Viewport = {
     maximumScale: 5,
     userScalable: true,
     viewportFit: "cover",
-    // colorScheme: "light dark",
 };
 
 // Function to determine which font to use based on locale
@@ -224,7 +221,7 @@ function getFontClassName(locale: string): string {
     }
 }
 
-// Enhanced structured data for better SEO
+// FIXED: Enhanced structured data with proper Product schema
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 function generateStructuredData(locale: string) {
     const baseUrl = siteUrl.toString();
@@ -245,7 +242,13 @@ function generateStructuredData(locale: string) {
                     width: 400,
                     height: 400,
                 },
-                image: `${baseUrl}/banner/angkor-museum.jpg`,
+                image: {
+                    "@type": "ImageObject",
+                    url: `${baseUrl}/banner/angkor-museum.jpg`,
+                    width: 1200,
+                    height: 630,
+                    caption: "SelaMonty Digital Museum Experience"
+                },
                 address: {
                     "@type": "PostalAddress",
                     addressCountry: "Cambodia",
@@ -257,47 +260,11 @@ function generateStructuredData(locale: string) {
                     availableLanguage: ["English", "Khmer", "Korean"],
                     url: `${baseUrl}/about-us`,
                 },
-                offers: {
-                    "@type": "Offer",
-                    price: "0",
-                    priceCurrency: "USD",
-                    availability: "https://schema.org/InStock",
-                    category: "Digital Museum Access",
-                },
-                hasOfferCatalog: {
-                    "@type": "OfferCatalog",
-                    name: "Digital Museum Collections",
-                    itemListElement: [
-                        {
-                            "@type": "Offer",
-                            itemOffered: {
-                                "@type": "Product",
-                                name: "3D Artifacts Experience",
-                                description: "Interactive 3D viewing of historical artifacts",
-                                offers: {
-                                    "@type": "Offer",
-                                    price: "0",
-                                    priceCurrency: "USD",
-                                    availability: "https://schema.org/InStock"
-                                }
-                            }
-                        },
-                        {
-                            "@type": "Offer",
-                            itemOffered: {
-                                "@type": "Product",
-                                name: "Virtual Museum Tours",
-                                description: "Guided virtual tours of museum collections",
-                                offers: {
-                                    "@type": "Offer",
-                                    price: "0",
-                                    priceCurrency: "USD",
-                                    availability: "https://schema.org/InStock"
-                                }
-                            }
-                        }
-                    ]
-                },
+                // FIXED: Removed problematic hasOfferCatalog with Product items
+                // Museums don't typically sell products, so we use different schema
+                hasMap: false,
+                isAccessibleForFree: true,
+                openingHours: "24/7",
                 audience: {
                     "@type": "EducationalAudience",
                     educationalRole: "student"
@@ -307,13 +274,61 @@ function generateStructuredData(locale: string) {
                 sameAs: [
                     "https://facebook.com/selamonty",
                 ],
+                // FIXED: Use Service instead of Product for museum offerings
+                makesOffer: [
+                    {
+                        "@type": "Offer",
+                        itemOffered: {
+                            "@type": "Service",
+                            name: "Virtual Museum Tours",
+                            description: "Guided virtual tours of museum collections showcasing Cambodian heritage and global artifacts",
+                            provider: {
+                                "@id": `${baseUrl}/#museum`
+                            },
+                            serviceType: "Educational Tour",
+                            audience: {
+                                "@type": "EducationalAudience"
+                            }
+                        },
+                        price: "0",
+                        priceCurrency: "USD",
+                        availability: "https://schema.org/InStock",
+                        validFrom: "2025-01-01",
+                        url: `${baseUrl}/museum`
+                    },
+                    {
+                        "@type": "Offer",
+                        itemOffered: {
+                            "@type": "Service",
+                            name: "3D Artifacts Experience",
+                            description: "Interactive 3D viewing experience of historical artifacts with detailed information and virtual reality capabilities",
+                            provider: {
+                                "@id": `${baseUrl}/#museum`
+                            },
+                            serviceType: "Interactive Experience",
+                            audience: {
+                                "@type": "EducationalAudience"
+                            }
+                        },
+                        price: "0",
+                        priceCurrency: "USD",
+                        availability: "https://schema.org/InStock",
+                        validFrom: "2025-01-01",
+                        url: `${baseUrl}/museum`
+                    }
+                ]
             },
             {
                 "@type": "Organization",
                 "@id": `${baseUrl}/#organization`,
                 name: "SelaMonty",
                 url: baseUrl,
-                logo: `${baseUrl}/logo.png`,
+                logo: {
+                    "@type": "ImageObject",
+                    url: `${baseUrl}/logo.png`,
+                    width: 400,
+                    height: 400
+                },
                 description: "Digital museum platform preserving and showcasing cultural heritage through technology",
                 foundingDate: "2025",
                 foundingLocation: {
@@ -328,6 +343,9 @@ function generateStructuredData(locale: string) {
                     "Cambodian History",
                     "Southeast Asian Culture"
                 ],
+                sameAs: [
+                    "https://facebook.com/selamonty",
+                ]
             },
             {
                 "@type": "WebSite",
@@ -345,7 +363,50 @@ function generateStructuredData(locale: string) {
                         urlTemplate: `${baseUrl}/search?q={search_term_string}`
                     },
                     "query-input": "required name=search_term_string"
-                }
+                },
+                inLanguage: ["en", "km", "ko"]
+            }
+        ]
+    };
+}
+
+// FIXED: Corrected breadcrumb structure
+function generateBreadcrumbData() {
+    const baseUrl = siteUrl.toString();
+
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": `${baseUrl}/`
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Museum", // Fixed typo from "Musuem"
+                "item": `${baseUrl}/museum`
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Events", // Made plural for consistency
+                "item": `${baseUrl}/events`
+            },
+            {
+                "@type": "ListItem",
+                "position": 4,
+                "name": "About Us",
+                "item": `${baseUrl}/about-us`
+            },
+            {
+                "@type": "ListItem",
+                "position": 5,
+                "name": "FAQ",
+                "item": `${baseUrl}/faq`
             }
         ]
     };
@@ -360,6 +421,7 @@ export default async function RootLayout({
     const messages = await getMessages();
     const fontClassName = getFontClassName(locale);
     const structuredData = generateStructuredData(locale);
+    const breadcrumbData = generateBreadcrumbData();
 
     return (
         <html lang={locale} dir="ltr" suppressHydrationWarning>
@@ -389,11 +451,19 @@ export default async function RootLayout({
                     defer
                 />
 
-                {/* Enhanced structured data */}
+                {/* FIXED: Enhanced structured data with proper schema */}
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{
                         __html: JSON.stringify(structuredData),
+                    }}
+                />
+
+                {/* FIXED: Separate breadcrumb structured data */}
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{
+                        __html: JSON.stringify(breadcrumbData),
                     }}
                 />
 
@@ -421,7 +491,7 @@ export default async function RootLayout({
 
                 {/* Performance and accessibility */}
                 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover" />
-                <meta name="theme-color" content="#000000" media="(prefers-color-scheme: light)" />
+                <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
                 <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
 
                 {/* PWA specific */}
@@ -446,48 +516,6 @@ export default async function RootLayout({
                 <meta name="MobileOptimized" content="width" />
 
                 <link rel="icon" href="/logo.png" type="image/png" />
-
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: JSON.stringify({
-                            "@context": "https://schema.org",
-                            "@type": "BreadcrumbList",
-                            "itemListElement": [
-                                {
-                                    "@type": "ListItem",
-                                    "position": 1,
-                                    "name": "Home",
-                                    "item": "https://www.selamonty.art/"
-                                },
-                                {
-                                    "@type": "ListItem",
-                                    "position": 2,
-                                    "name": "Musuem",
-                                    "item": "https://www.selamonty.art/museum"
-                                },
-                                {
-                                    "@type": "ListItem",
-                                    "position": 3,
-                                    "name": "Event",
-                                    "item": "https://www.selamonty.art/events"
-                                },
-                                {
-                                    "@type": "ListItem",
-                                    "position": 4,
-                                    "name": "About Us",
-                                    "item": "https://www.selamonty.art/about-us"
-                                },
-                                {
-                                    "@type": "ListItem",
-                                    "position": 5,
-                                    "name": "FAQ",
-                                    "item": "https://www.selamonty.art/faq"
-                                },
-                            ]
-                        }),
-                    }}
-                />
             </head>
             <SessionWrapper>
                 <body className={`text-p1 bg-white ${fontClassName} antialiased`}>
