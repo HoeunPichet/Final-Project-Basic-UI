@@ -13,7 +13,9 @@ export const AuthHeader: React.FC<{ isWhite?: boolean }> = ({ isWhite = false })
                     {!isWhite && (<Image src="/logo.svg" width={79} height={92} alt="Logo" />)}
                     {isWhite && (<Image src="/white-logo.svg" width={79} height={92} alt="Logo" />)}
                 </Link>
-                <SwitchLanguage />
+                <div className="-translate-y-5">
+                    <SwitchLanguage />
+                </div>
             </div>
         </div>
     );
