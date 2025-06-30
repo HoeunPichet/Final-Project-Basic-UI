@@ -14,6 +14,7 @@ import loadingImage from "../../../../public/loading/loading.svg"
 import { forgotPasswordAction } from "@/action/auth/forgot-password-action"
 import { verifyForgotPasswordAction } from "@/action/auth/verify-forgot-password-action"
 import { verifyExpirationAction } from "@/action/auth/verify-expiration-action"
+import { useTranslations } from "next-intl"
 
 interface OtpFormData {
   otp: string;
@@ -23,7 +24,7 @@ export const OtpForgotPasswordForm: React.FC<{ email: string, expiration: string
   const [isLoading, setIsLoading] = useState(false);
   const [isResending, setIsResending] = useState(false);
   const [remainingTime, setRemainingTime] = useState<number>(0);
-
+  const t = useTranslations("otpPage");
   const router = useRouter();
 
   // Helper function to calculate remaining time from expiration
@@ -180,10 +181,10 @@ export const OtpForgotPasswordForm: React.FC<{ email: string, expiration: string
     >
       <div className="flex flex-col gap-3 justify-center items-center">
         <h1 className="text-h4 text-center text-primary-700">
-          Enter verification code
+          {t("forgot")}
         </h1>
         <p className="text-p1 text-grey-900 text-center">
-          We have sent you an email. Please check your inbox and complete the OTP verification.
+          {t("message")}
         </p>
 
         <div className="justify-center flex">
@@ -191,7 +192,7 @@ export const OtpForgotPasswordForm: React.FC<{ email: string, expiration: string
             name="otp"
             control={control}
             rules={{
-              required: "OTP is required",
+              required: `${t("required")}`,
               minLength: {
                 value: 6,
                 message: "Please enter a complete 6-digit OTP"
@@ -227,7 +228,7 @@ export const OtpForgotPasswordForm: React.FC<{ email: string, expiration: string
         {/* Show different messages based on expiration status */}
         {isExpired ? (
           <p className="text-p1 text-red-500 text-center font-medium">
-            The OTP has expired. Please request a new one.
+           {t("alert")}
           </p>
         ) : (
           <p className="text-p1 text-grey-500 text-center">
@@ -242,7 +243,7 @@ export const OtpForgotPasswordForm: React.FC<{ email: string, expiration: string
           type="submit"
           disabled={isLoading}
         >
-          {isLoading ? <Image src={loadingImage} className="w-7 h-7 object-cover" alt="loading" /> : "Verify"}
+          {isLoading ? <Image src={loadingImage} className="w-7 h-7 object-cover" alt="loading" /> : `${t("verify")}`}
         </Button>
 
         {/* Resend button - enabled only when expired and not currently resending */}
@@ -255,7 +256,7 @@ export const OtpForgotPasswordForm: React.FC<{ email: string, expiration: string
             : 'text-grey-600 hover:text-grey-700 cursor-pointer'
             }`}
         >
-          {isResending ? "Resending..." : "Resend OTP"}
+          {isResending ? "Resending..." : `${t("resend")}`}
         </button>
       </div>
     </form>
