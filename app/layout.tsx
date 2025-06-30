@@ -446,6 +446,48 @@ export default async function RootLayout({
                 <meta name="MobileOptimized" content="width" />
 
                 <link rel="icon" href="/logo.png" type="image/png" />
+
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{
+                        __html: JSON.stringify({
+                            "@context": "https://schema.org",
+                            "@type": "BreadcrumbList",
+                            "itemListElement": [
+                                {
+                                    "@type": "ListItem",
+                                    "position": 1,
+                                    "name": "Home",
+                                    "item": "https://www.selamonty.art/"
+                                },
+                                {
+                                    "@type": "ListItem",
+                                    "position": 2,
+                                    "name": "Musuem",
+                                    "item": "https://www.selamonty.art/museum"
+                                },
+                                {
+                                    "@type": "ListItem",
+                                    "position": 3,
+                                    "name": "Event",
+                                    "item": "https://www.selamonty.art/events"
+                                },
+                                {
+                                    "@type": "ListItem",
+                                    "position": 4,
+                                    "name": "About Us",
+                                    "item": "https://www.selamonty.art/about-us"
+                                },
+                                {
+                                    "@type": "ListItem",
+                                    "position": 5,
+                                    "name": "FAQ",
+                                    "item": "https://www.selamonty.art/faq"
+                                },
+                            ]
+                        }),
+                    }}
+                />
             </head>
             <SessionWrapper>
                 <body className={`text-p1 bg-white ${fontClassName} antialiased`}>
