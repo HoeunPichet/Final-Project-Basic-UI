@@ -16,7 +16,7 @@ export function PaymentStatusChecker({ tourId, billNo, token }: PaymentStatusChe
     const [statusMessage, setStatusMessage] = useState("");
     const [currentStatus, setCurrentStatus] = useState<string>("");
     const [isPending, startTransition] = useTransition();
-
+    console.log("isPending" , isPending);
     // Function to create tour booking after payment confirmation
     const createTourBookingAfterPayment = async () => {
         try {
@@ -98,6 +98,7 @@ export function PaymentStatusChecker({ tourId, billNo, token }: PaymentStatusChe
             console.log("Cleaning up payment status checker interval");
             clearInterval(interval);
         };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [billNo, token, tourId, isSubmitted]); // Dependencies are correct
 
     // Don't render anything if no tourId

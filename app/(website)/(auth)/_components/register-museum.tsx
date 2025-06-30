@@ -25,6 +25,7 @@ import { useRouter } from "next/navigation";
 import LoginGoogleMuseumOwner from "./login-google-museum-owner";
 import LoadingForm from "@/components/feature/loading/loading-form";
 import { useTranslations } from "next-intl";
+import { RequiredStar } from "@/components/feature/label/required-star";
 
 interface RoleProps {
     role: "visitor" | "museum-owner" | "";
@@ -261,7 +262,9 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="museumName">
                         {t("label1")}
+                        <RequiredStar/>
                     </Label>
+                    
                     <Input
                         id="museumName"
                         type="text"
@@ -279,6 +282,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="email">
                         {t("label2")}
+                        <RequiredStar/>
                     </Label>
                     <Input
                         id="email"
@@ -297,6 +301,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="password">
                         {t("label3")}
+                        <RequiredStar/>
                     </Label>
                     <Input
                         id="password"
@@ -377,7 +382,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                                     multiple={false}
                                     maxFiles={1}
                                     maxFileSizeBytes={5 * 1024 * 1024}
-                                    required={false}
+                                    required={true}
                                     onFileUpload={(files) => {
                                         onChange(files);
                                         handleFileUpload(files);
@@ -414,6 +419,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                     <div className="flex flex-col w-full gap-2">
                         <Label htmlFor="description">
                             Museum Description
+                            <RequiredStar/>
                         </Label>
                         <Textarea
                             id="description"
