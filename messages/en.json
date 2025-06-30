@@ -284,6 +284,20 @@
     "verify":"Verify",
     "resend":"Resend OTP",
     "required":"OTP is required"
+   },
+   "newPasswordPage":{
+    "back":" Back to login",
+    "newPass":"New Password",
+    "message":"Please enter your new password below",
+    "label1":"Password",
+    "placeholder1":"Enter password",
+    "label2":" Confirm Password",
+    "placeholder2":"Confirm password",
+    "submit":"Submit",
+    "passwordMinLength":"Password must have at least 8 characters",
+    "passwordMaxLength":"Password cannot exceed 20 characters",
+    "passwordsDontMatch":"Passwords don't match",
+    "confirmPassword":"confirmPassword"
    }
 }
   

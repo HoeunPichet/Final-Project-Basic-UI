@@ -273,5 +273,20 @@
     "verify": "인증",
     "resend": "OTP 재전송",
     "required":"OTP가 필요합니다"
-}
+},
+"newPasswordPage":{
+    "back":"로그인으로 돌아가기",
+    "newPass":"새 비밀번호",
+    "message":"아래에 새로운 비밀번호를 입력해주세요",
+    "label1":"비밀번호",
+    "placeholder1":"비밀번호 입력",
+    "label2":"비밀번호 확인",
+    "placeholder2":"비밀번호 확인",
+    "submit":"제출",
+    "passwordMinLength":"비밀번호는 최소 8자 이상이어야 합니다",
+    "passwordMaxLength":"비밀번호는 20자를 초과할 수 없습니다",
+    "passwordsDontMatch":"비밀번호가 일치하지 않습니다",
+    "confirmPassword":"비밀번호 확인"
+    }
+
 }
