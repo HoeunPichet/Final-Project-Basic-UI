@@ -84,13 +84,12 @@ export const metadata: Metadata = {
     // Application icons with proper sizes
     icons: {
         icon: [
-            { url: "/favicon.ico", sizes: "any" },
             { url: "/logo.png", sizes: "16x16", type: "image/png" },
             { url: "/logo.png", sizes: "32x32", type: "image/png" },
             { url: "/logo.png", sizes: "48x48", type: "image/png" },
             { url: "/logo.png", sizes: "96x96", type: "image/png" },
         ],
-        shortcut: "/favicon.ico",
+        shortcut: "/logo.png",
         apple: [
             { url: "/logo.png", sizes: "180x180", type: "image/png" },
         ],
@@ -275,6 +274,12 @@ function generateStructuredData(locale: string) {
                                 "@type": "Product",
                                 name: "3D Artifacts Experience",
                                 description: "Interactive 3D viewing of historical artifacts",
+                                offers: {
+                                    "@type": "Offer",
+                                    price: "0",
+                                    priceCurrency: "USD",
+                                    availability: "https://schema.org/InStock"
+                                }
                             }
                         },
                         {
@@ -283,6 +288,12 @@ function generateStructuredData(locale: string) {
                                 "@type": "Product",
                                 name: "Virtual Museum Tours",
                                 description: "Guided virtual tours of museum collections",
+                                offers: {
+                                    "@type": "Offer",
+                                    price: "0",
+                                    priceCurrency: "USD",
+                                    availability: "https://schema.org/InStock"
+                                }
                             }
                         }
                     ]
@@ -433,6 +444,50 @@ export default async function RootLayout({
                 <meta name="target" content="all" />
                 <meta name="HandheldFriendly" content="true" />
                 <meta name="MobileOptimized" content="width" />
+
+                <link rel="icon" href="/logo.png" type="image/png" />
+
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{
+                        __html: JSON.stringify({
+                            "@context": "https://schema.org",
+                            "@type": "BreadcrumbList",
+                            "itemListElement": [
+                                {
+                                    "@type": "ListItem",
+                                    "position": 1,
+                                    "name": "Home",
+                                    "item": "https://www.selamonty.art/"
+                                },
+                                {
+                                    "@type": "ListItem",
+                                    "position": 2,
+                                    "name": "Musuem",
+                                    "item": "https://www.selamonty.art/museum"
+                                },
+                                {
+                                    "@type": "ListItem",
+                                    "position": 3,
+                                    "name": "Event",
+                                    "item": "https://www.selamonty.art/events"
+                                },
+                                {
+                                    "@type": "ListItem",
+                                    "position": 4,
+                                    "name": "About Us",
+                                    "item": "https://www.selamonty.art/about-us"
+                                },
+                                {
+                                    "@type": "ListItem",
+                                    "position": 5,
+                                    "name": "FAQ",
+                                    "item": "https://www.selamonty.art/faq"
+                                },
+                            ]
+                        }),
+                    }}
+                />
             </head>
             <SessionWrapper>
                 <body className={`text-p1 bg-white ${fontClassName} antialiased`}>
