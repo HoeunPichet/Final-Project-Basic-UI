@@ -1,10 +1,10 @@
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/ui/app-sidebar";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { RightDrawer } from "@/components/layout/right-drawer";
 import Image from "next/image";
-import { getUserRole } from "@/utils/session";
+import { getSession, getUserRole } from "@/utils/session";
 import DirectNotificationPermission from "@/components/feature/onesignal/DirectNotificationPermissionProps";
+import { SmartImage } from "@/components/feature/fallback/smart-image";
 
 export default async function DashboardLayout({
     children,
@@ -12,6 +12,9 @@ export default async function DashboardLayout({
     children: React.ReactNode;
 }>) {
     const role = await getUserRole();
+    const session = await getSession();
+    const profile = session?.payload?.user?.profileImageLink || "";
+    const name = session?.payload?.user?.name || "Super Admin";
 
     return (
         <>
@@ -24,11 +27,8 @@ export default async function DashboardLayout({
                             <div className="flex gap-8">
                                 <RightDrawer isAdmin={true} />
                                 <div className="inline-flex items-center gap-2">
-                                    <Avatar>
-                                        <AvatarImage src="https://github.com/shadcn.png" />
-                                        <AvatarFallback>CN</AvatarFallback>
-                                    </Avatar>
-                                    <h6 className="text-btn-sm">Super Admin</h6>
+                                    <SmartImage src={profile} fallbackSrc="/profile/default.jpg" className="border rounded-full" width={32} height={32} alt={name} priority />
+                                    <h6 className="text-btn-sm whitespace-nowrap">{name}</h6>
                                 </div>
                             </div>
                         </div>

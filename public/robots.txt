@@ -1,11 +1,13 @@
 # *
 User-agent: *
 Allow: /
-Disallow: /admin/
-Disallow: /museum-owner/
+Disallow: /admin/**
+Disallow: /museum-owner/**
+Disallow: /profile/**
 
 # Host
 Host: https://www.selamonty.art
 
 # Sitemaps
 Sitemap: https://www.selamonty.art/sitemap.xml
+Sitemap: https://www.selamonty.art/sitemap-0.xml

@@ -68,7 +68,7 @@ const Events: React.FC<EventComponentProps> = ({
 
     return (
         <>
-            {(!items || items.length === 0) && <EmptyEvent title={t("noEvent")} description={t("desc")}/>}
+            {(!items || items.length === 0) && <EmptyEvent title={t("noEvent")} description={t("desc")} />}
 
             {(items && items.length > 0) && (
                 <>
@@ -261,7 +261,7 @@ const Events: React.FC<EventComponentProps> = ({
                                                                     variant={"outline"}
                                                                     className="w-full"
                                                                 >
-                                                                    No
+                                                                    Cancel
                                                                 </Button>
                                                             </DialogClose>
                                                             <DialogClose asChild>
@@ -270,7 +270,7 @@ const Events: React.FC<EventComponentProps> = ({
                                                                     className="px-6 w-full"
                                                                     onClick={() => onDelete(item.eventId, item.imageLinks?.images || [])}
                                                                 >
-                                                                    Yes
+                                                                    Delete
                                                                 </Button>
                                                             </DialogClose>
                                                         </DialogFooter>

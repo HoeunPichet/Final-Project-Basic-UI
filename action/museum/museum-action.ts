@@ -17,3 +17,14 @@ export const approveMuseum = async ({ museumId }: MuseumConfirmProps) => {
 
     return response;
 };
+
+export const rejectMuseum = async ({ museumId }: MuseumConfirmProps) => {
+    const response = await apiRequest<ApiResponse<null>>(
+        `/museums/reject/${museumId}`,
+        {
+            method: "PATCH",
+        }
+    );
+
+    return response;
+};
