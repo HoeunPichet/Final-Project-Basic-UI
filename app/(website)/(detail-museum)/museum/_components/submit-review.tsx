@@ -91,14 +91,14 @@ export const SubmitReview: React.FC<{ visitorId: string | null, payload: ReviewC
     const isFormValid = rating > 0 && comment.trim().length > 0 && comment.trim().length <= 500;
 
     return (
-        <form onSubmit={submitReview} className="grid w-full shadow-600 rounded-md p-10 gap-7">
+        <form onSubmit={submitReview} className="grid w-full shadow-600 rounded-md p-4 sm:p-6 md:p-10 gap-4 sm:gap-6 md:gap-7">
             <h5 className="text-left text-h5 text-grey-900">
                 {payload ? (isEditing ? "Edit Your Review" : "Your Review") : "Write Your Review"}
             </h5>
 
             <div className="grid gap-2">
                 <Label>Your Rating</Label>
-                <div className="flex gap-1.5">
+                <div className="flex gap-1 sm:gap-1.5">
                     {[...Array(5)].map((_, i) => (
                         <button
                             key={i}
@@ -137,10 +137,10 @@ export const SubmitReview: React.FC<{ visitorId: string | null, payload: ReviewC
                 </p>
             </div>
 
-            <div className="flex gap-3 w-fit">
+            <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-fit">
                 {/* Show Edit button when not editing and has payload */}
                 {payload && !isEditing && (
-                    <Button type="button" onClick={handleEdit} variant="outline" className="cursor-pointer">
+                    <Button type="button" onClick={handleEdit} variant="outline" className="cursor-pointer w-full sm:w-auto">
                         Edit Review
                     </Button>
                 )}
@@ -148,16 +148,16 @@ export const SubmitReview: React.FC<{ visitorId: string | null, payload: ReviewC
                 {/* Show Cancel and Update buttons when editing and has payload */}
                 {payload && isEditing && (
                     <>
-                        <Button type="button" onClick={handleCancel} variant="outline" className="cursor-pointer">
+                        <Button type="button" onClick={handleCancel} variant="outline" className="cursor-pointer w-full sm:w-auto">
                             Cancel
                         </Button>
                         {isFormValid ? (
-                            <Button type="submit" className="cursor-pointer" disabled={isLoading}>
+                            <Button type="submit" className="cursor-pointer w-full sm:w-auto" disabled={isLoading}>
                                 {isLoading && <Image src={"/loading/loading.svg"} className="w-7 h-7 object-cover" width={28} height={28} alt="loading" />}
                                 Update Review
                             </Button>
                         ) : (
-                            <Button type="button" className="cursor-pointer pointer-events-none" disabled>
+                            <Button type="button" className="cursor-pointer pointer-events-none w-full sm:w-auto" disabled>
                                 Update Review
                             </Button>
                         )}
@@ -168,12 +168,12 @@ export const SubmitReview: React.FC<{ visitorId: string | null, payload: ReviewC
                 {!payload && (
                     <>
                         {isFormValid ? (
-                            <Button type="submit" className="cursor-pointer" disabled={isLoading}>
+                            <Button type="submit" className="cursor-pointer w-full sm:w-auto" disabled={isLoading}>
                                 {isLoading && <Image src={"/loading/loading.svg"} className="w-7 h-7 object-cover" width={28} height={28} alt="loading" />}
                                 Submit Review
                             </Button>
                         ) : (
-                            <Button type="button" className="cursor-pointer pointer-events-none" disabled>
+                            <Button type="button" className="cursor-pointer pointer-events-none w-full sm:w-auto" disabled>
                                 Submit Review
                             </Button>
                         )}

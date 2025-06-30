@@ -6,7 +6,7 @@ import { Ticket } from "iconsax-reactjs";
 import Image from "next/image";
 import {ApiResponse, PageProps, PaginationProps} from "@/types/response";
 import {apiRequest} from "@/utils/api";
-import {format} from "date-fns";
+import { formatDate } from "@/utils/format";
 
 type TicketProps = {
     bookingId: string;
@@ -80,8 +80,8 @@ export const TicketTable: React.FC<PageProps> = async ({ searchParams }) => {
                             <td className="text-center">{item.totalPrice}</td>
                             <td className="text-center">{item?.ticketType ?? "N/A"}</td>
                             <td className="text-center text-primary-700">{item.ticketStatus}</td>
-                            <td className="text-center">{format(new Date(item?.bookingDate), "MMMM d, yyyy")}</td>
-                            <td className="text-center">{format(new Date(item?.expiredDate), "MMMM d, yyyy")}</td>
+                            <td className="text-center">{formatDate(new Date(item?.bookingDate) || "N/A") || ""}</td>
+                            <td className="text-center">{formatDate(new Date(item?.expiredDate)) || "N/A"}</td>
                         </tr>
                     ))}
                 </tbody>

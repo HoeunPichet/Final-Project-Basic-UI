@@ -27,19 +27,26 @@ export const Comment: React.FC<ReviewParamProps> = async ({ searchParams, museum
 
     return (
         <>
-            <section className="grid mb-12">
+            <section className="grid mb-8 sm:mb-10 md:mb-12">
                 {reviews.map(item => {
                     return (
-                        <div key={item.reviewId} className="flex flex-col w-full gap-7 py-8 border-b border-grey-300">
-                            <div className="flex w-full justify-between items-center gap-5">
-                                <div className="flex items-center gap-3">
-                                    <SmartImage src={item?.profileImageLink || ""} fallbackSrc="/profile/default.jpg" className="object-cover border w-13 h-13 rounded-full" width={50} height={50} alt={item?.fullName || ""} />
+                        <div key={item.reviewId} className="flex flex-col w-full gap-4 sm:gap-6 md:gap-7 py-6 sm:py-8 border-b border-grey-300">
+                            <div className="flex flex-col sm:flex-row w-full justify-between items-start sm:items-center gap-3 sm:gap-5">
+                                <div className="flex items-center gap-2 sm:gap-3">
+                                    <SmartImage 
+                                        src={item?.profileImageLink || ""} 
+                                        fallbackSrc="/profile/default.jpg" 
+                                        className="object-cover border w-10 h-10 sm:w-12 sm:h-12 md:w-13 md:h-13 rounded-full" 
+                                        width={50} 
+                                        height={50} 
+                                        alt={item?.fullName || ""} 
+                                    />
                                     <div className="flex flex-col">
-                                        <h5 className="text-h5 text-grey-900 whitespace-nowrap">{item?.fullName || ""}</h5>
-                                        <p className="text-p1 text-grey-900 whitespace-nowrap">{(item.updatedAt ? formatDate(item.updatedAt) : formatDate(item.createdAt || "")) || ""}</p>
+                                        <h5 className="text-h5 text-grey-900 truncate">{item?.fullName || ""}</h5>
+                                        <p className="text-p1 text-grey-900 truncate">{(item.updatedAt ? formatDate(item.updatedAt) : formatDate(item.createdAt || "")) || ""}</p>
                                     </div>
                                 </div>
-                                <div className="flex gap-1.5">
+                                <div className="flex gap-1 sm:gap-1.5 self-start sm:self-center">
                                     <StarRating rating={item?.rating || 0} />
                                 </div>
                             </div>

@@ -131,7 +131,7 @@ export const museumRegistrationStep2Schema = z.object({
   description: z.string()
     .min(1, "Description is required")
     .min(10, "Description must be at least 10 characters")
-    .max(500, "Description cannot exceed 500 characters"),
+    .max(5000, "Description cannot exceed 5000 characters"),
 });
 
 // Complete museum registration schema (combining both steps)

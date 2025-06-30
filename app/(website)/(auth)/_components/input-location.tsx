@@ -87,7 +87,7 @@ export function InputLocation({
             <DialogTrigger asChild>
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="LocationMuseum">
-                        Location Museum <span className="text-red-500">*</span>
+                        Location Museum <span className="text-red-700">*</span>
                     </Label>
                     <Input
                         id="LocationMuseum"
