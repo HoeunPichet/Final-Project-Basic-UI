@@ -45,7 +45,7 @@ export const TourTable: React.FC<PageProps> = async ({ searchParams }) => {
                 <tbody>
                     {tours && tours.length > 0 && tours.map((item, idx) => (
                         <tr key={item.tourId}>
-                            <td className="text-center">{idx + 1}</td>
+                            <td className="text-center">{((paging?.currentPage || 1) - 1) * (paging?.pageSize || 0) + (idx + 1)}</td>
                             <td className="inline-flex h-14 py-1 items-center gap-2">
                                 <div className="w-8 h-8">
                                     <SmartImage
