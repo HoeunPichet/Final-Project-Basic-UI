@@ -24,7 +24,7 @@ export const DetailZone: React.FC<PageProps & { zoneId: string }> = async ({
             </header>
 
             {/* Zone Info Section */}
-            <section className="w-full grid grid-cols-1 md:grid-cols-2 gap-10 bg-white sm:border border-grey-100 rounded-xl sm:p-6">
+            <section className="w-full grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-10 bg-white sm:border border-grey-100 rounded-xl sm:p-6">
                 {/* Info */}
                 <div className="space-y-5">
                     <div className="flex flex-wrap items-center gap-4">
