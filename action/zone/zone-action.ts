@@ -41,6 +41,15 @@ export const updateZoneInformation = async (
     return response;
 };
 
+// Delete Zone
+export const deleteZone = async (zoneId: string) => {
+    const response = await apiRequest<ApiResponse<null>>(`/zones/${zoneId}`, {
+        method: "PATCH",
+    });
+
+    return response;
+};
+
 // Create artifact into zone
 export const addArtifact = async (
     zoneId: string,
