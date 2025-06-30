@@ -29,7 +29,8 @@ export const ConfirmTour: React.FC<{ tourId: string; guide: GuideProps[] }> = ({
     const [selectedGuides, setSelectedGuides] = useState<string[]>([]);
     const [open, setOpen] = useState<boolean>(false);
     const [isSubmit, setIsSubmit] = useState<boolean>(false);
-
+    console.log("tourId" , tourId)
+    console.log("guide" , guide)
     const {
         register,
         handleSubmit,
@@ -44,11 +45,14 @@ export const ConfirmTour: React.FC<{ tourId: string; guide: GuideProps[] }> = ({
         setIsSubmit(true);
 
         const response = await confirmTourGuide(tourId, parseFloat(data.tourPrice), selectedGuides);
-
+        console.log("response" ,response)
         if (response?.status === "OK") {
             toast.success("Tour was confirmed successfully!");
             setOpen(false);
-        } else {
+        } else if (response?.message === "Failed to send qr booking payment: Booking date is over") {
+            toast.error("Booking date is over");
+        }
+        else {
             toast.error(response?.errors?.message || "Failed to confirm tour.");
         }
         setIsSubmit(false);

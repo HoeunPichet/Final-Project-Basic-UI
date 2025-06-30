@@ -40,7 +40,7 @@ export const LoginForm: FC = () => {
     try {
       // Use your existing server action
       const result = await loginAction(data);
-      console.log(result)
+      console.log(result , result)
       if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_MUSEUM_OWNER" && result?.data?.payload?.user?.isApproved === false) {
         router.push("/museum-owner/overview");
         toast.success(result?.data?.message);
@@ -76,7 +76,7 @@ export const LoginForm: FC = () => {
   return (
     <form
       onSubmit={handleSubmit(handleLogin)}
-      className="mx-auto w-full max-w-[20rem] sm:max-w-[25rem] md:max-w-[30rem] lg:max-w-[33.5rem] xl:max-w-[35rem] px-4 sm:px-6 md:px-8 lg:px-0 mt-8 sm:mt-12 md:mt-16 lg:mt-20 flex flex-col justify-start"
+      className="mx-auto w-[33.5rem] mt-20 lg:mt-0 flex flex-col justify-start"
     >
       <div className="flex flex-col">
         <h2 className="text-h4 md:text-4xl text-primary-700">
@@ -85,7 +85,7 @@ export const LoginForm: FC = () => {
         <h1 className="text-h4 pt-2 text-grey-900">{t("login")}</h1>
       </div>
 
-      <fieldset className="flex flex-col gap-6 sm:gap-7 md:gap-8 mt-4 sm:mt-5 md:mt-6 relative z-10">
+      <fieldset className="flex flex-col gap-8 mt-5 relative z-10">
         {/* Email Field */}
         <div className="flex flex-col w-full gap-2">
           <Label htmlFor="email">
@@ -116,7 +116,7 @@ export const LoginForm: FC = () => {
             id="password"
             type="password"
             placeholder={t("placePass")}
-            startIcon={<Key className="h-5 w-5 text-grey-400" />}
+            startIcon={<Key className="h-5 w-5 text-gre y-400" />}
             togglePassword={true}
             {...register("password")}
             className={errors.password ? "border-primary-500" : ""}
@@ -146,7 +146,7 @@ export const LoginForm: FC = () => {
         </Button>
 
         {/* Registration and Google Sign-in */}
-        <div className="flex flex-col w-full gap-4 sm:gap-5">
+        <div className="flex flex-col w-full gap-5">
           <div className="flex items-center justify-center gap-2">
             <span className="text-grey-900">
               {t("register")}
