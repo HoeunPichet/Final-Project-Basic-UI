@@ -30,6 +30,8 @@ const Events: React.FC<EventComponentProps> = ({
     const [isDeleting, setIsDeleting] = useState<string | null>(null);
     const menuRefs = useRef<{ [key: string]: HTMLDivElement | null }>({});
 
+    console.log("items", items);
+
     // Close menu when clicking outside
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
@@ -96,7 +98,7 @@ const Events: React.FC<EventComponentProps> = ({
                                         >
                                             <div className="relative">
                                                 <SmartImage
-                                                    src={item?.imageLinks?.images[0] || ""}
+                                                    src={item?.imageLinks?.images?.[0] || ""}
                                                     className="w-full h-72 object-cover !bg-grey-50"
                                                     width={400}
                                                     height={280}
