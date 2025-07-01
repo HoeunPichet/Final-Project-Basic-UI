@@ -111,9 +111,8 @@ const BookingTicket: React.FC<BookingTicketProps> = ({ museumId, Local, Foreigne
 
             const bookingResponse = await bookingIndividualTicketAction(bookingParams);
 
-            if (bookingResponse?.success === true) {
+            if (bookingResponse?.status === "OK") {
                 toast.success("Booking created successfully!");
-
                 // Close modal and parent dialog
                 setShowQrModal(false);
                 if (onClose) {

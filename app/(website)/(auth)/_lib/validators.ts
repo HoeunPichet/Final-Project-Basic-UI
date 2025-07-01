@@ -25,7 +25,7 @@ export const loginSchema = z.object({
     .string()
     .min(1, "Password is required")
     .min(8, "Password must have at least 8 characters")
-    .max(20, "Password cannot exceed 20 characters"),
+    .max(20, "Password cannot exceed 20 characters")
 });
 
 
@@ -43,7 +43,11 @@ export const createRegisterSchema = (t: (key: string) => string) => {
       .string()
       .min(1, t("passwordEmpty"))
       .min(8, t("passwordMinLength"))
-      .max(20, t("passwordMaxLength")),
+      .max(20, t("passwordMaxLength"))
+      .regex(
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9])[\S]{8,20}$/,
+        t("passwordComplexity") || "Password must contain at least one lowercase letter, one uppercase letter, one number, and one special character, with no whitespace"
+      ),
   });
 };
 
@@ -60,7 +64,11 @@ export const registerSchema = z.object({
     .string()
     .min(1, "Password cannot be empty")
     .min(8, "Password must have at least 8 characters")
-    .max(20, "Password cannot exceed 20 characters"),
+    .max(20, "Password cannot exceed 20 characters")
+    .regex(
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9])[\S]{8,20}$/,
+      "Password must contain at least one lowercase letter, one uppercase letter, one number, and one special character, with no whitespace"
+    ),
 });
 
 
@@ -85,7 +93,7 @@ export const createRegistrationStep1Schema = (t: (key: string) => string) => {
       ),
   });
 };
- 
+
 
 // Museum Owner Registration Schemas - Step by Step
 export const museumRegistrationStep1Schema = z.object({
@@ -143,9 +151,9 @@ export const completeMuseumRegistrationSchema = museumRegistrationStep1Schema.me
 export const createforgotPasswordSchema = (t: (key: string) => string) => {
   return z.object({
     email: z
-    .string()
-    .min(1, t("emailRequired"))
-    .email(t("emailInvalid")),
+      .string()
+      .min(1, t("emailRequired"))
+      .email(t("emailInvalid")),
   })
 }
 // Password reset schemas
@@ -160,12 +168,18 @@ export const newPasswordSchema = z.object({
   password: z
     .string()
     .min(8, "Password must have at least 8 characters")
-    .max(20, "Password cannot exceed 20 characters"),
+    .max(20, "Password cannot exceed 20 characters")
+    .regex(
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/,
+      "Password must contain at least one uppercase letter, one lowercase letter, and one number"
+    ),
   confirmPassword: z.string(),
 }).refine((data) => data.password === data.confirmPassword, {
   message: "Passwords don't match",
   path: ["confirmPassword"],
-});
+})
+
+  ;
 
 // Export types for TypeScript
 export type LoginFormData = z.infer<typeof loginSchema>;

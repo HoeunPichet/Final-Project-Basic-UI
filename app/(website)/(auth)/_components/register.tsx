@@ -17,6 +17,9 @@ import LoginGoogle from './login-google';
 import Image from 'next/image';
 import { toast } from 'sonner';
 import { useTranslations } from 'next-intl';
+import { RequiredStar } from '@/components/feature/label/required-star';
+import { LoginForm } from './login';
+import LoadingForm from '@/components/feature/loading/loading-form';
 
 export const RegisterForm: FC = () => {
     const t = useTranslations("registerPage")
@@ -29,6 +32,8 @@ export const RegisterForm: FC = () => {
         formState: { errors },
     } = useForm<RegisterFormData>({
         resolver: zodResolver(registerSchema),
+        mode: "onChange", // Validate on every keystroke
+        reValidateMode: "onChange",
         defaultValues: {
             fullName: "",
             email: "",
@@ -90,6 +95,7 @@ const handleRegister = async (data: RegisterFormData) => {
                     <div className="flex flex-col w-full gap-2">
                         <Label htmlFor="fullName">
                          {t("fname")}
+                        <RequiredStar/>
                         </Label>
                         <Input
                             id="fullName"
@@ -107,6 +113,7 @@ const handleRegister = async (data: RegisterFormData) => {
                     <div className="flex flex-col w-full gap-2">
                         <Label htmlFor="email">
                            {t("email")}
+                           <RequiredStar/>
                         </Label>
                         <Input
                             id="email"
@@ -124,6 +131,7 @@ const handleRegister = async (data: RegisterFormData) => {
                     <div className="flex flex-col w-full gap-2">
                         <Label htmlFor="password">
                            {t("pass")}
+                           <RequiredStar/>
                         </Label>
                         <Input
                             id="password"
@@ -145,7 +153,7 @@ const handleRegister = async (data: RegisterFormData) => {
                         disabled={isLoading}
                     >
                         {isLoading ? (
-                            <Image src={loadingImage} className="w-7 h-7 object-cover" alt="loading" />
+                            <LoadingForm title='Registrationing...'/>
                         ) : (
                             <span>{t("title")}</span>
                         )}

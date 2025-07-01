@@ -60,7 +60,6 @@ export const BookingPopupClient: FC<BookingPopupClientProps> = ({
             if (accessToken) {
                 setToken(accessToken);
             } else {
-                // toast.warning("No booking yet?");
                 return;
             }
 

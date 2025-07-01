@@ -28,6 +28,8 @@ export const LoginForm: FC = () => {
     formState: { errors },
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
+    mode: "onChange", 
+    reValidateMode: "onChange",
     defaultValues: {
       email: "",
       password: "",
