@@ -17,10 +17,15 @@ export const SearchTable: FC = () => {
         const searchTable = formData.get("search-table") as string;
 
         const newParams = new URLSearchParams(params.toString());
-        newParams.set("search", searchTable);
+
+        if (searchTable.trim() === "") {
+            newParams.delete("search");
+        } else {
+            newParams.set("search", searchTable);
+        }
         newParams.delete("page");
 
-        router.push(`${pathname}?${newParams.toString()}`);
+        router.push(`${pathname}${newParams.toString() ? `?${newParams.toString()}` : ""}`);
     };
 
     return (

@@ -89,7 +89,7 @@ export default function TextToSpeech({
 
         utterance.onend = () => {
             setIsPlaying(false);
-            setCurrentTime(estimatedDuration);
+            setCurrentTime(0);
             if (progressIntervalRef.current) {
                 clearInterval(progressIntervalRef.current);
                 progressIntervalRef.current = null;
@@ -256,7 +256,10 @@ export default function TextToSpeech({
 
         const handleEnded = () => {
             setIsPlaying(false);
-            setCurrentTime(audio.duration || 0);
+            setCurrentTime(0);
+            if (audioRef.current) {
+                audioRef.current.currentTime = 0;
+            }
         };
 
         const handlePause = () => {
@@ -312,14 +315,22 @@ export default function TextToSpeech({
                     clearInterval(progressIntervalRef.current);
                 }
             }
-            if (audioUrl) {
-                URL.revokeObjectURL(audioUrl);
-            }
         };
-    }, [service, audioUrl]);
+    }, [service]);
 
     // Calculate progress percentage
     const progressPercentage = duration > 0 ? (currentTime / duration) * 100 : 0;
+
+    const handleProgressBarClick = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+        if (service === 'browser') return; // Only allow for API audio
+        const bar = e.currentTarget;
+        const rect = bar.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const percent = clickX / rect.width;
+        if (audioRef.current && duration > 0) {
+            audioRef.current.currentTime = percent * duration;
+        }
+    };
 
     return (
         <div className="flex items-center border border-white text-white rounded-full px-4 py-2 shadow-lg w-full max-w-xs mx-auto">
@@ -340,7 +351,11 @@ export default function TextToSpeech({
             </button>
 
             {/* Progress Bar */}
-            <div className="flex-1 relative">
+            <div
+                className="flex-1 relative"
+                onClick={handleProgressBarClick}
+                style={{ cursor: service === 'browser' ? 'default' : 'pointer' }}
+            >
                 <div className="h-0.5 border border-white rounded-full overflow-hidden">
                     <div
                         className="h-full bg-white rounded-full transition-all duration-300 ease-out"
