@@ -277,6 +277,32 @@
     "loginButton":"Login to Continue",
     "registerButton":"Create New Account",
     "additionalInfo":"Do not have an account? Registration is free and takes only a few minutes."
+   },
+   "otpPage":{
+    "forgot":"Enter verification code",
+    "message":" We have sent you an email. Please check your inbox and complete the OTP verification.",
+    "alert":"The OTP has expired. Please request a new one.",
+    "verify":"Verify",
+    "resend":"Resend OTP",
+    "required":"OTP is required"
+   },
+   "newPasswordPage":{
+    "back":" Back to login",
+    "newPass":"New Password",
+    "message":"Please enter your new password below",
+    "label1":"Password",
+    "placeholder1":"Enter password",
+    "label2":" Confirm Password",
+    "placeholder2":"Confirm password",
+    "submit":"Submit",
+    "passwordMinLength":"Password must have at least 8 characters",
+    "passwordMaxLength":"Password cannot exceed 20 characters",
+    "passwordsDontMatch":"Passwords don't match",
+    "confirmPassword":"confirmPassword"
+   },
+   "navButtons":{
+    "signUp":"Sign Up",
+    "login":"Login"
    }
 }
   

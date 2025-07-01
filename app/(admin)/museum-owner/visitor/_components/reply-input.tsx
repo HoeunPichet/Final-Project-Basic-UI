@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Send2 } from "iconsax-reactjs";
-import {replyReview} from "@/action/review/review-action";
+import { replyReview } from "@/action/review/review-action";
 
 export type ReplyInputProps = {
     reviewId: string;
@@ -18,7 +18,7 @@ export const ReplyInput: React.FC<ReplyInputProps> = ({ reviewId, reply }) => {
     const handleSendReply = async () => {
         if (!replyText.trim()) return;
 
-        await replyReview({reviewId, reply: replyText});
+        await replyReview({ reviewId, reply: replyText });
         setSubmittedReply(replyText);
         setReplyText("");
     };
@@ -35,7 +35,7 @@ export const ReplyInput: React.FC<ReplyInputProps> = ({ reviewId, reply }) => {
 
     // Otherwise, show input field and send button
     return (
-        <div className="flex justify-between gap-7">
+        <div className="flex items-end justify-between gap-7">
             <Input
                 placeholder="Reply to the message"
                 value={replyText}

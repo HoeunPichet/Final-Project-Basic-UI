@@ -28,7 +28,7 @@ export const PopularMuseum: FC = async () => {
                 const border: string = isLeft ? lborder : rborder;
                 return (
                     <AnimatedSection key={museum.museumId} className="h-full overflow-hidden" animation="zoom-in">
-                        <div className={`relative border border-grey-100 h-full flex flex-col sm:flex-row lg:flex-col xl:flex-row bg-gradient-to-r from-primary-50/50 via-white to-primary-50/50 rounded-md py-5`}>
+                        <div className={`relative border border-primary-100 h-full flex flex-col sm:flex-row lg:flex-col xl:flex-row bg-gradient-to-r from-primary-50/50 via-white to-primary-50/50 rounded-md py-5`}>
                             <div className={`grow-1 flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-5 pb-5 sm:pb-0 lg:pb-5 xl:pb-0 pl-5 ${isLeft ? "sm:pr-5 xl:pr-0" : "sm:order-last lg:order-first xl:order-last sm:pr-5"}`}>
                                 <div className={`flex pr-5 sm:pr-0 w-full sm:w-[8rem] md:w-[11rem] lg:w-full xl:w-[9rem] 2xl:w-[13.5rem] h-56 sm:h-[10.5rem] md:h-[13rem] lg:h-[15rem] xl:h-[13rem] shrink-0 ${isLeft ? "" : "sm:order-last lg:order-first xl:order-last"}`}>
                                     <SmartImage src={museum?.logoLink || ""} className="border-3 border-white rounded-lg w-full h-full object-cover" width={133} height={189} alt="National Museum of Cambodia" />
@@ -52,7 +52,7 @@ export const PopularMuseum: FC = async () => {
                                     </nav>
                                 </div>
                             </div>
-                            <div className={`relative w-full sm:w-40 md:w-45 lg:w-full xl:w-45 shrink-0 px-5 pt-5 sm:pt-0 lg:pt-5 xl:pt-0 text-grey-900 border-dashed border-primary-200 grid content-start gap-3 sm:gap-10 lg:gap-3 xl:gap-10 ${border}`}>
+                            <div className={`relative w-full sm:w-40 md:w-45 lg:w-full xl:w-45 shrink-0 px-5 pt-5 sm:pt-0 lg:pt-5 xl:pt-0 text-grey-900 border-dashed border-primary-100 grid content-start gap-3 sm:gap-10 lg:gap-3 xl:gap-10 ${border}`}>
                                 <h5 className="text-s2 text-center">Information</h5>
                                 <div className="flex flex-col gap-1">
                                     <div className="flex items-start gap-2">
@@ -75,10 +75,10 @@ export const PopularMuseum: FC = async () => {
                                         <Image src="/auth/romdol.svg" className="hidden sm:block absolute -top-2 left-0" width={40} height={40} alt="Romdol" />
                                     </>
                                 )}
-                                <div className="border border-grey-100 absolute -left-6 -top-6 sm:-top-12 lg:-top-6 xl:-top-12 bg-white rounded-full w-12 h-12"></div>
-                                <div className="border border-grey-100 absolute -left-6 -bottom-12 bg-white rounded-full w-12 h-12"></div>
-                                <div className="border border-grey-100 absolute -right-6 -top-6 sm:-top-12 lg:-top-6 xl:-top-12 bg-white rounded-full w-12 h-12"></div>
-                                <div className="border border-grey-100 absolute -right-6 -bottom-12 bg-white rounded-full w-12 h-12"></div>
+                                <div className="border border-primary-100 absolute -left-6 -top-6 sm:-top-12 lg:-top-6 xl:-top-12 bg-white rounded-full w-12 h-12"></div>
+                                <div className="border border-primary-100 absolute -left-6 -bottom-12 bg-white rounded-full w-12 h-12"></div>
+                                <div className="border border-primary-100 absolute -right-6 -top-6 sm:-top-12 lg:-top-6 xl:-top-12 bg-white rounded-full w-12 h-12"></div>
+                                <div className="border border-primary-100 absolute -right-6 -bottom-12 bg-white rounded-full w-12 h-12"></div>
                             </div>
                         </div>
                     </AnimatedSection>

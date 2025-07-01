@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourceManagerImpl" format="xml" multifile-model="true">
-    <data-source source="LOCAL" name="postgres@96.9.81.189" uuid="aa11b273-5544-4ee8-9826-c4fd5935c381">
+    <data-source source="LOCAL" name="selamonty_db@35.247.187.211" uuid="093cd2f0-5b63-464f-ac2a-76540b53743c">
       <driver-ref>postgresql</driver-ref>
       <synchronize>true</synchronize>
       <jdbc-driver>org.postgresql.Driver</jdbc-driver>
-      <jdbc-url>jdbc:postgresql://96.9.81.189:6438/postgres</jdbc-url>
+      <jdbc-url>jdbc:postgresql://35.247.187.211:5433/selamonty_db</jdbc-url>
       <jdbc-additional-properties>
         <property name="com.intellij.clouds.kubernetes.db.host.port" />
         <property name="com.intellij.clouds.kubernetes.db.enabled" value="false" />

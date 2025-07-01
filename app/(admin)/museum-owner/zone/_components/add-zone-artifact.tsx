@@ -90,12 +90,10 @@ export const AddZoneArtifact: React.FC<{ zoneId: string }> = ({ zoneId }) => {
     return (
         <Dialog open={open} onOpenChange={handleOpenChange}>
             <DialogTrigger id="add-artifact" asChild>
-                <div className="flex w-full justify-end">
-                    <Button size={'md'} className="px-3 font-bold">
-                        <Plus size={24} />
-                        Add Artifact
-                    </Button>
-                </div>
+                <Button size={'md'} className="px-3 font-bold">
+                    <Plus size={24} />
+                    Add Artifact
+                </Button>
             </DialogTrigger>
             <DialogContent
                 className="sm:max-w-lg max-h-screen overflow-auto bg-white [&>button]:hidden"

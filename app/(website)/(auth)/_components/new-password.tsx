@@ -9,19 +9,21 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { newPasswordSchema } from "../_lib/validators";
+import { createNewPasswordSchema, newPasswordSchema } from "../_lib/validators";
 import { resetForgotPasswordActions } from "@/action/auth/reset-forgot-password-action";
 import { toast } from "sonner";
 import LoadingForm from "@/components/feature/loading/loading-form";
+import { useTranslations } from "next-intl";
 
 interface NewPasswordFormProps {
     token: string;
 }
 
 type NewPasswordFormData = z.infer<typeof newPasswordSchema>;
-
 export const NewPasswordForm: React.FC<NewPasswordFormProps> = ({ token }) => {
     const [isLoading, setIsLoading] = useState(false);
+    const t = useTranslations("newPasswordPage");
+    const newPasswordSchema = createNewPasswordSchema(t);
     const router = useRouter();
     const {
         register,
@@ -69,27 +71,27 @@ export const NewPasswordForm: React.FC<NewPasswordFormProps> = ({ token }) => {
                         className="text-grey-700 cursor-pointer -translate-x-1 hover:text-grey-900 flex items-center gap-2"
                     >
                         <ArrowLeft2 className="text-start" />
-                        Back to login
+                       {t("back")}
                     </button>
                 </Link>
 
                 <div className="flex flex-col gap-2">
                     <h2 className="text-2xl md:text-4xl text-red-700 font-bold">
-                        New Password
+                       {t("newPass")}
                     </h2>
-                    <p className="text-p1 text-grey-900">Please enter your new password below</p>
+                    <p className="text-p1 text-grey-900">{t("message")}</p>
                 </div>
 
 
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="password">
-                        Password
+                        {t("label1")}
                     </Label>
                     <Input
                         id="password"
                         type="password"
                         {...register("password")}
-                        placeholder="Enter password"
+                        placeholder={t("placeholder1")}
                         startIcon={<Key className="h-5 w-5 text-gray-400" />}
                         togglePassword={true}
                     />
@@ -100,13 +102,13 @@ export const NewPasswordForm: React.FC<NewPasswordFormProps> = ({ token }) => {
 
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="confirmPassword">
-                        Confirm Password
+                        {t("label2")}
                     </Label>
                     <Input
                         id="confirmPassword"
                         type="password"
                         {...register("confirmPassword")}
-                        placeholder="Confirm password"
+                        placeholder= {t("placeholder2")}
                         startIcon={<Key className="h-5 w-5 text-gray-400" />}
                         togglePassword={true}
                     />
@@ -119,7 +121,7 @@ export const NewPasswordForm: React.FC<NewPasswordFormProps> = ({ token }) => {
                     type="submit"
                     disabled={isLoading}
                 >
-                    {isLoading ? <LoadingForm title="Submiting..." /> : "Submit"}
+                    {isLoading ? <LoadingForm title="Submiting..." /> : `${t("submit")}`}
                 </Button>
             </fieldset>
         </form>

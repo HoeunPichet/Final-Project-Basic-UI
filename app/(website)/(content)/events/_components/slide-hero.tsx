@@ -42,9 +42,9 @@ const HeroSlide: React.FC<EventComponentProps> = ({ events }) => {
                 {loaded && instanceRef.current && (
                     <button
                         onClick={() => instanceRef.current?.prev()}
-                        className="absolute left-4 top-1/2 transform -translate-y-1/2 z-20 cursor-pointer text-white p-3 rounded-full transition-all duration-300"
+                        className="absolute left-4 top-1/2 transform -translate-y-1/2 z-20 cursor-pointer text-white rounded-full transition-all duration-300"
                     >
-                        <ArrowLeft2 size={50} className="[&>*]:stroke-2" />
+                        <ArrowLeft2 size={45} className="[&>*]:stroke-2" />
                     </button>
                 )}
 
@@ -52,9 +52,9 @@ const HeroSlide: React.FC<EventComponentProps> = ({ events }) => {
                 {loaded && instanceRef.current && (
                     <button
                         onClick={() => instanceRef.current?.next()}
-                        className="absolute right-4 top-1/2 transform -translate-y-1/2 z-20  text-white cursor-pointer p-3 rounded-full transition-all duration-300"
+                        className="absolute right-4 top-1/2 transform -translate-y-1/2 z-20  text-white cursor-pointer rounded-full transition-all duration-300"
                     >
-                        <ArrowRight2 size={50} className="[&>*]:stroke-2" />
+                        <ArrowRight2 size={45} className="[&>*]:stroke-2" />
                     </button>
                 )}
 

@@ -164,6 +164,22 @@ export const forgotPasswordSchema = z.object({
     .email("Invalid email address"),
 });
 
+
+//new password schema
+export const createNewPasswordSchema = (t: (key: string) => string) => {
+  return z.object({
+    password: z
+      .string()
+      .min(8, t("passwordMinLength"))
+      .max(20, t("passwordMaxLength")),
+    confirmPassword: z.string(),
+  }).refine((data) => data.password === data.confirmPassword, {
+    message: t("passwordsDontMatch"),
+    path: ["confirmPassword"],
+  });
+};
+
+
 export const newPasswordSchema = z.object({
   password: z
     .string()

@@ -6,12 +6,14 @@ import { ApiResponse, PageProps } from "@/types/response";
 import { apiRequest } from "@/utils/api";
 import { ReviewCommentProps } from "@/types/review";
 import { getVisitorId } from "@/utils/session";
+import { MuseumDetailProps } from "@/types/museum";
 
 type ReviewParamProps = PageProps & {
     museumId: string;
+    payload: MuseumDetailProps | null
 };
 
-export const ReviewTab: React.FC<ReviewParamProps> = async ({ searchParams, museumId }) => {
+export const ReviewTab: React.FC<ReviewParamProps> = async ({ searchParams, museumId, payload }) => {
     const visitorId = await getVisitorId();
     const response = await apiRequest<ApiResponse<ReviewCommentProps>>(`/reviews/museum/${museumId}/visitor/${visitorId}`);
     const review = response?.payload || null;
@@ -27,7 +29,7 @@ export const ReviewTab: React.FC<ReviewParamProps> = async ({ searchParams, muse
                 {/* Review Detail */}
                 <ReviewRating museumId={museumId} />
                 {/* Review Comment */}
-                <ReviewComment searchParams={searchParams} museumId={museumId} />
+                <ReviewComment searchParams={searchParams} museumId={museumId} payload={payload} />
             </div>
         </div>
     );
