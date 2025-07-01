@@ -1,3 +1,4 @@
+import { EmptyData } from "@/components/feature/fallback/empty-data";
 import { SmartImage } from "@/components/feature/fallback/smart-image";
 import Pagination from "@/components/feature/lib/pagination";
 import StarRating from "@/components/feature/lib/star-rating";
@@ -6,6 +7,7 @@ import { ApiResponse, PageProps, PaginationProps } from "@/types/response";
 import { ReviewCommentProps } from "@/types/review";
 import { apiRequest } from "@/utils/api";
 import { formatDate } from "@/utils/format";
+import { MessageSearch } from "iconsax-reactjs";
 
 type ReviewParamProps = PageProps & {
     museumId: string;
@@ -75,10 +77,17 @@ export const Comment: React.FC<ReviewParamProps> = async ({ searchParams, museum
                     )
                 })}
             </section>
-            {/* Pagination */}
-            <div className="grid justify-center">
-                <Pagination paging={paging} scroll={false} />
-            </div>
+
+            {!reviews || reviews.length == 0 &&
+                <EmptyData title="No reviews found" description="" icon={<MessageSearch size={40} className="[&>*]:stroke-grey-800" />} />
+            }
+
+            {reviews && reviews.length > 0 &&
+                // Pagination
+                <div className="grid justify-center">
+                    <Pagination paging={paging} scroll={false} />
+                </div >
+            }
         </>
     );
 }

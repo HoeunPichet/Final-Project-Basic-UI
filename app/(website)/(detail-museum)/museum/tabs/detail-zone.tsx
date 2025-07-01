@@ -26,7 +26,7 @@ export const DetailZone: React.FC<PageProps & { zoneId: string }> = async ({
             {/* Zone Info Section */}
             <section className="w-full grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-10 bg-white sm:border border-grey-100 rounded-xl sm:p-6">
                 {/* Info */}
-                <div className="space-y-5">
+                <div className={`space-y-5 ${zones?.videoLink ? "" : "col-span-full"}`}>
                     <div className="flex flex-wrap items-center gap-4">
                         <dl className="flex items-center gap-2 bg-primary-50 text-primary-700 px-4 py-2 rounded-full shadow text-sm font-medium">
                             <Category size={18} />
