@@ -7,12 +7,13 @@ import { Textarea } from "@/components/ui/textarea";
 import { ReviewCommentProps } from "@/types/review";
 import { Star1 } from "iconsax-reactjs";
 import Image from "next/image";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 
 export const SubmitReview: React.FC<{ visitorId: string | null, payload: ReviewCommentProps | null }> = ({ visitorId, payload }) => {
     const { "museum-id": museumId } = useParams();
+    const router = useRouter();
     const reviewId = payload?.reviewId || "";
 
     const [rating, setRating] = useState<number>(payload?.rating || 0); // 0 to 5
@@ -62,11 +63,13 @@ export const SubmitReview: React.FC<{ visitorId: string | null, payload: ReviewC
             };
 
             const response = await updateReview(reviewData);
+
             if (response?.status === 400 || response?.status === 500) {
                 toast.error("Updating review failed!");
             } else {
                 toast.success("Updating review successfully!");
                 setIsEditing(false); // Exit edit mode after successful update
+                router.refresh();
             }
         } else {
             // Create review data
@@ -82,13 +85,14 @@ export const SubmitReview: React.FC<{ visitorId: string | null, payload: ReviewC
                 toast.error("Submitting review failed!");
             } else {
                 toast.success("Submitting review successfully!");
+                router.refresh();
             }
         }
         setLoading(false);
     }
 
     // Check if form is valid
-    const isFormValid = rating > 0 && comment.trim().length > 0 && comment.trim().length <= 500;
+    const isFormValid = rating > 0 && comment.trim().length >= 10 && comment.trim().length <= 1000;
 
     return (
         <form onSubmit={submitReview} className="grid w-full shadow-600 rounded-md p-4 sm:p-6 md:p-10 gap-4 sm:gap-6 md:gap-7">
@@ -130,11 +134,14 @@ export const SubmitReview: React.FC<{ visitorId: string | null, payload: ReviewC
                     required
                     disabled={!isEditing}
                     className={!isEditing ? "bg-gray-50 cursor-default" : ""}
-                    maxLength={500}
+                    maxLength={1000}
                 />
                 <p className="text-c1 text-grey-600">
-                    {comment.length}/500 characters
+                    {comment.length}/1000 characters
                 </p>
+                {comment.trim().length > 0 && comment.trim().length < 10 && (
+                    <p className="text-c1 text-red-500">Comment must be at least 10 characters.</p>
+                )}
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-fit">
