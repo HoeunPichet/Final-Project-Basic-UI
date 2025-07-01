@@ -54,9 +54,9 @@ export const BookingPopupClient: FC<BookingPopupClientProps> = ({
                 client_id: result?.payload?.clientId,
                 client_secret: result?.payload?.clientSecret
             });
-
+        
             const accessToken = tokenWebill?.data?.access_token;
-            // console.log("accessToken", accessToken)
+            console.log("accessToken", accessToken)
             if (accessToken) {
                 setToken(accessToken);
             } else {

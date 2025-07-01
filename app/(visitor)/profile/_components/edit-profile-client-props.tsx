@@ -175,7 +175,7 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
                     toast.success(result.message);
                     setIsEditingProfile(false);
                 } else {
-                    toast.error(result?.data?.errors?.message || result?.data?.errors?.message);
+                    toast.error(result?.data?.errors?.message || result?.data?.errors?.message || result?.data?.errors?.dob);
                 }
             } catch (error) {
                 toast.error('An unexpected error occurred');

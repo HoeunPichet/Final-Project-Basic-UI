@@ -22,7 +22,6 @@ import {
 } from "../_lib/validators";
 import { registerMuseumAction, uploadMuseumImageAction } from "@/action/auth/logo-museum-action";
 import { useRouter } from "next/navigation";
-import LoginGoogleMuseumOwner from "./login-google-museum-owner";
 import LoadingForm from "@/components/feature/loading/loading-form";
 import { useTranslations } from "next-intl";
 import { RequiredStar } from "@/components/feature/label/required-star";
@@ -31,7 +30,9 @@ interface RoleProps {
     role: "visitor" | "museum-owner" | "";
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
+    
     const t = useTranslations("loginMuseumDetailPage")
     const museumRegistrationStep1Schema = createRegistrationStep1Schema(t)
     const [currentStep, setCurrentStep] = useState(1);
@@ -43,6 +44,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
     const step1Form = useForm<MuseumRegistrationStep1Data>({
         resolver: zodResolver(museumRegistrationStep1Schema),
         mode: "onChange",
+        reValidateMode: "onChange",
         defaultValues: {
             museumName: "",
             email: "",
@@ -53,6 +55,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
     const step2Form = useForm<MuseumRegistrationStep2Data>({
         resolver: zodResolver(museumRegistrationStep2Schema),
         mode: "onChange",
+        reValidateMode: "onChange",
         defaultValues: {
             location: {
                 address: "",
@@ -133,7 +136,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                     locationAddress: completeData.location.address,
                     latitude: completeData.location.coords.lat,
                     longitude: completeData.location.coords.lng,
-                    description: completeData.description,
+                    description: completeData.description.trim(),
                     imageUrl: imageUrl, // Logo link from uploaded image
                 };
 
@@ -164,11 +167,11 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                     // You can add redirect logic here
 
                 } else {
-                    toast.error(result?.data?.errors?.email)
+                    toast.error(result?.data?.errors?.email || result?.data?.errors?.description || result?.data?.errors?.location || result?.error ||  "Registration failed. Please try again.");
                 }
 
             } catch (error) {
-                console.error("❌ Client: Registration error:", error);
+                // console.error("❌ Client: Registration error:", error);
                 const errorMessage = error instanceof Error ? error.message : 'Unknown error';
                 toast.error(`Registration failed: ${errorMessage}`);
             }
@@ -299,12 +302,12 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                             {t("login")}
                         </Link>
                     </div>
-                    <div className="flex flex-col gap-2">
+                    {/* <div className="flex flex-col gap-2">
                         <p className="text-s2 text-grey-900">
                             {t("continue")}
                         </p>
                         <LoginGoogleMuseumOwner role={role} />
-                    </div>
+                    </div> */}
                 </div>
             </fieldset>
         </form>
