@@ -75,7 +75,7 @@ const Events: React.FC<EventComponentProps> = ({
                                     <div className="relative">
                                         <div className="w-full h-48">
                                             <SmartImage
-                                                src={item?.imageLinks?.images[0] || ""}
+                                                src={item?.imageLinks?.images?.[0] || ""}
                                                 className="w-full h-full object-cover !bg-grey-50"
                                                 width={400}
                                                 height={280}
