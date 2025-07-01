@@ -403,7 +403,7 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(({
                 htmlFor={inputId + "1"}
                 className="block text-s2 font-medium text-grey-900 mb-3"
             >
-                {title} <span className="text-red-500">{required ? "*" : ""}</span>
+                {title} <span className="text-red-700">{required ? "*" : ""}</span>
             </label>
 
             {/* Upload Area */}

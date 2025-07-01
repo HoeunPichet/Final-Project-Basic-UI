@@ -16,6 +16,6 @@ export const verifyCode = async (code: string) => {
     return {
         success: response?.success || false,
         message: response?.message || null,
-        error: response?.errors || null,
+        error: response?.errors?.message || null,
     };
 };

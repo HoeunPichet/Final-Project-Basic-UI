@@ -43,7 +43,7 @@ export const EventPhoto: FC<EventPhotoProps> = ({ images }) => {
         <section className="grid w-full gap-10">
             <div ref={sliderRef} className="keen-slider flex w-full overflow-hidden">
                 {images && images.map((img, index) => (
-                    <div key={index} className="keen-slider__slide w-full h-[31rem]">
+                    <div key={index} className="keen-slider__slide w-full h-[18rem] sm:h-[31rem] overflow-hidden">
                         <SmartImage src={img} className="rounded-md !bg-grey-50 object-cover w-full h-full" width={900} height={540} alt="Event" />
                     </div>
                 ))}

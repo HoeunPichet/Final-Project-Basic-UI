@@ -9,8 +9,7 @@ import { useRouter } from "next/navigation"
 import { verifyAction } from "@/action/auth/otp-action"
 import { toast } from "sonner"
 import { resendOtpAction } from "@/action/auth/resend-otp-action"
-import Image from "next/image"
-import loadingImage from "../../../../public/loading/loading.svg"
+import LoadingForm from "@/components/feature/loading/loading-form"
 
 interface OtpFormData {
   otp: string;
@@ -142,13 +141,11 @@ export const OtpForm: React.FC<{ email: string, expiration: string }> = ({ email
         reset();
         
         // Reset the timer with new expiration
-        // Check if the response contains new expiration time
-        if (result?.data?.expiration) {
-          setCurrentExpiration(result.data.expiration);
-        } else {
-          // If no expiration provided, use default duration (5 minutes)
-          setCurrentExpiration(DEFAULT_OTP_DURATION.toString());
-        }
+        // Always reset to a new expiration (default 2 minutes) if not provided
+        const newExpiration = result?.data?.expiration
+          ? result.data.expiration
+          : DEFAULT_OTP_DURATION.toString();
+        setCurrentExpiration(newExpiration);
         
       } else {
         toast.error(
@@ -172,8 +169,8 @@ export const OtpForm: React.FC<{ email: string, expiration: string }> = ({ email
   const timeSinceLastResend = Date.now() - lastResendTime;
   const canResendDueToCooldown = timeSinceLastResend > RESEND_COOLDOWN * 1000;
   
-  // Allow resend when expired OR when cooldown period has passed
-  const canResend = isExpired || canResendDueToCooldown;
+  // Allow resend only when cooldown period has passed (regardless of expiration)
+  const canResend = canResendDueToCooldown;
   
   // Calculate remaining cooldown time
   const cooldownRemaining = Math.max(0, RESEND_COOLDOWN - Math.floor(timeSinceLastResend / 1000));
@@ -248,7 +245,7 @@ export const OtpForm: React.FC<{ email: string, expiration: string }> = ({ email
           type="submit"
           disabled={isLoading || isExpired} // Disable verify button when expired
         >
-          {isLoading ? <Image src={loadingImage} className="w-7 h-7 object-cover" alt="loading" /> : "Verify"}
+          {isLoading ? <LoadingForm title="Verifying..."/> : "Verify"}
         </Button>
 
         {/* Resend button with improved logic */}
@@ -266,7 +263,7 @@ export const OtpForm: React.FC<{ email: string, expiration: string }> = ({ email
         </button>
 
         {/* Show cooldown message if applicable */}
-        {!canResend && !isExpired && cooldownRemaining > 0 && (
+        {!canResend && cooldownRemaining > 0 && (
           <p className="text-sm text-grey-500 text-center">
             You can resend OTP in {cooldownRemaining} seconds
           </p>

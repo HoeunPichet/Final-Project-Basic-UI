@@ -20,11 +20,11 @@ const HeroSection: React.FC<HeroSectionProps> = ({ event }) => {
                     <div className="absolute inset-0 bg-black opacity-50" />
                 </div>
                 <div className="relative z-10 flex flex-col justify-center items-center h-full text-center">
-                    <h1 className="text-5xl font-bold leading-tight mb-10 drop-shadow-600">
+                    <h1 className="text-2xl md:text-4xl font-bold leading-tight mb-10 mx-auto w-4/5 sm:w-3/5 drop-shadow-600">
                         “{event.title}”
                     </h1>
                     <div className="text-center flex flex-col justify-center items-center drop-shadow-600">
-                        <p className="text-lg font-semibold">
+                        <p className="text-lg font-semibold mx-auto w-4/5 sm:w-3/5">
                             Come and join us for {event.subTitle}
                         </p>
                         <p className="text-lg font-semibold ">

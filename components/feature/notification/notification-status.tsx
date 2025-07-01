@@ -6,17 +6,15 @@ import { useNotificationContext } from "./notification-provider";
 interface NotificationStatusProps {
     onMarkAllAsRead?: () => void;
     className?: string;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    showConnectionStatus?: any;
 }
 
-export function NotificationStatus({ 
+export function NotificationStatus({
     onMarkAllAsRead,
-    className = ""
+    className = "",
 }: NotificationStatusProps) {
-    const { 
-        unreadCount, 
-        markAllAsRead,
-        error 
-    } = useNotificationContext();
+    const { unreadCount, markAllAsRead, error } = useNotificationContext();
 
     const handleMarkAllAsRead = async () => {
         try {
@@ -28,7 +26,9 @@ export function NotificationStatus({
     };
 
     return (
-        <div className={`flex justify-between w-full items-center px-5 ${className}`}>
+        <div
+            className={`flex justify-between w-full items-center px-5 ${className}`}
+        >
             <div className="flex items-center gap-3">
                 <h2 className="text-xl text-grey-900 font-semibold">
                     Notifications
@@ -54,4 +54,4 @@ export function NotificationStatus({
             )}
         </div>
     );
-} 
+}

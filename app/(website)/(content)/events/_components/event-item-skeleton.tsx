@@ -1,9 +1,9 @@
 import { FC } from "react";
 
 // Main skeleton component with grid layout
-export const EventItemSkeleton: FC = ({ count = 6 }: { count?: number }) => (
+export const EventItemSkeleton: FC = ({ count = 8 }: { count?: number }) => (
     <>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7 xl:gap-10 w-full">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-7 2xl:gap-10 w-full">
             {Array.from({ length: count }).map((_, index) => (
                 <EventSubItemSkeleton key={index} />
             ))}

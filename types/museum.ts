@@ -30,6 +30,15 @@ export type MuseumDetailProps = {
     landscapeLink?: {
         images: [];
     };
+    // Fields from API response
+    appUserRegister?: {
+        userId: string;
+        email: string;
+        role: string;
+        isVerified: boolean;
+        createdAt: string;
+        updatedAt: string | null;
+    };
     description?: string;
     museumArtifact?: MuseumArtifactProps;
     isApproved?: boolean;
@@ -48,8 +57,8 @@ export type FavoriteMuseumProps = {
     logoLink: string;
     museumAddress: string | null;
     isFavorite: boolean;
-    localPrice:string;
-    foreignPrice:string;
+    localPrice: string;
+    foreignPrice: string;
     favoriteMuseumSchedule: [];
 };
 

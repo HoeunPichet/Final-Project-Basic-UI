@@ -31,23 +31,46 @@ const HeadingTitle: React.FC<HeadingTitleProps> = ({
     const locale = useLocale();
 
     return (
-        <h1 className={`text-h4 sm:text-[1.75rem] font-bold leading-[2.125rem] ${className}`}>
+        <h1 className={`
+            text-lg 
+            sm:text-xl 
+            md:text-2xl 
+            lg:text-h1 
+            font-bold 
+            leading-tight 
+            sm:leading-snug 
+            md:leading-normal 
+            lg:leading-[2.125rem]
+            tracking-tight
+            sm:tracking-normal
+            lg:tracking-normal
+            px-2 
+            sm:px-0
+            lg:px-0
+            ${className}
+        `}>
             {first && (
                 <>
-                    <span className="text-grey-900">{displayTitle}</span>{locale == 'kh' ? '' : ' '}
-                    {displayHighlight &&
-                        <span className="text-primary-700 underline underline-offset-4">{displayHighlight}</span>
-                    }
+                    <span className="text-grey-900 break-words lg:break-normal">{displayTitle}</span>
+                    {locale !== 'kh' && ' '}
+                    {displayHighlight && (
+                        <span className="text-primary-700 underline underline-offset-2 sm:underline-offset-4 lg:underline-offset-4 break-words lg:break-normal">
+                            {displayHighlight}
+                        </span>
+                    )}
                 </>
             )}
             {!first && (
                 <>
-                    {displayHighlight &&
+                    {displayHighlight && (
                         <>
-                            <span className="text-primary-700 underline underline-offset-4">{displayHighlight}</span>{locale == 'kh' ? '' : ' '}
+                            <span className="text-primary-700 underline underline-offset-2 sm:underline-offset-4 lg:underline-offset-4 break-words lg:break-normal">
+                                {displayHighlight}
+                            </span>
+                            {locale !== 'kh' && ' '}
                         </>
-                    }
-                    <span className="text-grey-900">{displayTitle}</span>
+                    )}
+                    <span className="text-grey-900 break-words lg:break-normal">{displayTitle}</span>
                 </>
             )}
         </h1>

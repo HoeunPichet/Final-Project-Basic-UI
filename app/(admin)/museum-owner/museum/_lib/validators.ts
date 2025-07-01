@@ -53,7 +53,7 @@ export const editMuseumSchema = z.object({
     .string()
     .min(1, "Description is required")
     .min(10, "Description must be at least 10 characters")
-    .max(10000, "Description must be less than 500 characters")
+    .max(5000, "Description must be less than 5000 characters")
 })
 
 // WebBill365 Account Validation Schema

@@ -19,6 +19,7 @@ export type ReviewCommentProps = {
     fullName?: string;
     profileImageLink?: string;
     comment?: string;
+    reply?: string | null;
     rating?: number;
     createdAt?: string;
     updatedAt?: string;

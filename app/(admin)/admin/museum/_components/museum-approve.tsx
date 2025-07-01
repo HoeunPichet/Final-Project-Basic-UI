@@ -3,8 +3,8 @@ import Innercard from "@/components/feature/card/inner-card";
 import TrendCard from "@/components/feature/card/trend-card";
 import { SmartImage } from "@/components/feature/fallback/smart-image";
 import { MarkMap } from "@/components/feature/lib/mark-map";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+// import { Button } from "@/components/ui/button";
+// import { Input } from "@/components/ui/input";
 import { BookingAnalyticProps } from "@/types/booking";
 import { EventProps } from "@/types/events";
 import { Museum, MuseumStatProps } from "@/types/museum";
@@ -22,6 +22,7 @@ import {
     TickCircle,
     Ticket,
 } from "iconsax-reactjs";
+import { SendMessage } from "./send-message";
 
 type MuseumApproveProps = {
     museum: Museum | null;
@@ -65,7 +66,9 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                 <div className="w-full h-62">
                     <SmartImage
                         src={museum?.bannerLink || ""}
-                        fallbackSrc={`https://placehold.co/500x500/f3f3f3/a1a1a1?text=${museum?.name || ""}`}
+                        fallbackSrc={`https://placehold.co/500x500/f3f3f3/a1a1a1?text=${
+                            museum?.name || ""
+                        }`}
                         className="w-full rounded-md h-full object-center object-cover"
                         width={1440}
                         height={400}
@@ -184,7 +187,8 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                                         {event?.title || "N/A"}
                                     </h6>
                                     <span className="text-p5 text-grey-600">
-                                        {formatDate(event?.startDate || "")} - {formatDate(event?.endDate || "")}
+                                        {formatDate(event?.startDate || "")} -{" "}
+                                        {formatDate(event?.endDate || "")}
                                     </span>
                                     <p className="text-p1 text-grey-800 line-clamp-5">
                                         {event.accessibilityNote}
@@ -203,18 +207,8 @@ export const MuseumApprove: React.FC<MuseumApproveProps> = async ({
                         )}
                     </Innercard>
                     {/* Message to Museum */}
-                    <Innercard className="gap-5">
-                        <h5 className="text-s1 text-grey-900">
-                            Message to Museum
-                        </h5>
-                        <Input placeholder="Send direct message to museum" />
-                        <div className="ml-auto">
-                            <Button>
-                                <Message size={24} color="#fff" />
-                                Send Message
-                            </Button>
-                        </div>
-                    </Innercard>
+                    
+                    <SendMessage museumEmail={museum?.appUserRegister?.email} museumName={museum?.name}/>
                 </div>
                 <div className="col-span-2 grid gap-7 content-start">
                     {/* Booking Analytics */}

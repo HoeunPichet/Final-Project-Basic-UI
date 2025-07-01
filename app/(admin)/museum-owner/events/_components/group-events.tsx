@@ -2,9 +2,9 @@ import Pagination from "@/components/feature/lib/pagination";
 import { EventProps } from "@/types/events";
 import { ApiResponse, PageProps, PaginationProps } from "@/types/response";
 import { apiRequest } from "@/utils/api";
-import { EventsItem } from "./events-item";
 import { getMuseumId } from "@/utils/session";
 import { Showing } from "@/components/feature/lib/showing";
+import Events from "@/components/feature/card/event";
 
 type EventsComponentProps = {
     items: EventProps[],
@@ -26,7 +26,9 @@ export const GroupEvents: React.FC<PageProps> = async ({ searchParams }) => {
     return (
         <>
             <section className="grid gap-7 w-full">
-                <EventsItem items={events} />
+                <Events
+                    items={events}
+                    isMuseumOwner={true} />
                 <div className="flex items-center justify-between">
                     <div className="flex w-full justify-between items-center gap-5">
                         <Pagination paging={paging} />

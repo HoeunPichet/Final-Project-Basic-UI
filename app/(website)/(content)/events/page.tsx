@@ -10,6 +10,31 @@ import { FilterEvent } from "./_components/filter-event";
 import HeadingTitle from "@/components/feature/label/heading-title";
 import { convertToLocalDate } from "@/utils/format";
 import { getLocale } from "next-intl/server";
+import { Metadata } from "next";
+
+const siteUrl = process.env.SITE_URL || "";
+export const metadata: Metadata = {
+    title: "Events",
+    description:
+        "Discover upcoming events, exhibitions, and cultural programs at the SelaMonty. Join us to experience the richness of Khmer heritage.",
+    keywords: ["Cambodia events", "National Museum", "Khmer culture", "exhibitions", "Phnom Penh museum"],
+    openGraph: {
+        title: "Events",
+        description:
+            "Stay updated with upcoming events and activities at the SelaMonty.",
+        url: `${siteUrl}/events`,
+        siteName: "Selamonty",
+        images: [
+            {
+                url: `${siteUrl}/card/event-1.jpg`,
+                width: 1200,
+                height: 630,
+                alt: "Museum Events",
+            },
+        ],
+        type: "website",
+    },
+};
 
 type EventComponentProps = {
     items: EventProps[];
@@ -27,12 +52,10 @@ export default async function EventPage({ searchParams }: PageProps) {
     const upcomingDate =
         (resolvedSearchParams?.["upcoming-date"] as string) || "";
 
-    const ongingEndpoint = `/events/filter?page=${ongoingPage}&size=12&date-filter=${
-        ongoingDate ? convertToLocalDate(ongoingDate) : ""
-    }&event-status=ONGOING`;
-    const upcomingEndpoint = `/events/filter?page=${upcomingPage}&size=12&date-filter=${
-        upcomingDate ? convertToLocalDate(upcomingDate) : ""
-    }&event-status=UPCOMING`;
+    const ongingEndpoint = `/events/filter?page=${ongoingPage}&size=12&date-filter=${ongoingDate ? convertToLocalDate(ongoingDate) : ""
+        }&event-status=ONGOING`;
+    const upcomingEndpoint = `/events/filter?page=${upcomingPage}&size=12&date-filter=${upcomingDate ? convertToLocalDate(upcomingDate) : ""
+        }&event-status=UPCOMING`;
 
     const ongoingKey = `${ongoingPage}-${ongoingDate}`;
     const upcomingKey = `${upcomingPage}-${upcomingDate}`;
@@ -88,11 +111,11 @@ export default async function EventPage({ searchParams }: PageProps) {
                         <HeadingTitle
                             titleKey={
                                 local == "kh"
-                                 ? "upComing.highlight" : "upComing.title"
+                                    ? "upComing.highlight" : "upComing.title"
                             }
                             highlightKey={
-                                local == "kh" 
-                              ? "upComing.title" : "upComing.highlight"
+                                local == "kh"
+                                    ? "upComing.title" : "upComing.highlight"
 
                             }
                             className="text-center"

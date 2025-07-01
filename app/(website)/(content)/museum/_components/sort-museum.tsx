@@ -35,8 +35,8 @@ export const SortMuseum: FC = () => {
                         <SelectValue placeholder="Latest" />
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="latest">{t("pop")}</SelectItem>
-                        <SelectItem value="popular">{t("las")}</SelectItem>
+                        <SelectItem value="latest">{t("las")}</SelectItem>
+                        <SelectItem value="popular">{t("pop")}</SelectItem>
                     </SelectContent>
                 </Select>
             </div>

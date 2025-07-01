@@ -265,5 +265,32 @@
     "loginButton": "계속하려면 로그인",
     "registerButton": "새 계정 만들기",
     "additionalInfo": "계정이 없으신가요? 등록은 무료이며 몇 분만 걸립니다."
-  }
+  },
+  "otpPage": {
+    "forgot": "인증 코드 입력",
+    "message": "이메일을 보내드렸습니다. 받은 편지함을 확인하시고 OTP 인증을 완료해 주세요.",
+    "alert": "OTP가 만료되었습니다. 새로운 코드를 요청해 주세요.",
+    "verify": "인증",
+    "resend": "OTP 재전송",
+    "required":"OTP가 필요합니다"
+},
+"newPasswordPage":{
+    "back":"로그인으로 돌아가기",
+    "newPass":"새 비밀번호",
+    "message":"아래에 새로운 비밀번호를 입력해주세요",
+    "label1":"비밀번호",
+    "placeholder1":"비밀번호 입력",
+    "label2":"비밀번호 확인",
+    "placeholder2":"비밀번호 확인",
+    "submit":"제출",
+    "passwordMinLength":"비밀번호는 최소 8자 이상이어야 합니다",
+    "passwordMaxLength":"비밀번호는 20자를 초과할 수 없습니다",
+    "passwordsDontMatch":"비밀번호가 일치하지 않습니다",
+    "confirmPassword":"비밀번호 확인"
+    },
+    "navButtons":{
+    "signUp":"가입",
+    "login":"로그인"
+   }
+
 }

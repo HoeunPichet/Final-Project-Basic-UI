@@ -34,11 +34,11 @@ export const EventDetail: React.FC<{ eventId: string }> = async ({ eventId }) =>
     const [endDay, ...endRest] = formattedEndDate.split(" ");
 
     return (
-        <section className="col-span-2 grid gap-10">
+        <section className="col-span-full xl:col-span-2 grid gap-10 content-start">
             <div className="grid gap-5">
                 {/* Title */}
                 <div className="flex flex-col gap-1.5">
-                    <h3 className="text-h3 text-grey-900">{event?.title}</h3>
+                    <h3 className="text-2xl sm:text-[2rem] font-bold leading-normal text-grey-900">{event?.title || "N/A"}</h3>
                     <p className="text-p3 text-grey-800">Managed by <span className="text-p4 text-primary-700">{event?.curator}</span></p>
                 </div>
 
@@ -50,14 +50,14 @@ export const EventDetail: React.FC<{ eventId: string }> = async ({ eventId }) =>
 
             {/* Content Detail */}
             <article className="grid gap-5 w-full">
-                <h5 className="text-h5 text-grey-900">{event?.subTitle}</h5>
-                <p className="text-p1 text-grey-800">{event?.content}</p>
+                <h5 className="text-h5 text-grey-900">{event?.subTitle || "N/A"}</h5>
+                <p className="text-p1 text-grey-800 whitespace-pre-line">{event?.content || "N/A"}</p>
             </article>
 
             {/* Date and Location */}
-            <section className="py-6 px-10 bg-white shadow-600 rounded-sm border-l-8 border-primary-700">
-                <div className="grid grid-cols-3 gap-5 pb-6 border-b border-grey-200">
-                    <dl className="grid gap-1">
+            <section className="p-5 md:py-6 md:px-10 md:bg-white shadow-600 rounded-lg border-t-8 md:border-t-0 md:border-l-8 border-primary-700">
+                <div className="grid min-[500px]:grid-cols-2 md:grid-cols-3 gap-5 pb-6 border-b border-grey-200">
+                    <dl className="grid gap-1 px-5 py-4 rounded-lg md:rounded-none bg-grey-50/80 md:bg-white">
                         <dt className="flex items-center gap-2.5">
                             <Calendar size={18} className="[&>*]:stroke-grey-800" />
                             <p className="text-p1 text-grey-800">START DATE</p>
@@ -67,7 +67,7 @@ export const EventDetail: React.FC<{ eventId: string }> = async ({ eventId }) =>
                             <span className="text-grey-900"> {startRest.join(" ")}</span>
                         </dd>
                     </dl>
-                    <dl className="grid gap-1 border-l border-grey-200 pl-5">
+                    <dl className="grid gap-1 px-5 py-4 rounded-lg md:rounded-none bg-grey-50/80 md:bg-white md:border-l border-grey-200 md:pl-5">
                         <dt className="flex items-center gap-2.5">
                             <Calendar size={18} className="[&>*]:stroke-grey-800" />
                             <p className="text-p1 text-grey-800">END DATE</p>
@@ -77,7 +77,7 @@ export const EventDetail: React.FC<{ eventId: string }> = async ({ eventId }) =>
                             <span className="text-grey-900"> {endRest.join(" ")}</span>
                         </dd>
                     </dl>
-                    <dl className="grid gap-1 border-l border-grey-200 pl-5">
+                    <dl className="min-[500px]:col-span-2 md:col-span-1 grid gap-1 px-5 py-4 rounded-lg md:rounded-none bg-grey-50/80 md:bg-white md:border-l border-grey-200 md:pl-5">
                         <dt className="flex items-center gap-2.5">
                             <Location size={18} className="[&>*]:stroke-grey-800" />
                             <p className="text-p1 text-grey-800">LOCATION</p>
@@ -87,13 +87,13 @@ export const EventDetail: React.FC<{ eventId: string }> = async ({ eventId }) =>
                         </dd>
                     </dl>
                 </div>
-                <div className="pt-6 flex justify-between gap-5">
+                <div className="pt-6 flex flex-wrap justify-between gap-5">
                     <div className="px-2.5 py-1 h-fit bg-light-green rounded-full flex items-center gap-1">
                         <TickCircle size={16} className="[&>*]:stroke-green" />
                         <p className="text-p4 text-green">Registration Open</p>
                     </div>
-                    <Link href={`/museum/${event?.museum?.museumId}`}>
-                        <Button size={"md"}>
+                    <Link href={`/museum/${event?.museum?.museumId}`} className="grow-1 min-[400px]:grow-0">
+                        <Button size={"md"} className="w-full">
                             Visit us
                             <ArrowRight size={24} />
                         </Button>
@@ -102,13 +102,15 @@ export const EventDetail: React.FC<{ eventId: string }> = async ({ eventId }) =>
             </section>
 
             {/* Accessibility Note */}
-            <article className="grid gap-5 w-full">
-                <div className="flex items-center gap-3">
-                    <InfoCircle size={24} className="[&>*]:stroke-primary-700" />
-                    <h5 className="text-h5 text-grey-900">Accessibility Note</h5>
-                </div>
-                <p className="text-p1 text-grey-800">{event?.accessibilityNote}</p>
-            </article>
+            {event?.accessibilityNote &&
+                <article className="grid gap-5 w-full">
+                    <div className="flex items-center gap-3">
+                        <InfoCircle size={24} className="[&>*]:stroke-primary-700" />
+                        <h5 className="text-h5 text-grey-900">Accessibility Note</h5>
+                    </div>
+                    <p className="text-p1 text-grey-800">{event?.accessibilityNote || ""}</p>
+                </article>
+            }
         </section>
     );
 
