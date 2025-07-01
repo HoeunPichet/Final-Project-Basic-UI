@@ -51,10 +51,10 @@ export const FilterEvent: React.FC<FilterEventProps> = ({ filterKey, dateValue }
     };
 
     return (
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <h6 className="text-s2 text-grey-900">{t("filter")}</h6>
             <DatePicker
-                className="w-sm"
+                className="w-full sm:w-sm"
                 value={dateValue || ""}
                 onChange={handleDateChange}
             />

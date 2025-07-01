@@ -27,12 +27,10 @@ export default async function EventPage({ searchParams }: PageProps) {
     const upcomingDate =
         (resolvedSearchParams?.["upcoming-date"] as string) || "";
 
-    const ongingEndpoint = `/events/filter?page=${ongoingPage}&size=12&date-filter=${
-        ongoingDate ? convertToLocalDate(ongoingDate) : ""
-    }&event-status=ONGOING`;
-    const upcomingEndpoint = `/events/filter?page=${upcomingPage}&size=12&date-filter=${
-        upcomingDate ? convertToLocalDate(upcomingDate) : ""
-    }&event-status=UPCOMING`;
+    const ongingEndpoint = `/events/filter?page=${ongoingPage}&size=12&date-filter=${ongoingDate ? convertToLocalDate(ongoingDate) : ""
+        }&event-status=ONGOING`;
+    const upcomingEndpoint = `/events/filter?page=${upcomingPage}&size=12&date-filter=${upcomingDate ? convertToLocalDate(upcomingDate) : ""
+        }&event-status=UPCOMING`;
 
     const ongoingKey = `${ongoingPage}-${ongoingDate}`;
     const upcomingKey = `${upcomingPage}-${upcomingDate}`;
@@ -88,11 +86,11 @@ export default async function EventPage({ searchParams }: PageProps) {
                         <HeadingTitle
                             titleKey={
                                 local == "kh"
-                                 ? "upComing.highlight" : "upComing.title"
+                                    ? "upComing.highlight" : "upComing.title"
                             }
                             highlightKey={
-                                local == "kh" 
-                              ? "upComing.title" : "upComing.highlight"
+                                local == "kh"
+                                    ? "upComing.title" : "upComing.highlight"
 
                             }
                             className="text-center"
