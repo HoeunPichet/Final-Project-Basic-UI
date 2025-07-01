@@ -1,33 +1,28 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Calendar, Edit, Trash } from "iconsax-reactjs";
+import { Calendar, Edit } from "iconsax-reactjs";
 import { MoreHorizontal } from "lucide-react";
 import Link from "next/link";
-import { useState, useEffect, useRef, useTransition } from "react";
+import { useState, useEffect, useRef } from "react";
 import { formatDate } from "@/utils/format";
 import { AnimatedSection } from "@/components/feature/animation/animation-section";
 import { EmptyEvent } from "@/app/(website)/(content)/events/_components/empty-event";
 import { EventProps } from "@/types/events";
 import { SmartImage } from "../fallback/smart-image";
 import { useTranslations } from "next-intl";
+import { DeleteEventForm } from "../popuop/delete-event";
 
 type EventComponentProps = {
     items: EventProps[];
     isMuseumOwner?: boolean;
-    onDelete?: (id: string | number, fileName: string[]) => void;
 };
 
 const Events: React.FC<EventComponentProps> = ({
     items,
-    isMuseumOwner = false,
-    onDelete = () => { },
+    isMuseumOwner = false
 }) => {
     const t = useTranslations("eventPage")
     const [openMenuId, setOpenMenuId] = useState<string | null>(null);
-    const [isDeleting, setIsDeleting] = useState<string | null>(null);
     const menuRefs = useRef<{ [key: string]: HTMLDivElement | null }>({});
 
     // Close menu when clicking outside
@@ -71,27 +66,12 @@ const Events: React.FC<EventComponentProps> = ({
             {(!items || items.length === 0) && <EmptyEvent title={t("noEvent")} description={t("desc")} />}
 
             {(items && items.length > 0) && isMuseumOwner && (
-                <div className="grid sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-7 2xl:gap-10 w-full">
+                <div className="grid sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-5 2xl:gap-7 w-full">
                     {items &&
                         items.map((item) => (
                             <AnimatedSection key={item?.eventId} animation="zoom-in" className="relative">
-                                {/* Deleting overlay */}
-                                {isDeleting === item?.eventId && (
-                                    <div className="absolute inset-0 bg-black/50 rounded-md flex items-center justify-center z-50">
-                                        <div className="bg-white rounded-lg p-4 flex items-center gap-3">
-                                            <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary-700"></div>
-                                            <span className="text-sm font-medium">
-                                                Deleting event...
-                                            </span>
-                                        </div>
-                                    </div>
-                                )}
-
                                 {/* Museum owner: unclickable card, only 3 dots are clickable */}
-                                <div
-                                    className={`block overflow-hidden h-full shadow-300 rounded-md cursor-default ${isDeleting === item?.eventId ? "opacity-50" : ""
-                                        }`}
-                                >
+                                <div className="block overflow-hidden h-full shadow-300 rounded-md cursor-default">
                                     <div className="relative">
                                         <div className="w-full h-48">
                                             <SmartImage
@@ -120,7 +100,6 @@ const Events: React.FC<EventComponentProps> = ({
                                             onClick={(e) =>
                                                 handleMenuToggle(item?.eventId, e)
                                             }
-                                            disabled={isDeleting === item?.eventId}
                                             className="absolute top-4 right-4 p-2 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-colors z-10 cursor-pointer hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                                         >
                                             <MoreHorizontal
@@ -177,59 +156,7 @@ const Events: React.FC<EventComponentProps> = ({
                                                     Edit
                                                 </button>
                                             </Link>
-                                            <Dialog>
-                                                <DialogTrigger asChild>
-                                                    <button className="w-full px-4 py-2 text-s2 text-primary-700 hover:bg-grey-50 transition-colors hover:cursor-pointer rounded-bl-md rounded-br-md flex gap-x-2 items-center">
-                                                        <Trash size={20} className="[&>*]:stroke-2 [&>*]:stroke-primary-700" />
-                                                        Delete
-                                                    </button>
-                                                </DialogTrigger>
-                                                <DialogContent
-                                                    className="sm:max-w-xs bg-white [&>button]:hidden"
-                                                    onPointerDownOutside={(e) =>
-                                                        e.preventDefault()
-                                                    }
-                                                    onEscapeKeyDown={(e) =>
-                                                        e.preventDefault()
-                                                    }
-                                                >
-                                                    <DialogHeader>
-                                                        <div className="flex items-center justify-center">
-                                                            <Trash
-                                                                size={64}
-                                                                className="[&>*]:stroke-primary-700"
-                                                            />
-                                                        </div>
-                                                        <DialogTitle className="text-s1 text-center text-grey-900 pb-3">
-                                                            Delete Event
-                                                        </DialogTitle>
-                                                        <DialogDescription className="text-p1 text-center text-grey-800">
-                                                            Are you sure you want to
-                                                            delete this event?
-                                                        </DialogDescription>
-                                                    </DialogHeader>
-                                                    <DialogFooter className="grid grid-cols-2 gap-5 w-full mt-3">
-                                                        <DialogClose asChild>
-                                                            <Button
-                                                                size={"md"}
-                                                                variant={"outline"}
-                                                                className="w-full"
-                                                            >
-                                                                Cancel
-                                                            </Button>
-                                                        </DialogClose>
-                                                        <DialogClose asChild>
-                                                            <Button
-                                                                size={"md"}
-                                                                className="px-6 w-full"
-                                                                onClick={() => onDelete(item.eventId, item.imageLinks?.images || [])}
-                                                            >
-                                                                Delete
-                                                            </Button>
-                                                        </DialogClose>
-                                                    </DialogFooter>
-                                                </DialogContent>
-                                            </Dialog>
+                                            <DeleteEventForm id={item.eventId} files={item.imageLinks?.images || []} />
                                         </div>
                                     </div>
                                 )}
