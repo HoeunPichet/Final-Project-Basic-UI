@@ -36,13 +36,13 @@ export const Artifacts: React.FC<PageProps & { zoneId: string }> = async ({ sear
                                     </Suspense>
                                 </div>
                                 <div className="w-full sm:w-4/6 flex flex-col gap-3 sm:gap-4 lg:gap-6 p-4 sm:p-5 lg:p-7 relative z-10">
-                                    <h4 className="text-base sm:text-lg lg:text-h4 text-primary-700 line-clamp-2">{item?.title || ""}</h4>
+                                    <h4 className="text-base sm:text-lg font-bold lg:text-h4 text-primary-700 line-clamp-2">{item?.title || ""}</h4>
                                     <p className="text-sm sm:text-base lg:text-p1 text-grey-900 line-clamp-3 sm:line-clamp-4">{item?.description || ""}</p>
                                     <Link href={`/artifact/${item.artifactId}`} className="text-sm sm:text-base lg:text-p1 underline underline-offset-4 text-primary-700 hover:text-primary-800 w-fit">View Detail</Link>
                                 </div>
                                 <div className="w-full sm:w-2/6 h-48 sm:h-56 lg:h-full min-h-[200px] sm:min-h-[220px] lg:min-h-[250px]">
                                     <Suspense fallback={null}>
-                                        <ViewArtifact src={item?.thirdDModelLink || ""} modelId={`model-${item.artifactId}`} maxDistance={30} isMove={false} />
+                                        <ViewArtifact src={item?.thirdDModelLink || ""} modelId={`model-${item.artifactId}`} minDistance={30} maxDistance={40} isMove={false} />
                                     </Suspense>
                                 </div>
                             </div>

@@ -376,7 +376,7 @@ const FallbackError = () => {
                 background: 'rgba(255, 255, 255, 1)',
                 padding: '20px 24px',
                 borderRadius: '12px',
-                border: '2px solid #ff6b6b',
+                border: '2px solid #ff8a8a',
                 pointerEvents: 'none',
                 userSelect: 'none',
                 minWidth: '200px'
@@ -384,7 +384,7 @@ const FallbackError = () => {
                 <div style={{ fontSize: '18px', marginBottom: '4px', color: '#b50000' }}>
                     Model Error
                 </div>
-                <div style={{ fontSize: '14px', opacity: 1, color: '#4b4b4b' }}>
+                <div style={{ fontSize: '14px', opacity: 1, color: '#7d7d7d' }}>
                     Failed to load 3D content
                 </div>
             </div>

@@ -22,7 +22,7 @@ type MuseumEventsProps = {
 const MuseumEvent: React.FC<MuseumEventsProps> = ({ ...item }) => {
 
     return (
-        <div className="flex flex-col lg:flex-row gap-0 sm:gap-10 justify-between rounded-md bg-grey-50 p-5 md:p-10">
+        <div className="flex flex-col lg:flex-row gap-0 sm:gap-10 justify-between rounded-md bg-grey-50/80 p-5 md:p-10">
             <div className="w-full lg:w-1/2 flex flex-col max-h-[30rem] rounded-md gap-6">
                 <div className="relative overflow-hidden border-4 border-white rounded-md">
                     {item?.museum?.name &&
@@ -34,7 +34,7 @@ const MuseumEvent: React.FC<MuseumEventsProps> = ({ ...item }) => {
                         <div key={idx} className={`rounded-md ${(item?.imageLinks?.images.length || 0) > 2 ? "h-56 sm:h-44" : "h-56 sm:h-94"}`}>
                             <SmartImage
                                 src={img || ""}
-                                fallbackSrc={`https://placehold.co/500x500/f3f3f3/a1a1a1?text=${item?.title || ""}`}
+                                fallbackSrc={`https://placehold.co/500x500/dadada/a1a1a1?text=${item?.title || ""}`}
                                 className={`w-full h-full object-cover rounded-md`}
                                 width={550}
                                 height={180}
@@ -51,7 +51,7 @@ const MuseumEvent: React.FC<MuseumEventsProps> = ({ ...item }) => {
                                 <SmartImage
                                     key={idx}
                                     src={img}
-                                    fallbackSrc={`https://placehold.co/500x500/f3f3f3/a1a1a1?text=${item?.title || ""}`}
+                                    fallbackSrc={`https://placehold.co/500x500/dadada/a1a1a1?text=${item?.title || ""}`}
                                     className={`h-44 w-full border-4 border-white object-cover rounded-md`}
                                     width={250}
                                     height={180}
