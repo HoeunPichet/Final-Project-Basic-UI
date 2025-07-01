@@ -1,19 +1,22 @@
-"use client"
+"use client";
 import {
     Sheet,
     SheetContent,
     SheetHeader,
     SheetTitle,
     SheetTrigger,
-} from "@/components/ui/sheet"
+} from "@/components/ui/sheet";
 import { NotificationBing, SmsStar } from "iconsax-reactjs";
 import { AdminNotification } from "@/components/feature/card/admin-notification";
 import { OwnerNotification } from "../feature/card/owner-notification";
 import { useState } from "react";
-import { useNotificationContext } from "@/components/feature/notification/notification-provider";
+import { useNotificationContext } from "../feature/notification/notification-provider-client";
 
-export const RightDrawer: React.FC<{ isAdmin?: boolean }> = ({ isAdmin = true }) => {
-    const { unreadCount, markAllAsRead, isConnected } = useNotificationContext();
+export const RightDrawer: React.FC<{ isAdmin?: boolean }> = ({
+    isAdmin = true,
+}) => {
+    const { unreadCount, markAllAsRead, isConnected } =
+        useNotificationContext();
     const [isRead, setIsRead] = useState<boolean>(false);
 
     const readAll = async () => {
@@ -23,7 +26,7 @@ export const RightDrawer: React.FC<{ isAdmin?: boolean }> = ({ isAdmin = true })
         } catch (error) {
             console.error("Failed to mark all as read:", error);
         }
-    }
+    };
 
     const displayCount = unreadCount > 99 ? "99+" : unreadCount.toString();
 
@@ -46,10 +49,20 @@ export const RightDrawer: React.FC<{ isAdmin?: boolean }> = ({ isAdmin = true })
             <SheetContent className="py-5 sm:max-w-md w-full [&>button]:hidden rounded-tl-md rounded-bl-md">
                 <SheetHeader className="p-0">
                     <div className="flex justify-between w-full items-center px-5">
-                        <SheetTitle className="text-xl text-grey-900">Notifications</SheetTitle>
-                        <div onClick={readAll} className="cursor-pointer flex items-center gap-2 group">
-                            <SmsStar size={18} className="[&>*]:stroke-primary-700" />
-                            <span className="text-p1 text-primary-700">Mark as read</span>
+                        <SheetTitle className="text-xl text-grey-900">
+                            Notifications
+                        </SheetTitle>
+                        <div
+                            onClick={readAll}
+                            className="cursor-pointer flex items-center gap-2 group"
+                        >
+                            <SmsStar
+                                size={18}
+                                className="[&>*]:stroke-primary-700"
+                            />
+                            <span className="text-p1 text-primary-700">
+                                Mark as read
+                            </span>
                         </div>
                     </div>
                     {/* Connection status */}
@@ -67,5 +80,5 @@ export const RightDrawer: React.FC<{ isAdmin?: boolean }> = ({ isAdmin = true })
                 {!isAdmin && <OwnerNotification mark={isRead} />}
             </SheetContent>
         </Sheet>
-    )
-}
+    );
+};

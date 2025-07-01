@@ -1,92 +1,69 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useSession } from "next-auth/react";
-import { apiRequestClient } from "@/utils/api-client"; // Adjust path as needed
+import { unsubscribeNotification } from "@/action/notification/notification-action";
 import { getDeviceId } from "@/utils/get-device-id";
-import { ApiResponse } from "@/types/response";
 
 interface OneSignalLogoutHandlerProps {
     onLogout?: () => void;
 }
 
-type SessionProps = {
-    user: {
-        payload: {
-            token: string;
-        };
-    };
-};
+export function OneSignalLogoutHandler({
+    onLogout,
+}: OneSignalLogoutHandlerProps) {
+    const { status } = useSession();
 
-export function OneSignalLogoutHandler({ onLogout }: OneSignalLogoutHandlerProps) {
-    const { data: session, status } = useSession();
-    const [capturedToken, setCapturedToken] = useState<string | null>(null);
-
-    // Capture the token while user is still authenticated
-    useEffect(() => {
-        if (status === "authenticated" && session) {
-            const sessionData = session as SessionProps;
-            const token = sessionData?.user?.payload?.token;
-            if (token && !capturedToken) {
-                setCapturedToken(token);
-                console.log("🔔 OneSignal: Token captured for potential logout");
-            }
-        }
-    }, [status, session, capturedToken]);
-
-    // Handle logout when status becomes unauthenticated
+    // Listen for session changes to detect logout
     useEffect(() => {
         if (status === "unauthenticated") {
+            // Define handleLogout inside useEffect to avoid dependency warning
             const handleLogout = async () => {
                 try {
                     console.log("🔔 OneSignal: Handling logout...");
+                    // Get current external user ID before removing it
                     const browserDeviceId = await getDeviceId();
-                    
                     if (browserDeviceId) {
+                        // Unsubscribe from notifications
                         try {
-                            // Use the client API function with captured token
-                            const result = await apiRequestClient<ApiResponse<null>>(
-                                `/notification/unsubscribe-device`,
-                                capturedToken || undefined, // Use captured token or undefined
-                                {
-                                    method: "POST",
-                                    body: {
-                                        deviceId: browserDeviceId,
-                                    },
-                                }
-                            );
-                            
+                            const result = await unsubscribeNotification({
+                                deviceId: browserDeviceId,
+                            });
                             if (result?.success) {
-                                console.log("🔔 OneSignal: Successfully unsubscribed user from notifications");
+                                console.log(
+                                    "🔔 OneSignal: Successfully unsubscribed user from notifications"
+                                );
                             } else {
-                                console.warn("🔔 OneSignal: Failed to unsubscribe user:", result);
+                                console.error(
+                                    "🔔 OneSignal: Failed to unsubscribe user:",
+                                    result
+                                );
                             }
                         } catch (error) {
-                            console.error("🔔 OneSignal: Error unsubscribing from notifications:", error);
-                            // Don't throw - continue with OneSignal cleanup
+                            console.error(
+                                "🔔 OneSignal: Error unsubscribing from notifications:",
+                                error
+                            );
                         }
                     }
-                    
                     // Remove external user ID from OneSignal
-                    if (window.OneSignal) {
-                        await window.OneSignal.removeExternalUserId();
-                        console.log("🔔 OneSignal: Removed external user ID");
-                    }
-                    
-                    // Clear the captured token
-                    setCapturedToken(null);
-                    
+                    await window.OneSignal.removeExternalUserId();
+                    console.log("🔔 OneSignal: Removed external user ID");
                     // Call the optional onLogout callback
                     onLogout?.();
                 } catch (error) {
-                    console.error("🔔 OneSignal: Error during logout handling:", error);
+                    console.error(
+                        "🔔 OneSignal: Error during logout handling:",
+                        error
+                    );
                 }
             };
-            
             // Small delay to ensure OneSignal is ready
-            const timeoutId = setTimeout(handleLogout, 100);
+            const timeoutId = setTimeout(() => {
+                handleLogout();
+            }, 100);
             return () => clearTimeout(timeoutId);
         }
-    }, [status, capturedToken, onLogout]);
+    }, [status, onLogout]);
 
     // This component doesn't render anything visible
     return null;

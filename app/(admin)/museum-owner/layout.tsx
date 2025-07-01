@@ -4,9 +4,9 @@ import { RightDrawer } from "@/components/layout/right-drawer";
 import ProfileMuseum from "./museum/_components/profile-museum";
 import { getUserRole } from "@/utils/session";
 import Image from "next/image";
-import { NotificationProvider } from "@/components/feature/notification/notification-provider";
 import DirectNotificationPermission from "@/components/feature/onesignal/direct-notification-permission-props";
 import { OneSignalLogoutHandler } from "@/components/feature/onesignal/onesignal-logout-handler";
+import NotificationProvider from "@/components/feature/notification/notification-provider";
 
 export default async function MuseumOwnerLayout({
     children,

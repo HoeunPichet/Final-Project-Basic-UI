@@ -1,6 +1,9 @@
 import { useEffect, useState, useCallback, useRef } from "react";
-import { apiRequest } from "@/utils/api";
-import { markNotificationAsRead, markAllNotificationsAsRead } from "@/action/notification/notification-action";
+import {
+    markNotificationAsRead,
+    markAllNotificationsAsRead,
+    fetchUnreadCount,
+} from "@/action/notification/notification-action";
 
 export interface Notification {
     id: number;
@@ -16,25 +19,35 @@ export interface Notification {
     originalId?: string;
 }
 
-export function useNotifications(jwtToken: string) {
+export function useNotifications(
+    jwtToken: string,
+    initialNotifications: Notification[] = [],
+    initialUnreadCount: number = 0
+) {
     const wsRef = useRef<WebSocket | null>(null);
+    const [notifications, setNotifications] = useState(initialNotifications);
+    const [unreadCount, setUnreadCount] = useState(initialUnreadCount);
     const [isConnected, setIsConnected] = useState(false);
-    const [unreadCount, setUnreadCount] = useState(0);
-    const [notifications, setNotifications] = useState<Notification[]>([]);
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
         if (!jwtToken) {
             return;
         }
-        const wsUrl = process.env.NEXT_PUBLIC_WS_URL || ((process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080').replace(/\/api\/v1$/, '').replace(/^http/, 'ws') + '/ws-native');
+        const wsUrl =
+            process.env.NEXT_PUBLIC_WS_URL ||
+            (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080")
+                .replace(/\/api\/v1$/, "")
+                .replace(/^http/, "ws") + "/ws-native";
         const ws = new WebSocket(wsUrl);
         wsRef.current = ws;
 
         ws.onopen = () => {
             setIsConnected(true);
             setError(null);
-            ws.send(JSON.stringify({ action: "authenticate", token: jwtToken }));
+            ws.send(
+                JSON.stringify({ action: "authenticate", token: jwtToken })
+            );
         };
 
         ws.onmessage = (event) => {
@@ -42,16 +55,22 @@ export function useNotifications(jwtToken: string) {
                 const data = JSON.parse(event.data);
                 if (data.type === "authenticated") {
                     ws.send(JSON.stringify({ action: "getUnreadCount" }));
-                    ws.send(JSON.stringify({ action: "getNotificationHistory" }));
-                } else if (data.unreadCount !== undefined && data.notifications) {
+                    ws.send(
+                        JSON.stringify({ action: "getNotificationHistory" })
+                    );
+                } else if (
+                    data.unreadCount !== undefined &&
+                    data.notifications
+                ) {
                     setUnreadCount(data.unreadCount);
                     setNotifications(
+                        // eslint-disable-next-line @typescript-eslint/no-explicit-any
                         (data.notifications || []).map((n: any) => ({
                             id: n.notificationId,
                             title: n.title,
                             description: n.message,
                             time: n.createdAt,
-                            type: n.type || '',
+                            type: n.type || "",
                             isRead: n.isRead,
                             createdAt: n.createdAt,
                             message: n.message,
@@ -65,6 +84,7 @@ export function useNotifications(jwtToken: string) {
                 } else if (data.type === "error") {
                     setError(data.message);
                 }
+                // eslint-disable-next-line @typescript-eslint/no-unused-vars
             } catch (e) {
                 // Ignore invalid JSON
             }
@@ -99,8 +119,11 @@ export function useNotifications(jwtToken: string) {
     const markAllAsRead = useCallback(async () => {
         try {
             await markAllNotificationsAsRead();
-            setNotifications(prev => prev.map(n => ({ ...n, isRead: true })));
+            setNotifications((prev) =>
+                prev.map((n) => ({ ...n, isRead: true }))
+            );
             setUnreadCount(0);
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
         } catch (err) {
             setError("Failed to mark all as read");
         }
@@ -110,21 +133,21 @@ export function useNotifications(jwtToken: string) {
     const markAsRead = useCallback(async (notificationId: number) => {
         try {
             await markNotificationAsRead(notificationId);
-            setNotifications(prev =>
-                prev.map(notification =>
+            setNotifications((prev) =>
+                prev.map((notification) =>
                     notification.id === notificationId
                         ? { ...notification, isRead: true }
                         : notification
                 )
             );
-            setUnreadCount(prev => Math.max(0, prev - 1));
+            setUnreadCount((prev) => Math.max(0, prev - 1));
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
         } catch (err) {
             setError("Failed to mark as read");
         }
     }, []);
 
     const fetchRecentNotifications = () => {};
-    const fetchUnreadCount = () => {};
     const requestUnreadCount = () => {};
     const requestRecentNotifications = () => {};
     const subscribeToCountUpdates = () => {};

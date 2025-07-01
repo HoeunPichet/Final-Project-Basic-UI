@@ -1,10 +1,10 @@
 "use client";
 
 import { ProfileCircle, Warning2, NotificationBing } from "iconsax-reactjs";
-import { useNotificationContext } from "@/components/feature/notification/notification-provider";
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import type { Notification } from "@/hooks/use-notifications";
+import { useNotificationContext } from "../notification/notification-provider-client";
 
 export const AdminNotification: React.FC<{ mark: boolean }> = ({ mark }) => {
     const { 

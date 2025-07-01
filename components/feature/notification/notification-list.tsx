@@ -1,10 +1,10 @@
 "use client";
 
-import { useNotificationContext } from "./notification-provider";
 import { Notification } from "@/hooks/use-notifications";
 import { ProfileCircle, Warning2, Ticket, ArchiveAdd, TickCircle, HeartTick, ShopAdd, NotificationBing } from "iconsax-reactjs";
 import { useRouter } from "next/navigation";
 import { formatDistanceToNow } from "date-fns";
+import { useNotificationContext } from "./notification-provider-client";
 
 interface NotificationListProps {
     className?: string;

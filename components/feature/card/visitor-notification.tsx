@@ -1,11 +1,11 @@
 "use client";
 
 import { HeartTick, ShopAdd, Warning2, NotificationBing } from "iconsax-reactjs";
-import { useNotificationContext } from "@/components/feature/notification/notification-provider";
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import React from "react";
 import type { Notification } from "@/hooks/use-notifications";
+import { useNotificationContext } from "../notification/notification-provider-client";
 
 export const VisitorNotification: React.FC<{ mark: boolean }> = ({ mark }) => {
     const { 

@@ -4,9 +4,9 @@ import { RightDrawer } from "@/components/layout/right-drawer";
 import Image from "next/image";
 import DirectNotificationPermission from "@/components/feature/onesignal/direct-notification-permission-props";
 import { OneSignalLogoutHandler } from "@/components/feature/onesignal/onesignal-logout-handler";
-import { NotificationProvider } from "@/components/feature/notification/notification-provider";
-import { getSession, getUserRole } from "@/utils/session";
+import { getUserRole } from "@/utils/session";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import NotificationProvider from "@/components/feature/notification/notification-provider";
 
 export default async function DashboardLayout({
     children,
@@ -14,10 +14,6 @@ export default async function DashboardLayout({
     children: React.ReactNode;
 }>) {
     const role = await getUserRole();
-    const session = await getSession();
-    const profile = session?.payload?.user?.profileImageLink || "";
-    const name = session?.payload?.user?.name || "Super Admin";
-
     return (
         <NotificationProvider>
             {role == "ROLE_ADMIN" && (

@@ -1,7 +1,7 @@
 "use client";
 
 import { SmsStar } from "iconsax-reactjs";
-import { useNotificationContext } from "./notification-provider";
+import { useNotificationContext } from "./notification-provider-client";
 
 interface NotificationStatusProps {
     onMarkAllAsRead?: () => void;

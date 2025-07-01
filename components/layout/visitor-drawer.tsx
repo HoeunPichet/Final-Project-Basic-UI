@@ -10,7 +10,7 @@ import { NotificationBing } from "iconsax-reactjs";
 import { FC, useState } from "react";
 import { NotificationStatus } from "@/components/feature/notification/notification-status";
 import { VisitorNotification } from "@/components/feature/card/visitor-notification";
-import { useNotificationContext } from "@/components/feature/notification/notification-provider";
+import { useNotificationContext } from "../feature/notification/notification-provider-client";
 
 function VisitorNotificationContent() {
     const { unreadCount } = useNotificationContext();

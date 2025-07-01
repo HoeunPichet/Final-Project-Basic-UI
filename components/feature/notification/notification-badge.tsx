@@ -1,8 +1,8 @@
 "use client";
 
 import { Bell } from "lucide-react";
-import { useNotificationContext } from "./notification-provider";
 import { useEffect, useRef } from "react";
+import { useNotificationContext } from "./notification-provider-client";
 
 export function NotificationBadge({ className = "" }: { className?: string }) {
     const { unreadCount, isConnected, hasInitialData, fetchUnreadCount, subscribeToCountUpdates, error } = useNotificationContext();

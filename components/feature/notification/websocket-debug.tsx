@@ -1,23 +1,23 @@
 "use client";
 
-import { useNotificationContext } from "./notification-provider";
 import { useState } from "react";
 import { Settings } from "iconsax-reactjs";
+import { useNotificationContext } from "./notification-provider-client";
 
 interface WebSocketDebugProps {
     show?: boolean;
 }
 
 export function WebSocketDebug({ show = false }: WebSocketDebugProps) {
-    const { 
-        unreadCount, 
-        notifications, 
-        isConnected, 
-        isLoading, 
+    const {
+        unreadCount,
+        notifications,
+        isConnected,
+        isLoading,
         error,
         fetchUnreadCount,
         fetchRecentNotifications,
-        markAllAsRead 
+        markAllAsRead,
     } = useNotificationContext();
 
     const [isExpanded, setIsExpanded] = useState(false);
@@ -26,16 +26,22 @@ export function WebSocketDebug({ show = false }: WebSocketDebugProps) {
 
     return (
         <div className="fixed bottom-4 left-4 z-50">
-            <div className={`bg-white border border-grey-200 rounded-lg shadow-lg transition-all duration-300 ${
-                isExpanded ? "w-80" : "w-12"
-            }`}>
+            <div
+                className={`bg-white border border-grey-200 rounded-lg shadow-lg transition-all duration-300 ${
+                    isExpanded ? "w-80" : "w-12"
+                }`}
+            >
                 {/* Header */}
                 <div className="flex items-center justify-between p-3 border-b border-grey-200">
                     <div className="flex items-center gap-2">
-                        <div className={`w-3 h-3 rounded-full ${
-                            isConnected ? "bg-green-500" : "bg-red-500"
-                        }`} />
-                        <span className="text-sm font-medium">WebSocket Debug</span>
+                        <div
+                            className={`w-3 h-3 rounded-full ${
+                                isConnected ? "bg-green-500" : "bg-red-500"
+                            }`}
+                        />
+                        <span className="text-sm font-medium">
+                            WebSocket Debug
+                        </span>
                     </div>
                     <button
                         onClick={() => setIsExpanded(!isExpanded)}
@@ -50,11 +56,20 @@ export function WebSocketDebug({ show = false }: WebSocketDebugProps) {
                     <div className="p-3 space-y-3">
                         {/* Connection Status */}
                         <div className="space-y-2">
-                            <h4 className="text-sm font-medium">Connection Status</h4>
+                            <h4 className="text-sm font-medium">
+                                Connection Status
+                            </h4>
                             <div className="text-xs space-y-1">
-                                <div>Status: {isConnected ? "Connected" : "Disconnected"}</div>
+                                <div>
+                                    Status:{" "}
+                                    {isConnected ? "Connected" : "Disconnected"}
+                                </div>
                                 <div>Loading: {isLoading ? "Yes" : "No"}</div>
-                                {error && <div className="text-red-600">Error: {error}</div>}
+                                {error && (
+                                    <div className="text-red-600">
+                                        Error: {error}
+                                    </div>
+                                )}
                             </div>
                         </div>
 
@@ -96,11 +111,20 @@ export function WebSocketDebug({ show = false }: WebSocketDebugProps) {
                         <div className="space-y-2">
                             <h4 className="text-sm font-medium">Environment</h4>
                             <div className="text-xs space-y-1">
-                                <div>API URL: {process.env.NEXT_PUBLIC_API_URL || "Not set"}</div>
-                                <div>WebSocket URL: {process.env.NEXT_PUBLIC_API_URL 
-                                    ? process.env.NEXT_PUBLIC_API_URL.replace('http', 'ws').replace('https', 'wss') + '/ws'
-                                    : 'ws://localhost:8080/ws'
-                                }</div>
+                                <div>
+                                    API URL:{" "}
+                                    {process.env.NEXT_PUBLIC_API_URL ||
+                                        "Not set"}
+                                </div>
+                                <div>
+                                    WebSocket URL:{" "}
+                                    {process.env.NEXT_PUBLIC_API_URL
+                                        ? process.env.NEXT_PUBLIC_API_URL.replace(
+                                              "http",
+                                              "ws"
+                                          ).replace("https", "wss") + "/ws"
+                                        : "ws://localhost:8080/ws"}
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -108,4 +132,4 @@ export function WebSocketDebug({ show = false }: WebSocketDebugProps) {
             </div>
         </div>
     );
-} 
+}
