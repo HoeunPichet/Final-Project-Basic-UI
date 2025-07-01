@@ -507,6 +507,13 @@ export default async function RootLayout({
                 <meta name="twitter:site" content="@btbteam" />
                 <meta name="twitter:creator" content="@btbteam" />
 
+                {/* Additional meta tags for Telegram */}
+                <meta property="og:image" content="/logo.png" />
+                <meta property="og:image:width" content="600" />
+                <meta property="og:image:height" content="310" />
+                <meta property="og:image:type" content="image/png" />
+                <meta name="telegram:card" content="summary_large_image" />
+
                 {/* Additional SEO */}
                 <meta name="author" content="BTB Class Team" />
                 <meta name="copyright" content={`© ${new Date().getFullYear()} ${siteName}. All rights reserved.`} />
