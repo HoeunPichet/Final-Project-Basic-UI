@@ -9,16 +9,15 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginAction } from "@/action/auth/login-action";
 import { useRouter } from "next/navigation";
-import { LoginFormData, createLoginSchema } from "../_lib/validators";
 import LoginGoogle from "./login-google";
 import { toast } from "sonner";
 import LoadingForm from "@/components/feature/loading/loading-form";
 import { useTranslations } from "next-intl";
+import { LoginFormData, loginSchema } from "../_lib/validators";
 
 
 export const LoginForm: FC = () => {
   const t = useTranslations("loginPage")
-  const loginSchema = createLoginSchema(t); // <-- Add this line
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
 
@@ -28,13 +27,15 @@ export const LoginForm: FC = () => {
     formState: { errors },
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
-    mode: "onChange", 
-    reValidateMode: "onChange",
     defaultValues: {
       email: "",
       password: "",
     },
+    mode: "onChange",
   });
+
+  // Debug: Log errors to console
+  console.log(errors);
 
   // Handle credentials login (your existing method)
   const handleLogin = async (data: LoginFormData) => {
@@ -42,7 +43,7 @@ export const LoginForm: FC = () => {
     try {
       // Use your existing server action
       const result = await loginAction(data);
-      console.log(result , result)
+      console.log("result" , result)
       if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_MUSEUM_OWNER" && result?.data?.payload?.user?.isApproved === false) {
         router.push("/museum-owner/overview");
         toast.success(result?.data?.message);

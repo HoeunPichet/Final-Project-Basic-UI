@@ -189,7 +189,8 @@
     "emailInvalid": "유효하지 않은 이메일 주소입니다",
     "passwordRequired": "비밀번호는 필수입니다", 
     "passwordMinLength": "비밀번호는 최소 8자 이상이어야 합니다",
-    "passwordMaxLength": "비밀번호는 20자를 초과할 수 없습니다"
+    "passwordMaxLength": "비밀번호는 20자를 초과할 수 없습니다",
+    "passwordComplexity": "비밀번호는 대문자, 소문자, 숫자, 특수문자를 각각 최소 1개씩 포함해야 합니다"
   },
   "forgotPage": {
     "back": "로그인으로 돌아가기",

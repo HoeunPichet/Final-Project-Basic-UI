@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-//create function for take parameter  
+// Legacy login schema function (kept for backward compatibility)
 export const createLoginSchema = (t: (key: string) => string) => {
   return z.object({
     email: z
@@ -15,7 +15,8 @@ export const createLoginSchema = (t: (key: string) => string) => {
   });
 };
 
-// Login Schema
+
+// Fallback login schema for backward compatibility
 export const loginSchema = z.object({
   email: z
     .string()
@@ -23,9 +24,12 @@ export const loginSchema = z.object({
     .email("Invalid email address"),
   password: z
     .string()
-    .min(1, "Password is required")
     .min(8, "Password must have at least 8 characters")
     .max(20, "Password cannot exceed 20 characters")
+    .regex(
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9])[\S]{8,20}$/,
+      "Password must contain at least one lowercase letter, one uppercase letter, one number, and one special character, with no whitespace"
+    ),
 });
 
 
@@ -198,13 +202,13 @@ export const newPasswordSchema = z.object({
   ;
 
 // Export types for TypeScript
-export type LoginFormData = z.infer<typeof loginSchema>;
 export type RegisterFormData = z.infer<typeof registerSchema>;
 export type MuseumRegistrationStep1Data = z.infer<typeof museumRegistrationStep1Schema>;
 export type MuseumRegistrationStep2Data = z.infer<typeof museumRegistrationStep2Schema>;
 export type CompleteMuseumRegistrationData = z.infer<typeof completeMuseumRegistrationSchema>;
 export type ForgotPasswordFormData = z.infer<typeof forgotPasswordSchema>;
 export type NewPasswordFormData = z.infer<typeof newPasswordSchema>;
+export type LoginFormData = z.infer<typeof loginSchema>;
 
 // Location type for the InputLocation component
 export type LocationData = {
