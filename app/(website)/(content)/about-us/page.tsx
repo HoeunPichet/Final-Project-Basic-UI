@@ -6,6 +6,30 @@ import MemberCard from "./_components/member-card";
 import { MEMBERS } from "@/constants/members-data";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { Metadata } from "next";
+
+const siteUrl = process.env.SITE_URL || "";
+export const metadata: Metadata = {
+    title: "About Us",
+    description: "Learn more about SelaMonty's mission, team, and history.",
+    keywords: ["SelaMonty", "About", "Team", "Mission"],
+    openGraph: {
+        title: "About Us",
+        description: "Explore who we are and what we do.",
+        url: `${siteUrl}/about-us`,
+        siteName: "SelaMonty",
+        images: [
+            {
+                url: `${siteUrl}/images/korean_team.jpg`,
+                width: 1200,
+                height: 630,
+                alt: "About SelaMonty",
+            },
+        ],
+        type: "website",
+    },
+};
+
 export default function AboutUsPage(): JSX.Element {
     const t = useTranslations("aboutUsPage")
     return (

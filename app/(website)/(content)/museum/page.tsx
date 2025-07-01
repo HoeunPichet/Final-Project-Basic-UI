@@ -5,6 +5,38 @@ import { JSX } from "react";
 import { AnimatedSection } from "@/components/feature/animation/animation-section";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import { Metadata } from "next";
+
+const siteUrl = process.env.SITE_URL || "";
+export const metadata: Metadata = {
+    title: "Museum",
+    description:
+        "Explore the rich cultural heritage and historical artifacts housed in the SelaMonty. Learn about Khmer art, religion, and civilization across the centuries.",
+    keywords: [
+        "SelaMonty",
+        "Khmer heritage",
+        "Cambodian art",
+        "Phnom Penh museum",
+        "Angkor artifacts",
+        "Khmer culture",
+    ],
+    openGraph: {
+        title: "Museum",
+        description:
+            "Discover the history, zones, and cultural treasures of the National Museum of Cambodia in Phnom Penh.",
+        url: `${siteUrl}/museum`,
+        siteName: "SelaMonty",
+        images: [
+            {
+                url: `${siteUrl}/card/national-museum.jpg`,
+                width: 1200,
+                height: 630,
+                alt: "National Museum of Cambodia",
+            },
+        ],
+        type: "website",
+    },
+};
 
 export default function MuseumPage({ searchParams }: PageProps): JSX.Element {
     const t = useTranslations("museumPage");

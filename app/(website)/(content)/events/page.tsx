@@ -10,6 +10,31 @@ import { FilterEvent } from "./_components/filter-event";
 import HeadingTitle from "@/components/feature/label/heading-title";
 import { convertToLocalDate } from "@/utils/format";
 import { getLocale } from "next-intl/server";
+import { Metadata } from "next";
+
+const siteUrl = process.env.SITE_URL || "";
+export const metadata: Metadata = {
+    title: "Events",
+    description:
+        "Discover upcoming events, exhibitions, and cultural programs at the SelaMonty. Join us to experience the richness of Khmer heritage.",
+    keywords: ["Cambodia events", "National Museum", "Khmer culture", "exhibitions", "Phnom Penh museum"],
+    openGraph: {
+        title: "Events",
+        description:
+            "Stay updated with upcoming events and activities at the SelaMonty.",
+        url: `${siteUrl}/events`,
+        siteName: "Selamonty",
+        images: [
+            {
+                url: `${siteUrl}/card/event-1.jpg`,
+                width: 1200,
+                height: 630,
+                alt: "Museum Events",
+            },
+        ],
+        type: "website",
+    },
+};
 
 type EventComponentProps = {
     items: EventProps[];
