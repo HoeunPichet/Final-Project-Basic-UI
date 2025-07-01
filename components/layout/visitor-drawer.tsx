@@ -28,7 +28,7 @@ function VisitorNotificationContent() {
                     )}
                 </div>
             </SheetTrigger>
-            <SheetContent className="py-5 max-w-9/10 min-[450px]:max-w-sm sm:max-w-md w-full [&>button]:hidden rounded-tl-md rounded-bl-md">
+            <SheetContent className="py-5 max-w-9/10 min-[450px]:max-w-sm sm:max-w-md w-full rounded-tl-md rounded-bl-md [&>button]:hidden">
                 <SheetHeader className="p-0">
                     <SheetTitle className="sr-only">Notifications</SheetTitle>
                     <NotificationStatus onMarkAllAsRead={() => setIsRead(true)} />

@@ -6,6 +6,7 @@ import SessionWrapper from "@/context/SessionProvider";
 import Providers from "@/components/feature/progress/providers";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
+import GlobalNotificationPermission from "@/components/feature/onesignal/global-notification-permission";
 
 const siteUrl = new URL(process.env.SITE_URL || "http://localhost:3000");
 
@@ -37,15 +38,15 @@ export const metadata: Metadata = {
                 url: `${siteUrl}/logo.jpg`, // Create a dedicated OG image
                 width: 1200,
                 height: 630,
-                alt: 'SelaMonty Digital Museum - 3D Artifacts Experience',
-                type: 'image/jpeg',
+                alt: "SelaMonty Digital Museum - 3D Artifacts Experience",
+                type: "image/jpeg",
             },
             {
                 url: `${siteUrl}/logo.png`,
                 width: 800,
                 height: 800,
-                alt: 'SelaMonty Digital Museum Logo',
-                type: 'image/png',
+                alt: "SelaMonty Digital Museum Logo",
+                type: "image/png",
             },
         ],
     },
@@ -53,8 +54,8 @@ export const metadata: Metadata = {
     alternates: {
         canonical: siteUrl.toString(),
         languages: {
-            'en': `${siteUrl}/en`,
-            'km': `${siteUrl}/km`,
+            en: `${siteUrl}/en`,
+            km: `${siteUrl}/km`,
         },
     },
 
@@ -70,7 +71,7 @@ export const metadata: Metadata = {
             {
                 url: `${siteUrl}/logo.png`, // Create a dedicated Twitter card image
                 alt: "SelaMonty Digital Museum - 3D Artifacts Experience",
-            }
+            },
         ],
     },
 
@@ -90,9 +91,7 @@ export const metadata: Metadata = {
             { url: "/logo.svg", sizes: "96x96", type: "image/svg+xml" },
         ],
         shortcut: "/logo.svg",
-        apple: [
-            { url: "/logo.svg", sizes: "180x180", type: "image/svg+xml" },
-        ],
+        apple: [{ url: "/logo.svg", sizes: "180x180", type: "image/svg+xml" }],
         other: [
             {
                 rel: "mask-icon",
@@ -123,7 +122,7 @@ export const metadata: Metadata = {
     applicationName: "SelaMonty",
     authors: [
         { name: "BTB Class Team", url: `${siteUrl}/about-us` },
-        { name: "SelaMonty Development Team" }
+        { name: "SelaMonty Development Team" },
     ],
     creator: "BTB Class Team",
     publisher: "SelaMonty",
@@ -226,7 +225,8 @@ export default async function RootLayout({
         "@id": `${siteUrl}/#museum`,
         name: "SelaMonty",
         alternateName: "សិលាមន្ទីរ",
-        description: "Digital museum featuring art, science and historical artifacts from Cambodia and around the world",
+        description:
+            "Digital museum featuring art, science and historical artifacts from Cambodia and around the world",
         url: siteUrl.toString(),
         logo: {
             "@type": "ImageObject",
@@ -262,24 +262,30 @@ export default async function RootLayout({
                     itemOffered: {
                         "@type": "Product",
                         name: "3D Artifacts Experience",
-                        description: "Interactive 3D viewing of historical artifacts",
-                    }
+                        description:
+                            "Interactive 3D viewing of historical artifacts",
+                    },
                 },
                 {
                     "@type": "Offer",
                     itemOffered: {
                         "@type": "Product",
                         name: "Virtual Museum Tours",
-                        description: "Guided virtual tours of museum collections",
-                    }
-                }
-            ]
+                        description:
+                            "Guided virtual tours of museum collections",
+                    },
+                },
+            ],
         },
         audience: {
             "@type": "EducationalAudience",
-            educationalRole: "student"
+            educationalRole: "student",
         },
-        educationalUse: ["Cultural Education", "Historical Research", "Art Appreciation"],
+        educationalUse: [
+            "Cultural Education",
+            "Historical Research",
+            "Art Appreciation",
+        ],
         inLanguage: ["en", "km", "ko"],
         sameAs: [
             // Add your social profiles when available
@@ -297,11 +303,12 @@ export default async function RootLayout({
         name: "SelaMonty",
         url: siteUrl.toString(),
         logo: `${siteUrl}/logo.png`,
-        description: "Digital museum platform preserving and showcasing cultural heritage through technology",
+        description:
+            "Digital museum platform preserving and showcasing cultural heritage through technology",
         foundingDate: "2025",
         foundingLocation: {
             "@type": "Place",
-            name: "Cambodia"
+            name: "Cambodia",
         },
         knowsAbout: [
             "Digital Museum Technology",
@@ -309,7 +316,7 @@ export default async function RootLayout({
             "3D Artifact Digitization",
             "Virtual Museum Tours",
             "Cambodian History",
-            "Southeast Asian Culture"
+            "Southeast Asian Culture",
         ],
     };
 
@@ -318,14 +325,21 @@ export default async function RootLayout({
             <head>
                 {/* Preconnect to external domains */}
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+                <link
+                    rel="preconnect"
+                    href="https://fonts.gstatic.com"
+                    crossOrigin="anonymous"
+                />
                 <link rel="preconnect" href="https://cdn.onesignal.com" />
 
                 {/* DNS prefetch for performance */}
-                <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+                <link
+                    rel="dns-prefetch"
+                    href="https://www.google-analytics.com"
+                />
 
                 {/* OneSignal Configuration - Prevent Auto-Init */}
-                <script
+                {/* <script
                     dangerouslySetInnerHTML={{
                         __html: `
                             window.OneSignal = window.OneSignal || [];
@@ -334,7 +348,7 @@ export default async function RootLayout({
                             });
                         `
                     }}
-                />
+                /> */}
 
                 {/* OneSignal SDK */}
                 <script
@@ -362,7 +376,10 @@ export default async function RootLayout({
                 />
 
                 {/* Additional meta tags for better SEO */}
-                <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+                <meta
+                    name="robots"
+                    content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+                />
                 <meta name="googlebot" content="index, follow" />
                 <meta name="bingbot" content="index, follow" />
                 <meta name="revisit-after" content="1 day" />
@@ -374,13 +391,24 @@ export default async function RootLayout({
                 <meta name="ICBM" content="11.5564, 104.9282" />
                 <meta name="DC.title" content="SelaMonty - Digital Museum" />
                 <meta name="DC.creator" content="BTB Class Team" />
-                <meta name="DC.subject" content="Digital Museum, Cultural Heritage, Cambodia" />
-                <meta name="DC.description" content="Interactive digital museum showcasing art, science and historical artifacts" />
+                <meta
+                    name="DC.subject"
+                    content="Digital Museum, Cultural Heritage, Cambodia"
+                />
+                <meta
+                    name="DC.description"
+                    content="Interactive digital museum showcasing art, science and historical artifacts"
+                />
             </head>
             <SessionWrapper>
                 <body className={`text-p1 bg-white ${fontClassName}`}>
                     <NextIntlClientProvider messages={messages} locale={locale}>
                         <Providers>{children}</Providers>
+                        <GlobalNotificationPermission
+                            appId={process.env.NEXT_PUBLIC_ONESIGNAL_APP_ID!}
+                            showForRoles={["ADMIN", "MUSEUM_OWNER", "VISITOR"]}
+                            autoRequestDelay={3000}
+                        />
                     </NextIntlClientProvider>
                     <Toaster
                         position="top-right"

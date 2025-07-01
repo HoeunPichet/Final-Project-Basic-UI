@@ -6,6 +6,7 @@ import { getUserRole } from "@/utils/session";
 import Image from "next/image";
 import { NotificationProvider } from "@/components/feature/notification/notification-provider";
 import DirectNotificationPermission from "@/components/feature/onesignal/direct-notification-permission-props";
+import { OneSignalLogoutHandler } from "@/components/feature/onesignal/onesignal-logout-handler";
 
 export default async function MuseumOwnerLayout({
     children,
@@ -29,12 +30,14 @@ export default async function MuseumOwnerLayout({
                                 </div>
                             </div>
                             {children}
+                            <OneSignalLogoutHandler />
                             <DirectNotificationPermission
                                 appId={process.env.NEXT_PUBLIC_ONESIGNAL_APP_ID!}
                                 userRole="MUSEUM_OWNER"
                                 showForRoles={["MUSEUM_OWNER"]}
                                 autoRequestDelay={3000}
                             />
+                        
                         </main>
                     </SidebarProvider>
                 </>

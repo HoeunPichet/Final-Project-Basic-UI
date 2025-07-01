@@ -5,6 +5,7 @@ import { RightDrawer } from "@/components/layout/right-drawer";
 import Image from "next/image";
 import { getUserRole } from "@/utils/session";
 import DirectNotificationPermission from "@/components/feature/onesignal/direct-notification-permission-props";
+import { OneSignalLogoutHandler } from "@/components/feature/onesignal/onesignal-logout-handler";
 import { NotificationProvider } from "@/components/feature/notification/notification-provider";
 
 export default async function DashboardLayout({
@@ -37,13 +38,16 @@ export default async function DashboardLayout({
                                 </div>
                             </div>
 
+                            {/* OneSignal Components */}
+                            <OneSignalLogoutHandler />
+                            
                             <DirectNotificationPermission
                                 appId={
                                     process.env.NEXT_PUBLIC_ONESIGNAL_APP_ID!
                                 }
                                 userRole="ADMIN"
                                 showForRoles={["ADMIN"]}
-                                autoRequestDelay={3000}
+                                autoRequestDelay={1000}
                             />
                             {children}
                         </main>

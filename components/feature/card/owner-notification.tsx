@@ -1,9 +1,10 @@
 "use client";
 
-import { ArchiveAdd, TickCircle, Ticket, NotificationBing, Warning2 } from "iconsax-reactjs";
+import { ArchiveAdd, NotificationBing, Warning2 } from "iconsax-reactjs";
 import { useNotificationContext } from "@/components/feature/notification/notification-provider";
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
+import type { Notification } from "@/hooks/use-notifications";
 
 export const OwnerNotification: React.FC<{ mark: boolean }> = ({ mark }) => {
     const { 
@@ -22,12 +23,11 @@ export const OwnerNotification: React.FC<{ mark: boolean }> = ({ mark }) => {
     // Auto-request notifications when connected (only once)
     useEffect(() => {
         if (isConnected && notifications.length === 0 && !hasRequestedRef.current) {
-            console.log("🔄 Auto-requesting owner notifications...");
             hasRequestedRef.current = true;
             fetchRecentNotifications();
             subscribeToAllNotifications();
         }
-    }, [isConnected, notifications.length]); // Removed function dependencies
+    }, [isConnected, notifications.length, fetchRecentNotifications, subscribeToAllNotifications]);
 
     // Mark all as read when mark prop changes
     useEffect(() => {
@@ -40,23 +40,15 @@ export const OwnerNotification: React.FC<{ mark: boolean }> = ({ mark }) => {
         }
     }, [mark, notifications, markAsRead]);
 
-    const handleNotificationClick = async (notification: any) => {
+    const handleNotificationClick = async (notification: Notification) => {
         try {
-            console.log("🖱️ Clicking notification:", notification.id, notification.title);
-            
-            if (!notification.isRead) {
-                console.log("📝 Marking notification as read:", notification.id);
-                await markAsRead(notification.id);
-                console.log("✅ Notification marked as read successfully");
-            } else {
-                console.log("ℹ️ Notification already read");
-            }
-            
             if (notification.redirectLink) {
-                console.log("🔗 Redirecting to:", notification.redirectLink);
-                router.push(notification.redirectLink);
-            } else {
-                console.log("ℹ️ No redirect link provided");
+                router.push(notification.redirectLink); // Route immediately
+            }
+            if (!notification.isRead) {
+                setTimeout(() => {
+                    markAsRead(notification.id);
+                }, 0);
             }
         } catch (error) {
             console.error("❌ Error handling notification click:", error);
@@ -115,7 +107,7 @@ export const OwnerNotification: React.FC<{ mark: boolean }> = ({ mark }) => {
                     <NotificationBing size={48} />
                 </div>
                 <p className="text-grey-600 text-center">No notifications yet</p>
-                <p className="text-grey-500 text-sm mt-2">You're all caught up!</p>
+                <p className="text-grey-500 text-sm mt-2">You&apos;re all caught up!</p>
             </div>
         );
     }

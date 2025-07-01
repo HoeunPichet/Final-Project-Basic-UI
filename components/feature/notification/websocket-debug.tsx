@@ -2,7 +2,7 @@
 
 import { useNotificationContext } from "./notification-provider";
 import { useState } from "react";
-import { Refresh, Settings } from "iconsax-reactjs";
+import { Settings } from "iconsax-reactjs";
 
 interface WebSocketDebugProps {
     show?: boolean;

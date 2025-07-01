@@ -1,37 +1,44 @@
-import { Client } from "@stomp/stompjs";
-import { useEffect, useState } from "react";
-import SockJS from "sockjs-client";
+import { useEffect, useState, useRef } from "react";
 
 export function useUnreadNotifications(jwtToken: string) {
     const [unreadCount, setUnreadCount] = useState<number>(0);
+    const wsRef = useRef<WebSocket | null>(null);
 
     useEffect(() => {
         if (!jwtToken) return;
-        const wsBase = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080').replace(/\/api\/v1$/, '');
-        const wsUrl = `${wsBase}/ws?token=${jwtToken}`;
-        const socket = new SockJS(wsUrl);
-        const stompClient = new Client({
-            webSocketFactory: () => socket as any,
-            onConnect: () => {
-                stompClient.subscribe(
-                    "/user/queue/notification/count",
-                    (message) => {
-                        const data = JSON.parse(message.body);
-                        setUnreadCount(data.unreadCount);
-                    }
-                );
-                stompClient.publish({
-                    destination: "/app/notification/count",
-                    body: "",
-                });
-            },
-        });
+        const wsUrl = process.env.NEXT_PUBLIC_WS_URL || ((process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080').replace(/\/api\/v1$/, '').replace(/^http/, 'ws') + '/ws-native');
+        const ws = new WebSocket(wsUrl);
+        wsRef.current = ws;
 
-        stompClient.activate();
+        ws.onopen = () => {
+            // Authenticate
+            ws.send(JSON.stringify({ action: "authenticate", token: jwtToken }));
+        };
 
-        // CLEANUP: just return a function, not an async fun    ction or a Promise!
+        ws.onmessage = (event) => {
+            try {
+                const data = JSON.parse(event.data);
+                if (data.type === "authenticated") {
+                    // After authentication, request unread count
+                    ws.send(JSON.stringify({ action: "getUnreadCount" }));
+                } else if (data.unreadCount !== undefined) {
+                    setUnreadCount(data.unreadCount);
+                }
+            } catch (e) {
+                // Ignore invalid JSON
+            }
+        };
+
+        ws.onclose = () => {
+            wsRef.current = null;
+        };
+
+        ws.onerror = () => {
+            // Optionally handle error
+        };
+
         return () => {
-            stompClient.deactivate();
+            ws.close();
         };
     }, [jwtToken]);
 

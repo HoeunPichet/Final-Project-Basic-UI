@@ -28,6 +28,7 @@ export const getUserRole = async () => {
     const userRole =
         session?.appUserRegister?.role ||
         session?.payload?.user?.appUserRegister?.role ||
+        session?.payload?.user?.role ||
         null;
 
     return userRole;

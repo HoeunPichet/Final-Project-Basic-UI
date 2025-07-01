@@ -31,7 +31,7 @@ export function NotificationDrawer({
                 </div>
             </SheetTrigger>
             
-            <SheetContent className="py-5 sm:max-w-md w-full [&>button]:hidden rounded-tl-md rounded-bl-md">
+            <SheetContent className="py-5 sm:max-w-md w-full rounded-tl-md rounded-bl-md">
                 <SheetHeader className="p-0">
                     <SheetTitle className="sr-only">Notifications</SheetTitle>
                     <NotificationStatus showConnectionStatus={showConnectionStatus} />

@@ -13,12 +13,13 @@ import { apiRequest } from "@/utils/api";
 import { ApiResponse } from "@/types/response";
 import defaultimage from "../../public/profile/default.jpg";
 import { getSession, getVisitorId } from "@/utils/session";
+import { SessionResponse } from "@/types/session";
 interface VisitorHeaderProps {
     sticky?: boolean;
 }
 
 export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) => {
-    const session = await getSession();
+    const session : SessionResponse | null = await getSession();
     const visitorId = await getVisitorId();
 
     // Initialize profileData as null

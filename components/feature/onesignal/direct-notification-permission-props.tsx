@@ -1,6 +1,9 @@
 "use client";
 import { subscribeNotification } from "@/action/notification/notification-action";
 import React, { useEffect, useState, useCallback } from "react";
+import { useSession } from "next-auth/react";
+import { getDeviceId } from "@/utils/get-device-id";
+import { waitForOneSignal } from "@/utils/waitForOneSignal";
 
 interface DirectNotificationPermissionProps {
     appId: string;
@@ -29,20 +32,18 @@ class OneSignalManager {
     async initialize(appId: string): Promise<void> {
         // If already initialized, return immediately
         if (this.initialized) {
-            console.log("🔔 OneSignal already initialized, skipping...");
             return;
         }
 
         // If currently initializing, wait for the existing promise
         if (this.initializing && this.initPromise) {
-            console.log("🔔 OneSignal initialization in progress, waiting...");
             return this.initPromise;
         }
 
         // Start initialization
         this.initializing = true;
         this.initPromise = this.performInitialization(appId);
-        
+
         try {
             await this.initPromise;
             this.initialized = true;
@@ -52,65 +53,61 @@ class OneSignalManager {
     }
 
     private async performInitialization(appId: string): Promise<void> {
-        console.log("🔔 Starting OneSignal initialization...");
-
         // Check if OneSignal script is loading
-        const scriptElement = document.querySelector('script[src*="OneSignalSDK.js"]');
+        const scriptElement = document.querySelector(
+            'script[src*="OneSignalSDK.js"]'
+        );
         if (!scriptElement) {
-            throw new Error("OneSignal script not found in DOM. Please check if the script tag is properly included.");
+            throw new Error(
+                "OneSignal script not found in DOM. Please check if the script tag is properly included."
+            );
         }
-
-        console.log("🔔 OneSignal script found in DOM");
 
         // Wait for OneSignal to be available with a reasonable timeout
         let attempts = 0;
         const maxAttempts = 20; // Increased attempts
         const waitTime = 250; // Reduced wait time between attempts
-        
+
         while (!window.OneSignal && attempts < maxAttempts) {
-            await new Promise(resolve => setTimeout(resolve, waitTime));
+            await new Promise((resolve) => setTimeout(resolve, waitTime));
             attempts++;
-            console.log(`🔔 Waiting for OneSignal SDK... (${attempts}/${maxAttempts})`);
         }
 
         if (!window.OneSignal) {
-            throw new Error(`OneSignal SDK not loaded after ${maxAttempts * waitTime}ms. Please check if the script is loading properly.`);
+            throw new Error(
+                `OneSignal SDK not loaded after ${
+                    maxAttempts * waitTime
+                }ms. Please check if the script is loading properly.`
+            );
         }
-
-        console.log("🔔 OneSignal SDK found, checking if already initialized...");
 
         // Check if OneSignal is already initialized by testing multiple methods
         let isAlreadyInitialized = false;
-        
+
         try {
             // Try multiple methods to check if OneSignal is responsive
             const checks = [
                 window.OneSignal.isPushNotificationsEnabled(),
                 window.OneSignal.getUserId().catch(() => null), // This might fail if not subscribed, but shouldn't throw if initialized
-                window.OneSignal.getNotificationPermission().catch(() => null)
+                window.OneSignal.getNotificationPermission().catch(() => null),
             ];
-            
-            const timeoutPromise = new Promise<boolean>((_, reject) => 
+
+            const timeoutPromise = new Promise<boolean>((_, reject) =>
                 setTimeout(() => reject(new Error("Test timeout")), 3000)
             );
-            
+
             // Wait for at least one check to succeed
-            await Promise.race([
-                Promise.any(checks),
-                timeoutPromise
-            ]);
-            
-            console.log("🔔 OneSignal already initialized and responsive");
+            await Promise.race([Promise.any(checks), timeoutPromise]);
+
             isAlreadyInitialized = true;
         } catch (testErr) {
-            console.log("🔔 OneSignal not initialized yet, proceeding with init...", testErr);
+            console.log(testErr);
             isAlreadyInitialized = false;
         }
 
         // Only initialize if not already done
         if (!isAlreadyInitialized) {
             try {
-                console.log("🔔 Initializing OneSignal with config...");
                 const initPromise = window.OneSignal.init({
                     appId: appId,
                     allowLocalhostAsSecureOrigin: true,
@@ -118,28 +115,33 @@ class OneSignalManager {
                     notifyButton: { enable: false },
                     welcomeNotification: { disable: true },
                 });
-                
-                const timeoutPromise = new Promise<void>((_, reject) => 
-                    setTimeout(() => reject(new Error("Initialization timeout")), 10000)
+
+                const timeoutPromise = new Promise<void>((_, reject) =>
+                    setTimeout(
+                        () => reject(new Error("Initialization timeout")),
+                        10000
+                    )
                 );
-                
+
                 await Promise.race([initPromise, timeoutPromise]);
-                console.log("🔔 OneSignal initialized successfully");
-                
+
                 // Wait a bit for initialization to complete
                 await new Promise<void>((resolve) => setTimeout(resolve, 1000));
             } catch (initError) {
                 // Check if the error is about multiple initializations
-                const errorMessage = initError instanceof Error ? initError.message : '';
-                if (errorMessage.includes('can only be initialized once') || 
-                    errorMessage.includes('already initialized') ||
-                    errorMessage.includes('Extra initializations are ignored')) {
-                    console.log("🔔 OneSignal was already initialized, continuing...");
+                const errorMessage =
+                    initError instanceof Error ? initError.message : "";
+                if (
+                    errorMessage.includes("can only be initialized once") ||
+                    errorMessage.includes("already initialized") ||
+                    errorMessage.includes("Extra initializations are ignored")
+                ) {
                     return;
                 }
-                
-                console.error("🔔 OneSignal initialization failed:", initError);
-                throw new Error(`OneSignal initialization failed: ${errorMessage}`);
+
+                throw new Error(
+                    `OneSignal initialization failed: ${errorMessage}`
+                );
             }
         }
     }
@@ -161,61 +163,67 @@ const DirectNotificationPermission: React.FC<
     const [status, setStatus] = useState<
         "initializing" | "requesting" | "success" | "error" | "hidden"
     >("initializing");
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const [playerId, setPlayerId] = useState<string | null>(null);
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const [error, setError] = useState<string | null>(null);
+    const { data: session } = useSession();
 
-    // Save to backend function
-    const saveToBackend = useCallback(async (userId: string): Promise<void> => {
-        try {
-            console.log("🔔 Saving to backend...");
+    // Save to backend function with external user ID
+    const saveToBackend = useCallback(
+        async (deviceId: string): Promise<void> => {
+            try {
+                const currentUserId =
+                    session?.user?.id ||
+                    session?.user?.payload?.user?.appUserRegister?.userId ||
+                    session?.user?.payload?.user?.visitorId ||
+                    session?.user?.payload?.user?.museumId;
+                const browserDeviceId = await getDeviceId();
 
-            // Check if backend is available by testing the API URL
-            const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080/api/v1';
-            console.log("🔔 Backend URL:", apiUrl);
+                const result = await subscribeNotification({
+                    subscriptionCode: deviceId,
+                    externalUserId: currentUserId || "",
+                    userRole: userRole || "VISITOR",
+                    deviceId: browserDeviceId,
+                });
+                console.log("🔔 result", result);
+            } catch (err) {
+                console.log(
+                    "🔔 Continuing without backend save - OneSignal subscription still active",
+                    err
+                );
 
-            const result = await subscribeNotification({
-                subscriptionCode: userId,
-            });
-
-            if (result?.success || result) {
-                console.log("🔔 Backend save successful:", result);
-            } else {
-                console.log("🔔 Backend save failed:", result);
+                if (process.env.NODE_ENV === "development") {
+                    console.log(
+                        "🔔 Development Note: Backend server may not be running. OneSignal will still work for push notifications."
+                    );
+                }
             }
-        } catch (err) {
-            console.error("🔔 Backend save error:", err);
-            // Don't throw error - OneSignal subscription can still work without backend
-            console.log("🔔 Continuing without backend save - OneSignal subscription still active");
-            
-            // Show a user-friendly message in development
-            if (process.env.NODE_ENV === 'development') {
-                console.log("🔔 Development Note: Backend server may not be running. OneSignal will still work for push notifications.");
-            }
-        }
-    }, []);
+        },
+        [session, userRole]
+    );
 
     // Request notification permission function
     const requestNotificationPermission =
         useCallback(async (): Promise<void> => {
             setStatus("requesting");
-            console.log("🔔 Requesting notification permission directly...");
 
             try {
-                // Request browser permission first
-                const browserPermission =
-                    await Notification.requestPermission();
-                console.log("🔔 Browser permission result:", browserPermission);
-
-                if (browserPermission !== "granted") {
-                    setError("Permission denied");
+                await waitForOneSignal();
+                // Always check the current browser permission
+                if (Notification.permission === "denied") {
                     setStatus("error");
                     return;
                 }
 
+                if (Notification.permission === "default") {
+                    const browserPermission =
+                        await Notification.requestPermission();
+
+                    if (browserPermission !== "granted") {
+                        setStatus("error");
+                        return;
+                    }
+                }
+
+                // At this point, permission is granted
                 // Register with OneSignal
-                console.log("🔔 Registering with OneSignal...");
                 await window.OneSignal.registerForPushNotifications();
 
                 // Wait and verify subscription with multiple checks
@@ -227,56 +235,38 @@ const DirectNotificationPermission: React.FC<
                     attempts++;
                     const waitTime = attempts * 1000;
 
-                    console.log(
-                        `🔔 Checking subscription (attempt ${attempts}/${maxAttempts})...`
-                    );
                     await new Promise<void>((resolve) =>
                         setTimeout(resolve, waitTime)
                     );
 
                     isEnabled =
                         await window.OneSignal.isPushNotificationsEnabled();
-                    console.log(`🔔 Status after ${waitTime}ms:`, isEnabled);
                     if (isEnabled) break;
                 }
 
-                console.log("🔔 Final subscription status:", isEnabled);
-
                 if (isEnabled) {
-                    const userId = await window.OneSignal.getUserId();
-                    console.log("🔔 Success! User ID:", userId);
+                    const deviceId = await window.OneSignal.getUserId();
 
-                    if (!userId) {
-                        setError(
-                            "Subscription successful but no user ID received"
-                        );
+                    if (!deviceId) {
                         setStatus("error");
                         return;
                     }
 
-                    setPlayerId(userId);
-                    setStatus("success");
-
                     // Save to backend
-                    await saveToBackend(userId);
-                    onSubscriptionSaved?.(userId);
+                    await saveToBackend(deviceId);
+                    onSubscriptionSaved?.(deviceId);
                 } else {
-                    setError("Subscription failed - please try again");
                     setStatus("error");
                 }
             } catch (err) {
-                console.error("🔔 Permission request failed:", err);
-                setError(
-                    "Failed to enable notifications: " + (err as Error).message
-                );
                 setStatus("error");
+                console.log(err);
             }
         }, [saveToBackend, onSubscriptionSaved]);
 
     // Manual trigger function for testing
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const handleManualTrigger = useCallback(async (): Promise<void> => {
-        console.log("🔧 Manual trigger clicked");
         setStatus("requesting");
 
         try {
@@ -284,57 +274,37 @@ const DirectNotificationPermission: React.FC<
             if (window.OneSignal) {
                 try {
                     await window.OneSignal.setSubscription(false);
-                    console.log("🔧 OneSignal subscription reset");
                 } catch (resetErr) {
-                    console.log(
-                        "🔧 Reset failed, continuing anyway:",
-                        resetErr
-                    );
+                    console.log(resetErr);
                 }
             }
 
             // Force request permission
             await requestNotificationPermission();
         } catch (err) {
-            console.error("🔧 Manual trigger failed:", err);
-            setError("Manual trigger failed: " + (err as Error).message);
             setStatus("error");
+            console.log(err);
         }
     }, [requestNotificationPermission]);
 
     // Initialize OneSignal and request permission
     useEffect(() => {
-        const initializeAndRequest = async (): Promise<void> => {
-            console.log("🔔 Direct notification: Starting...");
-
-            // Check if should show for this role
+        const initializeAndRequest = async () => {
+            // Check if user role is allowed
             if (userRole && !showForRoles.includes(userRole)) {
                 setStatus("hidden");
                 return;
             }
 
-            // Check browser support
-            if (!("Notification" in window)) {
-                setError("Notifications not supported");
-                setStatus("error");
-                return;
-            }
-
-            // Check if permission already denied
-            if (Notification.permission === "denied") {
-                setError("Notifications blocked in browser");
-                setStatus("error");
-                return;
-            }
-
             try {
+                // Wait for OneSignal SDK to be loaded
+                await waitForOneSignal();
+
                 // Use the global OneSignal manager with timeout
                 const manager = OneSignalManager.getInstance();
-                
+
                 // Add a timeout for the entire initialization process
                 const initTimeout = setTimeout(() => {
-                    console.error("🔔 OneSignal initialization timed out");
-                    setError("OneSignal initialization timed out. Please refresh the page and try again.");
                     setStatus("error");
                 }, 15000); // 15 second timeout
 
@@ -346,56 +316,28 @@ const DirectNotificationPermission: React.FC<
                     throw initError;
                 }
 
-                // Check if already subscribed
-                let isAlreadySubscribed = false;
-                try {
-                    const subscriptionPromise = window.OneSignal.isPushNotificationsEnabled();
-                    const subscriptionTimeout = new Promise<boolean>((_, reject) => 
-                        setTimeout(() => reject(new Error("Subscription check timeout")), 5000)
-                    );
-                    
-                    isAlreadySubscribed = await Promise.race([subscriptionPromise, subscriptionTimeout]);
-                    console.log("🔔 Already subscribed:", isAlreadySubscribed);
-                } catch (err) {
-                    console.log("🔔 Subscription check failed, proceeding with request:", (err as Error).message);
-                    isAlreadySubscribed = false;
-                }
-
-                if (isAlreadySubscribed) {
-                    try {
-                        const existingId = await window.OneSignal.getUserId();
-                        if (existingId) {
-                            setPlayerId(existingId);
-                            setStatus("success");
-                            console.log("🔔 Already subscribed with ID:", existingId);
-                            return;
-                        }
-                    } catch (err) {
-                        console.log("🔔 Could not get existing user ID:", err);
-                    }
-                }
+                // Always request permission, even if previously subscribed
+                // This ensures the notification prompt shows every time after login
 
                 // Request permission if not subscribed
-                console.log("🔔 Not subscribed, requesting permission...");
-                console.log(`🔔 Waiting ${autoRequestDelay}ms before requesting permission...`);
                 setTimeout(() => {
                     requestNotificationPermission().catch((err) => {
-                        console.error("🔔 Auto permission request failed:", err);
-                        setError("Failed to request notification permission: " + (err as Error).message);
+                        console.log(err);
                         setStatus("error");
                     });
                 }, autoRequestDelay);
             } catch (err) {
-                console.error("🔔 Initialization failed:", err);
-                const errorMessage = err instanceof Error ? err.message : "Unknown initialization error";
-                setError("Failed to initialize: " + errorMessage);
+                const errorMessage =
+                    err instanceof Error
+                        ? err.message
+                        : "Unknown initialization error";
+                console.log(errorMessage);
                 setStatus("error");
             }
         };
 
         initializeAndRequest().catch((err) => {
-            console.error("🔔 Initialize and request failed:", err);
-            setError("Unexpected error: " + (err as Error).message);
+            console.log(err);
             setStatus("error");
         });
     }, [
@@ -410,44 +352,6 @@ const DirectNotificationPermission: React.FC<
     if (status === "hidden") {
         return null;
     }
-
-    // Debug mode - show more detailed status
-    const isDebugMode = process.env.NODE_ENV === 'development';
-
-    // Small status indicator (optional - you can remove this to show nothing)
-    return (
-        <div className="fixed bottom-4 right-4 z-50">
-            {status === "initializing" && (
-                <div className="bg-blue-100 border border-blue-300 text-blue-800 px-3 py-2 rounded-lg text-sm">
-                    🔔 Initializing notifications...
-                    {isDebugMode && (
-                        <div className="text-xs mt-1">
-                            OneSignal: {window.OneSignal ? 'Loaded' : 'Not loaded'}
-                        </div>
-                    )}
-                </div>
-            )}
-
-            {status === "requesting" && (
-                <div className="bg-yellow-100 border border-yellow-300 text-yellow-800 px-3 py-2 rounded-lg text-sm">
-                    🔔 Requesting permission...
-                </div>
-            )}
-
-            {status === "error" && (
-                <div className="bg-red-100 border border-red-300 text-red-800 px-3 py-2 rounded-lg text-sm max-w-xs">
-                    🔔 Error: {error}
-                    {isDebugMode && (
-                        <div className="text-xs mt-1">
-                            OneSignal: {window.OneSignal ? 'Available' : 'Not available'}
-                            <br />
-                            Backend: {process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080/api/v1'}
-                        </div>
-                    )}
-                </div>
-            )}
-        </div>
-    );
 };
 
 export default DirectNotificationPermission;

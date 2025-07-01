@@ -3,8 +3,8 @@
 import { useNotificationContext } from "./notification-provider";
 import { Notification } from "@/hooks/use-notifications";
 import { ProfileCircle, Warning2, Ticket, ArchiveAdd, TickCircle, HeartTick, ShopAdd, NotificationBing } from "iconsax-reactjs";
-import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
+import { formatDistanceToNow } from "date-fns";
 
 interface NotificationListProps {
     className?: string;
@@ -42,11 +42,13 @@ function NotificationItem({ notification, onMarkAsRead }: {
 }) {
     const router = useRouter();
     const handleClick = () => {
-        if (!notification.isRead) {
-            onMarkAsRead(notification.id);
-        }
         if (notification.redirectLink) {
             router.push(notification.redirectLink);
+        }
+        if (!notification.isRead) {
+            setTimeout(() => {
+                onMarkAsRead(notification.id);
+            }, 0);
         }
     };
     return (
@@ -75,7 +77,7 @@ function NotificationItem({ notification, onMarkAsRead }: {
                         {notification.description}
                     </p>
                     <p className="text-c2 text-grey-500">
-                        {notification.time}
+                        {notification.createdAt ? formatDistanceToNow(new Date(notification.createdAt), { addSuffix: true }) : ""}
                     </p>
                 </div>
             </div>
@@ -89,22 +91,15 @@ export function NotificationList({ className = "", maxHeight = "max-h-screen" }:
         isLoading, 
         error, 
         isConnected,
-        markAsRead,
-        fetchRecentNotifications,
-        subscribeToAllNotifications
+        sendMessage
     } = useNotificationContext();
 
-    const hasRequestedRef = useRef(false);
-
-    // Auto-request notifications when connected (only once)
-    useEffect(() => {
-        if (isConnected && notifications.length === 0 && !hasRequestedRef.current) {
-            console.log("🔄 Auto-requesting notifications...");
-            hasRequestedRef.current = true;
-            fetchRecentNotifications();
-            subscribeToAllNotifications();
+    // Manual refresh handler
+    const handleRefresh = () => {
+        if (sendMessage) {
+            sendMessage({ action: "getNotificationHistory" });
         }
-    }, [isConnected, notifications.length]); // Removed function dependencies
+    };
 
     if (isLoading) {
         return (
@@ -134,10 +129,9 @@ export function NotificationList({ className = "", maxHeight = "max-h-screen" }:
                 <p className="text-grey-600 text-center mb-4">{error}</p>
                 <div className="flex flex-col gap-2 text-sm text-grey-500">
                     <p>Connection Status: {isConnected ? 'Connected' : 'Disconnected'}</p>
-                    <p>Try refreshing the page or check your connection.</p>
                 </div>
                 <button 
-                    onClick={fetchRecentNotifications}
+                    onClick={handleRefresh}
                     className="px-4 py-2 bg-primary-700 text-white rounded-md hover:bg-primary-800 transition-colors mt-4"
                 >
                     Retry
@@ -165,18 +159,32 @@ export function NotificationList({ className = "", maxHeight = "max-h-screen" }:
                     <NotificationBing size={48} />
                 </div>
                 <p className="text-grey-600 text-center">No notifications yet</p>
-                <p className="text-grey-500 text-sm mt-2">You're all caught up!</p>
+                <p className="text-grey-500 text-sm mt-2">You&apos;re all caught up!</p>
+                <button 
+                    onClick={handleRefresh}
+                    className="px-4 py-2 bg-primary-700 text-white rounded-md hover:bg-primary-800 transition-colors mt-4"
+                >
+                    Refresh
+                </button>
             </div>
         );
     }
 
     return (
         <div className={`grid w-full px-5 gap-1 ${maxHeight} overflow-auto hidden-scroll ${className}`}>
+            <div className="flex justify-end pb-2">
+                <button
+                    onClick={handleRefresh}
+                    className="px-3 py-1 text-xs bg-blue-500 text-white rounded hover:bg-blue-600"
+                >
+                    Refresh
+                </button>
+            </div>
             {notifications.map((notification) => (
                 <NotificationItem 
                     key={notification.id} 
                     notification={notification}
-                    onMarkAsRead={markAsRead}
+                    onMarkAsRead={() => {}}
                 />
             ))}
         </div>
