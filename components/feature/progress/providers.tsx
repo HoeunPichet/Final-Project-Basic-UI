@@ -1,7 +1,6 @@
 'use client';
 import ProgressBar from "./progress-bar";
 
-
 const Providers = ({ children }: { children: React.ReactNode }) => {
   return (
     <>

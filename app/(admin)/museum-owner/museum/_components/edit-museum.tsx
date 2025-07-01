@@ -1,4 +1,3 @@
-
 "use client"
 import { CategoryProps } from "@/app/(website)/(content)/museum/_components/museum-collection";
 import { useEffect, useState, useTransition } from "react";
@@ -7,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { editAboutMuseumAction } from "@/action/profile/about-museum-action";
 import { toast } from "sonner";
-import { Dialog, DialogClose, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Edit } from "iconsax-reactjs";
 import { Label } from "@/components/ui/label";
@@ -111,6 +110,9 @@ export function EditMuseum({ categories, name, description, categoryId }: EditMu
                     <DialogTitle className="text-center text-grey-900 pb-3">
                         Edit About Museum
                     </DialogTitle>
+                    <DialogDescription>
+                        Update your museum information and settings.
+                    </DialogDescription>
                 </DialogHeader>
 
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">

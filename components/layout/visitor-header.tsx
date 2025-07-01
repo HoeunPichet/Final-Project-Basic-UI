@@ -13,6 +13,7 @@ import { apiRequest } from "@/utils/api";
 import { ApiResponse } from "@/types/response";
 import defaultimage from "../../public/profile/default.jpg";
 import { getSession, getVisitorId } from "@/utils/session";
+import { SessionResponse } from "@/types/session";
 import { getTranslations } from "next-intl/server";
 
 interface VisitorHeaderProps {
@@ -20,7 +21,7 @@ interface VisitorHeaderProps {
 }
 
 export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) => {
-    const session = await getSession();
+    const session : SessionResponse | null = await getSession();
     const visitorId = await getVisitorId();
     const t =await getTranslations("navButtons")
     // Initialize profileData as null

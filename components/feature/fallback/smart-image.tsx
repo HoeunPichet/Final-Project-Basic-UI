@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from 'react';
-import Image, { ImageProps } from 'next/image';
+import { useState, useEffect } from "react";
+import Image, { ImageProps } from "next/image";
 
 type SmartImageProps = {
     src: string | null;
@@ -10,11 +10,11 @@ type SmartImageProps = {
     showSkeleton?: boolean;
     priority?: boolean;
     className?: string;
-} & Omit<ImageProps, 'src' | 'alt' | 'priority' | 'onLoad' | 'onError'>;
+} & Omit<ImageProps, "src" | "alt" | "priority" | "onLoad" | "onError">;
 
 export const SmartImage: React.FC<SmartImageProps> = ({
     src,
-    fallbackSrc = '/images/placeholder.svg',
+    fallbackSrc = "/images/placeholder.svg",
     alt,
     showSkeleton = true,
     priority = false,
@@ -26,7 +26,7 @@ export const SmartImage: React.FC<SmartImageProps> = ({
     const [hasError, setHasError] = useState(false);
 
     useEffect(() => {
-        const trimmedSrc = src?.trim() || '';
+        const trimmedSrc = src?.trim() || "";
         const isValid = /^https?:\/\/|^\/[a-zA-Z0-9]/.test(trimmedSrc);
         setCurrentSrc(isValid ? trimmedSrc : fallbackSrc);
     }, [src, fallbackSrc]);
@@ -81,7 +81,9 @@ export const SmartImage: React.FC<SmartImageProps> = ({
                 priority={priority}
                 onLoad={handleLoad}
                 onError={handleError}
-                className={`bg-white ${className} ${isLoading ? 'opacity-0' : 'opacity-100'}`}
+                className={`bg-white ${className} ${
+                    isLoading ? "opacity-0" : "opacity-100"
+                }`}
             />
         </div>
     );

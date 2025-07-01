@@ -6,10 +6,12 @@ import SessionWrapper from "@/context/SessionProvider";
 import Providers from "@/components/feature/progress/providers";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
+import GlobalNotificationPermission from "@/components/feature/onesignal/global-notification-permission";
 
 const siteUrl = new URL(process.env.SITE_URL || "http://localhost:3000");
 const siteName = "SelaMonty";
-const siteDescription = "Experience art, science and artifacts from around the world in our interactive digital museum. Explore 3D artifacts, virtual tours, and curated collections from Cambodia and beyond.";
+const siteDescription =
+    "Experience art, science and artifacts from around the world in our interactive digital museum. Explore 3D artifacts, virtual tours, and curated collections from Cambodia and beyond.";
 
 // Define default metadata that applies to all pages
 export const metadata: Metadata = {
@@ -29,21 +31,22 @@ export const metadata: Metadata = {
         url: siteUrl,
         siteName,
         title: "SelaMonty | Digital Museum Experience",
-        description: "Explore world-class art, science and historical artifacts in our immersive digital museum experience. Discover Cambodian heritage and global culture.",
+        description:
+            "Explore world-class art, science and historical artifacts in our immersive digital museum experience. Discover Cambodian heritage and global culture.",
         images: [
             {
                 url: `${siteUrl}/banner/angkor-museum.jpg`,
                 width: 1200,
                 height: 630,
-                alt: 'SelaMonty Digital Museum - 3D Artifacts Experience',
-                type: 'image/jpeg',
+                alt: "SelaMonty Digital Museum - 3D Artifacts Experience",
+                type: "image/jpeg",
             },
             {
                 url: `${siteUrl}/logo.png`,
                 width: 800,
                 height: 800,
-                alt: 'SelaMonty Digital Museum Logo',
-                type: 'image/png',
+                alt: "SelaMonty Digital Museum Logo",
+                type: "image/png",
             },
         ],
     },
@@ -52,14 +55,15 @@ export const metadata: Metadata = {
     twitter: {
         card: "summary_large_image",
         title: "SelaMonty - Digital Museum | 3D Artifacts",
-        description: "Explore world-class art, science and historical artifacts in our immersive digital museum experience",
+        description:
+            "Explore world-class art, science and historical artifacts in our immersive digital museum experience",
         creator: "@btbteam",
         site: "@btbteam",
         images: [
             {
                 url: `${siteUrl}/banner/angkor-museum.jpg`,
                 alt: "SelaMonty Digital Museum - 3D Artifacts Experience",
-            }
+            },
         ],
     },
 
@@ -67,9 +71,9 @@ export const metadata: Metadata = {
     alternates: {
         canonical: siteUrl.toString(),
         languages: {
-            'en': `${siteUrl}/en`,
-            'km': `${siteUrl}/km`,
-            'ko': `${siteUrl}/ko`,
+            en: `${siteUrl}/en`,
+            km: `${siteUrl}/km`,
+            ko: `${siteUrl}/ko`,
         },
     },
 
@@ -90,9 +94,7 @@ export const metadata: Metadata = {
             { url: "/logo.png", sizes: "96x96", type: "image/png" },
         ],
         shortcut: "/logo.png",
-        apple: [
-            { url: "/logo.png", sizes: "180x180", type: "image/png" },
-        ],
+        apple: [{ url: "/logo.png", sizes: "180x180", type: "image/png" }],
         other: [
             {
                 rel: "mask-icon",
@@ -123,7 +125,7 @@ export const metadata: Metadata = {
     applicationName: siteName,
     authors: [
         { name: "BTB Class Team", url: `${siteUrl}/about-us` },
-        { name: "SelaMonty Development Team" }
+        { name: "SelaMonty Development Team" },
     ],
     creator: "BTB Class Team",
     publisher: siteName,
@@ -234,7 +236,8 @@ function generateStructuredData(locale: string) {
                 "@id": `${baseUrl}/#museum`,
                 name: "SelaMonty",
                 alternateName: "សិលាមន្ទីរ",
-                description: "Digital museum featuring art, science and historical artifacts from Cambodia and around the world",
+                description:
+                    "Digital museum featuring art, science and historical artifacts from Cambodia and around the world",
                 url: baseUrl,
                 logo: {
                     "@type": "ImageObject",
@@ -247,7 +250,7 @@ function generateStructuredData(locale: string) {
                     url: `${baseUrl}/banner/angkor-museum.jpg`,
                     width: 1200,
                     height: 630,
-                    caption: "SelaMonty Digital Museum Experience"
+                    caption: "SelaMonty Digital Museum Experience",
                 },
                 address: {
                     "@type": "PostalAddress",
@@ -267,13 +270,15 @@ function generateStructuredData(locale: string) {
                 openingHours: "24/7",
                 audience: {
                     "@type": "EducationalAudience",
-                    educationalRole: "student"
+                    educationalRole: "student",
                 },
-                educationalUse: ["Cultural Education", "Historical Research", "Art Appreciation"],
-                inLanguage: ["en", "km", "ko"],
-                sameAs: [
-                    "https://facebook.com/selamonty",
+                educationalUse: [
+                    "Cultural Education",
+                    "Historical Research",
+                    "Art Appreciation",
                 ],
+                inLanguage: ["en", "km", "ko"],
+                sameAs: ["https://facebook.com/selamonty"],
                 // FIXED: Use Service instead of Product for museum offerings
                 makesOffer: [
                     {
@@ -281,42 +286,44 @@ function generateStructuredData(locale: string) {
                         itemOffered: {
                             "@type": "Service",
                             name: "Virtual Museum Tours",
-                            description: "Guided virtual tours of museum collections showcasing Cambodian heritage and global artifacts",
+                            description:
+                                "Guided virtual tours of museum collections showcasing Cambodian heritage and global artifacts",
                             provider: {
-                                "@id": `${baseUrl}/#museum`
+                                "@id": `${baseUrl}/#museum`,
                             },
                             serviceType: "Educational Tour",
                             audience: {
-                                "@type": "EducationalAudience"
-                            }
+                                "@type": "EducationalAudience",
+                            },
                         },
                         price: "0",
                         priceCurrency: "USD",
                         availability: "https://schema.org/InStock",
                         validFrom: "2025-01-01",
-                        url: `${baseUrl}/museum`
+                        url: `${baseUrl}/museum`,
                     },
                     {
                         "@type": "Offer",
                         itemOffered: {
                             "@type": "Service",
                             name: "3D Artifacts Experience",
-                            description: "Interactive 3D viewing experience of historical artifacts with detailed information and virtual reality capabilities",
+                            description:
+                                "Interactive 3D viewing experience of historical artifacts with detailed information and virtual reality capabilities",
                             provider: {
-                                "@id": `${baseUrl}/#museum`
+                                "@id": `${baseUrl}/#museum`,
                             },
                             serviceType: "Interactive Experience",
                             audience: {
-                                "@type": "EducationalAudience"
-                            }
+                                "@type": "EducationalAudience",
+                            },
                         },
                         price: "0",
                         priceCurrency: "USD",
                         availability: "https://schema.org/InStock",
                         validFrom: "2025-01-01",
-                        url: `${baseUrl}/museum`
-                    }
-                ]
+                        url: `${baseUrl}/museum`,
+                    },
+                ],
             },
             {
                 "@type": "Organization",
@@ -327,13 +334,14 @@ function generateStructuredData(locale: string) {
                     "@type": "ImageObject",
                     url: `${baseUrl}/logo.png`,
                     width: 400,
-                    height: 400
+                    height: 400,
                 },
-                description: "Digital museum platform preserving and showcasing cultural heritage through technology",
+                description:
+                    "Digital museum platform preserving and showcasing cultural heritage through technology",
                 foundingDate: "2025",
                 foundingLocation: {
                     "@type": "Place",
-                    name: "Cambodia"
+                    name: "Cambodia",
                 },
                 knowsAbout: [
                     "Digital Museum Technology",
@@ -341,11 +349,9 @@ function generateStructuredData(locale: string) {
                     "3D Artifact Digitization",
                     "Virtual Museum Tours",
                     "Cambodian History",
-                    "Southeast Asian Culture"
+                    "Southeast Asian Culture",
                 ],
-                sameAs: [
-                    "https://facebook.com/selamonty",
-                ]
+                sameAs: ["https://facebook.com/selamonty"],
             },
             {
                 "@type": "WebSite",
@@ -354,19 +360,19 @@ function generateStructuredData(locale: string) {
                 name: siteName,
                 description: siteDescription,
                 publisher: {
-                    "@id": `${baseUrl}/#organization`
+                    "@id": `${baseUrl}/#organization`,
                 },
                 potentialAction: {
                     "@type": "SearchAction",
                     target: {
                         "@type": "EntryPoint",
-                        urlTemplate: `${baseUrl}/search?q={search_term_string}`
+                        urlTemplate: `${baseUrl}/search?q={search_term_string}`,
                     },
-                    "query-input": "required name=search_term_string"
+                    "query-input": "required name=search_term_string",
                 },
-                inLanguage: ["en", "km", "ko"]
-            }
-        ]
+                inLanguage: ["en", "km", "ko"],
+            },
+        ],
     };
 }
 
@@ -377,38 +383,38 @@ function generateBreadcrumbData() {
     return {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
-        "itemListElement": [
+        itemListElement: [
             {
                 "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": `${baseUrl}/`
+                position: 1,
+                name: "Home",
+                item: `${baseUrl}/`,
             },
             {
                 "@type": "ListItem",
-                "position": 2,
-                "name": "Museum", // Fixed typo from "Musuem"
-                "item": `${baseUrl}/museum`
+                position: 2,
+                name: "Museum", // Fixed typo from "Musuem"
+                item: `${baseUrl}/museum`,
             },
             {
                 "@type": "ListItem",
-                "position": 3,
-                "name": "Events", // Made plural for consistency
-                "item": `${baseUrl}/events`
+                position: 3,
+                name: "Events", // Made plural for consistency
+                item: `${baseUrl}/events`,
             },
             {
                 "@type": "ListItem",
-                "position": 4,
-                "name": "About Us",
-                "item": `${baseUrl}/about-us`
+                position: 4,
+                name: "About Us",
+                item: `${baseUrl}/about-us`,
             },
             {
                 "@type": "ListItem",
-                "position": 5,
-                "name": "FAQ",
-                "item": `${baseUrl}/faq`
-            }
-        ]
+                position: 5,
+                name: "FAQ",
+                item: `${baseUrl}/faq`,
+            },
+        ],
     };
 }
 
@@ -428,27 +434,58 @@ export default async function RootLayout({
             <head>
                 {/* Performance optimizations */}
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+                <link
+                    rel="preconnect"
+                    href="https://fonts.gstatic.com"
+                    crossOrigin="anonymous"
+                />
                 <link rel="preconnect" href="https://cdn.onesignal.com" />
-                <link rel="preconnect" href="https://www.google-analytics.com" />
-                <link rel="preconnect" href="https://www.googletagmanager.com" />
+                <link
+                    rel="preconnect"
+                    href="https://www.google-analytics.com"
+                />
+                <link
+                    rel="preconnect"
+                    href="https://www.googletagmanager.com"
+                />
 
-                <meta name="google-site-verification" content={process.env.GOOGLE_VERIFICATION_CODE} />
+                <meta
+                    name="google-site-verification"
+                    content={process.env.GOOGLE_VERIFICATION_CODE}
+                />
 
                 {/* DNS prefetch for additional performance */}
-                <link rel="dns-prefetch" href="https://www.google-analytics.com" />
-                <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+                <link
+                    rel="dns-prefetch"
+                    href="https://www.google-analytics.com"
+                />
+                <link
+                    rel="dns-prefetch"
+                    href="https://www.googletagmanager.com"
+                />
                 <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
 
                 {/* Resource hints for critical resources */}
-                <link rel="preload" href="/logo.png" as="image" type="image/png" />
-                <link rel="preload" href="/banner/angkor-museum.jpg" as="image" type="image/jpeg" />
+                <link
+                    rel="preload"
+                    href="/logo.png"
+                    as="image"
+                    type="image/png"
+                />
+                <link
+                    rel="preload"
+                    href="/banner/angkor-museum.jpg"
+                    as="image"
+                    type="image/jpeg"
+                />
 
                 {/* OneSignal SDK with improved loading */}
                 <script
                     src="https://cdn.onesignal.com/sdks/OneSignalSDK.js"
                     async
                     defer
+                    data-init="false"
+                    data-auto-init="false"
                 />
 
                 {/* FIXED: Enhanced structured data with proper schema */}
@@ -468,7 +505,10 @@ export default async function RootLayout({
                 />
 
                 {/* Additional meta tags for better SEO and performance */}
-                <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+                <meta
+                    name="robots"
+                    content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+                />
                 <meta name="googlebot" content="index, follow" />
                 <meta name="bingbot" content="index, follow" />
                 <meta name="revisit-after" content="1 day" />
@@ -480,30 +520,56 @@ export default async function RootLayout({
                 <meta name="ICBM" content="11.5564, 104.9282" />
                 <meta name="DC.title" content="SelaMonty - Digital Museum" />
                 <meta name="DC.creator" content="BTB Class Team" />
-                <meta name="DC.subject" content="Digital Museum, Cultural Heritage, Cambodia" />
-                <meta name="DC.description" content="Interactive digital museum showcasing art, science and historical artifacts" />
+                <meta
+                    name="DC.subject"
+                    content="Digital Museum, Cultural Heritage, Cambodia"
+                />
+                <meta
+                    name="DC.description"
+                    content="Interactive digital museum showcasing art, science and historical artifacts"
+                />
 
                 {/* Security headers */}
                 <meta httpEquiv="X-Content-Type-Options" content="nosniff" />
                 <meta httpEquiv="X-Frame-Options" content="DENY" />
                 <meta httpEquiv="X-XSS-Protection" content="1; mode=block" />
-                <meta httpEquiv="Referrer-Policy" content="origin-when-cross-origin" />
+                <meta
+                    httpEquiv="Referrer-Policy"
+                    content="origin-when-cross-origin"
+                />
 
                 {/* Performance and accessibility */}
-                <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover" />
-                <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-                <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+                <meta
+                    name="viewport"
+                    content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover"
+                />
+                <meta
+                    name="theme-color"
+                    content="#ffffff"
+                    media="(prefers-color-scheme: light)"
+                />
+                <meta
+                    name="theme-color"
+                    content="#0d1117"
+                    media="(prefers-color-scheme: dark)"
+                />
 
                 {/* PWA specific */}
                 <meta name="apple-mobile-web-app-capable" content="yes" />
-                <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+                <meta
+                    name="apple-mobile-web-app-status-bar-style"
+                    content="black-translucent"
+                />
                 <meta name="apple-mobile-web-app-title" content={siteName} />
                 <meta name="mobile-web-app-capable" content="yes" />
                 <meta name="application-name" content={siteName} />
 
                 {/* Social media optimization */}
                 <meta property="og:site_name" content={siteName} />
-                <meta property="og:locale" content={locale === 'km' ? 'km_KH' : 'en_US'} />
+                <meta
+                    property="og:locale"
+                    content={locale === "km" ? "km_KH" : "en_US"}
+                />
                 <meta name="twitter:site" content="@btbteam" />
                 <meta name="twitter:creator" content="@btbteam" />
 
@@ -516,7 +582,10 @@ export default async function RootLayout({
 
                 {/* Additional SEO */}
                 <meta name="author" content="BTB Class Team" />
-                <meta name="copyright" content={`© ${new Date().getFullYear()} ${siteName}. All rights reserved.`} />
+                <meta
+                    name="copyright"
+                    content={`© ${new Date().getFullYear()} ${siteName}. All rights reserved.`}
+                />
                 <meta name="coverage" content="Worldwide" />
                 <meta name="target" content="all" />
                 <meta name="HandheldFriendly" content="true" />
@@ -525,9 +594,16 @@ export default async function RootLayout({
                 <link rel="icon" href="/logo.png" type="image/png" />
             </head>
             <SessionWrapper>
-                <body className={`text-p1 bg-white ${fontClassName} antialiased`}>
+                <body
+                    className={`text-p1 bg-white ${fontClassName} antialiased`}
+                >
                     <NextIntlClientProvider messages={messages} locale={locale}>
                         <Providers>{children}</Providers>
+                        <GlobalNotificationPermission
+                            appId={process.env.NEXT_PUBLIC_ONESIGNAL_APP_ID!}
+                            showForRoles={["ADMIN", "MUSEUM_OWNER", "VISITOR"]}
+                            autoRequestDelay={3000}
+                        />
                     </NextIntlClientProvider>
                     <Toaster
                         position="top-right"

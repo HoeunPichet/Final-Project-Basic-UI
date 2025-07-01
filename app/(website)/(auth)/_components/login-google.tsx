@@ -54,6 +54,7 @@ const LoginGoogle: FC<LoginGoogleProps> = ({ isLoading = false }) => {
                             width={24}
                             height={24}
                             alt="Google"
+                            style={{ width: 24, height: 'auto' }}
                         />
                         <span className="text-s2 text-grey-700">
                             {t("continue1")}
