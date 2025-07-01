@@ -11,24 +11,21 @@ type FileComponentProps = {
 
 export const uploadFile = async ({ file, type }: FileComponentProps) => {
     try {
+        if (!file) {
+            throw new Error("No file provided");
+        }
+
         const formData = new FormData();
         if (file) formData.append("file", file);
-
-        const headers: Record<string, string> = {
-            Accept: "*/*",
-        };
 
         // Use the correct endpoint from your API documentation
         const response = await fetch(
             `${process.env.NEXT_PUBLIC_API_URL}/file/upload?bucketType=${type}`,
             {
                 method: "POST",
-                headers,
-                body:
-                    file instanceof File ? formData : JSON.stringify(formData),
+                body: formData,
             }
         );
-        console.log("Upload", response);
 
         const data: ApiResponse<FileProps> = await response.json();
         return data;
