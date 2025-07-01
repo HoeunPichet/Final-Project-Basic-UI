@@ -28,6 +28,7 @@ export const uploadFile = async ({ file, type }: FileComponentProps) => {
                     file instanceof File ? formData : JSON.stringify(formData),
             }
         );
+        console.log("Upload", response);
 
         const data: ApiResponse<FileProps> = await response.json();
         return data;
