@@ -46,6 +46,8 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
     // Profile form
     const profileForm = useForm<ProfileFormData>({
         resolver: zodResolver(profileSchema),
+        mode: "onChange",
+        reValidateMode: "onChange",
         defaultValues: {
             fullName: userData.fullName,
             contactNumber: userData.contactNumber,
