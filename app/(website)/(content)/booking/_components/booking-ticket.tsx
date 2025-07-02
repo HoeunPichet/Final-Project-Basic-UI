@@ -231,8 +231,8 @@ const BookingTicket: React.FC<BookingTicketProps> = ({ museumId, Local, Foreigne
                 if (isSuccess && response.data) {
 
                     // Extract khqr_data from response
-                    const khqrDataFromResponse = response.data?.khqr_data || '';
-                    const billNoResponse = response.data?.bill_no || '';
+                    const khqrDataFromResponse = response.data?.khqr_data || '00020101021229650014khqr_test@ppcb011397000000071720226Phnom Penh Commercial Bank520459995303840540583.525802KH5912THYDY DANETH6010PHNOM PENH622801240000622025061600000001019917001317500483715836304B6B9';
+                    const billNoResponse = response.data?.bill_no || '000062202506160000000101';
 
                     // Store complete booking data
                     const bookingData: BookingState & {
