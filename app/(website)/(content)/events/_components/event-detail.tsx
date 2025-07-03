@@ -108,7 +108,7 @@ export const EventDetail: React.FC<{ eventId: string }> = async ({ eventId }) =>
                         <InfoCircle size={24} className="[&>*]:stroke-primary-700" />
                         <h5 className="text-h5 text-grey-900">Accessibility Note</h5>
                     </div>
-                    <p className="text-p1 text-grey-800">{event?.accessibilityNote || ""}</p>
+                    <p className="text-p1 text-grey-800 whitespace-pre-line">{event?.accessibilityNote || ""}</p>
                 </article>
             }
         </section>
