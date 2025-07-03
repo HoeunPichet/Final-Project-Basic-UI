@@ -18,7 +18,7 @@ export const MuseumHeader: React.FC<{ visitorId: string | null, payload: MuseumD
     return (
         <header className="grid w-full relative mb-16 sm:mb-20">
             <div className="w-full h-48 sm:h-64 md:h-80 lg:h-96 xl:h-105">
-                <SmartImage src={payload?.bannerLink || ""} fallbackSrc={`https://placehold.co/500x500/f3f3f3/a1a1a1?text=${payload?.name || ""}`} className="object-cover w-full h-full" width={1440} height={420} alt={payload?.name || ""} />
+                <SmartImage src={payload?.bannerLink || ""} fallbackSrc={`https://placehold.co/1500x300/f3f3f3/a1a1a1?text=${payload?.name || ""}`} className="object-cover w-full h-full" width={1440} height={420} alt={payload?.name || ""} />
             </div>
             <div className="absolute top-0 left-0 w-full h-full bg-black/30"></div>
             {/* Back button */}

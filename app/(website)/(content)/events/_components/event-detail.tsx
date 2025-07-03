@@ -1,5 +1,5 @@
 import { EventPhoto } from "./event-photo";
-import { ArrowRight, Calendar, InfoCircle, Location, TickCircle } from "iconsax-reactjs";
+import { ArrowRight, Calendar, CalendarAdd, CalendarRemove, CalendarTick, InfoCircle, Location } from "iconsax-reactjs";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { apiRequest } from "@/utils/api";
@@ -15,6 +15,7 @@ type EventPros = {
     endDate: string;
     imageLinks: { images: string[] };
     curator: string;
+    status?: string;
     accessibilityNote: string;
     museum: {
         museumId: string;
@@ -88,11 +89,25 @@ export const EventDetail: React.FC<{ eventId: string }> = async ({ eventId }) =>
                     </dl>
                 </div>
                 <div className="pt-6 flex flex-wrap justify-between gap-5">
-                    <div className="px-2.5 py-1 h-fit bg-light-green rounded-full flex items-center gap-1">
-                        <TickCircle size={16} className="[&>*]:stroke-green" />
-                        <p className="text-p4 text-green">Registration Open</p>
-                    </div>
-                    <Link href={`/museum/${event?.museum?.museumId}`} className="grow-1 min-[400px]:grow-0">
+                    {event?.status == "ONGOING" &&
+                        <div className="px-2.5 py-1 h-fit bg-light-green rounded-full flex items-center gap-1">
+                            <CalendarTick size={16} className="[&>*]:stroke-green" />
+                            <p className="text-p4 text-green">Event is ongoing</p>
+                        </div>
+                    }
+                    {event?.status == "UPCOMING" &&
+                        <div className="px-2.5 py-1 h-fit bg-light-blue rounded-full flex items-center gap-1">
+                            <CalendarAdd size={16} className="[&>*]:stroke-blue" />
+                            <p className="text-p4 text-blue">Event is upcoming</p>
+                        </div>
+                    }
+                    {event?.status != "ONGOING" && event?.status != "UPCOMING" &&
+                        <div className="px-2.5 py-1 h-fit bg-primary-50 rounded-full flex items-center gap-1">
+                            <CalendarRemove size={16} className="[&>*]:stroke-primary-700" />
+                            <p className="text-p4 text-primary-700">Event ended</p>
+                        </div>
+                    }
+                    <Link href={`/museum/${event?.museum?.museumId}?tab=events`} className="grow-1 min-[400px]:grow-0">
                         <Button size={"md"} className="w-full">
                             Visit us
                             <ArrowRight size={24} />
@@ -108,7 +123,7 @@ export const EventDetail: React.FC<{ eventId: string }> = async ({ eventId }) =>
                         <InfoCircle size={24} className="[&>*]:stroke-primary-700" />
                         <h5 className="text-h5 text-grey-900">Accessibility Note</h5>
                     </div>
-                    <p className="text-p1 text-grey-800">{event?.accessibilityNote || ""}</p>
+                    <p className="text-p1 text-grey-800 whitespace-pre-line">{event?.accessibilityNote || ""}</p>
                 </article>
             }
         </section>
