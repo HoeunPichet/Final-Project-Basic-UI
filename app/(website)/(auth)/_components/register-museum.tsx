@@ -324,13 +324,13 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                     style={{ zIndex: 9999 }}
                 >
                     <ArrowLeft2 size={16} />
-                    <span>Back</span>
+                    <span>{t("back")}</span>
                 </button>
                 <h1 className="text-h4 lg:text-h4 text-primary-700">
-                    Extra Museum Details
+                    {t("extraDetail")}
                 </h1>
                 <p className="text-p1 text-grey-900">
-                    Enter your details to register
+                  {t("enterDetails")}
                 </p>
             </div>
 
@@ -345,7 +345,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                             // eslint-disable-next-line @typescript-eslint/no-unused-vars
                             render={({ field: { onChange }, fieldState: { error } }) => (
                                 <FileUpload
-                                    title="Museum Logo"
+                                    title={t("logo")}
                                     acceptedFileTypes="PNG, JPG, JPEG, and WEBP (MAX. 5MB)"
                                     multiple={false}
                                     maxFiles={1}
@@ -386,12 +386,12 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                     {/* Description */}
                     <div className="flex flex-col w-full gap-2">
                         <Label htmlFor="description">
-                            Museum Description
+                          {t("museumDescription")}
                             <RequiredStar/>
                         </Label>
                         <Textarea
                             id="description"
-                            placeholder="Description..."
+                            placeholder={t("placeholder")}
                             className="border-1 border-grey-400"
                             {...step2Form.register("description")}
                         />

@@ -269,7 +269,13 @@
     "passwordRequired":"Password is required",
     "passwordMinLength":"Password must have at least 8 characters",
     "passwordMaxLength":"Password cannot exceed 20 characters",
-    "passwordComplexity":" Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character"
+    "passwordComplexity":" Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character",
+    "extraDetail":"Extra Museum Details",
+    "back":"Back",
+    "enterDetails":"Enter your details to register",
+    "logo":"Museum Logo",
+    "museumDescription":"Museum Description",
+    "placeholder":"Description..."
    
    },
    "googleSignin":{
@@ -308,6 +314,13 @@
    "navButtons":{
     "signUp":"Sign Up",
     "login":"Login"
+   },
+   "extraMuseum":{
+    "label":"Location Museum",
+    "cancel":"Cancel",
+    "save":"Save",
+    "placeholder":"Click to select location",
+    "selectLocation":"Choose Location"
    }
 }
   
