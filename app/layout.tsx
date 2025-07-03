@@ -609,6 +609,15 @@ export default async function RootLayout({
                 <body
                     className={`text-p1 bg-white ${fontClassName} antialiased`}
                 >
+                    <noscript>
+                        <iframe
+                            src="https://www.googletagmanager.com/ns.html?id=GTM-KNQGP7PQ"
+                            height="0"
+                            width="0"
+                            style={{ display: "none", visibility: "hidden" }}
+                        ></iframe>
+                    </noscript>
+
                     <NextIntlClientProvider messages={messages} locale={locale}>
                         <Providers>{children}</Providers>
                         <GlobalNotificationPermission
