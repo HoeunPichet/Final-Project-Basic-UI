@@ -10,6 +10,8 @@ import Link from "next/link";
 import { GroupEvents } from "./_components/group-events";
 import { PageProps } from "@/types/response";
 import { EventSkeleton } from "./_components/event-skeleton";
+import { getSession } from "@/utils/session";
+import Approval from "@/components/feature/admin-approval/approval";
 
 export default async function EventsPage({ searchParams }: PageProps): Promise<JSX.Element> {
     const breadcrumbs = ["Home", "Events"];
@@ -19,7 +21,10 @@ export default async function EventsPage({ searchParams }: PageProps): Promise<J
     const search = resolveSearchParams?.search || '';
     const show = resolveSearchParams?.show || '10';
     const suspenseKey = `${page}-${search}-${show}`;
-
+    const session  = await getSession();
+    if (session && !session.isApproved) {
+              return(<Approval/>);
+    }
     return (
         <>
             <Breadcrumb main="Musuem Management" items={breadcrumbs} />

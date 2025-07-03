@@ -9,21 +9,26 @@ import { Button } from "../ui/button";
 import { SearchInput } from "../feature/input/search-input";
 import { VisitorDrawer } from "./visitor-drawer";
 import { NavbarItems } from "./navbar-items";
-import { auth } from "@/auth";
 import { apiRequest } from "@/utils/api";
 import { ApiResponse } from "@/types/response";
 import defaultimage from "../../public/profile/default.jpg";
+import { getSession, getVisitorId } from "@/utils/session";
+import { SessionResponse } from "@/types/session";
+import { getTranslations } from "next-intl/server";
+
 interface VisitorHeaderProps {
     sticky?: boolean;
 }
 
 export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) => {
-    const session = await auth();
+    const session : SessionResponse | null = await getSession();
+    const visitorId = await getVisitorId();
+    const t =await getTranslations("navButtons")
     // Initialize profileData as null
     let profileData = null;
 
     // Only fetch profile if user is logged in
-    if (session?.user) {
+    if (session) {
         try {
             const profileResponse = await apiRequest<ApiResponse<any>>(
                 `/profile/visitor`,
@@ -46,21 +51,27 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
             // Extract profile data from the response
             if (profileResponse?.success && profileResponse?.payload) {
                 profileData = profileResponse.payload;
-                console.log("Profile data extracted:", profileData);
-                console.log("DOB from profile:", profileData.dob); // This should show "2001-06-10"
             }
         } catch (error) {
             console.log("Error fetching profile:", error);
         }
     }
 
+    const profile = profileData?.profileImageLink || session?.image || defaultimage;
+    const username = profileData?.fullName || session?.name || "User";
+    const email = profileData?.appUserRegister?.email || session?.payload?.user?.appUserRegister?.email || "";
+
     return (
         <>
             <header className={`bg-primary-700 ${sticky ? "sticky top-0 z-50" : ""}`}>
                 <article className="container h-10 flex items-center w-full justify-between pd-screen">
                     <div className="flex items-center gap-3">
-                        <Facebook color="#ffffff" size={24} />
-                        <SmsTracking color="#ffffff" size={24} />
+                        <Link href={"https://www.facebook.com/selamonty"} target="_blank">
+                            <Facebook color="#ffffff" size={24} />
+                        </Link>
+                        <Link href={"mailto:selamonty.team@gmail.com"}>
+                            <SmsTracking color="#ffffff" size={24} />
+                        </Link>
                     </div>
                     <div className="flex items-center gap-4">
                         <SwitchLanguage color={"text-white"} />
@@ -77,33 +88,25 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
                                 alt="Logo"
                             />
                         </Link>
-                        <section className="flex items-center gap-5 md:gap-10 xl:gap-20">
+                        <section className="flex items-center gap-2 sm:gap-5 md:gap-10 xl:gap-20">
                             <SearchInput />
                             <NavbarItems />
-                            <div className="flex items-center gap-5">
+                            <div className="flex items-center gap-3 sm:gap-5">
                                 {
-                                    (session?.user as any)?.status === "OK" || session?.user?.image ? (
+                                    session?.status === "OK" && visitorId ? (
                                         <>
-                                            <div className="flex gap-8 items-center">
+                                            <div className="flex gap-3 sm:gap-8 items-center">
                                                 <div className="relative w-fit pt-1">
                                                     <VisitorDrawer />
                                                 </div>
 
-                                                <div className="relative group">
+                                                <div className="hidden sm:block relative group">
                                                     <Link href={"/profile"}>
                                                         <div className="rounded-full transition-colors">
                                                             <div className="relative w-10 h-10 shrink-0">
                                                                 <Image
-                                                                    src={
-                                                                        profileData?.profileImageLink ||
-                                                                        session?.user?.image ||
-                                                                        defaultimage
-                                                                    }
-                                                                    alt={
-                                                                        profileData?.fullName ||
-                                                                        session?.user?.name ||
-                                                                        "User"
-                                                                    }
+                                                                    src={profile}
+                                                                    alt={username}
                                                                     fill
                                                                     className="rounded-full object-cover"
                                                                 />
@@ -115,15 +118,15 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
                                         </>
                                     ) : (
                                         <>
-                                            <div className="flex gap-5">
+                                            <div className="hidden md:flex gap-5">
                                                 <Link href={"/register"}>
                                                     <Button size={"md"} className="w-22 sm:w-26" variant={"outline"}>
-                                                        Sign up
+                                                        {t("signUp")}
                                                     </Button>
                                                 </Link>
                                                 <Link href={"/login"}>
                                                     <Button size={"md"} className="w-22 sm:w-26">
-                                                        Login
+                                                        {t("login")}
                                                     </Button>
                                                 </Link>
                                             </div>
@@ -131,7 +134,7 @@ export const VisitorHeader: FC<VisitorHeaderProps> = async ({ sticky = false }) 
                                     )
                                 }
 
-                                <NavbarItems mobile={true} />
+                                <NavbarItems mobile={true} visitorId={visitorId} profile={profile} username={username} email={email} />
                             </div>
                         </section>
                     </div>

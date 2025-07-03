@@ -43,16 +43,16 @@ const MuseumArea: React.FC<PageProps> = async ({ searchParams }) => {
                 <div className="grid lg:grid-cols-2 w-full gap-7 xl:gap-10">
                     {museums.map(item => (
                         <AnimatedSection key={item?.museumId} animation="zoom-in" className="grid overflow-hidden rounded-md bg-white shadow-400">
-                            <div className="w-full flex items-start sm:items-start lg:items-start xl:items-center gap-0 sm:gap-5 lg:gap-2 xl:gap-8 h-full">
-                                <div className="w-44 sm:w-50 lg:w-44 xl:w-50 h-44 sm:h-50 lg:h-44 xl:h-50 shrink-0 p-4 sm:p-0 lg:p-4 xl:p-0">
-                                    <SmartImage src={item?.logoLink} className="w-full h-full rounded-lg sm:rounded-none lg:rounded-lg xl:rounded-none object-cover" width={200} height={200} alt={item?.name} />
+                            {visitorId &&
+                                <div className="absolute right-7 top-7 min-[520px]:right-5 min-[520px]:top-3 z-10">
+                                    <Favorite id={item?.museumId} isFavorite={item.isFavorite || false} visitorId={visitorId} />
                                 </div>
-                                <div className="basis-full h-full flex flex-col gap-2 xl:gap-2.5 relative py-5 pr-5">
-                                    {visitorId &&
-                                        <div className="absolute right-5 top-3">
-                                            <Favorite id={item?.museumId} isFavorite={item.isFavorite || false} visitorId={visitorId} />
-                                        </div>
-                                    }
+                            }
+                            <div className="w-full flex flex-col min-[520px]:flex-row items-start sm:items-start lg:items-start xl:items-center gap-0 sm:gap-5 lg:gap-2 xl:gap-8 h-full">
+                                <div className="w-full min-[520px]:w-44 sm:w-48 lg:w-44 xl:w-48 h-52 min-[520px]:h-44 sm:h-48 lg:h-44 xl:h-48 shrink-0 p-4 sm:p-0 lg:p-4 xl:p-0">
+                                    <SmartImage src={item?.logoLink} className="w-full h-full rounded-lg sm:rounded-none lg:rounded-lg xl:rounded-none object-cover !bg-grey-50" width={200} height={200} alt={item?.name} />
+                                </div>
+                                <div className="basis-full w-full h-full flex flex-col gap-2 xl:gap-2.5 relative pb-5 pt-2 min-[520px]:pt-5 pr-5 pl-5 min-[520px]:pl-0">
                                     <h6 className="text-h6 line-clamp-1 pr-12">{item?.name}</h6>
                                     <div className="rounded-full bg-primary-700 h-1 w-16"></div>
                                     <div className="flex items-center gap-2.5">
@@ -69,10 +69,10 @@ const MuseumArea: React.FC<PageProps> = async ({ searchParams }) => {
                                             <p className="text-p1 text-grey-800 line-clamp-2">Open today: <span className="text-s2 text-primary-700">Closed</span></p>
                                         }
                                     </div>
-                                    <div className="flex justify-between gap-3">
-                                        <div className="flex items-center gap-2.5">
+                                    <div className="flex w-full justify-between gap-3">
+                                        <div className="grow-1 flex items-center gap-2.5">
                                             <Star1 size={20} className="fill-yellow [&>*]:stroke-yellow" />
-                                            <p className="text-s2 text-primary-700">{item?.averageRating || 0} <span className="text-p1 text-grey-800">({item?.totalReviews || 0})</span></p>
+                                            <p className="text-s2 text-primary-700">{item?.averageRating || 0} <span className="text-p1 text-grey-800">{`(${item?.totalReviews || 0} ${(item?.totalReviews || 0) > 1 ? "reviews" : "review"})`}</span></p>
                                         </div>
                                         <Link href={`/museum/${item?.museumId}`}>
                                             <Button size={'sm'}>View Detail</Button>

@@ -4,28 +4,28 @@ export type BookingHistoryDetailsProps = {
     bookingType: string;
     bookingDate: string;
     createAt: string;
-    museumName:string | "";
+    museumName: string | "";
     qrCodeData: {
-        base64Image : string;
-        dataUrl:string;
-    }
+        base64Image: string;
+        dataUrl: string;
+    };
     ticketType?: string;
-    ticketPrice?: string | "0"; 
+    ticketPrice?: string | "0";
     ticketStatus?: string;
     slotAmount?: string;
     qrCode?: string;
-    totalPrice?:string;
-}
+    totalPrice?: string;
+};
 
 // This should be the component props type, not the API response type
 export type BookingDetailsComponentProps = {
-    bookingData?: BookingHistoryDetailsProps; 
-}
+    bookingData?: BookingHistoryDetailsProps;
+};
 
 // This is your API response type
 export type BookingDetailsResponseProps = {
     payload?: BookingHistoryDetailsProps;
-}
+};
 
 export type TopVisitor = {
     items: TopVisitorTotalTicektAdminProps[];
@@ -33,11 +33,12 @@ export type TopVisitor = {
 };
 
 export type TopVisitorTotalTicektAdminProps = {
+    visitorId: string;
     fullName: string;
+    profileImageLink: string;
     email: string;
     totalBookings: number;
     totalTickets: number;
-
 };
 
 export type Pagination = {
@@ -51,4 +52,23 @@ export type Pagination = {
     previousPage: number | null;
     firstPage: number;
     lastPage: number;
+};
+
+export type BookingAnalyticProps = {
+    localVisitors?: {
+        bookingDate?: string;
+        countVisitors?: number;
+    };
+    foreignerVisitors?: {
+        bookingDate?: string;
+        countVisitors?: number;
+    };
+    tourVisitors?: {
+        bookingDate?: string;
+        countVisitors?: number;
+    };
+    totalLocals?: number;
+    totalForeigners?: number;
+    totalTours?: number;
+    totalIndividuals?: number;
 };

@@ -8,6 +8,8 @@ import { UserTag } from 'iconsax-reactjs';
 import { TourTable } from './_components/tour-table';
 import { PageProps } from '@/types/response';
 import { TableSkeleton } from '@/components/feature/fallback/table-skeleton';
+import { getSession } from '@/utils/session';
+import Approval from '@/components/feature/admin-approval/approval';
 
 export default async function TourPage({
     searchParams,
@@ -20,7 +22,10 @@ export default async function TourPage({
     const suspenseKey = `${page}-${show}-${search}-${status}`;
 
     const breadcrumbs = ["Home", "Tour"];
-
+    const session = await getSession();
+    if (session && !session.isApproved) {
+        return (<Approval />);
+    }
     return (
         <>
             <Breadcrumb main="Tour Management" items={breadcrumbs} />

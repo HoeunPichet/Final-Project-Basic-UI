@@ -43,8 +43,8 @@ export const EventPhoto: FC<EventPhotoProps> = ({ images }) => {
         <section className="grid w-full gap-10">
             <div ref={sliderRef} className="keen-slider flex w-full overflow-hidden">
                 {images && images.map((img, index) => (
-                    <div key={index} className="keen-slider__slide w-full h-[31rem]">
-                        <SmartImage src={img} className="rounded-md object-cover w-full h-full" width={900} height={540} alt="Event" />
+                    <div key={index} className="keen-slider__slide w-full h-[18rem] sm:h-[31rem] overflow-hidden">
+                        <SmartImage src={img} className="rounded-md !bg-grey-50 object-cover w-full h-full" width={900} height={540} alt="Event" />
                     </div>
                 ))}
             </div>
@@ -59,7 +59,7 @@ export const EventPhoto: FC<EventPhotoProps> = ({ images }) => {
                                 <SmartImage
                                     onClick={() => { instanceRef.current?.moveToIdx(index) }}
                                     src={img}
-                                    className={`w-full h-full rounded-md object-cover border-2 ${currentSlide === index ? "border-primary-700" : ""}`}
+                                    className={`w-full h-full rounded-md !bg-grey-50 object-cover border-2 ${currentSlide === index ? "border-primary-700" : ""}`}
                                     width={110}
                                     height={110}
                                     alt="Event"

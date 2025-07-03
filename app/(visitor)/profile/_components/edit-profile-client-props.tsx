@@ -46,6 +46,8 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
     // Profile form
     const profileForm = useForm<ProfileFormData>({
         resolver: zodResolver(profileSchema),
+        mode: "onChange",
+        reValidateMode: "onChange",
         defaultValues: {
             fullName: userData.fullName,
             contactNumber: userData.contactNumber,
@@ -175,7 +177,7 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
                     toast.success(result.message);
                     setIsEditingProfile(false);
                 } else {
-                    toast.error(result?.data?.errors?.message || result?.data?.errors?.message);
+                    toast.error(result?.data?.errors?.message || result?.data?.errors?.message || result?.data?.errors?.dob);
                 }
             } catch (error) {
                 toast.error('An unexpected error occurred');
@@ -230,18 +232,18 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
                 <h1 className="text-p2 text-primary-700 border-b-2 border-b-primary-700 w-fit mb-6">
                     Edit Profile
                     {isGoogleUser && (
-                        <span className="text-sm text-blue-600 ml-2">(Google Account)</span>
+                        <span className="text-sm text-primary-50 ml-2">(Google Account)</span>
                     )}
                 </h1>
 
-                <div className="flex justify-between items-start">
-                    <div className="relative group">
+                <div className="flex flex-col lg:flex-row justify-between items-start gap-6">
+                    <div className="relative group flex-shrink-0">
                         <Image
                             src={profileImageLink || defaultImage}
                             width={200}
                             height={200}
                             alt="profile"
-                            className="rounded-full w-36 h-36 object-cover"
+                            className="rounded-full w-32 h-32 sm:w-36 sm:h-36 object-cover"
                         />
 
                         {isCustomImage() && (
@@ -285,7 +287,7 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
 
                     </div>
 
-                    <div className="flex flex-col justify-center gap-5 w-[40%]">
+                    <div className="flex flex-col justify-center gap-5 w-full lg:w-[40%]">
                         <div className="flex flex-col gap-2">
                             <Label htmlFor="fullName">Full Name</Label>
                             <Controller
@@ -336,7 +338,7 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
                         </div>
                     </div>
 
-                    <div className="justify-center flex-col gap-5 flex w-[40%]">
+                    <div className="justify-center flex-col gap-5 flex w-full lg:w-[40%]">
                         <div className="flex flex-col gap-2">
                             <Label htmlFor="gender">Gender</Label>
                             <Controller
@@ -405,7 +407,7 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
                         </div>
                     </div>
                 </div>
-                <div className="flex justify-end gap-4 mt-6">
+                <div className="flex flex-col sm:flex-row justify-end gap-4 mt-6">
                     {!isEditingProfile ? (
                         <Button type="button" variant="outline" size="md" onClick={() => setIsEditingProfile(true)}>
                             Edit
@@ -519,7 +521,7 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
                     </div>
                 </div>
 
-                <div className="flex justify-end mt-6 gap-4">
+                <div className="flex flex-col sm:flex-row justify-end mt-6 gap-4">
                     {!isEditingPassword ? (
                         <Button
                             type="button"

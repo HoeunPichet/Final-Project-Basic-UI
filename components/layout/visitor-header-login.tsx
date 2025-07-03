@@ -5,9 +5,11 @@ import { usePathname } from "next/navigation";
 
 import { SearchInput } from "../feature/input/search-input";
 import { Avatar, AvatarImage } from "@radix-ui/react-avatar";
-import { Facebook, NotificationBing, SmsTracking } from "iconsax-reactjs";
+import { Facebook, SmsTracking } from "iconsax-reactjs";
 import { SwitchLanguage } from "../feature/button/switch-language";
 import Image from "next/image";
+import { NotificationBadge } from "@/components/feature/notification/notification-badge";
+import NotificationProvider from "../feature/notification/notification-provider";
 
 // Define the navigation item type
 type NavItem = {
@@ -23,7 +25,7 @@ const navigationItems: NavItem[] = [
     { name: "FAQ", href: "/faq" },
 ];
 
-export const VisitorHeaderLogin: FC = () => {
+function VisitorHeaderContent() {
     const pathname = usePathname();
 
     return (
@@ -39,27 +41,30 @@ export const VisitorHeaderLogin: FC = () => {
                     </div>
                 </article>
                 <div className="bg-white w-full">
-                   
                     <div className="container h-24 flex items-center justify-between pd-screen">
-                         <Image
-                        src={"/logo.svg"}
-                        width={57}
-                        height={68}
-                        alt="Logo"
-                    />
+                        <Image
+                            src={"/logo.svg"}
+                            width={57}
+                            height={68}
+                            alt="Logo"
+                        />
                         <section className="flex items-center gap-20">
                             <SearchInput />
                             <nav className="flex gap-7">
                                 {navigationItems.map((item) => {
-                                    const isActive: boolean = item.href == pathname || (pathname.startsWith(item.href) && item.href != "/");
+                                    const isActive: boolean =
+                                        item.href == pathname ||
+                                        (pathname.startsWith(item.href) &&
+                                            item.href != "/");
                                     return (
                                         <Link
                                             key={item.href}
                                             href={item.href}
-                                            className={`transition-colors hover:text-primary-700 ${isActive
-                                                ? "text-s2 text-primary-700"
-                                                : "text-p1 text-black"
-                                                }`}
+                                            className={`transition-colors hover:text-primary-700 ${
+                                                isActive
+                                                    ? "text-s2 text-primary-700"
+                                                    : "text-p1 text-black"
+                                            }`}
                                         >
                                             {item.name}
                                         </Link>
@@ -67,13 +72,14 @@ export const VisitorHeaderLogin: FC = () => {
                                 })}
                             </nav>
                             <div className="flex gap-8 items-center">
-                                <div className="relative w-fit pt-1">
-                                    <NotificationBing variant="Outline" size={26} />
-                                    <span className="absolute -top-0.5 -right-4 text-xs rounded-full px-1 text-white bg-primary-700">99+</span>
-                                </div>
+                                <NotificationBadge />
                                 <div className="flex items-center gap-2 rounded-full pr-3 py-1 bg-[#F3F3F3]">
                                     <Avatar>
-                                        <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" className="w-10 h-10 object-fit-cover rounded-full" />
+                                        <AvatarImage
+                                            src="https://github.com/shadcn.png"
+                                            alt="@shadcn"
+                                            className="w-10 h-10 object-fit-cover rounded-full"
+                                        />
                                     </Avatar>
                                     <h6 className="text-btn-sm">Bunath</h6>
                                 </div>
@@ -83,5 +89,13 @@ export const VisitorHeaderLogin: FC = () => {
                 </div>
             </header>
         </>
+    );
+}
+
+export const VisitorHeaderLogin: FC = () => {
+    return (
+        <NotificationProvider>
+            <VisitorHeaderContent />
+        </NotificationProvider>
     );
 };

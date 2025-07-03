@@ -22,7 +22,7 @@ export default async function VisitorPage({ searchParams }: PageProps): Promise<
     const pageSize = (params?.show) || "10";
     const searchQuery = params?.search || "";
 
-    const endpoint = `/visitors/admin/filter?search=${searchQuery}&page=${page}&size=${pageSize}`;
+    const endpoint = `/visitors/booking/filter?search=${searchQuery}&page=${page}&size=${pageSize}`;
 
     const responseVisitorBooking = await apiRequest<
         ApiResponse<PaginatedPayload<VisitorProps>>
@@ -118,7 +118,7 @@ export default async function VisitorPage({ searchParams }: PageProps): Promise<
                                                 {visitor?.fullName || "N/A"}
                                             </span>
                                         </td>
-                                        <td>{visitor?.appUserRegister?.email || "N/A"}</td>
+                                        <td>{visitor?.email || "N/A"}</td>
                                         <td className="text-center">
                                             {visitor?.totalBookings || 0}
                                         </td>

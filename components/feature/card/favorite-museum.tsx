@@ -21,7 +21,7 @@ type FavoriteMuseumComponentProps = {
 
 const FavoriteMuseum: React.FC<FavoriteMuseumComponentProps> = async ({ items }) => {
     const visitorId = await getVisitorId();
-
+    
     // Don't filter here - let the Favorite component handle the display state
     // The filtering should happen at the API level or parent component level
     const favoriteItems = items; // Remove the filter
@@ -89,23 +89,23 @@ const FavoriteMuseum: React.FC<FavoriteMuseumComponentProps> = async ({ items })
                         {/* Content Section */}
                         <div className="flex flex-col p-4">
                             {/* Dynamic Title */}
-                            <h2 className="text-s1 text-grey-900 mb-4 line-clamp-1">{item.museumName}</h2>
+                            <h2 className="text-s1 text-grey-900 mb-4 line-clamp-1">{item?.museumName}</h2>
                             
                             {/* Contact Information */}
                             <div className="space-y-3 mb-6">
                                 {/* Email - Only show if available */}
-                                {item.museumEmail && (
+                                {item?.museumEmail && (
                                     <div className="flex items-center gap-3 text-grey-900">
                                         <Message size={24} className="text-primary-700" />
-                                        <span className="text-p3">{item.museumEmail}</span>
+                                        <span className="text-p3">{item?.museumEmail}</span>
                                     </div>
                                 )}
 
                                 {/* Address - Dynamic */}
-                                {item.museumAddress && (
+                                {item?.museumAddress && (
                                     <div className="flex items-center text-grey-900 gap-3">
                                         <Location size={24} className="text-primary-700 shrink-0" />
-                                        <span className="text-p3 line-clamp-1">{item.museumAddress}</span>
+                                        <span className="text-p3 line-clamp-1">{item?.museumAddress}</span>
                                     </div>
                                 )}
 
@@ -114,7 +114,7 @@ const FavoriteMuseum: React.FC<FavoriteMuseumComponentProps> = async ({ items })
                                     <Clock size={24} className="text-primary-700" />
                                     <div className="flex gap-3">
                                         <span className="text-p3">Today:</span>
-                                        <span className="text-p3 font-medium">{getTodaysHours(item.museumHours)}</span>
+                                        <span className="text-p3 font-medium">{getTodaysHours(item?.museumHours)}</span>
                                     </div>
                                 </div>
                             </div>
@@ -124,7 +124,9 @@ const FavoriteMuseum: React.FC<FavoriteMuseumComponentProps> = async ({ items })
                                 <BookingPopup 
                                     buttonIcon={<Ticket size={24} className="text-white" />} 
                                     buttonSize="md" 
+                                    museumId={item?.museumId}
                                     buttonVariant="default" 
+
                                 />
                             </div>
                         </div>

@@ -7,13 +7,17 @@ import { ArrowLeft2, Sms } from "iconsax-reactjs";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ForgotPasswordFormData, forgotPasswordSchema } from "../_lib/validators";
+import { createforgotPasswordSchema, ForgotPasswordFormData } from "../_lib/validators";
 import { forgotPasswordAction } from "@/action/auth/forgot-password-action";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import LoginGoogle from "./login-google";
 import LoadingForm from "@/components/feature/loading/loading-form";
+import { useTranslations } from "next-intl";
+import { RequiredStar } from "@/components/feature/label/required-star";
 export const ForgotPasswordForm: FC = () => {
+    const t = useTranslations("forgotPage")
+    const forgotPasswordSchema = createforgotPasswordSchema(t);
     const [isLoading, setIsLoading] = useState(false);
     const router = useRouter();
     const {
@@ -22,6 +26,8 @@ export const ForgotPasswordForm: FC = () => {
         formState: { errors },
     } = useForm<ForgotPasswordFormData>({
         resolver: zodResolver(forgotPasswordSchema),
+        mode: "onChange", // Validate on every keystroke
+        reValidateMode: "onChange",
         defaultValues: {
             email: "",
         },
@@ -40,12 +46,12 @@ export const ForgotPasswordForm: FC = () => {
                 ...(result?.data?.userId && { userId: result.data.userId.toString() }),
                 ...(result?.data?.token && { token: result.data.token })
             });
-            if(result?.data?.status === 400)
+            if(result?.data?.status === 404)
             {
-                toast.success(result?.data?.errors?.message);
+                toast.error(result?.data?.errors?.message);
             }else{
                 toast.success(result?.data?.message);
-                router.push(`forgot-password/otp-forgot-password?${queryParams.toString()}`);
+                router.push(`/forgot-password/otp-forgot-password?${queryParams.toString()}`);
             }
             
             // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -65,28 +71,29 @@ export const ForgotPasswordForm: FC = () => {
 
             <Link href={"/login"} className="text-grey-700 cursor-pointer max-w-fit  hover:text-grey-900 flex items-center gap-2 mb-6 ">
                 <ArrowLeft2 className="text-start" />
-                Back login
+                {t("back")}
             </Link>
 
             <div className="flex flex-col gap-6 justify-center items-start">
                 <div className="flex flex-col gap-2">
                     <h1 className="text-h4  lg:text-h4 text-primary-700">
-                        Forgot your password?
+                        {t("forgotPass")}
                     </h1>
                     <div className="text-p1 text-grey-900 ">
-                        <p>Don’t worry, happens to all of us.</p>
-                        <p>Enter your email below to recover your password</p>
+                        <p>{t("help")}</p>
+                        <p>{t("help1")}</p>
                     </div>
                 </div>
                 {/* Email Field */}
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="email">
-                        Email Address
+                        {t("email")}
+                        <RequiredStar/>
                     </Label>
                     <Input
                         id="email"
                         type="email"
-                        placeholder="Email..."
+                        placeholder={t("placeholder")}
                         startIcon={<Sms className="h-5 w-5 text-gray-400" />}
                         {...register("email")}
                         className={errors.email ? "border-primary-500" : ""}
@@ -102,14 +109,14 @@ export const ForgotPasswordForm: FC = () => {
                 <Button type="submit" className="w-full text-white"
                     disabled={isLoading}>
                     {
-                        isLoading ? <LoadingForm title="Submiting..."/> : "Submit"
+                        isLoading ? <LoadingForm title={t("loading")}/> : `${t("submit")}`
                     }
 
                 </Button>
 
                 <div className="flex flex-col gap-2 w-full">
                     <p className="text-s2 text-grey-900">
-                        Or continue with
+                        {t("continue")}
                     </p>
                     <LoginGoogle />
                 </div>

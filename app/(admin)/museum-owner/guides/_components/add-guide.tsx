@@ -44,7 +44,7 @@ export function AddGuide() {
 
         const finalData = { ...data, staticQrLink: "https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg" };
         const response = await addGuide({ data: finalData });
-
+       console.log("response1" , response)
         if (response?.status === "OK") {
             toast.success("Guide added successfully!");
             setOpen(false);

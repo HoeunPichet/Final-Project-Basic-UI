@@ -148,7 +148,7 @@ export const SearchInput: FC<SearchInputProps> = ({
 
     return (
         <form className="relative z-50" onSubmit={handleSubmit}>
-            <div className="bg-grey-50 relative rounded-sm h-12 hidden sm:flex items-center px-1">
+            <div className="bg-grey-50 relative rounded-sm h-12 flex items-center px-1">
                 <input
                     ref={inputRef}
                     type="text"
@@ -156,7 +156,7 @@ export const SearchInput: FC<SearchInputProps> = ({
                     onChange={handleInputChange}
                     onFocus={() => setIsFocused(true)}
                     onKeyDown={handleKeyDown}
-                    className="outline-none px-3 w-56 placeholder:text-grey-400 bg-transparent"
+                    className="outline-none px-3 w-full  md:w-56 max:w-56 placeholder:text-grey-400 bg-transparent"
                     placeholder={t("searching")}
                     autoComplete="off"
                 />
@@ -195,7 +195,7 @@ export const SearchInput: FC<SearchInputProps> = ({
                                                 />
                                             </div>
                                             <div className="flex-1 min-w-0">
-                                                <p className="text-sm font-medium text-grey-900 truncate">
+                                                <p className="text-sm font-medium text-grey-900 line-clamp-1">
                                                     {result?.name || ""}
                                                 </p>
                                                 <span className="inline-block mt-1 px-2 py-0.5 text-xs bg-grey-50 text-grey-600 rounded">

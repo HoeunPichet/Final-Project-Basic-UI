@@ -28,6 +28,9 @@
     --color-grey-800: #4b4b4b;
     --color-grey-900: #3a3a3a;
 
+    --color-charcoal: #4a4a4a;
+    --color-bright-green: #2ecc71;
+
     /* Define slate color for project */
     --color-slate-light: #f4f6f8;
     --color-slate-light-hover: #eff1f4;
@@ -194,6 +197,19 @@
     html {
         scroll-behavior: smooth;
     }
+
+    #reader {
+        @apply flex flex-col justify-center !py-5;
+    }
+    #reader__dashboard_section {
+        @apply flex flex-col gap-5;
+    }
+    #reader__scan_region img {
+        @apply mx-auto;
+    }
+    #html5-qrcode-anchor-scan-type-change {
+        @apply text-white px-5 py-2 rounded-md bg-primary-700 hover:bg-primary-800 !no-underline;
+    }
 }
 
 @layer components {
@@ -210,7 +226,16 @@
     }
 
     .pd-screen {
-        @apply px-5 sm:px-10;
+        @apply px-5 md:px-10;
+    }
+
+    .scrollbar-hide {
+        -ms-overflow-style: none;  /* Internet Explorer 10+ */
+        scrollbar-width: none;  /* Firefox */
+    }
+    
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;  /* Safari and Chrome */
     }
 }
 

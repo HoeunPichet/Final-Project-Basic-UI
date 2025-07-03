@@ -28,7 +28,7 @@ export const MoreEvent: React.FC<{ eventId: string }> = async () => {
     const comingSoon = responseComingSoon?.payload?.items || [];
 
     return (
-        <aside className="mt-7 grid w-full gap-12 content-start">
+        <aside className="col-span-full xl:col-span-1 mt-7 grid w-full gap-12 content-start">
             {/*Ongoing Events*/}
             <section className="grid gap-7">
                 <div className="flex items-center justify-between gap-3 w-full">

@@ -1,12 +1,9 @@
 "use client"
-import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "iconsax-reactjs";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { JSX } from "react";
-
 export default function NotFoundPage(): JSX.Element {
-    const router = useRouter();
 
     return (
         <div className="min-h-screen w-full container relative">
@@ -18,10 +15,10 @@ export default function NotFoundPage(): JSX.Element {
                         Sorry, the page you are looking for doesn&apos;t exist or has been moved.
                     </p>
                     <div className="mt-7">
-                        <Button onClick={router.back}>
+                        <Link href="/" className="flex items-center gap-2 text-primary-700 hover:underline">
                             <ArrowLeft className="[&>*]:stroke-2" />
-                            Go Back
-                        </Button>
+                            Go Back to home
+                        </Link>
                     </div>
                 </div>
                 <Image src={"/images/404.jpg"} className="w-140 shrink-0" width={768} height={512} alt="404" />

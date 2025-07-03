@@ -1,7 +1,7 @@
 import { FC } from "react";
 
 // Main skeleton component with grid layout
-export const ColectionSkeleton: FC = ({ count = 4 }: { count?: number }) => (
+export const ColectionSkeleton: FC = ({ count = 8 }: { count?: number }) => (
     <>
         <div className="flex justify-between items-center">
             <div className="h-10 w-36 rounded-md bg-grey-100"></div>

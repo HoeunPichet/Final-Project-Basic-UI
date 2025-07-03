@@ -6,10 +6,9 @@ import { BookingHistoryDetailsProps } from "@/types/booking";
 export default async function BookingHistoryDetailPage({ params }: PageProps) {
     const param = await params;
     console.log("params:", param);
-    
+
     try {
         const response = await apiRequest<ApiResponse<BookingHistoryDetailsProps>>(`/bookings/${param?.["museum-id"]}`);
-        console.log(response?.payload)
         
         // Pass the booking data to the component
         return (

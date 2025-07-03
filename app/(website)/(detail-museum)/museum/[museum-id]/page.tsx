@@ -29,17 +29,21 @@ export default async function MusuemDetailPage({ searchParams, params }: PagePro
     const museums = response?.payload || null;
 
     return (
-        <>
+        <div className="min-h-screen flex flex-col">
             <MuseumHeader visitorId={visitorId} payload={museums} />
-            <main className="grid w-full pd-screen container">
-                <MuseumTabbar />
-                {currentTab === "overview" && <OverviewTab payload={museums} />}
-                {currentTab === "zones" && !zoneId && <ZoneTab search={search} museumId={museumId} />}
-                {currentTab === "zones" && zoneId && <DetailZone searchParams={searchParams} zoneId={zoneId} />}
-                {currentTab === "events" && <EventsTab searchParams={searchParams} museumId={museumId} />}
-                {currentTab === "reviews" && <ReviewTab searchParams={searchParams} museumId={museumId} />}
+            <main className="flex-1 w-full">
+                <div className="container pd-screen mx-auto">
+                    <MuseumTabbar />
+                    <div className="py-4 sm:py-6 lg:py-8">
+                        {currentTab === "overview" && <OverviewTab payload={museums} />}
+                        {currentTab === "zones" && !zoneId && <ZoneTab search={search} museumId={museumId} />}
+                        {currentTab === "zones" && zoneId && <DetailZone searchParams={searchParams} zoneId={zoneId} />}
+                        {currentTab === "events" && <EventsTab searchParams={searchParams} museumId={museumId} />}
+                        {currentTab === "reviews" && <ReviewTab searchParams={searchParams} museumId={museumId} payload={museums} />}
+                    </div>
+                </div>
             </main>
-            <MuseumFooter />
-        </>
+            <MuseumFooter payload={museums} />
+        </div>
     );
 }

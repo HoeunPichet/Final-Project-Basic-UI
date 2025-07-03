@@ -1,5 +1,6 @@
 import AOSProvider from "@/components/feature/animation/aos-provider";
 import ScrollToTop from "@/components/feature/button/scroll-top";
+import NotificationProvider from "@/components/feature/notification/notification-provider";
 import { VisitorFooter } from "@/components/layout/visitor-footer";
 import { VisitorHeader } from "@/components/layout/visitor-header";
 
@@ -8,14 +9,14 @@ export default function ContentLayout({
 }: Readonly<{
     children: React.ReactNode;
 }>) {
-    return (<>
-        <VisitorHeader />
-        <ScrollToTop />
-        <main className="grid w-full">
-            <AOSProvider>
-                {children}
-            </AOSProvider>
-        </main>
-        <VisitorFooter />
-    </>)
+    return (
+        <NotificationProvider>
+            <VisitorHeader />
+            <ScrollToTop />
+            <main className="grid w-full">
+                <AOSProvider>{children}</AOSProvider>
+            </main>
+            <VisitorFooter />
+        </NotificationProvider>
+    );
 }

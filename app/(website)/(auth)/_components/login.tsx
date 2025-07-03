@@ -9,20 +9,17 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginAction } from "@/action/auth/login-action";
 import { useRouter } from "next/navigation";
-import { LoginFormData, loginSchema } from "../_lib/validators";
 import LoginGoogle from "./login-google";
 import { toast } from "sonner";
-import { signOut } from "next-auth/react";
 import LoadingForm from "@/components/feature/loading/loading-form";
 import { useTranslations } from "next-intl";
+import { LoginFormData, loginSchema } from "../_lib/validators";
 
 
 export const LoginForm: FC = () => {
-    const t = useTranslations("loginPage")
+  const t = useTranslations("loginPage")
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
-
-
 
   const {
     register,
@@ -34,7 +31,11 @@ export const LoginForm: FC = () => {
       email: "",
       password: "",
     },
+    mode: "onChange",
   });
+
+  // Debug: Log errors to console
+  console.log(errors);
 
   // Handle credentials login (your existing method)
   const handleLogin = async (data: LoginFormData) => {
@@ -42,30 +43,28 @@ export const LoginForm: FC = () => {
     try {
       // Use your existing server action
       const result = await loginAction(data);
-      console.log("result" ,result)
-      console.log(result)
+      console.log("result" , result)
       if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_MUSEUM_OWNER" && result?.data?.payload?.user?.isApproved === false) {
-        toast.message("Waiting for admin approval...");
-        await signOut({
-              redirect: false, // Prevent automatic redirect
-            });
-        router.push("/");
-
+        router.push("/museum-owner/overview");
+        toast.success(result?.data?.message);
       } else if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_MUSEUM_OWNER" && result?.data?.payload?.user?.isApproved === true) {
-      router.push("/museum-owner/overview");
-       toast.success(result?.data?.message);
+        router.push("/museum-owner/overview");
+        toast.success(result?.data?.message);
 
-      }  else if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_VISITOR") {
+      } else if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_VISITOR") {
         toast.success(result?.data?.message);
         router.push("/");
-      } 
+      }
       else if (result?.data?.payload?.user?.appUserRegister.role === "ROLE_ADMIN") {
         toast.success(result?.data?.message);
         router.push("/admin/overview");
       } else {
         toast.error(
-          result?.data?.errors?.password ||
-          result?.data?.errors?.message
+          result?.data?.errors?.password
+            ? "Invalid password. Please try again."
+            : result?.data?.errors?.message
+              ? "Login failed. Invalid password or email"
+              : "An unexpected error occurred. Please try again later."
         );
       }
 
@@ -93,12 +92,12 @@ export const LoginForm: FC = () => {
         {/* Email Field */}
         <div className="flex flex-col w-full gap-2">
           <Label htmlFor="email">
-            Email Address
+            {t("email")}
           </Label>
           <Input
             id="email"
             type="email"
-            placeholder="Email..."
+            placeholder={t("placeEmail")}
             startIcon={<Sms className="h-5 w-5 text-grey-400" />}
             {...register("email")}
             className={errors.email ? "border-primary-500" : ""}
@@ -114,12 +113,12 @@ export const LoginForm: FC = () => {
         {/* Password Field */}
         <div className="flex flex-col w-full gap-2">
           <Label htmlFor="password">
-            Password
+            {t("password")}
           </Label>
           <Input
             id="password"
             type="password"
-            placeholder="Enter password"
+            placeholder={t("placePass")}
             startIcon={<Key className="h-5 w-5 text-gre y-400" />}
             togglePassword={true}
             {...register("password")}
@@ -136,7 +135,7 @@ export const LoginForm: FC = () => {
             href="/forgot-password"
             className="self-end text-primary-700 hover:underline"
           >
-            Forgot password?
+            {t("forgot")}
           </Link>
         </div>
 
@@ -146,27 +145,27 @@ export const LoginForm: FC = () => {
           className="w-full text-white"
           disabled={isLoading}
         >
-          {isLoading ? <LoadingForm title="Logining..."/> : "Login"}
+          {isLoading ? <LoadingForm title="Logining..." /> : `${t("login1")}`}
         </Button>
 
         {/* Registration and Google Sign-in */}
         <div className="flex flex-col w-full gap-5">
           <div className="flex items-center justify-center gap-2">
             <span className="text-grey-900">
-              Don&apos;t have an account?
+              {t("register")}
             </span>
             <Link
               href="/register"
               className="text-primary-700 hover:underline"
             >
-              Register
+              {t("register1")}
             </Link>
           </div>
 
           {/* Updated Google Sign-in Button */}
           <div className="flex flex-col gap-2">
             <p className="text-s2 text-grey-900">
-              Or continue with
+              {t("continue")}
             </p>
             <LoginGoogle />
           </div>

@@ -11,7 +11,7 @@ import {
     SidebarMenuItem,
 } from "@/components/ui/sidebar"
 import { usePathname } from "next/navigation";
-import { Heart , Ticket2, User } from "iconsax-reactjs";
+import { Heart, Ticket2, User } from "iconsax-reactjs";
 
 import { clsx } from "clsx";
 import Link from "next/link";
@@ -39,21 +39,24 @@ const items = [
 export function AppSidebarVisitor() {
     const pathname = usePathname();
 
-    
     // Function to check if a menu item is active
     const isActiveRoute = (itemUrl: string) => {
+        // Normalize paths by removing trailing slashes
+        const normalizedPathname = pathname.replace(/\/$/, '');
+        const normalizedItemUrl = itemUrl.replace(/\/$/, '');
+
         // Exact match for dashboard root
-        if (itemUrl === "/profile") {
-            return pathname === "/profile";
+        if (normalizedItemUrl === "/profile") {
+            return normalizedPathname === "/profile";
         }
         // For other routes, check if pathname starts with the item URL
-        return pathname.startsWith(itemUrl);
+        return normalizedPathname.startsWith(normalizedItemUrl);
     };
 
     return (
-        <Sidebar className="border-none rounded-md fixed top-0 left-0">
-            <SidebarContent className="mt-40">
-                <SidebarGroup className="flex flex-col justify-between h-full gap-3.5">
+        <Sidebar className="border-none rounded-md h-full bg-white shadow-sm" collapsible="icon">
+            <SidebarContent className="pt-4 pb-4 overflow-auto h-full">
+                <SidebarGroup className="flex flex-col justify-between h-full gap-3.5 sm:mt-0 md:mt-0 lg:mt-30">
                     <SidebarGroupContent>
                         <SidebarMenu>
                             {items
@@ -94,7 +97,7 @@ export function AppSidebarVisitor() {
                         </SidebarMenu>
                     </SidebarGroupContent>
                     <SidebarFooter>
-                        <Logout/> 
+                        <Logout />
                     </SidebarFooter>
                 </SidebarGroup>
             </SidebarContent>

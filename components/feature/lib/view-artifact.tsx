@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect, Suspense, useState } from "react";
+import React, { useRef, useEffect, Suspense, useState, useMemo, useCallback } from "react";
 import { Canvas, useFrame, useThree, useLoader } from "@react-three/fiber";
 import { OrbitControls, Html } from "@react-three/drei";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
@@ -15,7 +15,7 @@ type ViewArtifactProps = {
     isZoom?: boolean;
     showCircle?: boolean;
     circleRadius?: number;
-    modelId?: string; // Add unique identifier for each model
+    modelId?: string;
 };
 
 const ViewArtifact = ({
@@ -30,7 +30,14 @@ const ViewArtifact = ({
 }: ViewArtifactProps) => {
     const [cameraInitialized, setCameraInitialized] = useState(false);
 
-    // If src is empty or invalid, don't render the Canvas at all
+    // Memoize the camera configuration
+    const cameraConfig = useMemo(() => ({
+        fov: 75,
+        near: 0.1,
+        far: 1000,
+        position: [0, 0, 10] as [number, number, number]
+    }), []);
+
     if (!src || src.trim() === '') {
         return (
             <div className="w-full h-full flex items-center justify-center">
@@ -50,9 +57,6 @@ const ViewArtifact = ({
                     <div style={{ fontSize: '18px', marginBottom: '4px', color: '#b50000' }}>
                         No Model Source
                     </div>
-                    <div style={{ fontSize: '14px', opacity: 1, color: '#4b4b4b' }}>
-                        Please provide a valid model URL
-                    </div>
                 </div>
             </div>
         );
@@ -62,18 +66,28 @@ const ViewArtifact = ({
         <div className="w-full h-full cursor-grab">
             <Canvas
                 shadows
-                camera={{ fov: 75, near: 0.1, far: 1000, position: [0, 0, 10] }}
+                camera={cameraConfig}
+                gl={{
+                    antialias: false, // Disable antialiasing for better performance
+                    alpha: true,
+                    powerPreference: "high-performance"
+                }}
+                dpr={typeof window !== 'undefined' ? Math.min(window.devicePixelRatio, 2) : 1} // Limit pixel ratio for performance
             >
-                <ambientLight intensity={2} />
+                {/* Reduced lighting setup */}
+                <ambientLight intensity={4} />
                 <directionalLight
                     position={[10, 10, 10]}
-                    intensity={2}
+                    intensity={1.5}
                     castShadow
-                    shadow-mapSize-width={2048}
-                    shadow-mapSize-height={2048}
+                    shadow-mapSize-width={1024} // Reduced shadow map size
+                    shadow-mapSize-height={1024}
+                    shadow-camera-far={50}
+                    shadow-camera-left={-10}
+                    shadow-camera-right={10}
+                    shadow-camera-top={10}
+                    shadow-camera-bottom={-10}
                 />
-                <directionalLight position={[-10, 10, -10]} intensity={2} />
-                <directionalLight position={[0, -10, 0]} intensity={2} />
 
                 <ErrorBoundary fallback={<FallbackError />}>
                     <Suspense fallback={<FallbackLoading />}>
@@ -94,7 +108,9 @@ const ViewArtifact = ({
                         minDistance={minDistance}
                         maxDistance={maxDistance}
                         target={[0, 0, 0]}
-                        enabled={cameraInitialized} // Prevent controls until camera is set
+                        enabled={cameraInitialized}
+                        maxPolarAngle={Math.PI} // Allow full rotation
+                        minPolarAngle={0}
                     />
                 ) : (
                     <ZoomControls
@@ -104,12 +120,23 @@ const ViewArtifact = ({
                     />
                 )}
             </Canvas>
-        </div>
+        </div >
     );
 };
 
-const WhiteCircle = ({ radius }: { radius: number }) => {
+// Memoized circle component
+const WhiteCircle = React.memo(function WhiteCircle({ radius }: { radius: number }) {
     const circleRef = useRef<THREE.Mesh>(null);
+
+    // Memoize geometry and material
+    const geometry = useMemo(() => new THREE.RingGeometry(radius - 0.1, radius, 32), [radius]);
+    const material = useMemo(() => new THREE.MeshBasicMaterial({
+        color: "white",
+        transparent: true,
+        opacity: 0.9,
+        side: THREE.DoubleSide,
+        depthWrite: false
+    }), []);
 
     useEffect(() => {
         if (circleRef.current) {
@@ -120,18 +147,10 @@ const WhiteCircle = ({ radius }: { radius: number }) => {
     }, []);
 
     return (
-        <mesh ref={circleRef}>
-            <ringGeometry args={[radius - 0.1, radius, 228]} />
-            <meshBasicMaterial
-                color="white"
-                transparent
-                opacity={0.9}
-                side={THREE.DoubleSide}
-                depthWrite={false}
-            />
-        </mesh>
+        <mesh ref={circleRef} geometry={geometry} material={material} />
     );
-};
+});
+WhiteCircle.displayName = "WhiteCircle";
 
 const ZoomControls = ({
     minDistance,
@@ -148,80 +167,81 @@ const ZoomControls = ({
     const [isAnimating, setIsAnimating] = useState(false);
     const zoomDistance = useRef(minDistance);
 
+    // Memoize the double click handler
+    const handleDoubleClick = useCallback((event: MouseEvent) => {
+        if (isAnimating || !controlsRef.current) return;
+
+        event.preventDefault();
+        setIsAnimating(true);
+        const controls = controlsRef.current;
+
+        const rect = gl.domElement.getBoundingClientRect();
+        const mouse = new THREE.Vector2(
+            ((event.clientX - rect.left) / rect.width) * 2 - 1,
+            -((event.clientY - rect.top) / rect.height) * 2 + 1
+        );
+
+        raycaster.setFromCamera(mouse, camera);
+        const intersects = raycaster.intersectObjects(scene.children, true);
+
+        let targetPoint: THREE.Vector3;
+
+        if (intersects.length > 0) {
+            targetPoint = intersects[0].point.clone();
+        } else {
+            const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+            const planeIntersect = new THREE.Vector3();
+            raycaster.ray.intersectPlane(plane, planeIntersect);
+            targetPoint = planeIntersect || controls.target.clone();
+        }
+
+        const direction = new THREE.Vector3();
+        direction.subVectors(camera.position, targetPoint).normalize();
+        const targetCameraPosition = targetPoint
+            .clone()
+            .add(direction.multiplyScalar(zoomDistance.current));
+
+        const startCameraPosition = camera.position.clone();
+        const startTarget = controls.target.clone();
+        const startTime = Date.now();
+        const duration = 800;
+
+        const animate = () => {
+            const elapsed = Date.now() - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const easeInOutCubic = (t: number) =>
+                t < 0.5
+                    ? 4 * t * t * t
+                    : (t - 1) * (2 * t - 2) * (2 * t - 2) + 1;
+
+            const easedProgress = easeInOutCubic(progress);
+
+            camera.position.lerpVectors(
+                startCameraPosition,
+                targetCameraPosition,
+                easedProgress
+            );
+            controls.target.lerpVectors(startTarget, targetPoint, easedProgress);
+            controls.update();
+
+            if (progress < 1) {
+                requestAnimationFrame(animate);
+            } else {
+                setIsAnimating(false);
+            }
+        };
+
+        animate();
+    }, [camera, gl, raycaster, scene, isAnimating]);
+
     useEffect(() => {
         if (!enabled) return;
-
-        const handleDoubleClick = (event: MouseEvent) => {
-            if (isAnimating || !controlsRef.current) return;
-
-            event.preventDefault();
-            setIsAnimating(true);
-            const controls = controlsRef.current;
-
-            const rect = gl.domElement.getBoundingClientRect();
-            const mouse = new THREE.Vector2(
-                ((event.clientX - rect.left) / rect.width) * 2 - 1,
-                -((event.clientY - rect.top) / rect.height) * 2 + 1
-            );
-
-            raycaster.setFromCamera(mouse, camera);
-            const intersects = raycaster.intersectObjects(scene.children, true);
-
-            let targetPoint: THREE.Vector3;
-
-            if (intersects.length > 0) {
-                targetPoint = intersects[0].point.clone();
-            } else {
-                const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
-                const planeIntersect = new THREE.Vector3();
-                raycaster.ray.intersectPlane(plane, planeIntersect);
-                targetPoint = planeIntersect || controls.target.clone();
-            }
-
-            const direction = new THREE.Vector3();
-            direction.subVectors(camera.position, targetPoint).normalize();
-            const targetCameraPosition = targetPoint
-                .clone()
-                .add(direction.multiplyScalar(zoomDistance.current));
-
-            const startCameraPosition = camera.position.clone();
-            const startTarget = controls.target.clone();
-            const startTime = Date.now();
-            const duration = 800;
-
-            const animate = () => {
-                const elapsed = Date.now() - startTime;
-                const progress = Math.min(elapsed / duration, 1);
-                const easeInOutCubic = (t: number) =>
-                    t < 0.5
-                        ? 4 * t * t * t
-                        : (t - 1) * (2 * t - 2) * (2 * t - 2) + 1;
-
-                const easedProgress = easeInOutCubic(progress);
-
-                camera.position.lerpVectors(
-                    startCameraPosition,
-                    targetCameraPosition,
-                    easedProgress
-                );
-                controls.target.lerpVectors(startTarget, targetPoint, easedProgress);
-                controls.update();
-
-                if (progress < 1) {
-                    requestAnimationFrame(animate);
-                } else {
-                    setIsAnimating(false);
-                }
-            };
-
-            animate();
-        };
 
         gl.domElement.addEventListener("dblclick", handleDoubleClick);
         return () => {
             gl.domElement.removeEventListener("dblclick", handleDoubleClick);
         };
-    }, [camera, gl, raycaster, scene, isAnimating, enabled]);
+    }, [gl, handleDoubleClick, enabled]);
 
     return (
         <OrbitControls
@@ -251,17 +271,37 @@ const Model = ({
     const groupRef = useRef<THREE.Group>(null);
     const { camera } = useThree();
     const [cameraSet, setCameraSet] = useState(false);
-
-    // Use a ref to track if this is the first model or if camera should be repositioned
     const shouldSetCamera = useRef(!modelId || modelId === "primary");
 
-    useEffect(() => {
-        if (!groupRef.current || !gltf?.scene) return;
+    // Store the processed model to avoid recalculating
+    const processedModel = useMemo(() => {
+        if (!gltf?.scene) return null;
 
-        groupRef.current.clear();
         const modelClone = gltf.scene.clone();
 
-        // Center the model
+        // Optimize materials for performance
+        modelClone.traverse((child) => {
+            if (child instanceof THREE.Mesh) {
+                // Disable shadows for better performance if not needed
+                child.castShadow = false;
+                child.receiveShadow = false;
+
+                // Optimize materials
+                if (child.material) {
+                    if (Array.isArray(child.material)) {
+                        child.material.forEach(mat => {
+                            if (mat instanceof THREE.Material) {
+                                mat.shadowSide = THREE.FrontSide;
+                            }
+                        });
+                    } else if (child.material instanceof THREE.Material) {
+                        child.material.shadowSide = THREE.FrontSide;
+                    }
+                }
+            }
+        });
+
+        // Center and scale the model
         const box = new THREE.Box3().setFromObject(modelClone);
         const center = new THREE.Vector3();
         const size = new THREE.Vector3();
@@ -269,30 +309,35 @@ const Model = ({
         box.getSize(size);
         modelClone.position.sub(center);
 
-        // Scale the model consistently
         const maxDim = Math.max(size.x, size.y, size.z);
         const scale = 35 / maxDim;
         modelClone.scale.setScalar(scale);
 
-        groupRef.current.add(modelClone);
+        return modelClone;
+    }, [gltf]);
 
-        // Only set camera position for the primary model or first model
+    useEffect(() => {
+        if (!groupRef.current || !processedModel) return;
+
+        groupRef.current.clear();
+        groupRef.current.add(processedModel);
+
         if (shouldSetCamera.current && !cameraSet) {
-            const distance = 40; // Fixed distance instead of based on model size
-            camera.position.set(distance * 0, distance * 0.1, distance);
+            const distance = 40;
+            camera.position.set(0, distance * 0.1, distance);
             camera.lookAt(0, 0, 0);
             camera.updateProjectionMatrix();
             setCameraSet(true);
             onCameraInit?.();
         } else if (!shouldSetCamera.current) {
-            // For secondary models, just notify that they're ready
             onCameraInit?.();
         }
-    }, [gltf, camera, cameraSet, modelId, onCameraInit]);
+    }, [processedModel, camera, cameraSet, modelId, onCameraInit]);
 
-    useFrame(() => {
+    // Use a slower rotation speed and only rotate when needed
+    useFrame((state, delta) => {
         if (isMove && groupRef.current) {
-            groupRef.current.rotation.y += 0.003;
+            groupRef.current.rotation.y += delta * 0.1; // Use delta for consistent rotation
         }
     });
 
@@ -331,9 +376,7 @@ const FallbackError = () => {
                 background: 'rgba(255, 255, 255, 1)',
                 padding: '20px 24px',
                 borderRadius: '12px',
-                border: '2px solid #ff6b6b',
-                boxShadow: '0 4px 20px rgba(255, 107, 107, 0.2)',
-                backdropFilter: 'blur(10px)',
+                border: '2px solid #ff8a8a',
                 pointerEvents: 'none',
                 userSelect: 'none',
                 minWidth: '200px'
@@ -341,7 +384,7 @@ const FallbackError = () => {
                 <div style={{ fontSize: '18px', marginBottom: '4px', color: '#b50000' }}>
                     Model Error
                 </div>
-                <div style={{ fontSize: '14px', opacity: 1, color: '#4b4b4b' }}>
+                <div style={{ fontSize: '14px', opacity: 1, color: '#7d7d7d' }}>
                     Failed to load 3D content
                 </div>
             </div>

@@ -28,18 +28,18 @@ export const ArtifactZone: React.FC<PageProps & { zoneId: string }> = async ({ s
         <>
             {
                 artifacts.map((artifact) => (
-                    <section key={artifact.artifactId} className="flex gap-5">
-                        <div className="flex border-1 border-grey-400 gap-15 p-4 rounded-md">
-                            <div className="">
-                                <h1 className="text-s2 text-grey-900 mb-2">
+                    <section key={artifact.artifactId} className="flex gap-5 w-full">
+                        <div className="grow-1 flex border-1 border-grey-400 gap-8 p-4 rounded-md">
+                            <div className="w-full">
+                                <h1 className="text-s1 text-grey-900 mb-2">
                                     {artifact?.title || ""}
                                 </h1>
-                                <p className="text-gray-700 text-p1 shrink-0 text-justify">
+                                <p className="text-grey-800 text-p1 shrink-0 text-justify">
                                     {artifact.description}
                                 </p>
                             </div>
-                            <div className="bg-[#F4F6F8] rounded-lg flex justify-center">
-                                <div className="w-40 h-40 shrink-0">
+                            <div className="bg-grey-50 w-40 h-40 rounded-lg flex justify-center">
+                                <div className="w-full h-full shrink-0">
                                     <ViewArtifact src={artifact?.thirdDModelLink || ""} maxDistance={35} isMove={false} />
                                 </div>
                             </div>

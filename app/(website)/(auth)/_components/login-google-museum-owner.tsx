@@ -6,6 +6,7 @@ import { signIn } from "next-auth/react";
 import { toast } from "sonner";
 import LoadingForm from "@/components/feature/loading/loading-form";
 import loadingImageGrey from "../../../../public/loading/loading-grey.svg";
+import { useTranslations } from "use-intl";
 
 interface LoginGoogleProps {
     role: "visitor" | "museum-owner" | "";
@@ -17,6 +18,7 @@ const LoginGoogle: FC<LoginGoogleProps> = ({
     isLoading = false
 }) => {
     const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+    const t = useTranslations("googleSignin")
     const handleGoogleLogin = async () => {
         setIsGoogleLoading(true);
         try {
@@ -53,9 +55,10 @@ const LoginGoogle: FC<LoginGoogleProps> = ({
                         width={24}
                         height={24}
                         alt="Google"
+                        style={{ width: 24, height: 'auto' }}
                     />
                     <span className="text-s1 text-grey-700">
-                        Sign in with Google
+                        {t("title")}
                     </span>
                 </>
             )}

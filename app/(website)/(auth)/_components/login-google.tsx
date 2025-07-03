@@ -6,17 +6,16 @@ import { FC, useState } from "react";
 import { signIn } from "next-auth/react";
 import { toast } from "sonner";
 import LoadingForm from "@/components/feature/loading/loading-form";
-import loadingImageGrey from "../../../../public/loading/loading-grey.svg"
+import loadingImageGrey from "../../../../public/loading/loading-grey.svg";
+import { useTranslations } from "use-intl";
 
 interface LoginGoogleProps {
     handleGoogleLogin?: () => void;
     isLoading?: boolean;
 }
-
-const LoginGoogle: FC<LoginGoogleProps> = ({
-    isLoading = false
-}) => {
+const LoginGoogle: FC<LoginGoogleProps> = ({ isLoading = false }) => {
     const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+    const t = useTranslations("loginPage")
 
     // Handle Google login with visitor role
     const handleGoogleLogin = async () => {
@@ -27,7 +26,6 @@ const LoginGoogle: FC<LoginGoogleProps> = ({
                 redirect: true,
                 callbackUrl: "/",
             });
-
         } catch (error) {
             toast.error("An error occurred during Google login");
         } finally {
@@ -44,7 +42,11 @@ const LoginGoogle: FC<LoginGoogleProps> = ({
                 className="flex items-center justify-center cursor-pointer gap-2 bg-white rounded-md border border-grey-400 px-4 py-2.5 hover:bg-grey-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
                 {isGoogleLoading ? (
-                    <LoadingForm title="Signing in..." imageSrc={loadingImageGrey} titleColor="text-grey-200"/>
+                    <LoadingForm
+                        title="Signing in..."
+                        imageSrc={loadingImageGrey}
+                        titleColor="text-grey-200"
+                    />
                 ) : (
                     <>
                         <Image
@@ -52,9 +54,10 @@ const LoginGoogle: FC<LoginGoogleProps> = ({
                             width={24}
                             height={24}
                             alt="Google"
+                            style={{ width: 24, height: 'auto' }}
                         />
-                        <span className="text-s1 text-grey-700">
-                            Sign in with Google
+                        <span className="text-s2 text-grey-700">
+                            {t("continue1")}
                         </span>
                     </>
                 )}

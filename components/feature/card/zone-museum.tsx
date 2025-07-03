@@ -8,6 +8,7 @@ import React from 'react';
 import { SmartImage } from '../fallback/smart-image';
 import { getMuseumId } from '@/utils/session';
 import { EmptyData } from '../fallback/empty-data';
+import { DeleteZoneForm } from '@/app/(admin)/museum-owner/zone/_components/delete-zone';
 
 type ZoneCardProps = {
     items: ZoneProps[];
@@ -51,7 +52,7 @@ export const ZoneMusuem: React.FC<PageProps> = async ({ searchParams }) => {
 
                         {/* Content */}
                         <div className="p-4">
-                            <h3 className="text-s1 ] text-grey-900 mb-3 leading-tight ">
+                            <h3 className="text-s1 text-grey-900 mb-3 leading-tight line-clamp-1">
                                 {item?.zoneName || ""}
                             </h3>
 
@@ -60,13 +61,14 @@ export const ZoneMusuem: React.FC<PageProps> = async ({ searchParams }) => {
                                     {item.description}
                                 </p>
                             )}
-                            <div className="flex justify-end">
+                            <div className="flex justify-between gap-2">
                                 <Link href={`/museum-owner/zone/${item.zoneId}`}>
-                                    <Button size={"sm"} className='text-p4 text-white font-normal'>
+                                    <Button size="sm" className="text-p4 text-white font-normal px-4">
                                         <InfoCircle size={20} />
                                         Details
                                     </Button>
                                 </Link>
+                                <DeleteZoneForm zoneId={item.zoneId} />
                             </div>
                         </div>
                     </div>

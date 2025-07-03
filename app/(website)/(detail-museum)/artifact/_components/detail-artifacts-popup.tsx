@@ -2,6 +2,7 @@
 import {
     Dialog,
     DialogContent,
+    DialogDescription,
     DialogHeader,
     DialogTitle,
     DialogTrigger
@@ -21,11 +22,14 @@ export const DetailArtifactPopup: React.FC<{ title: string, description: string 
                 </button>
 
             </DialogTrigger>
-            <DialogContent className="w-full p-10 backdrop-blur-xs" closeIcon={<XIcon className="text-white" />}>
+            <DialogContent className="w-full p-10 max-h-[85vh] overflow-auto backdrop-blur-xs" closeIcon={<XIcon className="text-white" />}>
                 <DialogHeader>
                     <DialogTitle className="text-white text-center text-2xl">{title || ""}</DialogTitle>
+                    <DialogDescription className="sr-only">
+                        Detailed information about {title}
+                    </DialogDescription>
                 </DialogHeader>
-                <div className="text-white text-p1 leading-6 text-justify">{description || ""}</div>
+                <div className="flex max-h-[50vh] overflow-auto text-white text-p1 leading-6 text-justify">{description || ""}</div>
                 <TextToSpeech
                     text={description || ""}
                     autoPlay={false}

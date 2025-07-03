@@ -44,18 +44,21 @@ export const ReviewTab: FC<ReviewTabProps> = ({ content }) => {
 
     return (
         <>
-            <div className="flex gap-5 items-center pb-8 border-b border-gray-300">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-5 items-start sm:items-center pb-4 sm:pb-6 md:pb-8 border-b border-gray-300">
                 <Label htmlFor="sortby">Sort by:</Label>
-                {tabs.map((tab) => (
-                    <Button
-                        key={tab.id}
-                        type="button"
-                        onClick={() => switchTab(tab.id)}
-                        variant={activeTab === tab.id ? "default" : "ghost"}
-                    >
-                        {tab.label}
-                    </Button>
-                ))}
+                <div className="flex flex-wrap gap-2 sm:gap-3 w-full sm:w-auto">
+                    {tabs.map((tab) => (
+                        <Button
+                            key={tab.id}
+                            type="button"
+                            onClick={() => switchTab(tab.id)}
+                            variant={activeTab === tab.id ? "default" : "ghost"}
+                            className="flex-1 sm:flex-none min-w-0 sm:min-w-fit"
+                        >
+                            {tab.label}
+                        </Button>
+                    ))}
+                </div>
             </div>
 
             {/* Render passed-in tab content */}

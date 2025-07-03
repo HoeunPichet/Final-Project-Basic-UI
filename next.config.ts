@@ -28,6 +28,21 @@ const nextConfig: NextConfig = {
             bodySizeLimit: "200mb",
         },
     },
+    reactStrictMode: true,
+    trailingSlash: false,
+    async headers() {
+        return [
+            {
+                source: "/:path*",
+                headers: [
+                    {
+                        key: "X-Forwarded-Proto",
+                        value: "https",
+                    },
+                ],
+            },
+        ];
+    },
 };
 
 export default withNextIntl(nextConfig);

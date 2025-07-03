@@ -4,6 +4,7 @@ import {
     Dialog,
     DialogClose,
     DialogContent,
+    DialogDescription,
     DialogFooter,
     DialogHeader,
     DialogTitle,
@@ -33,7 +34,7 @@ export const EditZoneInformation: React.FC<{ zoneId: string, payload: ZoneProps 
     const [open, setOpen] = useState<boolean>(false);
     const [defaultImage, setDefaultImage] = useState<{ url: string }[]>(payload?.pictureLink ? [{ url: payload.pictureLink }] : []);
     const uploadImage = payload?.pictureLink || "";
-
+    
     const {
         register,
         handleSubmit,
@@ -73,12 +74,11 @@ export const EditZoneInformation: React.FC<{ zoneId: string, payload: ZoneProps 
             if (imageLink?.payload?.fileUrl) {
                 await deleteFile(uploadImage || "");
             }
-
             toast.success("Zone updated successfully!");
             router.refresh();
             setOpen(false);
         } else {
-            toast.error(response?.errors?.message || "Failed to update zone.");
+            toast.error(response?.errors?.message ||  response?.errors?.landscapeLink && "Not accpect for this .webp"||"Failed to update zone." );
         }
         setIsSubmit(false);
     }
@@ -117,6 +117,9 @@ export const EditZoneInformation: React.FC<{ zoneId: string, payload: ZoneProps 
             >
                 <DialogHeader>
                     <DialogTitle className="text-grey-900 pb-3 border-b-1 border-grey-200">Edit Zone Information</DialogTitle>
+                    <DialogDescription className="sr-only">
+                        Edit zone information form
+                    </DialogDescription>
                 </DialogHeader >
                 <form onSubmit={handleSubmit(submitZone)} encType="multipart/form-data" className="grid gap-5 grid-cols-2 content-start">
                     <div className="flex flex-col gap-2" >

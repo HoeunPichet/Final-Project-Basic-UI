@@ -22,13 +22,15 @@ export default async function BookingHistoryContainer({ searchParams }: PageProp
     const page = resolvedSearchParams?.page || '1';
     const sort  = resolvedSearchParams?.sort || "";
     const search = resolvedSearchParams?.search || "";
-    const response = await apiRequest<ApiResponse<BookingResponseProps>>(`/bookings/filter?search=${search}&bookingType=${sort}&page=${page}&size=10`);
+    const startDate = resolvedSearchParams?.startDate || "";
+    const endDate = resolvedSearchParams?.endDate || "";
+    const response = await apiRequest<ApiResponse<BookingResponseProps>>(`/bookings/filter?search=${search}&bookingType=${sort}&page=${page}&size=10&startDate=${startDate}&endDate=${endDate}`);
     // ... build query params
     console.log("response Booking" ,response)
 
     const bookingHistory: BookingHistoryProps[] = response?.payload?.items ?? [];
     const paging = response?.payload?.pagination;
-
+    
     if (bookingHistory.length === 0) {
         return (
             <div className="text-center py-8">

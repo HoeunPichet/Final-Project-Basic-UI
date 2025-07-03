@@ -43,3 +43,9 @@ export type AddArtifactProps = {
     description?: string | null;
     thirdDModelLink?: string | null;
 };
+
+
+export type ArtifactZoneProps = {
+    zones?: number;
+    artifacts?: number;
+};

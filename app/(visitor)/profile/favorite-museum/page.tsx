@@ -35,7 +35,7 @@ export default async function FavoriteMuseumPage({ searchParams }: PageProps) {
             <FavoriteMuseum items={museums} />
 
             {/* Show pagination only if there are items and pagination data */}
-            <div className="grid justify-center">
+            <div className="grid justify-center mt-7">
                 {museums.length > 0 ? (
                     <Pagination paging={paging} scroll={false} />
                 ) : museums.length === 0 ? (

@@ -36,9 +36,6 @@
      "aboutUs": "About us",
      "faq": "FAQ",
      "readmore":"Read more"
-
-
-
   },
   "museumPage":{
    "museumNearyou":{
@@ -140,7 +137,7 @@
       "questions":{
          "title":"Frequently Asked Questions"
       },
-      "qcm":"Find answers to the most common questions about visiting the museum, exhibits, and collections. Planning a visit and can’t find what you’re looking for? Our visitor services team is here to help.",
+      "qcm":"Find answers to the most common questions about visiting the museum, exhibits, and collections. Planning a visit and can't find what you're looking for? Our visitor services team is here to help.",
        "q1": {
       "question": "What is a digital museum?",
       "answer": "A digital museum is a virtual space that provides online access to digitized collections, exhibits, and educational resources, allowing users to explore cultural and historical artifacts remotely."
@@ -184,8 +181,130 @@
    },
    "loginPage":{
          "welcome":"Welcome to SelaMonty!",
-         "login":"Login"
+         "login":"Login",
+         "login1":"Login",
+         "email":"Email Address",
+         "password":"Password",
+         "forgot":"Forgot password?",
+         "register":"Don't have an account?",
+         "register1":"Register",
+         "continue":"Or continue with",
+         "continue1":"Continue With Google",
+         "placeEmail":"Email...",
+         "placePass":"Enter password",
+          "emailRequired": "Email is required",
+          "emailInvalid": "Invalid email address",
+          "passwordRequired": "Password is required",
+          "passwordMinLength": "Password must have at least 8 characters",
+          "passwordMaxLength": "Password cannot exceed 20 characters",
+          "passwordComplexity": "Password must contain at least one lowercase letter, one uppercase letter, one number, and one special character"
+        
 
-      }
+         
+   },
+   "forgotPage":{
+    "back":"Back login",
+    "forgotPass":"Forgot your password?",
+    "help":"Don't worry, happens to all of us.",
+    "help1":"Enter your email below to recover your password",
+    "email":"Email Address",
+    "submit":"Submit",
+    "continue":"Or continue with",
+    "placeholder":"Email...",
+    "emailRequired":"Email is required",
+    "emailInvalid":"Invalid email address",
+    "loading":"Submiting..."
+   },
+   "rolePage":{
+    "pick":" Pick Your Role to Start",
+    "visitor":"Visitor",
+    "owner":"Museum owner",
+    "explore":"Explore new things",
+    "museumOwner":"Control your museum",
+    "next":"Next",
+    "required":"Please select a role to continue"
+   },
+   "registerPage":{
+    "title":" Registration",
+    "details":" Enter your details to register",
+    "fname":"Full Name",
+    "email":"Email Address",
+    "pass": "Password",
+    "already":"Already have an account?",
+    "login":" Login",
+    "continue":"Or continue with",
+    "inputFname":"Full Name",
+    "inputEmail":"Email Address",
+    "inputPass":"Enter password",
+     "fullNameRequired": "Full name is required",
+    "fullNameMaxLength": "Full name must be less than 50 characters",
+    "emailRequired": "Email is required",
+    "emailInvalid": "Invalid email address",
+    "passwordEmpty": "Password cannot be empty",
+    "passwordMinLength": "Password must have at least 8 characters",
+    "passwordMaxLength": "Password cannot exceed 20 characters",
+    "passwordComplexity": "Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character"
+   },
+   "loginMuseumDetailPage":{
+    "title":"Museum Details",
+    "subtitle":" Enter your personal details to register",
+    "label1":" Museum Name",
+    "placeholder1":"Museum Name",
+    "label2":" Email Address",
+    "placeholder2":"Email Address",
+    "label3":" Password",
+    "placeholder3":"Enter password",
+    "next":"Next",
+    "already":"Already have an account?",
+    "login":"Login",
+    "continue":"  Or continue with",
+    "museumNameRequired": "Museum name is required",
+    "museumNameMinLength":"Museum name must be at least 2 characters",
+    "museumNameMaxLength":"Museum name cannot exceed 100 characters",
+    "emailRequired": "Email is required",
+    "emailInvalid": "Invalid email address",
+    "passwordRequired":"Password is required",
+    "passwordMinLength":"Password must have at least 8 characters",
+    "passwordMaxLength":"Password cannot exceed 20 characters",
+    "passwordComplexity":" Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character"
+   
+   },
+   "googleSignin":{
+    "title":"Sign in with Google"
+   },
+   "permissionPopup":{
+    "title":"Login Required",
+    "description":"Please log in to access this feature and book your tickets",
+    "contentDescription":"To book tickets and access exclusive features, you need to be logged in to your account.",
+    "loginButton":"Login to Continue",
+    "registerButton":"Create New Account",
+    "additionalInfo":"Do not have an account? Registration is free and takes only a few minutes."
+   },
+   "otpPage":{
+    "forgot":"Enter verification code",
+    "message":" We have sent you an email. Please check your inbox and complete the OTP verification.",
+    "alert":"The OTP has expired. Please request a new one.",
+    "verify":"Verify",
+    "resend":"Resend OTP",
+    "required":"OTP is required"
+   },
+   "newPasswordPage":{
+    "back":" Back to login",
+    "newPass":"New Password",
+    "message":"Please enter your new password below",
+    "label1":"Password",
+    "placeholder1":"Enter password",
+    "label2":" Confirm Password",
+    "placeholder2":"Confirm password",
+    "submit":"Submit",
+    "passwordMinLength":"Password must have at least 8 characters",
+    "passwordMaxLength":"Password cannot exceed 20 characters",
+    "passwordsDontMatch":"Passwords don't match",
+    "confirmPassword":"confirmPassword"
+   },
+   "navButtons":{
+    "signUp":"Sign Up",
+    "login":"Login"
    }
+}
   

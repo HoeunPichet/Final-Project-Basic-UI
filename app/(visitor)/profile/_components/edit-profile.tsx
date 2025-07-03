@@ -7,10 +7,7 @@ import { toast } from "sonner";
 
 export const EditProfileForm = async () => {
     const session = await auth();
-    console.log("Session data:", session);
-
     const userEmail = session?.user?.email || "";
-
     try {
         // Fetch user profile data from your API endpoint
         // eslint-disable-next-line @typescript-eslint/no-explicit-any

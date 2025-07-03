@@ -5,44 +5,61 @@ import {
     Dialog,
     DialogClose,
     DialogContent,
+    DialogDescription,
     DialogFooter,
     DialogHeader,
     DialogTitle,
     DialogTrigger,
 } from "@/components/ui/dialog"
 import { LogoutCurve } from "iconsax-reactjs"
-export function Logout() {
 
-  const handleLogout = async () => {
-    await signOut({ 
-        callbackUrl: '/',
-        redirect: true 
-      })
-  };
+export function Logout({ isButton = false }: { isButton?: boolean }) {
+
+    const handleLogout = async () => {
+        await signOut({
+            callbackUrl: '/login',
+            redirect: true
+        })
+    };
+
     return (
         <Dialog>
             <DialogTrigger asChild >
-
-                <div className="flex items-center gap-2 px-6 py-2 cursor-pointer hover:bg-grey-50 rounded-md">
-                    <LogoutCurve size={24} color="#B50000" />
-                    <span className="text-p2 text-primary-700">Logout</span>
-                </div>
+                {isButton ? (
+                    <Button size={"md"} variant={"outline"} className="w-full">
+                        <LogoutCurve size={24} className="mr-2" />
+                        Logout
+                    </Button>
+                ) : (
+                    <div className="flex items-center gap-2 px-6 py-2 cursor-pointer hover:bg-grey-50 rounded-md">
+                        <LogoutCurve size={24} color="#B50000" />
+                        <span className="text-p2 text-primary-700">Logout</span>
+                    </div>
+                )}
             </DialogTrigger>
             <DialogContent
-                className="sm:max-w-sm bg-white [&>button]:hidden"
+                className="sm:max-w-sm bg-white [&>button]:hidden z-999"
                 onPointerDownOutside={(e) => e.preventDefault()}
                 onEscapeKeyDown={(e) => e.preventDefault()}
             >
                 <DialogHeader>
-                    <DialogTitle className="text-grey-900 pb-3 text-center">Are you sure you want to log out ?</DialogTitle>
+                    <div className="flex items-center justify-center w-14 h-14 rounded-full bg-primary-700 mx-auto">
+                        <LogoutCurve size={24} className="[&>*]:stroke-2 [&>*]:stroke-white" />
+                    </div>
+                    <DialogTitle className="text-s1 text-center text-grey-900 py-3">Confirmation</DialogTitle>
+                    <DialogDescription className="text-p1 text-center text-grey-800">Are you sure you want to logout?</DialogDescription>
                 </DialogHeader>
 
-                <DialogFooter className="space-x-3 mt-3 mx-auto">
+                <DialogFooter className="flex gap-3 mt-3 mx-auto">
                     <DialogClose asChild>
-                        <Button size={"md"} variant={"outline"}>Cancel</Button>
+                        <Button size={"md"} variant={"outline"}>
+                            Cancel
+                        </Button>
                     </DialogClose>
                     <DialogClose asChild>
-                        <Button size={"md"} className="px-6" onClick={handleLogout}>Logout</Button>
+                        <Button size={"md"} className="px-6" onClick={handleLogout}>
+                            Logout
+                        </Button>
                     </DialogClose>
                 </DialogFooter>
             </DialogContent>

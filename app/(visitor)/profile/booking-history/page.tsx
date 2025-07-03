@@ -33,14 +33,14 @@ export default async function BookingHistorydPage({ searchParams }: PageProps) {
             <h1 className="text-s1 text-grey-900 border-b-1 border-b-grey-100 pb-5 mb-6">Booking History</h1>
             {/* Section date range picker */}
             <div className="flex justify-end mb-6">
-                <DatePickerWithRange className='max-w-90 w-full ' />
+                <DatePickerWithRange className='max-w-90 w-full' />
             </div>
             {/* Section search and filter */}
-            <div className="flex items-center justify-between lg:flex-row gap-5 mb-6">
-                {/* <div className="relative w-full max-w-90"> */}
+            <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 mb-6">
+                <div className="w-full lg:w-auto">
                     <Searching/>
-                {/* </div> */}
-                <div className="w-full max-w-90">
+                </div>
+                <div className="w-full lg:w-auto">
                     <SortTypeBooking/>
                 </div>
             </div>

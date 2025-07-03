@@ -242,7 +242,7 @@ export const MapPickerMuseumRegister: React.FC<MapPickerProps> = ({
         placesServiceRef.current.getPlacePredictions(
             {
                 input,
-                componentRestrictions: { country: 'kh' }, // Cambodia - change as needed
+                // componentRestrictions: { country: 'kh' }, 
                 types: ['establishment', 'geocode'], // Faster response with specific types
             },
             (predictions, status) => {

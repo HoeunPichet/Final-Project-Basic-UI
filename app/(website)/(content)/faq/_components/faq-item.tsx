@@ -44,11 +44,11 @@ export const FAQItem: React.FC<FAQItemProps> = ({ question, answer }) => {
     }
 
     return (
-        <div className="bg-white shadow-100 rounded-lg overflow-hidden">
+        <div className="bg-white shadow rounded-lg overflow-hidden">
             {/* Question (Heading) */}
             <button
                 type="button"
-                className="flex justify-between items-center w-full p-5 text-left focus:outline-none"
+                className={`flex justify-between items-center cursor-pointer w-full p-5 text-left focus:outline-none transition-all border-primary-700 hover:pl-8 ${isOpen ? "border-l-6" : "hover:border-l-6"}`}
                 onClick={toggleAnswer}
             >
                 <span className={`text-s1 transition-all ${isOpen ? "text-primary-700" : "text-grey-900"}`}>{question}</span>
@@ -56,7 +56,7 @@ export const FAQItem: React.FC<FAQItemProps> = ({ question, answer }) => {
             </button>
 
             {/* Answer (Content) */}
-            <div ref={contentRef} className="transition-all duration-500 overflow-hidden bg-grey-50 h-0">
+            <div ref={contentRef} className="transition-all duration-500 overflow-hidden bg-grey-50/50 h-0">
                 <p ref={textRef} className="text-p1 px-5 py-7 text-grey-800">{answer}</p>
             </div>
         </div>
