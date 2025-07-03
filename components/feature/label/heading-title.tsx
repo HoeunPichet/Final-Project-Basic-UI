@@ -31,20 +31,20 @@ const HeadingTitle: React.FC<HeadingTitleProps> = ({
     const locale = useLocale();
 
     return (
-        <h1 className={`
-            text-lg 
-            sm:text-xl 
-            md:text-2xl 
-            lg:text-h1 
-            font-bold 
-            leading-tight 
-            sm:leading-snug 
-            md:leading-normal 
+        <h2 className={`
+            text-lg
+            sm:text-xl
+            md:text-2xl
+            lg:text-h1
+            font-bold
+            leading-tight
+            sm:leading-snug
+            md:leading-normal
             lg:leading-[2.125rem]
             tracking-tight
             sm:tracking-normal
             lg:tracking-normal
-            px-2 
+            px-2
             sm:px-0
             lg:px-0
             ${className}
@@ -73,7 +73,7 @@ const HeadingTitle: React.FC<HeadingTitleProps> = ({
                     <span className="text-grey-900 break-words lg:break-normal">{displayTitle}</span>
                 </>
             )}
-        </h1>
+        </h2>
     );
 };
 

@@ -10,8 +10,7 @@ import GlobalNotificationPermission from "@/components/feature/onesignal/global-
 
 const siteUrl = new URL(process.env.SITE_URL || "http://localhost:3000");
 const siteName = "SelaMonty";
-const siteDescription =
-    "Experience art, science and artifacts from around the world in our interactive digital museum. Explore 3D artifacts, virtual tours, and curated collections from Cambodia and beyond.";
+const siteDescription = "Experience art, science and artifacts from around the world in our interactive digital museum.";
 
 // Define default metadata that applies to all pages
 export const metadata: Metadata = {
