@@ -2,7 +2,6 @@ import Innercard from '@/components/feature/card/inner-card';
 import Maincard from '@/components/feature/card/main-card';
 import { Breadcrumb } from '@/components/layout/breadcrumb'
 import { Call, Category2, I3Dcube, Layer, Location, Message } from 'iconsax-reactjs';
-import Image from 'next/image';
 import React from 'react'
 import { UploadBanner } from './_components/upload-banner';
 import { EditMuseum } from './_components/edit-museum';
@@ -78,8 +77,10 @@ export default async function MuseumPage() {
                     </div>
                     <div className="absolute left-5 -bottom-5 z-20">
                         <div className="relative group">
-                            <SmartImage src={profile?.logoLink || ""} className="rounded-full w-36 h-36 object-cover" width={200}
-                                height={200} alt="Museum Banner" />
+                            <div className="w-36 h-36">
+                                <SmartImage src={profile?.logoLink || ""} fallbackSrc="/profile/default.jpg" className="rounded-full border w-full h-full object-cover" width={200}
+                                    height={200} alt="Museum Banner" />
+                            </div>
                             <div className="p-2 w-fit rounded-full absolute bottom-3 right-0">
                                 <UploadLogo logoLink={profile?.logoLink || ""} />
                             </div>
@@ -96,7 +97,15 @@ export default async function MuseumPage() {
                     <div className="absolute right-5 bottom-5 z-10">
                         <UploadBanner bannerLink={profile?.bannerLink || ""} />
                     </div>
-                    <SmartImage src={profile?.bannerLink || ""} className="w-full rounded-md h-62 object-center object-cover" width={1440} height={400} alt="Museum Banner" />
+                    <div className="w-full h-62">
+                        <SmartImage
+                            src={profile?.bannerLink || ""}
+                            fallbackSrc={`https://placehold.co/500x500/f3f3f3/a1a1a1?text=${profile?.name || ""}`}
+                            className="w-full rounded-md h-full object-center object-cover"
+                            width={1440}
+                            height={400}
+                            alt="Museum Banner" />
+                    </div>
                 </div>
 
                 <div className="grid grid-cols-5 w-full gap-7 content-start">
@@ -146,12 +155,20 @@ export default async function MuseumPage() {
                         {/* Upload Landscape */}
                         <Innercard className="gap-5">
                             <h5 className="text-s1 text-grey-900">Upload Landscape</h5>
-                            <div className="px-3 py-3 rounded-md border border-grey-400 grid grid-cols-3 lg:max-w-full lg:grid-cols-4 gap-2 w-full">
+                            <div className="px-3 py-3 rounded-md border border-grey-200 grid grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-2 w-full">
                                 {
-                                    profile?.landscapeLink?.images?.map(e => (
-                                        <Image key={e} alt={"Museum"} className='w-55 h-50 object-cover rounded-md border-1 border-grey-100' src={e} width={900} height={900} />
+                                    profile?.landscapeLink?.images?.map((e, i) => (
+                                        <div key={i} className="w-full h-50">
+                                            <SmartImage src={e} alt={"Museum"} className="w-full h-full object-cover rounded-md border-1 border-grey-100" width={900} height={900} />
+                                        </div>
 
                                     ))
+                                }
+                                {!profile?.landscapeLink?.images || profile?.landscapeLink?.images?.length == 0 &&
+                                    <div className="col-span-full flex flex-col items-center justify-center p-5">
+                                        <h5 className="text-s2 font-medium text-grey-800 mb-2">No landscape</h5>
+                                        <p className="text-grey-500">Please add landscape to enhance your musuem</p>
+                                    </div>
                                 }
                             </div>
                             <div className="flex w-full justify-end">
