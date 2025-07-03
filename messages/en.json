@@ -275,7 +275,9 @@
     "enterDetails":"Enter your details to register",
     "logo":"Museum Logo",
     "museumDescription":"Museum Description",
-    "placeholder":"Description..."
+    "placeholder":"Description...",
+    "button":"Register Museum",
+    "loading":"Registering..."
    
    },
    "googleSignin":{
@@ -321,7 +323,9 @@
     "save":"Save",
     "placeholder":"Click to select location",
     "selectLocation":"Choose Location",
-    "mapHolder":"Enter your location or use current location"
+    "mapHolder":"Enter your location or use current location",
+    "images":"Please select a valid image file",
+    "validLocation":"Please select a valid location"
    }
 }
   

@@ -363,7 +363,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                             <p className="text-red-500 text-sm">
                                 {typeof step2Form.formState.errors.museumImage?.message === "string"
                                     ? step2Form.formState.errors.museumImage.message
-                                    : "Please select a valid image file"}
+                                    : `${t("images")}`}
                             </p>
                         )}
                     </div>
@@ -378,7 +378,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                             <p className="text-red-500 text-sm">
                                 {step2Form.formState.errors.location.message ||
                                     step2Form.formState.errors.location.address?.message ||
-                                    "Please select a valid location"}
+                                    `${t("validLocation")}`}
                             </p>
                         )}
                     </div>
@@ -407,7 +407,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                         className="w-full"
                         disabled={!step2Form.formState.isValid || isPending}
                     >
-                        <span>{isPending ? <LoadingForm title="Registering..." /> : "Register Museum"}</span>
+                        <span>{isPending ? <LoadingForm title={t("loading")} /> : `${t("button")}`}</span>
                     </Button>
                 </fieldset>
             </form>

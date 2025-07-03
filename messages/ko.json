@@ -266,7 +266,9 @@
     "enterDetails":"등록을 위해 세부 정보를 입력하세요",
     "logo":"박물관 로고",
     "museumDescription":"박물관 설명",
-    "placeholder": "설명..."
+    "placeholder": "설명...",
+    "button": "박물관 등록",
+    "loading":"등록 중..."
   },
   "googleSignin": {
     "title": "Google로 로그인"
@@ -310,7 +312,9 @@
     "cancel": "취소",
     "save": "저장",
     "selectLocation":"위치 선택",
-    "mapHolder":"위치를 입력하거나 현재 위치를 사용하세요"
-
+    "mapHolder":"위치를 입력하거나 현재 위치를 사용하세요",
+    "images": "유효한 이미지 파일을 선택해 주세요",
+    "validLocation": "유효한 위치를 선택해 주세요",
+    "placeholder":"위치를 선택하려면 클릭하세요"
 }
 }
