@@ -320,7 +320,8 @@
     "cancel":"Cancel",
     "save":"Save",
     "placeholder":"Click to select location",
-    "selectLocation":"Choose Location"
+    "selectLocation":"Choose Location",
+    "mapHolder":"Enter your location or use current location"
    }
 }
   

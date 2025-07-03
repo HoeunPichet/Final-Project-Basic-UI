@@ -309,7 +309,8 @@
     "label": "박물관 위치",
     "cancel": "취소",
     "save": "저장",
-    "selectLocation":"위치 선택"
+    "selectLocation":"위치 선택",
+    "mapHolder":"위치를 입력하거나 현재 위치를 사용하세요"
 
 }
 }
