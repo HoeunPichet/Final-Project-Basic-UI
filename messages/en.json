@@ -222,7 +222,8 @@
     "explore":"Explore new things",
     "museumOwner":"Control your museum",
     "next":"Next",
-    "required":"Please select a role to continue"
+    "required":"Please select a role to continue",
+    "nexting":"Nexting..."
    },
    "registerPage":{
     "title":" Registration",

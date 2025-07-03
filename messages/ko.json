@@ -213,7 +213,8 @@
     "explore": "새로운 것들 탐험하기",
     "museumOwner": "박물관 관리하기",
     "next": "다음",
-    "required":"계속하려면 역할을 선택하세요"
+    "required":"계속하려면 역할을 선택하세요",
+    "nexting":"처리 중..."
   },
   "registerPage": {
     "title": " 회원가입",
