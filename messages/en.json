@@ -212,7 +212,8 @@
     "continue":"Or continue with",
     "placeholder":"Email...",
     "emailRequired":"Email is required",
-    "emailInvalid":"Invalid email address"
+    "emailInvalid":"Invalid email address",
+    "loading":"Submiting..."
    },
    "rolePage":{
     "pick":" Pick Your Role to Start",
