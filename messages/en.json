@@ -197,7 +197,8 @@
           "passwordRequired": "Password is required",
           "passwordMinLength": "Password must have at least 8 characters",
           "passwordMaxLength": "Password cannot exceed 20 characters",
-          "passwordComplexity": "Password must contain at least one lowercase letter, one uppercase letter, one number, and one special character"
+          "passwordComplexity": "Password must contain at least one lowercase letter, one uppercase letter, one number, and one special character",
+          "loading":"Logining..."
         
 
          
@@ -237,7 +238,8 @@
     "inputFname":"Full Name",
     "inputEmail":"Email Address",
     "inputPass":"Enter password",
-     "fullNameRequired": "Full name is required",
+    "loading": "Registering...",
+    "fullNameRequired": "Full name is required",
     "fullNameMaxLength": "Full name must be less than 50 characters",
     "emailRequired": "Email is required",
     "emailInvalid": "Invalid email address",
