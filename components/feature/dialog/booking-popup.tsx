@@ -3,6 +3,7 @@
 import { authWebillAction } from "@/action/webill/auth-webill-action";
 import { webillAction } from "@/action/webill/booking-payment-action";
 import BookingTicket from "@/app/(website)/(content)/booking/_components/booking-ticket";
+
 import { Button } from "@/components/ui/button";
 import {
     Dialog,
@@ -55,7 +56,7 @@ export const BookingPopupClient: FC<BookingPopupClientProps> = ({
                 client_secret: result?.payload?.clientSecret
             });
         
-            const accessToken = tokenWebill?.data?.access_token || "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJidW5hdGhwaGVuZzRAZ21haWwuY29tIiwidXNlcklkIjoiZWZjNTYyYzQtOWVkYi00NmI3LWJmMmYtZDgxYjQ5NGYxNzIzIiwicm9sZXMiOlsiUk9MRV9WSVNJVE9SIl0sImlhdCI6MTc1MTQyMDIxMiwiZXhwIjoxNzUxNTA2NjEyfQ.Ij2Aith6BrakRnaLc-WyTvfVrb6TKF2F5bAD1QWMsP0";
+            const accessToken = tokenWebill?.data?.access_token || "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJidW5hdGhwaGVuZzQ1QGdtYWlsLmNvbSIsInVzZXJJZCI6ImEyYTgyMTA3LWEyMzItNDA2Mi1iYzRlLTk0MDI0ZjZkZTU5ZCIsInJvbGVzIjpbIlJPTEVfTVVTRVVNX09XTkVSIl0sImlhdCI6MTc1MTU5NTU0NiwiZXhwIjoxNzUxNjgxOTQ2fQ.8vK0dJddZqzoAaOh_SZckZTrRxO8ebSGhVdDQz203g4";
             if (accessToken) {
                 setToken(accessToken);
             } else {
@@ -76,47 +77,55 @@ export const BookingPopupClient: FC<BookingPopupClientProps> = ({
                 {triggerButton}
             </DialogTrigger>
             <DialogContent
-                className="max-w-[800px] sm:max-h-[100vh] overflow-auto hidden-scroll bg-white"
+                className="w-[95vw] max-w-[800px] h-[90vh] max-h-[800px] sm:h-auto sm:max-h-[90vh] overflow-auto hidden-scroll bg-white mx-auto my-4 sm:my-8 p-4 sm:p-6"
                 onPointerDownOutside={(e) => e.preventDefault()}
                 onEscapeKeyDown={(e) => e.preventDefault()}
             >
-                <DialogHeader>
-                    <DialogTitle className="text-h5 flex items-center gap-2">
+                <DialogHeader className="mb-4 sm:mb-6">
+                    <DialogTitle className="text-lg sm:text-xl md:text-2xl flex items-center gap-2 break-words">
                         {dialogHeader}
                     </DialogTitle>
                 </DialogHeader>
                 {isLoading ? (
-                    <div className="flex flex-col justify-center items-center p-20 gap-3">
-                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-grey-800"></div>
-                        <p className="text-grey-800">Checking...</p>
+                    <div className="flex flex-col justify-center items-center p-8 sm:p-12 md:p-20 gap-3 min-h-[200px] sm:min-h-[300px]">
+                        <div className="animate-spin rounded-full h-6 w-6 sm:h-8 sm:w-8 border-b-2 border-grey-800"></div>
+                        <p className="text-sm sm:text-base text-grey-800">Checking...</p>
                     </div>
                 ) : token ? (
-                    <BookingTicket
-                        onClose={handleCloseDialog}
-                        museumId={museumId}
-                        Foreigner={Foreigner}
-                        Local={Local}
-                        token={token}
-                    />
+                    <div className="h-full overflow-auto">
+                        <BookingTicket
+                            onClose={handleCloseDialog}
+                            museumId={museumId}
+                            Foreigner={Foreigner}
+                            Local={Local}
+                            token={token}
+                        />
+                    </div>
                 ) : (
-                    <div className="flex justify-center items-center p-8">
+                    <div className="flex justify-center items-center  sm:p-6 md:p-6 min-h-[200px] sm:min-h-[300px]">
                         {/* Modal Content */}
-                        <div className="text-center space-y-4">
-                            <div className="flex justify-center mb-4">
-                                <AlertCircle size={64} className="text-yellow" />
+                        <div className="text-center space-y-3 sm:space-y-4 w-full max-w-md">
+                            <div className="flex justify-center mb-3 sm:mb-4">
+                                <AlertCircle size={48} className="sm:w-16 sm:h-16 text-yellow" />
                             </div>
 
-                            <h2 className="text-2xl font-bold text-grey-900">
+                            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-grey-900 px-2">
                                 Booking Unavailable
                             </h2>
 
-                            <p className="text-grey-600">
+                            <p className="text-sm sm:text-base text-grey-600 px-2 leading-relaxed">
                                 We apologize, but ticket booking is not currently available.
                                 Please check back later or contact the museum directly for more information.
                             </p>
 
-                            <div className="flex justify-center space-x-4 pt-4">
-                                <Button size={"md"} onClick={() => setOpen(false)}>Understood</Button>
+                            <div className="flex justify-center space-x-3 sm:space-x-4 pt-3 sm:pt-4">
+                                <Button 
+                                    size={"sm"} 
+                                    className="px-4 sm:px-6 py-2 sm:py-3 text-sm sm:text-base"
+                                    onClick={() => setOpen(false)}
+                                >
+                                    Understood
+                                </Button>
                             </div>
                         </div>
                     </div>
