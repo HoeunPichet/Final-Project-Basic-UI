@@ -445,12 +445,10 @@ export default async function RootLayout({
                     rel="preconnect"
                     href="https://www.googletagmanager.com"
                 />
-
                 <meta
                     name="google-site-verification"
                     content={process.env.GOOGLE_VERIFICATION_CODE ?? ""}
                 />
-
                 {/* DNS prefetch for additional performance */}
                 <link
                     rel="dns-prefetch"
@@ -461,7 +459,6 @@ export default async function RootLayout({
                     href="https://www.googletagmanager.com"
                 />
                 <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-
                 {/* Resource hints for critical resources */}
                 <link
                     rel="preload"
@@ -475,7 +472,6 @@ export default async function RootLayout({
                     as="image"
                     type="image/jpeg"
                 />
-
                 {/* OneSignal SDK with improved loading */}
                 <script
                     src="https://cdn.onesignal.com/sdks/OneSignalSDK.js"
@@ -484,7 +480,6 @@ export default async function RootLayout({
                     data-init="false"
                     data-auto-init="false"
                 />
-
                 {/* Enhanced structured data with proper schema */}
                 <script
                     type="application/ld+json"
@@ -492,7 +487,6 @@ export default async function RootLayout({
                         __html: JSON.stringify(structuredData),
                     }}
                 />
-
                 {/* Separate breadcrumb structured data */}
                 <script
                     type="application/ld+json"
@@ -500,7 +494,6 @@ export default async function RootLayout({
                         __html: JSON.stringify(breadcrumbData),
                     }}
                 />
-
                 {/* Additional meta tags for better SEO and performance */}
                 <meta
                     name="robots"
@@ -525,16 +518,14 @@ export default async function RootLayout({
                     name="DC.description"
                     content="Interactive digital museum showcasing art, science and historical artifacts"
                 />
-
                 {/* Security headers */}
                 <meta httpEquiv="X-Content-Type-Options" content="nosniff" />
-                <meta httpEquiv="X-Frame-Options" content="SAMEORIGIN" /> {/* Changed to SAMEORIGIN for flexibility */}
+                <meta httpEquiv="X-Frame-Options" content="SAMEORIGIN" />
                 <meta httpEquiv="X-XSS-Protection" content="1; mode=block" />
                 <meta
                     httpEquiv="Referrer-Policy"
                     content="origin-when-cross-origin"
                 />
-
                 {/* Performance and accessibility */}
                 <meta
                     name="viewport"
@@ -550,7 +541,6 @@ export default async function RootLayout({
                     content="#0d1117"
                     media="(prefers-color-scheme: dark)"
                 />
-
                 {/* PWA specific */}
                 <meta name="apple-mobile-web-app-capable" content="yes" />
                 <meta
@@ -560,7 +550,6 @@ export default async function RootLayout({
                 <meta name="apple-mobile-web-app-title" content={siteName} />
                 <meta name="mobile-web-app-capable" content="yes" />
                 <meta name="application-name" content={siteName} />
-
                 {/* Social media optimization */}
                 <meta property="og:site_name" content={siteName} />
                 <meta
@@ -569,14 +558,12 @@ export default async function RootLayout({
                 />
                 <meta name="twitter:site" content="@btbteam" />
                 <meta name="twitter:creator" content="@btbteam" />
-
                 {/* Additional meta tags for Telegram */}
                 <meta property="og:image" content="/logo.png" />
                 <meta property="og:image:width" content="600" />
                 <meta property="og:image:height" content="310" />
                 <meta property="og:image:type" content="image/png" />
                 <meta name="telegram:card" content="summary_large_image" />
-
                 {/* Additional SEO */}
                 <meta name="author" content="BTB Class Team" />
                 <meta
@@ -587,9 +574,7 @@ export default async function RootLayout({
                 <meta name="target" content="all" />
                 <meta name="HandheldFriendly" content="true" />
                 <meta name="MobileOptimized" content="width" />
-
                 <link rel="icon" href="/logo.png" type="image/png" />
-
                 {/* Microsoft Clarity tracking script */}
                 <script
                     dangerouslySetInnerHTML={{
