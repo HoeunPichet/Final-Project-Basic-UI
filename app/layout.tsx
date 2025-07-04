@@ -8,7 +8,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 import GlobalNotificationPermission from "@/components/feature/onesignal/global-notification-permission";
 
-const siteUrl = new URL(process.env.SITE_URL || "http://localhost:3000");
+const siteUrl = new URL(process.env.SITE_URL ?? "http://localhost:3000");
 const siteName = "SelaMonty";
 const siteDescription = "Experience art, science and artifacts from around the world in our interactive digital museum.";
 
@@ -78,9 +78,9 @@ export const metadata: Metadata = {
 
     // Verification with search engines
     verification: {
-        google: process.env.GOOGLE_VERIFICATION_CODE!,
+        google: process.env.GOOGLE_VERIFICATION_CODE ?? "",
         other: {
-            "msvalidate.01": process.env.MS_VERIFICATION_CODE!,
+            "msvalidate.01": process.env.MS_VERIFICATION_CODE ?? "",
         },
     },
 
@@ -193,7 +193,7 @@ export const metadata: Metadata = {
         "mobile-web-app-capable": "yes",
         "msapplication-TileImage": "/logo.png",
         "msapplication-config": "/browserconfig.xml",
-        "theme-color": "#ffff00",
+        "theme-color": "#ffffff", // Changed to white for better default
     },
 };
 
@@ -216,13 +216,15 @@ function getFontClassName(locale: string): string {
         case "km":
         case "kh":
             return kantumruyPro.className;
+        case "ko":
+            return satoshi.className; // Added fallback for Korean
         case "en":
         default:
             return satoshi.className;
     }
 }
 
-// FIXED: Enhanced structured data with proper Product schema
+// Enhanced structured data with proper Museum schema
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 function generateStructuredData(locale: string) {
     const baseUrl = siteUrl.toString();
@@ -262,9 +264,6 @@ function generateStructuredData(locale: string) {
                     availableLanguage: ["English", "Khmer", "Korean"],
                     url: `${baseUrl}/about-us`,
                 },
-                // FIXED: Removed problematic hasOfferCatalog with Product items
-                // Museums don't typically sell products, so we use different schema
-                hasMap: false,
                 isAccessibleForFree: true,
                 openingHours: "24/7",
                 audience: {
@@ -278,7 +277,6 @@ function generateStructuredData(locale: string) {
                 ],
                 inLanguage: ["en", "km", "ko"],
                 sameAs: ["https://facebook.com/selamonty"],
-                // FIXED: Use Service instead of Product for museum offerings
                 makesOffer: [
                     {
                         "@type": "Offer",
@@ -375,7 +373,7 @@ function generateStructuredData(locale: string) {
     };
 }
 
-// FIXED: Corrected breadcrumb structure
+// Corrected breadcrumb structure
 function generateBreadcrumbData() {
     const baseUrl = siteUrl.toString();
 
@@ -450,7 +448,7 @@ export default async function RootLayout({
 
                 <meta
                     name="google-site-verification"
-                    content={process.env.GOOGLE_VERIFICATION_CODE}
+                    content={process.env.GOOGLE_VERIFICATION_CODE ?? ""}
                 />
 
                 {/* DNS prefetch for additional performance */}
@@ -487,7 +485,7 @@ export default async function RootLayout({
                     data-auto-init="false"
                 />
 
-                {/* FIXED: Enhanced structured data with proper schema */}
+                {/* Enhanced structured data with proper schema */}
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{
@@ -495,7 +493,7 @@ export default async function RootLayout({
                     }}
                 />
 
-                {/* FIXED: Separate breadcrumb structured data */}
+                {/* Separate breadcrumb structured data */}
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{
@@ -530,7 +528,7 @@ export default async function RootLayout({
 
                 {/* Security headers */}
                 <meta httpEquiv="X-Content-Type-Options" content="nosniff" />
-                <meta httpEquiv="X-Frame-Options" content="DENY" />
+                <meta httpEquiv="X-Frame-Options" content="SAMEORIGIN" /> {/* Changed to SAMEORIGIN for flexibility */}
                 <meta httpEquiv="X-XSS-Protection" content="1; mode=block" />
                 <meta
                     httpEquiv="Referrer-Policy"
@@ -598,9 +596,9 @@ export default async function RootLayout({
                         __html: `
                             (function(c,l,a,r,i,t,y){
                                 c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/${process.env.NEXT_PUBLIC_CLARITY_ID}?ref=bwt";
+                                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/${process.env.NEXT_PUBLIC_CLARITY_ID ?? ""}?ref=bwt";
                                 y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-                            })(window, document, "clarity", "script", "${process.env.NEXT_PUBLIC_CLARITY_ID}");
+                            })(window, document, "clarity", "script");
                         `,
                     }}
                 />
@@ -621,7 +619,7 @@ export default async function RootLayout({
                     <NextIntlClientProvider messages={messages} locale={locale}>
                         <Providers>{children}</Providers>
                         <GlobalNotificationPermission
-                            appId={process.env.NEXT_PUBLIC_ONESIGNAL_APP_ID!}
+                            appId={process.env.NEXT_PUBLIC_ONESIGNAL_APP_ID ?? ""}
                             showForRoles={["ADMIN", "MUSEUM_OWNER", "VISITOR"]}
                             autoRequestDelay={3000}
                         />
