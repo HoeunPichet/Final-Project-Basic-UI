@@ -270,7 +270,7 @@
     "button":"ចុះឈ្មោះសារមន្ទីរ",
     "fileSizeError": "ទំហំឯកសារត្រូវតែតិចជាង ៥MB",
     "fileTypeError": "មានតែឯកសារ SVG, PNG, JPG ឬ GIF ប៉ុណ្ណោះដែលត្រូវបានអនុញ្ញាត",
-    "locationRequired": "ទីតាំងជាតម្រូវការ",
+    "locationRequired": "សូមដាក់ទីតាំង",
     "descriptionRequired": "ការពិពណ៌នាជាតម្រូវការ",
     "descriptionMinLength": "ការពិពណ៌នាត្រូវតែមានយ៉ាងហោចណាស់ ១០ តួអក្សរ",
     "descriptionMaxLength": "ការពិពណ៌នាមិនអាចលើសពី ៥០០ តួអក្សរ"
