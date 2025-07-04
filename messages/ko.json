@@ -260,15 +260,22 @@
     "passwordRequired": "비밀번호를 입력해주세요",
     "passwordMinLength": "비밀번호는 최소 8자 이상이어야 합니다",
     "passwordMaxLength": "비밀번호는 20자를 초과할 수 없습니다",
-     "passwordComplexity": "비밀번호는 대문자, 소문자, 숫자, 특수문자를 각각 최소 1개씩 포함해야 합니다",
-     "extraDetail":"박물관 추가 정보",
+    "passwordComplexity": "비밀번호는 대문자, 소문자, 숫자, 특수문자를 각각 최소 1개씩 포함해야 합니다",
+    "extraDetail":"박물관 추가 정보",
     "back":"뒤로",
     "enterDetails":"등록을 위해 세부 정보를 입력하세요",
     "logo":"박물관 로고",
     "museumDescription":"박물관 설명",
     "placeholder": "설명...",
     "button": "박물관 등록",
-    "loading":"등록 중..."
+    "loading":"등록 중...",
+    "fileSizeError": "파일 크기는 5MB 미만이어야 합니다",
+    "fileTypeError": "SVG, PNG, JPG 또는 GIF 파일만 허용됩니다",
+    "locationRequired": "위치는 필수입니다",
+    "descriptionRequired": "설명은 필수입니다",
+    "descriptionMinLength": "설명은 최소 10자 이상이어야 합니다",
+    "descriptionMaxLength": "설명은 500자를 초과할 수 없습니다"
+
   },
   "googleSignin": {
     "title": "Google로 로그인"

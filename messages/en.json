@@ -277,7 +277,13 @@
     "museumDescription":"Museum Description",
     "placeholder":"Description...",
     "button":"Register Museum",
-    "loading":"Registering..."
+    "loading":"Registering...",
+    "fileSizeError": "File size should be less than 5MB",
+    "fileTypeError": "Only SVG, PNG, JPG or GIF files are allowed",
+    "locationRequired":"Location is required",
+    "descriptionRequired":"Description is required",
+    "descriptionMinLength":"Description must be at least 10 characters",
+    "descriptionMaxLength":"Description cannot exceed 500 characters"
    
    },
    "googleSignin":{

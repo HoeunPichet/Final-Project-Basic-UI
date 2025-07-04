@@ -120,6 +120,35 @@ export const museumRegistrationStep1Schema = z.object({
     ),
 });
 
+//new function registration step 2 schema
+
+export const createMuseumRegistrationStep2Schema = (t: (key: string) => string) => {
+  return z.object({
+    museumImage: z
+      .any()
+      .optional()
+      .refine((files) => {
+        if (!files || files.length === 0) return true; // Optional field
+        return files[0]?.size <= 5000000; // 5MB limit
+      }, t("fileSizeError"))
+      .refine((files) => {
+        if (!files || files.length === 0) return true;
+        return ['image/jpeg', 'image/png', 'image/svg+xml', 'image/gif'].includes(files[0]?.type);
+      }, t("fileTypeError")),
+    location: z.object({
+      address: z.string().trim().min(1, t("locationRequired")),
+      coords: z.object({
+        lat: z.number(),
+        lng: z.number(),
+      }),
+    }),
+    description: z.string().trim()
+      .min(1, t("descriptionRequired"))
+      .min(10, t("descriptionMinLength"))
+      .max(5000, t("descriptionMaxLength")),
+  });
+};
+
 // Museum Registration Step 2 Schema
 export const museumRegistrationStep2Schema = z.object({
   museumImage: z
