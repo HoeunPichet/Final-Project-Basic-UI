@@ -582,7 +582,7 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(({
                                                 onClick={() => handleRemoveFile(index)}
                                                 disabled={isUploading}
                                             >
-                                                Remove
+                                                {t("remove")}
                                             </Button>
                                         </div>
                                     </div>

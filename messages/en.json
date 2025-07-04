@@ -333,7 +333,8 @@
     "images":"Please select a valid image file",
     "validLocation":"Please select a valid location",
     "upload":"Click to upload",
-    "drag":"or drag and drop"
+    "drag":"or drag and drop",
+    "remove":"Remove"
    }
 }
   
