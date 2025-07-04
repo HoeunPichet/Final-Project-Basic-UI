@@ -6,17 +6,25 @@ import { TicketTable } from './_components/ticket-table';
 import PriceSlot from './_components/price-slot';
 import { QRCode } from './_components/qr-code';
 import Approval from '@/components/feature/admin-approval/approval';
-import { getSession } from '@/utils/session';
+import { ProfileMuseumProps } from '@/types/profile-museum';
+import { ApiResponse } from '@/types/response';
+import { apiRequest } from '@/utils/api';
 
 export default async function TicketPage({ searchParams }: {
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-
+    const responseProfile = await apiRequest<ApiResponse<ProfileMuseumProps>>(`/profile/museum-owner`, {
+        fetchOptions: {
+            next: {
+                tags: ["profile-museum"]
+            }
+        }
+    })
+    const profile = responseProfile?.payload || null;
     const breadcrumbs = ["Home", "Ticket"];
-   const session = await getSession();
-       if (session && !session.isApproved) {
-           return (<Approval />);
-       }
+    if (profile && !profile.isApproved) {
+        return (<Approval />);
+    }
     return (
         <>
             <Breadcrumb main="Tour Management" items={breadcrumbs} />

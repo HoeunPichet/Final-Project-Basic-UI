@@ -3,6 +3,7 @@
 import { authWebillAction } from "@/action/webill/auth-webill-action";
 import { webillAction } from "@/action/webill/booking-payment-action";
 import BookingTicket from "@/app/(website)/(content)/booking/_components/booking-ticket";
+
 import { Button } from "@/components/ui/button";
 import {
     Dialog,
@@ -55,7 +56,7 @@ export const BookingPopupClient: FC<BookingPopupClientProps> = ({
                 client_secret: result?.payload?.clientSecret
             });
         
-            const accessToken = tokenWebill?.data?.access_token || "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJidW5hdGhwaGVuZzRAZ21haWwuY29tIiwidXNlcklkIjoiZWZjNTYyYzQtOWVkYi00NmI3LWJmMmYtZDgxYjQ5NGYxNzIzIiwicm9sZXMiOlsiUk9MRV9WSVNJVE9SIl0sImlhdCI6MTc1MTQyMDIxMiwiZXhwIjoxNzUxNTA2NjEyfQ.Ij2Aith6BrakRnaLc-WyTvfVrb6TKF2F5bAD1QWMsP0";
+            const accessToken = tokenWebill?.data?.access_token;
             if (accessToken) {
                 setToken(accessToken);
             } else {
