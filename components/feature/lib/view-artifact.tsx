@@ -4,6 +4,7 @@ import React, { useRef, useEffect, Suspense, useState, useMemo, useCallback } fr
 import { Canvas, useFrame, useThree, useLoader } from "@react-three/fiber";
 import { OrbitControls, Html } from "@react-three/drei";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
+import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader";
 import * as THREE from "three";
 import { ErrorBoundary } from "react-error-boundary";
 
@@ -267,7 +268,18 @@ const Model = ({
     modelId?: string;
     onCameraInit?: () => void;
 }) => {
-    const gltf = useLoader(GLTFLoader, src);
+    // Initialize DRACOLoader for Draco-compressed glTF files
+    const dracoLoader = useMemo(() => {
+        const draco = new DRACOLoader();
+        draco.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
+        return draco;
+    }, []);
+
+    // Configure GLTFLoader with DRACOLoader
+    const gltf = useLoader(GLTFLoader, src, (loader) => {
+        loader.setDRACOLoader(dracoLoader);
+    });
+
     const groupRef = useRef<THREE.Group>(null);
     const { camera } = useThree();
     const [cameraSet, setCameraSet] = useState(false);
@@ -332,7 +344,12 @@ const Model = ({
         } else if (!shouldSetCamera.current) {
             onCameraInit?.();
         }
-    }, [processedModel, camera, cameraSet, modelId, onCameraInit]);
+
+        // Clean up DRACOLoader on component unmount
+        return () => {
+            dracoLoader.dispose();
+        };
+    }, [processedModel, camera, cameraSet, modelId, onCameraInit, dracoLoader]);
 
     // Use a slower rotation speed and only rotate when needed
     useFrame((state, delta) => {
