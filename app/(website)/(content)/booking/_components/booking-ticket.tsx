@@ -33,6 +33,7 @@ type BookingTicketProps = {
     Foreigner: string;
     onClose?: () => void;
     token?: string;
+    
 };
 
 const BookingTicket: React.FC<BookingTicketProps> = ({ museumId, Local, Foreigner, onClose, token }) => {
@@ -381,7 +382,7 @@ const BookingTicket: React.FC<BookingTicketProps> = ({ museumId, Local, Foreigne
                                 </button>
                             </div>
                         </div>
-
+                         
                         {/* Booking Date */}
                         <div className="flex items-center justify-between">
                             <label className="text-p2 text-grey-900">Booking Date</label>
