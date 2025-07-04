@@ -1,14 +1,20 @@
 // Updated types - Fix the prop structure
 export type BookingHistoryDetailsProps = {
-    bookingId: string;
-    bookingType: string;
-    bookingDate: string;
-    createAt: string;
-    museumName: string | "";
-    qrCodeData: {
-        base64Image: string;
-        dataUrl: string;
+    bookingId?: string;
+    bookingType?: string;
+    bookingDate?: string;
+    createAt?: string;
+    museumName?: string | "";
+    qrCodeData?: {
+        base64Image?: string;
+        dataUrl?: string;
     };
+    errors?: {
+        message?: string;
+        bookingDateReasonable?: string;
+        slotAmount?: string;
+        bookingDate?: string;
+    },
     ticketType?: string;
     ticketPrice?: string | "0";
     ticketStatus?: string;
@@ -17,6 +23,21 @@ export type BookingHistoryDetailsProps = {
     totalPrice?: string;
 };
 
+export type ValidationBookingProps = {
+    type?: string,
+    title?: string,
+    status?: string,
+    detail?: string,
+    errors: {
+        message: string;
+        bookingDateReasonable: string;
+        slotAmount: string;
+        bookingDate: string;
+    },
+    success: boolean,
+    message: string,
+    timestamp: string;
+}
 // This should be the component props type, not the API response type
 export type BookingDetailsComponentProps = {
     bookingData?: BookingHistoryDetailsProps;
