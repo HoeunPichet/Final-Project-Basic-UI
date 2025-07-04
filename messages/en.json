@@ -331,7 +331,9 @@
     "selectLocation":"Choose Location",
     "mapHolder":"Enter your location or use current location",
     "images":"Please select a valid image file",
-    "validLocation":"Please select a valid location"
+    "validLocation":"Please select a valid location",
+    "upload":"Click to upload",
+    "drag":"or drag and drop"
    }
 }
   

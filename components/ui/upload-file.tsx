@@ -5,6 +5,7 @@ import { useState, useEffect, useId, useRef, forwardRef } from "react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { SmartImage } from "../feature/fallback/smart-image";
+import { useTranslations } from "next-intl";
 
 interface DefaultImage {
     url: string;
@@ -49,6 +50,7 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(({
     value,
     onDefaultImagesChange
 }, ref) => {
+    const t = useTranslations("extraMuseum");
     const generatedId = useId();
     const componentId = customId || generatedId;
     const inputId = `dropzone-file-${componentId}`;
@@ -425,9 +427,9 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(({
                         <p className={`mb-2 text-lg transition-colors ${isDragOver ? 'text-primary-700' : 'text-grey-900'
                             }`}>
                             <span className="font-semibold">
-                                {isDragOver ? 'Drop files here' : 'Click to upload'}
+                                {isDragOver ? 'Drop files here' : `${t("upload")}`}
                             </span>{" "}
-                            {!isDragOver && 'or drag and drop'}
+                            {!isDragOver && `${t("drag")}`}
                         </p>
                         <p className={`text-sm transition-colors ${isDragOver ? 'text-primary-700' : 'text-grey-500'
                             }`}>
