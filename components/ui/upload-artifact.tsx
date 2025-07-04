@@ -3,6 +3,7 @@
 
 import { useState, useEffect, useId, useRef, forwardRef } from "react";
 import { Button } from "@/components/ui/button";
+import ViewArtifact from "@/components/feature/lib/view-artifact";
 
 interface DefaultFile {
     url: string;
@@ -28,6 +29,7 @@ interface FileUploadProps {
     onBlur?: () => void; // For react-hook-form
     value?: FileList | null; // For react-hook-form
     onDefaultFilesChange?: (remainingFiles: DefaultFile[]) => void; // New callback for default file changes
+    showPreview?: boolean; // New prop to control preview visibility
 }
 
 const FileUploadArtifact = forwardRef<HTMLInputElement, FileUploadProps>(({
@@ -37,7 +39,7 @@ const FileUploadArtifact = forwardRef<HTMLInputElement, FileUploadProps>(({
     className = "",
     multiple = false,
     maxFiles = 5,
-    maxFileSizeBytes = 50 * 1024 * 1024, // 50MB default for 3D files
+    maxFileSizeBytes = 100 * 1024 * 1024, // 100MB default for 3D files
     required = false,
     id: customId,
     defaultFiles = [],
@@ -45,7 +47,8 @@ const FileUploadArtifact = forwardRef<HTMLInputElement, FileUploadProps>(({
     onChange,
     onBlur,
     value,
-    onDefaultFilesChange
+    onDefaultFilesChange,
+    showPreview = true
 }, ref) => {
     const generatedId = useId();
     const componentId = customId || generatedId;
@@ -56,11 +59,33 @@ const FileUploadArtifact = forwardRef<HTMLInputElement, FileUploadProps>(({
     const [error, setError] = useState<string>("");
     const [defaultFilesState, setDefaultFilesState] = useState<{ [key: string]: DefaultFile }>({});
     const [isDragOver, setIsDragOver] = useState(false);
+    const [previewUrls, setPreviewUrls] = useState<{ [key: string]: string }>({});
     const dragCounterRef = useRef(0);
     const fileInputRef = useRef<HTMLInputElement>(null);
 
     // Combine refs for react-hook-form compatibility
     const inputRef = ref || fileInputRef;
+
+    // Create object URLs for preview
+    const createPreviewUrl = (file: File): string => {
+        return URL.createObjectURL(file);
+    };
+
+    // Clean up object URLs to prevent memory leaks
+    const cleanupPreviewUrls = () => {
+        Object.values(previewUrls).forEach(url => {
+            URL.revokeObjectURL(url);
+        });
+        setPreviewUrls({});
+    };
+
+    // Cleanup on unmount
+    useEffect(() => {
+        return () => {
+            cleanupPreviewUrls();
+        };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
     const validateFile = (file: File): string | null => {
         // Check file size
@@ -183,8 +208,19 @@ const FileUploadArtifact = forwardRef<HTMLInputElement, FileUploadProps>(({
 
         // For single file mode, replace existing files AND clear default files
         if (!multiple) {
+            // Clean up existing preview URLs
+            cleanupPreviewUrls();
+
             setFiles(newFiles);
             finalFiles = newFiles;
+
+            // Create preview URLs for new files
+            const newPreviewUrls: { [key: string]: string } = {};
+            newFiles.forEach((file, index) => {
+                const key = `file-${index}`;
+                newPreviewUrls[key] = createPreviewUrl(file);
+            });
+            setPreviewUrls(newPreviewUrls);
 
             // Clear default files when new file is selected in single file mode
             setDefaultFilesState({});
@@ -200,6 +236,14 @@ const FileUploadArtifact = forwardRef<HTMLInputElement, FileUploadProps>(({
                 return updated;
             });
             finalFiles = [...files, ...newFiles];
+
+            // Create preview URLs for new files
+            const newPreviewUrls: { [key: string]: string } = { ...previewUrls };
+            newFiles.forEach((file, index) => {
+                const key = `file-${files.length + index}`;
+                newPreviewUrls[key] = createPreviewUrl(file);
+            });
+            setPreviewUrls(newPreviewUrls);
         }
 
         // Call react-hook-form onChange if provided
@@ -296,6 +340,15 @@ const FileUploadArtifact = forwardRef<HTMLInputElement, FileUploadProps>(({
         setFiles(updatedFiles);
         setError("");
 
+        // Clean up preview URL for removed file
+        const key = `file-${index}`;
+        if (previewUrls[key]) {
+            URL.revokeObjectURL(previewUrls[key]);
+            const updatedPreviewUrls = { ...previewUrls };
+            delete updatedPreviewUrls[key];
+            setPreviewUrls(updatedPreviewUrls);
+        }
+
         // Update react-hook-form
         if (onChange) {
             const fileList = createFileList(updatedFiles);
@@ -310,6 +363,9 @@ const FileUploadArtifact = forwardRef<HTMLInputElement, FileUploadProps>(({
     const handleRemoveAllFiles = () => {
         setFiles([]);
         setError("");
+
+        // Clean up all preview URLs
+        cleanupPreviewUrls();
 
         // Clear default files
         setDefaultFilesState({});
@@ -335,7 +391,24 @@ const FileUploadArtifact = forwardRef<HTMLInputElement, FileUploadProps>(({
     useEffect(() => {
         setFiles([]);
         setError("");
+        cleanupPreviewUrls();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [multiple, maxFiles, maxFileSizeBytes, inputId]);
+
+    // Get the first file for preview (for single file mode)
+    const getFirstFileForPreview = () => {
+        if (files.length > 0) {
+            return files[0];
+        }
+        // If no uploaded files, check default files
+        const defaultFilesArray = Object.values(defaultFilesState);
+        if (defaultFilesArray.length > 0) {
+            return defaultFilesArray[0];
+        }
+        return null;
+    };
+
+    const firstFileForPreview = getFirstFileForPreview();
 
     return (
         <div className={className}>
@@ -398,6 +471,41 @@ const FileUploadArtifact = forwardRef<HTMLInputElement, FileUploadProps>(({
             {error && (
                 <div className="mt-2 p-3 bg-primary-50 border border-primary-100 rounded-md">
                     <p className="text-sm text-primary-700">{error}</p>
+                </div>
+            )}
+
+            {/* 3D Preview Section */}
+            {showPreview && firstFileForPreview && (
+                <div className="mt-4">
+                    <div className="flex items-center justify-between mb-3">
+                        <h4 className="text-sm font-medium text-grey-700">3D Preview</h4>
+                        <p className="text-xs text-grey-500">
+                            {firstFileForPreview.name || "Current Model"}
+                        </p>
+                    </div>
+                    <div className="w-full h-64 rounded-md border border-grey-200 overflow-hidden bg-grey-50">
+                        {firstFileForPreview instanceof File ? (
+                            // For uploaded files, use object URL
+                            <ViewArtifact
+                                src={previewUrls[`file-0`] || ''}
+                                modelId={`preview-${componentId}`}
+                                minDistance={20}
+                                maxDistance={30}
+                                isMove={true}
+                                isZoom={true}
+                            />
+                        ) : (
+                            // For default files, use URL property
+                            <ViewArtifact
+                                src={firstFileForPreview.url || ''}
+                                modelId={`preview-${componentId}`}
+                                minDistance={30}
+                                maxDistance={35}
+                                isMove={true}
+                                isZoom={true}
+                            />
+                        )}
+                    </div>
                 </div>
             )}
 

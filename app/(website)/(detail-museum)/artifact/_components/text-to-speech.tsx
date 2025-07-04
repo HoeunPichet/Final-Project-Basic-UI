@@ -332,6 +332,16 @@ export default function TextToSpeech({
         }
     };
 
+    useEffect(() => {
+        if (service === 'browser') {
+            // Estimate duration for browser TTS
+            setDuration(estimateSpeechDuration(text, speed));
+        } else {
+            // Estimate duration for API TTS (optional, fallback until real duration loads)
+            setDuration(estimateSpeechDuration(text, speed));
+        }
+    }, [text, speed, service, estimateSpeechDuration]);
+
     return (
         <div className="flex items-center border border-white text-white rounded-full px-4 py-2 shadow-lg w-full max-w-xs mx-auto">
             {/* Play/Pause Button */}
@@ -371,7 +381,9 @@ export default function TextToSpeech({
 
             {/* Duration Display */}
             <div className="ml-2 text-p1 min-w-[3rem] text-right">
-                {formatTime(duration)}
+                {currentTime === 0
+                    ? formatTime(duration)
+                    : formatTime(Math.max(duration - currentTime, 0))}
             </div>
 
             {/* Error Display */}
