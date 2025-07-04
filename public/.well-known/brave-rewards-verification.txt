@@ -1,4 +1,4 @@
 This is a Brave Creators publisher verification file.
 
 Domain: selamonty.art
-Token: cf7ba3d58418ba640f4be56514e5a563cfe4f627c6eb35e86510a48c7b0bf65d
+Token: 45c482a2ade7c042b77c27c31fbe832f46725a536c01a10b05a547724420ece8
