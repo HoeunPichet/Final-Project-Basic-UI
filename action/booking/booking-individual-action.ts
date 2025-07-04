@@ -5,7 +5,7 @@ import { apiRequest } from "@/utils/api";
 import { toast } from "sonner";
 // Define the type for the login parameters
 interface  bookingParams {
-  ticketPrice : number,
+  ticketPrice : string | number,
   slotAmount: number,
   typeBooking:string;
   bookingDate:string;
