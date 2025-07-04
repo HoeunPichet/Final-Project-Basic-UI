@@ -28,7 +28,7 @@ const additionalPathConfigs = [
 
 const config = {
     siteUrl,
-    generateRobotsTxt: true,
+    generateRobotsTxt: false,
     generateIndexSitemap: true,
     autoLastmod: true,
     changefreq: "daily",

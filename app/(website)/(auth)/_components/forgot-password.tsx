@@ -109,7 +109,7 @@ export const ForgotPasswordForm: FC = () => {
                 <Button type="submit" className="w-full text-white"
                     disabled={isLoading}>
                     {
-                        isLoading ? <LoadingForm title="Submiting..."/> : `${t("submit")}`
+                        isLoading ? <LoadingForm title={t("loading")}/> : `${t("submit")}`
                     }
 
                 </Button>

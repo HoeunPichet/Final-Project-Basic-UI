@@ -52,7 +52,7 @@ export const ZoneMusuem: React.FC<PageProps> = async ({ searchParams }) => {
 
                         {/* Content */}
                         <div className="p-4">
-                            <h3 className="text-s1 text-grey-900 mb-3 leading-tight">
+                            <h3 className="text-s1 text-grey-900 mb-3 leading-tight line-clamp-1">
                                 {item?.zoneName || ""}
                             </h3>
 
