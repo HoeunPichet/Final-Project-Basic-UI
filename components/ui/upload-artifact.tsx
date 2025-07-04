@@ -489,8 +489,8 @@ const FileUploadArtifact = forwardRef<HTMLInputElement, FileUploadProps>(({
                             <ViewArtifact
                                 src={previewUrls[`file-0`] || ''}
                                 modelId={`preview-${componentId}`}
-                                minDistance={20}
-                                maxDistance={30}
+                                minDistance={30}
+                                maxDistance={35}
                                 isMove={true}
                                 isZoom={true}
                             />
@@ -540,7 +540,7 @@ const FileUploadArtifact = forwardRef<HTMLInputElement, FileUploadProps>(({
                                 <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-3 flex-1 min-w-0">
                                         {/* File Icon */}
-                                        <div className="w-12 h-12 rounded-md bg-grey-200 flex-shrink-0 flex items-center justify-center text-2xl">
+                                        <div className="w-12 h-12 rounded-md bg-grey-100 flex-shrink-0 flex items-center justify-center text-2xl">
                                             {getFileIcon(defaultFile.name || '')}
                                         </div>
 
@@ -583,7 +583,7 @@ const FileUploadArtifact = forwardRef<HTMLInputElement, FileUploadProps>(({
                                     <div className="flex items-center justify-between">
                                         <div className="flex items-center gap-3 flex-1 min-w-0">
                                             {/* File Icon */}
-                                            <div className="w-12 h-12 rounded-md bg-grey-200 flex-shrink-0 flex items-center justify-center text-2xl">
+                                            <div className="w-12 h-12 rounded-md bg-grey-100 flex-shrink-0 flex items-center justify-center text-2xl">
                                                 {getFileIcon(file.name)}
                                             </div>
 

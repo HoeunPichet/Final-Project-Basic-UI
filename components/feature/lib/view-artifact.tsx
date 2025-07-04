@@ -105,13 +105,14 @@ const ViewArtifact = ({
                 {!isZoom ? (
                     <OrbitControls
                         enableDamping
-                        dampingFactor={0.05}
+                        dampingFactor={0.5}
                         minDistance={minDistance}
                         maxDistance={maxDistance}
                         target={[0, 0, 0]}
                         enabled={cameraInitialized}
                         maxPolarAngle={Math.PI} // Allow full rotation
                         minPolarAngle={0}
+                        zoomSpeed={0.8}
                     />
                 ) : (
                     <ZoomControls
@@ -248,11 +249,12 @@ const ZoomControls = ({
         <OrbitControls
             ref={controlsRef}
             enableDamping
-            dampingFactor={0.05}
+            dampingFactor={0.5}
             minDistance={minDistance}
             maxDistance={maxDistance}
             target={[0, 0, 0]}
             enabled={enabled}
+            zoomSpeed={0.8}
         />
     );
 };
