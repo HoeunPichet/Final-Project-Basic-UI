@@ -18,7 +18,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { addZoneSchema, AddZoneZod } from "@/schema/zone-schema";
 import { toast } from "sonner";
 import { redirect } from "next/navigation";
-import { uploadFile } from "@/action/upload/file-action";
+import { uploadArtifact, uploadFile } from "@/action/upload/file-action";
 import { addZone } from "@/action/zone/zone-action";
 
 export const AddZoneForm: React.FC<{ category: ZoneCategoryProps[] }> = ({ category }) => {
@@ -62,15 +62,17 @@ export const AddZoneForm: React.FC<{ category: ZoneCategoryProps[] }> = ({ categ
         // Upload all artifact 3D model files
         const artifactsWithUploadedFiles = await Promise.all(
             data.artifacts.map(async (artifact) => {
-                const modelFileLink = await uploadFile({
-                    file: artifact.thirdDModelLink,
-                    type: "ARTIFACT3D"
-                });
+                const modelFileLink = await uploadArtifact({ file: artifact.thirdDModelLink })
+                // const modelFileLink = await uploadFile({
+                //     file: artifact.thirdDModelLink,
+                //     type: "ARTIFACT3D"
+                // });
 
                 return {
                     title: artifact.title,
                     description: artifact.description,
-                    thirdDModelLink: modelFileLink?.payload?.fileUrl || ""
+                    thirdDModelLink: modelFileLink?.url || ""
+                    // thirdDModelLink: modelFileLink?.payload?.fileUrl || ""
                 };
             })
         );

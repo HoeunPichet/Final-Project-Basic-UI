@@ -5,6 +5,7 @@ import Image from 'next/image';
 import QR from "../../../../public/banner/image 20.png";
 import { ArrowRight2 } from 'iconsax-reactjs';
 import { formatDate } from '@/utils/format';
+import { SmartImage } from '@/components/feature/fallback/smart-image';
 
 
 type BookingInfoItemProps = {
@@ -41,7 +42,7 @@ const BookingInfoItem: FC<BookingInfoItemProps> = ({ label, value, isStatus = fa
 };
 
 export const DetailsBooking: FC<BookingDetailsComponentProps> = ({ bookingData }) => {
-    
+
     if (!bookingData) {
         return <div>No booking data available</div>;
     }
@@ -68,11 +69,11 @@ export const DetailsBooking: FC<BookingDetailsComponentProps> = ({ bookingData }
                         <div className="flex flex-col gap-4">
                             <BookingInfoItem
                                 label="Booking ID"
-                                value={bookingData?.bookingId}
+                                value={bookingData?.bookingId || ""}
                             />
                             <BookingInfoItem
                                 label="Booking Type"
-                                value={bookingData?.bookingType}
+                                value={bookingData?.bookingType || ""}
                             />
                             <BookingInfoItem
                                 label="Ticket Type"
@@ -97,17 +98,17 @@ export const DetailsBooking: FC<BookingDetailsComponentProps> = ({ bookingData }
                             />
                             <BookingInfoItem
                                 label="Booking Date"
-                                value={formatDate(bookingData?.bookingDate)}
+                                value={formatDate(bookingData?.bookingDate || "")}
                             />
                             <BookingInfoItem
                                 label="Created Date"
-                                value={formatDate(bookingData?.createAt)}
+                                value={formatDate(bookingData?.createAt || "")}
                             />
                             <BookingInfoItem
                                 label="Slot Amount"
                                 value={bookingData.slotAmount || 'N/A'}
                             />
-                             <BookingInfoItem
+                            <BookingInfoItem
                                 label="Total price"
                                 value={bookingData.totalPrice || 'N/A'}
                             />
@@ -121,18 +122,19 @@ export const DetailsBooking: FC<BookingDetailsComponentProps> = ({ bookingData }
                 <p className="text-p1 text-grey-400 mb-6">Scan this QR Ticket</p>
                 {/* Placeholder for QR Code */}
                 <div className="w-full h-64 flex items-center justify-center rounded-lg">
-                    {bookingData.qrCode ? (
-                        <Image
-                            src={bookingData.qrCodeData.dataUrl} 
-                            alt="QR Code" 
-                            width={200} 
+                    {bookingData.qrCodeData ? (
+                        <SmartImage
+                            src={bookingData?.qrCodeData?.dataUrl || ""}
+                            alt="QR Code"
+                            width={200}
                             height={200}
+                            className='w-full h-64 flex items-center justify-center rounded-lg'
                         />
                     ) : (
-                        <Image 
-                            src={QR} 
-                            alt="Default QR Code" 
-                            width={200} 
+                        <Image
+                            src={QR}
+                            alt="Default QR Code"
+                            width={200}
                             height={200}
                         />
                     )}
