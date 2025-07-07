@@ -18,7 +18,8 @@ import {
     type MuseumRegistrationStep2Data,
     type CompleteMuseumRegistrationData,
     type LocationData,
-    createRegistrationStep1Schema
+    createRegistrationStep1Schema,
+    createMuseumRegistrationStep2Schema
 } from "../_lib/validators";
 import { registerMuseumAction, uploadMuseumImageAction } from "@/action/auth/logo-museum-action";
 import { useRouter } from "next/navigation";
@@ -35,6 +36,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
     
     const t = useTranslations("loginMuseumDetailPage")
     const museumRegistrationStep1Schema = createRegistrationStep1Schema(t)
+    const museumRegistrationStep2Schema = createMuseumRegistrationStep2Schema(t);
     const [currentStep, setCurrentStep] = useState(1);
     const [defaultImage, setDefaultImage] = useState<{ url: string }[]>([]);
     const [isPending, startTransition] = useTransition();
@@ -324,13 +326,13 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                     style={{ zIndex: 9999 }}
                 >
                     <ArrowLeft2 size={16} />
-                    <span>Back</span>
+                    <span>{t("back")}</span>
                 </button>
                 <h1 className="text-h4 lg:text-h4 text-primary-700">
-                    Extra Museum Details
+                    {t("extraDetail")}
                 </h1>
                 <p className="text-p1 text-grey-900">
-                    Enter your details to register
+                  {t("enterDetails")}
                 </p>
             </div>
 
@@ -345,7 +347,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                             // eslint-disable-next-line @typescript-eslint/no-unused-vars
                             render={({ field: { onChange }, fieldState: { error } }) => (
                                 <FileUpload
-                                    title="Museum Logo"
+                                    title={t("logo")}
                                     acceptedFileTypes="PNG, JPG, JPEG, and WEBP (MAX. 5MB)"
                                     multiple={false}
                                     maxFiles={1}
@@ -363,7 +365,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                             <p className="text-red-500 text-sm">
                                 {typeof step2Form.formState.errors.museumImage?.message === "string"
                                     ? step2Form.formState.errors.museumImage.message
-                                    : "Please select a valid image file"}
+                                    : `${t("images")}`}
                             </p>
                         )}
                     </div>
@@ -378,7 +380,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                             <p className="text-red-500 text-sm">
                                 {step2Form.formState.errors.location.message ||
                                     step2Form.formState.errors.location.address?.message ||
-                                    "Please select a valid location"}
+                                    `${t("validLocation")}`}
                             </p>
                         )}
                     </div>
@@ -386,12 +388,12 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                     {/* Description */}
                     <div className="flex flex-col w-full gap-2">
                         <Label htmlFor="description">
-                            Museum Description
+                          {t("museumDescription")}
                             <RequiredStar/>
                         </Label>
                         <Textarea
                             id="description"
-                            placeholder="Description..."
+                            placeholder={t("placeholder")}
                             className="border-1 border-grey-400"
                             {...step2Form.register("description")}
                         />
@@ -407,7 +409,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                         className="w-full"
                         disabled={!step2Form.formState.isValid || isPending}
                     >
-                        <span>{isPending ? <LoadingForm title="Registering..." /> : "Register Museum"}</span>
+                        <span>{isPending ? <LoadingForm title={t("loading")} /> : `${t("button")}`}</span>
                     </Button>
                 </fieldset>
             </form>
