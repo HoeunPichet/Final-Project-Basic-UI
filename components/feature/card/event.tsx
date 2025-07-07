@@ -73,6 +73,11 @@ const Events: React.FC<EventComponentProps> = ({
                                 {/* Museum owner: unclickable card, only 3 dots are clickable */}
                                 <div className="block overflow-hidden h-full shadow-300 rounded-md cursor-default">
                                     <div className="relative">
+                                        <div className="absolute top-3 left-3 z-10">
+                                            {item?.status == "ONGOING" && <span className="rounded-full text-c2 w-fit text-green bg-light-green px-3 py-1">Ongoing</span>}
+                                            {item?.status == "UPCOMING" && <span className="rounded-full text-c2 w-fit text-blue bg-light-blue px-3 py-1">Upcoming</span>}
+                                            {item?.status == "COMPLETED" && <span className="rounded-full text-c2 w-fit text-primary-700 bg-primary-50 px-3 py-1">Ended</span>}
+                                        </div>
                                         <div className="w-full h-48">
                                             <SmartImage
                                                 src={item?.imageLinks?.images?.[0] || ""}
@@ -175,9 +180,15 @@ const Events: React.FC<EventComponentProps> = ({
                                     className="block overflow-hidden shadow-300 bg-white h-full rounded-md hover:cursor-pointer"
                                 >
                                     <div className="relative">
+                                        <div className="absolute top-3 right-3 z-10">
+                                            {item?.status == "ONGOING" && <span className="rounded-full text-c2 w-fit text-green bg-light-green px-3 py-1">Ongoing</span>}
+                                            {item?.status == "UPCOMING" && <span className="rounded-full text-c2 w-fit text-blue bg-light-blue px-3 py-1">Upcoming</span>}
+                                            {item?.status == "COMPLETED" && <span className="rounded-full text-c2 w-fit text-primary-700 bg-primary-50 px-3 py-1">Ended</span>}
+                                        </div>
+
                                         <div className="w-full h-48">
                                             <SmartImage
-                                                src={item?.imageLinks?.images[0] || ""}
+                                                src={(item?.imageLinks?.images && item?.imageLinks?.images.length > 0 ? item?.imageLinks?.images[0] : "") || ""}
                                                 className="w-full h-full object-cover !bg-grey-50"
                                                 width={400}
                                                 height={280}

@@ -8,23 +8,31 @@ import { SearchTable } from "@/components/feature/input/search-table";
 import { GuideData } from "@/app/(admin)/museum-owner/guides/_components/guide-data";
 import { AddGuide } from "./_components/add-guide";
 import { TableSkeleton } from "@/components/feature/fallback/table-skeleton";
-import { PageProps } from "@/types/response";
+import { ApiResponse, PageProps } from "@/types/response";
 import Approval from "@/components/feature/admin-approval/approval";
-import { getSession } from "@/utils/session";
+import { apiRequest } from "@/utils/api";
+import { ProfileMuseumProps } from "@/types/profile-museum";
+
 
 export default async function GuidesPage({ searchParams }: PageProps): Promise<JSX.Element> {
     const breadcrumbs = ["Home", "Guides"];
-
+    const responseProfile = await apiRequest<ApiResponse<ProfileMuseumProps>>(`/profile/museum-owner`, {
+        fetchOptions: {
+            next: {
+                tags: ["profile-museum"]
+            }
+        }
+    })
+    const profile = responseProfile?.payload || null;
     const resolveSearchParams = await searchParams;
     const page = resolveSearchParams?.page || '1';
     const search = resolveSearchParams?.search || '';
     const show = resolveSearchParams?.show || '10';
     const status = resolveSearchParams?.status || '';
     const suspenseKey = `${status}-${page}-${search}-${show}`;
-   const session  = await getSession();
-       if (session && !session.isApproved) {
-                 return(<Approval/>);
-       }
+    if (profile && !profile.isApproved) {
+        return (<Approval />);
+    }
     return (
         <>
             <Breadcrumb main="Tour Management" items={breadcrumbs} />

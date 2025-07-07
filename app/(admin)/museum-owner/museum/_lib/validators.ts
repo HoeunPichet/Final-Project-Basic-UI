@@ -30,7 +30,7 @@ export const editTicketSchema = z.object({
 // Contact Number Validation Schema
 export const contactNumberSchema = z.object({
   contactNumber: z
-    .string()
+    .string().trim()
     .min(1, "Contact number is required")
     .regex(/^\d+$/, "Contact number must contain only digits")
     .min(10, "Contact number must be at least 10 digits")
@@ -40,17 +40,17 @@ export const contactNumberSchema = z.object({
 
 export const editMuseumSchema = z.object({
   name: z
-    .string()
+     .string().trim()
     .min(1, "Museum name is required")
     .min(2, "Museum name must be at least 2 characters")
     .max(100, "Museum name must be less than 100 characters"),
   
   categoryId: z
-    .string()
+    .string().trim()
     .min(1, "Category is required"),
   
   description: z
-    .string()
+    .string().trim()
     .min(1, "Description is required")
     .min(10, "Description must be at least 10 characters")
     .max(5000, "Description must be less than 5000 characters")
@@ -58,10 +58,10 @@ export const editMuseumSchema = z.object({
 
 // WebBill365 Account Validation Schema
 export const webillSchema = z.object({
-  clientId: z.string().min(1, "Client ID is required"),
-  clientSecret: z.string().min(1, "Client Secret is required"),
-  accountName: z.string().min(1, "Account Name is required"),
-  parentAccountNo: z.string().min(1, "Account No is required"),
+  clientId: z.string().trim().min(1, "Client ID is required"),
+  clientSecret: z.string().trim().min(1, "Client Secret is required"),
+  accountName: z.string().trim().min(1, "Account Name is required"),
+  parentAccountNo: z.string().trim().min(1, "Account No is required"),
 });
 
 export type EditMuseumFormData = z.infer<typeof editMuseumSchema>

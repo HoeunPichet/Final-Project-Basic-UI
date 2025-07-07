@@ -57,51 +57,39 @@ export default async function DashboardVisitorLayout({
                         <div className="flex-shrink-0 z-50 sticky top-0">
                             <VisitorHeader />
                         </div>
-                        {/* Sidebar and Main Content - Below header */}
+                        {/* Sidebar and      Content - Below header */}
                         <div className="flex-1 flex">
                             <SidebarProvider>
                                 <AppSidebarVisitor />
-                                <main className="flex-1 min-h-0 w-full">
+                                <main className="flex-1 min-h-0">
                                     {/* Mobile sidebar trigger - only visible on mobile */}
                                     <div className="lg:hidden p-4">
                                         <SidebarTrigger />
                                     </div>
                                     {/* Main content area with responsive padding */}
-                                    <div className="h-full p-2 sm:p-3 md:p-4 lg:p-6 bg-[#F6F7FA]">
-                                        <section className="bg-white p-3 sm:p-4 md:p-6 rounded-[10px] h-full overflow-auto">
+                                    <div className="container h-full p-3 sm:p-4 md:p-6 lg:p-5 bg-[#F6F7FA]">
+                                        <section className="bg-white p-6 rounded-[10px]">
                                             {children}
                                         </section>
                                     </div>
+                                    <OneSignalLogoutHandler />
+                                    <DirectNotificationPermission
+                                        appId={
+                                            process.env
+                                                .NEXT_PUBLIC_ONESIGNAL_APP_ID!
+                                        }
+                                        userRole="VISITOR"
+                                        showForRoles={["VISITOR"]}
+                                        autoRequestDelay={1000}
+                                    />
                                 </main>
                             </SidebarProvider>
                         </div>
                     </div>
-                    {/* Sidebar and Main Content - Below header */}
-                    <div className="flex-1 flex">
-                        <SidebarProvider>
-                            <AppSidebarVisitor />
-                            <main className="flex-1 min-h-0">
-                                {/* Main content area with responsive padding */}
-                                <div className="container h-full p-3 sm:p-4 md:p-6 lg:p-5 bg-[#F6F7FA]">
-                                    <section className="bg-white p-6 rounded-[10px]">
-                                        {children}
-                                    </section>
-                                </div>
-                                <OneSignalLogoutHandler />
-                                <DirectNotificationPermission
-                                    appId={
-                                        process.env
-                                            .NEXT_PUBLIC_ONESIGNAL_APP_ID!
-                                    }
-                                    userRole="VISITOR"
-                                    showForRoles={["VISITOR"]}
-                                    autoRequestDelay={1000}
-                                />
-                            </main>
-                        </SidebarProvider>
-                    </div>
+
                 </>
             )}
+            {role != "ROLE_VISITOR" && <NotFoundPage />}
         </NotificationProvider>
     );
 }

@@ -8,22 +8,29 @@ import { Plus } from "lucide-react";
 import React, { JSX, Suspense } from "react";
 import Link from "next/link";
 import { GroupEvents } from "./_components/group-events";
-import { PageProps } from "@/types/response";
+import { ApiResponse, PageProps } from "@/types/response";
 import { EventSkeleton } from "./_components/event-skeleton";
-import { getSession } from "@/utils/session";
 import Approval from "@/components/feature/admin-approval/approval";
+import { apiRequest } from "@/utils/api";
+import { ProfileMuseumProps } from "@/types/profile-museum";
 
 export default async function EventsPage({ searchParams }: PageProps): Promise<JSX.Element> {
     const breadcrumbs = ["Home", "Events"];
-
+   const responseProfile = await apiRequest<ApiResponse<ProfileMuseumProps>>(`/profile/museum-owner`, {
+           fetchOptions: {
+               next: {
+                   tags: ["profile-museum"]
+               }
+           }
+       })
+    const profile = responseProfile?.payload || null;
     const resolveSearchParams = await searchParams;
     const page = resolveSearchParams?.page || '1';
     const search = resolveSearchParams?.search || '';
     const show = resolveSearchParams?.show || '10';
     const suspenseKey = `${page}-${search}-${show}`;
-    const session  = await getSession();
-    if (session && !session.isApproved) {
-              return(<Approval/>);
+     if (profile && !profile.isApproved) {
+        return (<Approval />);
     }
     return (
         <>

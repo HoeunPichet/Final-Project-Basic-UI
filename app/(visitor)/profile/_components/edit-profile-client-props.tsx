@@ -46,6 +46,8 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
     // Profile form
     const profileForm = useForm<ProfileFormData>({
         resolver: zodResolver(profileSchema),
+        mode: "onChange",
+        reValidateMode: "onChange",
         defaultValues: {
             fullName: userData.fullName,
             contactNumber: userData.contactNumber,
@@ -175,7 +177,7 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
                     toast.success(result.message);
                     setIsEditingProfile(false);
                 } else {
-                    toast.error(result?.data?.errors?.message || result?.data?.errors?.message);
+                    toast.error(result?.data?.errors?.message || result?.data?.errors?.message || result?.data?.errors?.dob);
                 }
             } catch (error) {
                 toast.error('An unexpected error occurred');
@@ -230,7 +232,7 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
                 <h1 className="text-p2 text-primary-700 border-b-2 border-b-primary-700 w-fit mb-6">
                     Edit Profile
                     {isGoogleUser && (
-                        <span className="text-sm text-primary-50 ml-2">(Google Account)</span>
+                        <span className="text-sm text-primary-500 ml-2">(Google Account)</span>
                     )}
                 </h1>
 
@@ -429,8 +431,8 @@ export const EditProfileClient: FC<EditProfileClientProps> = ({
                 <h2 className="text-s1 text-grey-900 mb-4">Change Password</h2>
 
                 {isGoogleUser && (
-                    <div className="bg-blue-50 border border-blue-200 rounded-md p-4 mb-4">
-                        <p className="text-blue-800 text-sm">
+                    <div className="bg-primary-50 border border-primary-300 rounded-md p-4 mb-4">
+                        <p className="text-primary-600 text-sm">
                             You are signed in with Google. Password changes should be managed through your Google account.
                         </p>
                     </div>

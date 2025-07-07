@@ -64,16 +64,16 @@ export default async function PaymentQRPage({ params, searchParams }: PageProps)
     `/tours/payment/${tourId}?khQrData=${response?.data?.khqr_data}`
   );
 
-  console.log("data", data);
+  console.log("data", data);                
   console.log("accessToken", accessToken);
-  console.log("response", response);
+  console.log("response", response?.data?.bill_no);
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 py-8">
       {/* Payment Status Checker - Client Component for polling */}
       <PaymentStatusChecker
         tourId={tourId || ""}
-        billNo={response?.data?.bill_no || "000062202506270000001401"}
+        billNo={response?.data?.bill_no || ""}
         token={accessToken || ""}
       />
 
@@ -101,8 +101,7 @@ export default async function PaymentQRPage({ params, searchParams }: PageProps)
                 <QRCodeCanvas
                   showDollarLogo
                   text={
-                    response?.data?.khqr_data ||
-                    "00020101021229650014khqr_test@ppcb011397000000072110226Phnom Penh Commercial Bank520459995303840540115802KH5912THYDY DANETH6010PHNOM PENH622801240000622025061900000003019917001317502996158266304AB31"
+                    response?.data?.khqr_data || ""
                   }
                 />
               </div>

@@ -4,6 +4,7 @@ import {
     Dialog,
     DialogClose,
     DialogContent,
+    DialogDescription,
     DialogFooter,
     DialogHeader,
     DialogTitle,
@@ -116,6 +117,9 @@ export const EditZoneInformation: React.FC<{ zoneId: string, payload: ZoneProps 
             >
                 <DialogHeader>
                     <DialogTitle className="text-grey-900 pb-3 border-b-1 border-grey-200">Edit Zone Information</DialogTitle>
+                    <DialogDescription className="sr-only">
+                        Edit zone information form
+                    </DialogDescription>
                 </DialogHeader >
                 <form onSubmit={handleSubmit(submitZone)} encType="multipart/form-data" className="grid gap-5 grid-cols-2 content-start">
                     <div className="flex flex-col gap-2" >

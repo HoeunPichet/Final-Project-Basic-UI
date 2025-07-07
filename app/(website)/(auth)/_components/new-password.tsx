@@ -32,6 +32,7 @@ export const NewPasswordForm: React.FC<NewPasswordFormProps> = ({ token }) => {
     } = useForm<NewPasswordFormData>({
         resolver: zodResolver(newPasswordSchema),
         mode: "onChange",
+        reValidateMode: "onChange",
     });
 
     const onSubmit = async (data: NewPasswordFormData) => {

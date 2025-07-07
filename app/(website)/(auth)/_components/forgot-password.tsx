@@ -14,6 +14,7 @@ import { useRouter } from "next/navigation";
 import LoginGoogle from "./login-google";
 import LoadingForm from "@/components/feature/loading/loading-form";
 import { useTranslations } from "next-intl";
+import { RequiredStar } from "@/components/feature/label/required-star";
 export const ForgotPasswordForm: FC = () => {
     const t = useTranslations("forgotPage")
     const forgotPasswordSchema = createforgotPasswordSchema(t);
@@ -25,6 +26,8 @@ export const ForgotPasswordForm: FC = () => {
         formState: { errors },
     } = useForm<ForgotPasswordFormData>({
         resolver: zodResolver(forgotPasswordSchema),
+        mode: "onChange", // Validate on every keystroke
+        reValidateMode: "onChange",
         defaultValues: {
             email: "",
         },
@@ -43,9 +46,9 @@ export const ForgotPasswordForm: FC = () => {
                 ...(result?.data?.userId && { userId: result.data.userId.toString() }),
                 ...(result?.data?.token && { token: result.data.token })
             });
-            if(result?.data?.status === 400)
+            if(result?.data?.status === 404)
             {
-                toast.success(result?.data?.errors?.message);
+                toast.error(result?.data?.errors?.message);
             }else{
                 toast.success(result?.data?.message);
                 router.push(`/forgot-password/otp-forgot-password?${queryParams.toString()}`);
@@ -85,6 +88,7 @@ export const ForgotPasswordForm: FC = () => {
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="email">
                         {t("email")}
+                        <RequiredStar/>
                     </Label>
                     <Input
                         id="email"
@@ -105,7 +109,7 @@ export const ForgotPasswordForm: FC = () => {
                 <Button type="submit" className="w-full text-white"
                     disabled={isLoading}>
                     {
-                        isLoading ? <LoadingForm title="Submiting..."/> : `${t("submit")}`
+                        isLoading ? <LoadingForm title={t("loading")}/> : `${t("submit")}`
                     }
 
                 </Button>

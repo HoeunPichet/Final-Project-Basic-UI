@@ -2,7 +2,9 @@
 
 import { tourStatusAction } from "@/action/tour/tour-status";
 import { statusWebillAction } from "@/action/webill/status -payment-action";
+import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
+import { toast } from "sonner";
 
 interface PaymentStatusCheckerProps {
     tourId: string;
@@ -11,7 +13,7 @@ interface PaymentStatusCheckerProps {
 }
 
 export function PaymentStatusChecker({ tourId, billNo, token }: PaymentStatusCheckerProps) {
-    
+    const route = useRouter();
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [statusMessage, setStatusMessage] = useState("");
     const [currentStatus, setCurrentStatus] = useState<string>("");
@@ -21,28 +23,25 @@ export function PaymentStatusChecker({ tourId, billNo, token }: PaymentStatusChe
     const createTourBookingAfterPayment = async () => {
         try {
             setStatusMessage("Payment confirmed! Updating tour status...");
-            
             // Submit tourId to server action
             const tourStatusResponse = await tourStatusAction(tourId);
-            
+            console.log("tourStatusResponse", tourStatusResponse);
             if (tourStatusResponse?.status === "OK") {
-                setStatusMessage("✅ Tour status updated successfully! Your booking is confirmed.");
+                route.push(`/`);
+                toast.success(tourStatusResponse.message || "Tour status updated successfully!");
                 setIsSubmitted(true);
-                console.log("Tour status updated successfully!");
             } else {
-                setStatusMessage("❌ Failed to update tour status. Please contact support.");
-                console.error("Failed to update tour status:", tourStatusResponse?.message);
+                toast.error("❌ Failed to update tour status. Please contact support.");
             }
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         } catch (error) {
             setStatusMessage("❌ Error updating tour status. Please contact support.");
-            console.error("Error updating tour status:", error);
         }
     };
 
     useEffect(() => {
         // Debug logging to check if useEffect runs
         console.log("useEffect triggered with:", { billNo, token, tourId, isSubmitted });
-        
         // Only start checking status if we have required data and not already submitted
         if (!billNo || !token || !tourId || isSubmitted) {
             console.log("useEffect early return due to missing data or already submitted");
@@ -76,7 +75,6 @@ export function PaymentStatusChecker({ tourId, billNo, token }: PaymentStatusChe
                             // Payment is confirmed, update tour status
                             console.log("Payment confirmed! Clearing interval and updating tour status");
                             clearInterval(interval);
-                            
                             // Create tour booking after payment confirmation
                             await createTourBookingAfterPayment();
                         } else {

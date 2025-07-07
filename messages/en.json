@@ -196,7 +196,8 @@
           "emailInvalid": "Invalid email address",
           "passwordRequired": "Password is required",
           "passwordMinLength": "Password must have at least 8 characters",
-          "passwordMaxLength": "Password cannot exceed 20 characters"
+          "passwordMaxLength": "Password cannot exceed 20 characters",
+          "passwordComplexity": "Password must contain at least one lowercase letter, one uppercase letter, one number, and one special character"
         
 
          
@@ -211,7 +212,8 @@
     "continue":"Or continue with",
     "placeholder":"Email...",
     "emailRequired":"Email is required",
-    "emailInvalid":"Invalid email address"
+    "emailInvalid":"Invalid email address",
+    "loading":"Submiting..."
    },
    "rolePage":{
     "pick":" Pick Your Role to Start",
@@ -240,7 +242,8 @@
     "emailInvalid": "Invalid email address",
     "passwordEmpty": "Password cannot be empty",
     "passwordMinLength": "Password must have at least 8 characters",
-    "passwordMaxLength": "Password cannot exceed 20 characters"
+    "passwordMaxLength": "Password cannot exceed 20 characters",
+    "passwordComplexity": "Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character"
    },
    "loginMuseumDetailPage":{
     "title":"Museum Details",
@@ -263,7 +266,7 @@
     "passwordRequired":"Password is required",
     "passwordMinLength":"Password must have at least 8 characters",
     "passwordMaxLength":"Password cannot exceed 20 characters",
-    "passwordComplexity":" Password must contain at least one uppercase letter, one lowercase letter, and one number"
+    "passwordComplexity":" Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character"
    
    },
    "googleSignin":{

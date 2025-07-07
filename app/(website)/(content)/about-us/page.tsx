@@ -76,87 +76,61 @@ export default function AboutUsPage(): JSX.Element {
                     </div>
                 </div>
             </section>
+
+            {/* Our Mission Title */}
             <div className="pd-screen mt-20 text-center">
                 <HeadingTitle titleKey="ourMission.title" highlightKey="ourMission.highlight"
                     first={true}
                     namespace="aboutUsPage"
                 />
             </div>
-            <section className="pd-screen container mt-20 grid grid-cols-5 gap-5  ">
-                <div className=" border-l-10 border-red-700 px-15 py-20 col-span-3">
-                    <div className="flex gap-x-5 items-center">
-                        <div
-                            className="bg-black h-[55px]  w-[56px]"
-                            style={{
-                                backgroundImage:
-                                    "url('./images/mission-small.jpg')",
-                            }}
-                        ></div>
-                        <h1>
-                            <span className="text-red-700 text-h4">
 
-                                {t("goal1")}
-                            </span>
-                            <span className="text-h6 text-grey-900">
-                                {t("desc1")}
-
-                            </span>
-                        </h1>
+            {/* Our Mission Section */}
+            <section className="pd-screen container flex flex-wrap justify-center items-center gap-5 sm:gap-10 mt-14">
+                {/* Global Reach */}
+                <div className="group relative overflow-hidden h-66 basis-full sm:basis-75 md:basis-80 flex p-5 items-center justify-center rounded-lg transition-all duration-500 hover:-translate-y-3 sm:hover:-translate-y-5 border border-primary-100 bg-white hover:bg-primary-700">
+                    <div className="relative z-10 flex flex-col items-center justify-center gap-3">
+                        <Image src={"/icon/global.png"} className="w-20 h-20 mb-5" width={160} height={160} alt="Global Reach" />
+                        <h2 className="text-primary-700 group-hover:text-white text-xl sm:text-2xl font-bold">{t("goal1")}</h2>
+                        <p className="text-lg font-medium text-grey-800 group-hover:text-grey-50 text-center">
+                            {t("desc1")}
+                        </p>
                     </div>
-                    <div className="flex gap-x-5 mt-10 items-center">
-                        <div
-                            className="bg-black h-[55px]  w-[56px]"
-                            style={{
-                                backgroundImage:
-                                    "url('./images/mission-small.jpg')",
-                            }}
-                        ></div>
-                        <h1>
-                            <span className="text-red-700 text-h4">
-
-                                {t("goal2")}
-
-                            </span>
-                            <span className="text-h6 text-grey-900">
-                                {t("desc2")}
-                            </span>
-                        </h1>
-                    </div>
-                    <div className="flex gap-x-5 mt-10 items-center">
-                        <div
-                            className="bg-black h-[55px]  w-[56px]"
-                            style={{
-                                backgroundImage:
-                                    "url('./images/mission-small.jpg')",
-                            }}
-                        ></div>
-                        <h1>
-                            <span className="text-red-700 text-h4">
-
-                                {t("goal3")}
-                            </span>
-                            <span className="text-h6 text-grey-900">
-                                {t("desc3")}
-                            </span>
-                        </h1>
-                    </div>
+                    <div className="bg-primary-50/80 group-hover:bg-primary-50/50 h-32 w-32 rounded-full absolute -bottom-12 -right-16"></div>
                 </div>
+                {/* Knowledge */}
+                <div className="group relative overflow-hidden h-66 basis-full sm:basis-75 md:basis-80 flex p-5 items-center justify-center rounded-lg transition-all duration-500 hover:-translate-y-3 sm:hover:-translate-y-5 border border-primary-100 bg-white hover:bg-primary-700">
+                    <div className="relative z-10 flex flex-col items-center justify-center gap-3">
+                        <Image src={"/icon/books.png"} className="w-20 h-20 mb-5" width={160} height={160} alt="Knowledge" />
+                        <h2 className="text-primary-700 group-hover:text-white text-xl sm:text-2xl font-bold">{t("goal2")}</h2>
+                        <p className="text-lg font-medium text-grey-800 group-hover:text-grey-50 text-center">
+                            {t("desc2")}
+                        </p>
+                    </div>
+                    <div className="bg-primary-50/80 group-hover:bg-primary-50/50 h-32 w-32 rounded-full absolute -bottom-12 -right-16"></div>
+                </div>
+                {/* Stewardship */}
+                <div className="group relative overflow-hidden h-66 basis-full sm:basis-75 md:basis-80 flex p-5 items-center justify-center rounded-lg transition-all duration-500 hover:-translate-y-3 sm:hover:-translate-y-5 border border-primary-100 bg-white hover:bg-primary-700">
+                    <div className="relative z-10 flex flex-col items-center justify-center gap-3">
+                        <Image src={"/icon/stewardship.png"} className="w-20 h-20 mb-5" width={160} height={160} alt="Stewardship" />
+                        <h2 className="text-primary-700 group-hover:text-white text-xl sm:text-2xl font-bold">{t("goal3")}</h2>
+                        <p className="text-lg font-medium text-grey-800 group-hover:text-grey-50 text-center">
+                            {t("desc3")}
+                        </p>
+                    </div>
+                    <div className="bg-primary-50/80 group-hover:bg-primary-50/50 h-32 w-32 rounded-full absolute -bottom-12 -right-16"></div>
+                </div>
+            </section >
 
-                <div
-                    className="col-span-2   bg-no-repeat bg-right "
-                    style={{
-                        backgroundImage: "url('./images/mission.jpg')",
-                        backgroundSize: "contain",
-                    }}
-                ></div>
-            </section>
-            <div className="pd-screen container mt-20 text-center">
+            {/* Our Vision Title */}
+            <div className="pd-screen container mt-20 text-center" >
                 <HeadingTitle titleKey="ourVision.title" highlightKey="ourVision.highlight"
                     first={true}
                     namespace="aboutUsPage"
                 />
             </div>
-            <section className="pd-screen container mt-20 grid grid-cols-5   ">
+            {/* Our Vision Section */}
+            <section className="pd-screen container mt-20 grid grid-cols-5">
                 <div
                     className="col-span-2   bg-no-repeat  "
                     style={{

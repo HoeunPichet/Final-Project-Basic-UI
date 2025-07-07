@@ -8,10 +8,9 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 import GlobalNotificationPermission from "@/components/feature/onesignal/global-notification-permission";
 
-const siteUrl = new URL(process.env.SITE_URL || "http://localhost:3000");
+const siteUrl = new URL(process.env.SITE_URL ?? "http://localhost:3000");
 const siteName = "SelaMonty";
-const siteDescription =
-    "Experience art, science and artifacts from around the world in our interactive digital museum. Explore 3D artifacts, virtual tours, and curated collections from Cambodia and beyond.";
+const siteDescription = "Experience art, science and artifacts from around the world in our interactive digital museum.";
 
 // Define default metadata that applies to all pages
 export const metadata: Metadata = {
@@ -79,9 +78,9 @@ export const metadata: Metadata = {
 
     // Verification with search engines
     verification: {
-        google: process.env.GOOGLE_VERIFICATION_CODE!,
+        google: process.env.GOOGLE_VERIFICATION_CODE ?? "",
         other: {
-            "msvalidate.01": process.env.MS_VERIFICATION_CODE!,
+            "msvalidate.01": process.env.MS_VERIFICATION_CODE ?? "",
         },
     },
 
@@ -194,7 +193,7 @@ export const metadata: Metadata = {
         "mobile-web-app-capable": "yes",
         "msapplication-TileImage": "/logo.png",
         "msapplication-config": "/browserconfig.xml",
-        "theme-color": "#ffff00",
+        "theme-color": "#ffffff", // Changed to white for better default
     },
 };
 
@@ -217,13 +216,15 @@ function getFontClassName(locale: string): string {
         case "km":
         case "kh":
             return kantumruyPro.className;
+        case "ko":
+            return satoshi.className; // Added fallback for Korean
         case "en":
         default:
             return satoshi.className;
     }
 }
 
-// FIXED: Enhanced structured data with proper Product schema
+// Enhanced structured data with proper Museum schema
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 function generateStructuredData(locale: string) {
     const baseUrl = siteUrl.toString();
@@ -263,9 +264,6 @@ function generateStructuredData(locale: string) {
                     availableLanguage: ["English", "Khmer", "Korean"],
                     url: `${baseUrl}/about-us`,
                 },
-                // FIXED: Removed problematic hasOfferCatalog with Product items
-                // Museums don't typically sell products, so we use different schema
-                hasMap: false,
                 isAccessibleForFree: true,
                 openingHours: "24/7",
                 audience: {
@@ -279,7 +277,6 @@ function generateStructuredData(locale: string) {
                 ],
                 inLanguage: ["en", "km", "ko"],
                 sameAs: ["https://facebook.com/selamonty"],
-                // FIXED: Use Service instead of Product for museum offerings
                 makesOffer: [
                     {
                         "@type": "Offer",
@@ -376,7 +373,7 @@ function generateStructuredData(locale: string) {
     };
 }
 
-// FIXED: Corrected breadcrumb structure
+// Corrected breadcrumb structure
 function generateBreadcrumbData() {
     const baseUrl = siteUrl.toString();
 
@@ -448,12 +445,10 @@ export default async function RootLayout({
                     rel="preconnect"
                     href="https://www.googletagmanager.com"
                 />
-
                 <meta
                     name="google-site-verification"
-                    content={process.env.GOOGLE_VERIFICATION_CODE}
+                    content={process.env.GOOGLE_VERIFICATION_CODE ?? ""}
                 />
-
                 {/* DNS prefetch for additional performance */}
                 <link
                     rel="dns-prefetch"
@@ -464,7 +459,6 @@ export default async function RootLayout({
                     href="https://www.googletagmanager.com"
                 />
                 <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-
                 {/* Resource hints for critical resources */}
                 <link
                     rel="preload"
@@ -478,7 +472,6 @@ export default async function RootLayout({
                     as="image"
                     type="image/jpeg"
                 />
-
                 {/* OneSignal SDK with improved loading */}
                 <script
                     src="https://cdn.onesignal.com/sdks/OneSignalSDK.js"
@@ -487,23 +480,20 @@ export default async function RootLayout({
                     data-init="false"
                     data-auto-init="false"
                 />
-
-                {/* FIXED: Enhanced structured data with proper schema */}
+                {/* Enhanced structured data with proper schema */}
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{
                         __html: JSON.stringify(structuredData),
                     }}
                 />
-
-                {/* FIXED: Separate breadcrumb structured data */}
+                {/* Separate breadcrumb structured data */}
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{
                         __html: JSON.stringify(breadcrumbData),
                     }}
                 />
-
                 {/* Additional meta tags for better SEO and performance */}
                 <meta
                     name="robots"
@@ -528,16 +518,14 @@ export default async function RootLayout({
                     name="DC.description"
                     content="Interactive digital museum showcasing art, science and historical artifacts"
                 />
-
                 {/* Security headers */}
                 <meta httpEquiv="X-Content-Type-Options" content="nosniff" />
-                <meta httpEquiv="X-Frame-Options" content="DENY" />
+                <meta httpEquiv="X-Frame-Options" content="SAMEORIGIN" />
                 <meta httpEquiv="X-XSS-Protection" content="1; mode=block" />
                 <meta
                     httpEquiv="Referrer-Policy"
                     content="origin-when-cross-origin"
                 />
-
                 {/* Performance and accessibility */}
                 <meta
                     name="viewport"
@@ -553,7 +541,6 @@ export default async function RootLayout({
                     content="#0d1117"
                     media="(prefers-color-scheme: dark)"
                 />
-
                 {/* PWA specific */}
                 <meta name="apple-mobile-web-app-capable" content="yes" />
                 <meta
@@ -563,7 +550,6 @@ export default async function RootLayout({
                 <meta name="apple-mobile-web-app-title" content={siteName} />
                 <meta name="mobile-web-app-capable" content="yes" />
                 <meta name="application-name" content={siteName} />
-
                 {/* Social media optimization */}
                 <meta property="og:site_name" content={siteName} />
                 <meta
@@ -572,14 +558,12 @@ export default async function RootLayout({
                 />
                 <meta name="twitter:site" content="@btbteam" />
                 <meta name="twitter:creator" content="@btbteam" />
-
                 {/* Additional meta tags for Telegram */}
                 <meta property="og:image" content="/logo.png" />
                 <meta property="og:image:width" content="600" />
                 <meta property="og:image:height" content="310" />
                 <meta property="og:image:type" content="image/png" />
                 <meta name="telegram:card" content="summary_large_image" />
-
                 {/* Additional SEO */}
                 <meta name="author" content="BTB Class Team" />
                 <meta
@@ -590,17 +574,37 @@ export default async function RootLayout({
                 <meta name="target" content="all" />
                 <meta name="HandheldFriendly" content="true" />
                 <meta name="MobileOptimized" content="width" />
-
                 <link rel="icon" href="/logo.png" type="image/png" />
+                {/* Microsoft Clarity tracking script */}
+                <script
+                    dangerouslySetInnerHTML={{
+                        __html: `
+                            (function(c,l,a,r,i,t,y){
+                                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/${process.env.NEXT_PUBLIC_CLARITY_ID ?? ""}?ref=bwt";
+                                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+                            })(window, document, "clarity", "script");
+                        `,
+                    }}
+                />
             </head>
             <SessionWrapper>
                 <body
                     className={`text-p1 bg-white ${fontClassName} antialiased`}
                 >
+                    <noscript>
+                        <iframe
+                            src="https://www.googletagmanager.com/ns.html?id=GTM-KNQGP7PQ"
+                            height="0"
+                            width="0"
+                            style={{ display: "none", visibility: "hidden" }}
+                        ></iframe>
+                    </noscript>
+
                     <NextIntlClientProvider messages={messages} locale={locale}>
                         <Providers>{children}</Providers>
                         <GlobalNotificationPermission
-                            appId={process.env.NEXT_PUBLIC_ONESIGNAL_APP_ID!}
+                            appId={process.env.NEXT_PUBLIC_ONESIGNAL_APP_ID ?? ""}
                             showForRoles={["ADMIN", "MUSEUM_OWNER", "VISITOR"]}
                             autoRequestDelay={3000}
                         />
