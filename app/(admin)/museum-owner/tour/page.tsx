@@ -6,10 +6,11 @@ import React, { Suspense } from 'react'
 import { TourTabbar } from './_components/tour-tabbar';
 import { UserTag } from 'iconsax-reactjs';
 import { TourTable } from './_components/tour-table';
-import { PageProps } from '@/types/response';
+import { ApiResponse, PageProps } from '@/types/response';
 import { TableSkeleton } from '@/components/feature/fallback/table-skeleton';
-import { getSession } from '@/utils/session';
 import Approval from '@/components/feature/admin-approval/approval';
+import { apiRequest } from '@/utils/api';
+import { ProfileMuseumProps } from '@/types/profile-museum';
 
 export default async function TourPage({
     searchParams,
@@ -22,8 +23,15 @@ export default async function TourPage({
     const suspenseKey = `${page}-${show}-${search}-${status}`;
 
     const breadcrumbs = ["Home", "Tour"];
-    const session = await getSession();
-    if (session && !session.isApproved) {
+    const responseProfile = await apiRequest<ApiResponse<ProfileMuseumProps>>(`/profile/museum-owner`, {
+        fetchOptions: {
+            next: {
+                tags: ["profile-museum"]
+            }
+        }
+    })
+    const profile = responseProfile?.payload || null;
+    if (profile && !profile.isApproved) {
         return (<Approval />);
     }
     return (

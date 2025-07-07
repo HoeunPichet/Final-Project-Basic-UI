@@ -21,7 +21,6 @@ export default async function ZonePage({ searchParams }: PageProps): Promise<JSX
     const session = await getSession();
     if (session && !session.isApproved) {
         return (<Approval />);
-
     }
 
     return (

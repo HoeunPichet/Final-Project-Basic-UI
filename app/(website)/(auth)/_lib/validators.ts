@@ -19,11 +19,11 @@ export const createLoginSchema = (t: (key: string) => string) => {
 // Fallback login schema for backward compatibility
 export const loginSchema = z.object({
   email: z
-    .string()
+    .string().trim()
     .min(1, "Email is required")
     .email("Invalid email address"),
   password: z
-    .string()
+    .string().trim()
     .min(8, "Password must have at least 8 characters")
     .max(20, "Password cannot exceed 20 characters")
     .regex(

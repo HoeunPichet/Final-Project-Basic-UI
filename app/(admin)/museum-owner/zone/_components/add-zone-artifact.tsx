@@ -1,6 +1,7 @@
 "use client"
 
-import { uploadFile } from "@/action/upload/file-action"
+// import { uploadArtifact, uploadFile } from "@/action/upload/file-action"
+import { uploadArtifact } from "@/action/upload/file-action"
 import { addArtifact } from "@/action/zone/zone-action"
 import { TextValidation } from "@/components/feature/fallback/text-validation"
 import { RequiredStar } from "@/components/feature/label/required-star"
@@ -56,9 +57,13 @@ export const AddZoneArtifact: React.FC<{ zoneId: string }> = ({ zoneId }) => {
         }
 
         const fileToUpload = Array.isArray(data.artifactFile) ? data.artifactFile[0] : data.artifactFile;
-        const artifactLink = await uploadFile({ file: fileToUpload, type: "ARTIFACT3D" });
+        // const artifactLink = await uploadFile({ file: fileToUpload, type: "ARTIFACT3D" });
+        const artifactLink = await uploadArtifact({ file: fileToUpload });
+        if (artifactLink?.status == 500) {
+            toast.error(artifactLink?.error || "Upload failed!");
+        }
 
-        const response = await addArtifact(zoneId, data, artifactLink?.payload?.fileUrl || "");
+        const response = await addArtifact(zoneId, data, artifactLink?.url || "");
 
         if (response?.status === "OK") {
             toast.success("Artifact added successfully!");

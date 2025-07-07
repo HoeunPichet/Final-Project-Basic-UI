@@ -61,3 +61,21 @@ const removeFileUrl = (fileName: string): string => {
         ""
     );
 };
+
+// Upload With R2 Cloudfare
+export const uploadArtifact = async ({ file }: { file: File | undefined }) => {
+    if (!file) throw new Error("No file provided");
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    // Dynamically determine the base URL
+    const response = await fetch(`${process.env.NEXTAUTH_URL}/api/upload`, {
+        method: "POST",
+        body: formData,
+    });
+
+    const data = await response.json();
+
+    return data;
+};

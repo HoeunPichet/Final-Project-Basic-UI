@@ -32,10 +32,9 @@ const HeadingTitle: React.FC<HeadingTitleProps> = ({
 
     return (
         <h2 className={`
-            text-lg
-            sm:text-xl
+            text-xl
             md:text-2xl
-            lg:text-h1
+            lg:text-4xl
             font-bold
             leading-tight
             sm:leading-snug

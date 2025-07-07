@@ -11,7 +11,8 @@ import { createQuickBillAction } from '@/action/webill/quick-bills-action';
 import getCurrentDateTime from '@/action/webill/get-date';
 import { MdodelQr } from '@/components/feature/qr-code/model-qr';
 import { statusWebillAction } from '@/action/webill/status -payment-action';
-import { bookingIndividualTicketAction } from '@/action/booking/booking-individual-action';
+import { bookingIndividualTicketAction as validateBookingIndividualTicket } from '@/action/booking/booking-individual-validation-action';
+import { bookingIndividualTicketAction as createBookingIndividualTicket } from '@/action/booking/booking-individual-action';
 import { bookingTourTicketAction } from '@/action/booking/booking-tour-action';
 
 // Type definitions
@@ -33,6 +34,7 @@ type BookingTicketProps = {
     Foreigner: string;
     onClose?: () => void;
     token?: string;
+    
 };
 
 const BookingTicket: React.FC<BookingTicketProps> = ({ museumId, Local, Foreigner, onClose, token }) => {
@@ -48,8 +50,8 @@ const BookingTicket: React.FC<BookingTicketProps> = ({ museumId, Local, Foreigne
     const [isPending, startTransition] = useTransition();
 
     function toISOStringFromReadable(dateString: string): string {
-        const date = new Date(dateString); // e.g. "July 05, 2025"
-        return date.toISOString();         // "2025-07-05T00:00:00.000Z"
+        const date = new Date(dateString); 
+        return date.toISOString();     
     }
 
     // QR Code state
@@ -100,7 +102,7 @@ const BookingTicket: React.FC<BookingTicketProps> = ({ museumId, Local, Foreigne
     const createIndividualBookingAfterPayment = async () => {
         try {
             const bookingParams = {
-                ticketPrice: totalPriceInUSD,
+                ticketPrice: Local || Foreigner,
                 slotAmount: quantity,
                 typeBooking: activeTab.toLowerCase(), // 'individual' or 'tour'
                 bookingDate: toISOStringFromReadable(bookingDate),
@@ -109,7 +111,7 @@ const BookingTicket: React.FC<BookingTicketProps> = ({ museumId, Local, Foreigne
             };
 
 
-            const bookingResponse = await bookingIndividualTicketAction(bookingParams);
+            const bookingResponse = await createBookingIndividualTicket(bookingParams);
 
             if (bookingResponse?.status === "OK") {
                 toast.success("Booking created successfully!");
@@ -146,7 +148,18 @@ const BookingTicket: React.FC<BookingTicketProps> = ({ museumId, Local, Foreigne
                     onClose();
                 }
             } else {
-                toast.error(bookingResponse?.message || "Failed to submit tour request");
+                if (bookingResponse?.errors) {
+                        const errors = bookingResponse.errors;
+                        if (errors.message) toast.error(errors.message);
+                        if (errors.bookingDateReasonable) toast.error(errors.bookingDateReasonable);
+                        if (errors.slotAmount) toast.error(errors.slotAmount);
+                        if (errors.bookingDate) toast.error(errors.bookingDate);
+                    } else if (bookingResponse?.message) {
+                        toast.error(bookingResponse.message);
+                    } else {
+                        toast.error("Booking validation failed");
+                    }
+                    return;
             }
         } catch (error) {
             toast.error("Error submitting tour request");
@@ -170,7 +183,14 @@ const BookingTicket: React.FC<BookingTicketProps> = ({ museumId, Local, Foreigne
                             clearInterval(interval);
 
                             // Create individual booking after payment confirmation
-                            await createIndividualBookingAfterPayment();
+                            await createBookingIndividualTicket({
+                                ticketPrice: Local || Foreigner,
+                                slotAmount: quantity,
+                                typeBooking: activeTab.toLowerCase(),
+                                bookingDate: toISOStringFromReadable(bookingDate),
+                                museumId: museumId.toString(),
+                                typeTicket: ticketType.toUpperCase()
+                            });
                         }
                     }
                 } catch (error) {
@@ -204,10 +224,37 @@ const BookingTicket: React.FC<BookingTicketProps> = ({ museumId, Local, Foreigne
             return;
         }
 
-        // Handle Individual booking with payment
+        // Handle Individual booking with validation before payment
         startTransition(async () => {
             try {
-                // Prepare booking parameters
+                // 1. Validate booking with server (validation only, not booking)
+                console.log("ticketPrices", ticketPrices.Foreigner || ticketPrices.Local);
+                const validationResponse = await validateBookingIndividualTicket({
+                    ticketPrice: Local || Foreigner,
+                    slotAmount: quantity,
+                    typeBooking: activeTab.toLowerCase(),
+                    bookingDate: toISOStringFromReadable(bookingDate),
+                    museumId: museumId.toString(),
+                    typeTicket: ticketType.toUpperCase()
+                });
+                 console.log("validationResponse" , validationResponse )
+                // If validation fails, show errors and do not proceed
+                if (!validationResponse?.success) {
+                    if (validationResponse?.errors) {
+                        const errors = validationResponse.errors;
+                        if (errors.message) toast.error(errors.message);
+                        if (errors.bookingDateReasonable) toast.error(errors.bookingDateReasonable);
+                        if (errors.slotAmount) toast.error(errors.slotAmount);
+                        if (errors.bookingDate) toast.error(errors.bookingDate);
+                    } else if (validationResponse?.message) {
+                        toast.error(validationResponse.message);
+                    } else {
+                        toast.error("Booking validation failed");
+                    }
+                    return;
+                }
+
+                // 2. Proceed to payment/QR generation as before (do NOT create booking yet)
                 const quickBillParams = {
                     account_name: "THYDY DANETH",
                     payment_type: "1",
@@ -219,51 +266,22 @@ const BookingTicket: React.FC<BookingTicketProps> = ({ museumId, Local, Foreigne
                     remark: `Museum Ticket - ${activeTab} | ${ticketType} | Qty: ${quantity} | Museum ID: ${museumId} | Date: ${bookingDate}`
                 };
 
-
-                // Call server action
                 const response = await createQuickBillAction(quickBillParams, token);
-
-                // Check if successful
                 const isSuccess = response.status?.code === '200' ||
                     response.status?.code === 'SUCCESS' ||
                     response.data;
 
                 if (isSuccess && response.data) {
-
-                    // Extract khqr_data from response
-                    const khqrDataFromResponse = response.data?.khqr_data || '00020101021229650014khqr_test@ppcb011397000000071720226Phnom Penh Commercial Bank520459995303840540583.525802KH5912THYDY DANETH6010PHNOM PENH622801240000622025061600000001019917001317500483715836304B6B9';
-                    const billNoResponse = response.data?.bill_no || '000062202506160000000101';
-
-                    // Store complete booking data
-                    const bookingData: BookingState & {
-                        totalPrice: number;
-                        totalPriceInRiels: number;
-                        bookingDate: string;
-                        quickBillId?: string;
-                    } = {
-                        museumId,
-                        ticketType,
-                        quantity,
-                        activeTab,
-                        totalPrice: totalPriceInUSD,
-                        totalPriceInRiels,
-                        bookingDate,
-                        token,
-                        quickBillId: khqrDataFromResponse
-                    };
-
-
-                    // Set QR data and show modal
+                    const khqrDataFromResponse = response.data?.khqr_data;
+                    const billNoResponse = response.data?.bill_no;
                     if (khqrDataFromResponse) {
                         setKhqrData(khqrDataFromResponse);
-                        setBillNo(billNoResponse);
+                        setBillNo(billNoResponse || "");
                         setTotalPriceInUSD(totalPriceInUSD);
                         setShowQrModal(true);
                     } else {
                         toast.error("QR code data not received");
                     }
-
-                    // Don't close the current dialog until QR modal is closed
                 } else {
                     const errorMessage = response.status?.message || "Failed to create booking";
                     toast.error(errorMessage);
@@ -381,7 +399,7 @@ const BookingTicket: React.FC<BookingTicketProps> = ({ museumId, Local, Foreigne
                                 </button>
                             </div>
                         </div>
-
+                         
                         {/* Booking Date */}
                         <div className="flex items-center justify-between">
                             <label className="text-p2 text-grey-900">Booking Date</label>
@@ -476,7 +494,7 @@ const BookingTicket: React.FC<BookingTicketProps> = ({ museumId, Local, Foreigne
                             disabled={isPending || !isFormValid()}
                             className="w-full bg-primary-700 text-white py-3 rounded-lg font-medium hover:bg-red-700 transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
                         >
-                            {isPending ? 'Processing...' : 'Request Now'}
+                            {isPending ? 'Booking...' : 'Request Now'}
                         </Button>
 
                         {/* Information Message */}
