@@ -26,6 +26,7 @@ export const loginAction = async ({ email, password }: LoginParams) => {
       success: true,
       data: result.data,
     };
+    
 
   } catch (error) {
     toast.error(error instanceof Error ? error.message : "Login failed")

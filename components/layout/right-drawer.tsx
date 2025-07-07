@@ -70,7 +70,7 @@ export const RightDrawer: React.FC<{ isAdmin?: boolean }> = ({
                         <div className="px-5 mt-2">
                             <div className="flex items-center gap-2 text-sm text-orange-600">
                                 <div className="w-2 h-2 bg-orange-500 rounded-full animate-pulse"></div>
-                                <span>Connecting to notifications...</span>
+                                <span>Connecting to notifications service...</span>
                             </div>
                         </div>
                     )}
