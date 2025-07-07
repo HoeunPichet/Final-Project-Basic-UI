@@ -1,90 +1,58 @@
-export interface MentorCardProps {
-    id: number;
-    name: string;
-    position: string;
-    image: string;
-    description: string;
-}
-const MentorCard = ({
-    name,
-    position,
-    image,
-    description,
-}: MentorCardProps) => {
+import HeadingTitle from "@/components/feature/label/heading-title";
+import { MENTORS } from "@/constants/mentors-data";
+import Image from "next/image";
+import { FC } from "react";
+
+export const MentorCard: FC = () => {
+
     return (
-        <>
-            <div >
-                {/* Card Container */}
-                <div className=" bg-white rounded-xl overflow-hidden shadow-sm"
-                //  style={{
-                //     boxShadow: "rgba(149, 157, 165, 0.2) 0px 8px 24px"
-                // }}
-                >
-                    {/* Card Header with Gradient Background */}
-                    <div className="h-2 bg-gradient-to-r from-red-700 to-red-500" />
-                    {/* Card Content */}
-                    <div className="p-8">
-                        {/* Profile Section */}
-                        <div className="flex ">
+        <article className="mt-32">
+            {/* Our Highlight */}
+            <div className="pd-screen text-center" >
+                <HeadingTitle titleKey="ourMentors.title" highlightKey="ourMentors.highlight"
+                    first={true}
+                    namespace="aboutUsPage"
+                />
+            </div>
+
+            <section className="pd-screen container mt-16 w-full flex flex-wrap xl:flex-nowrap justify-center gap-y-12 sm:gap-y-18 gap-x-12">
+                {MENTORS.map((item, index) => {
+
+                    return (
+                        <div key={index} className={"basis-80 lg:basis-85 mr-6 transition-all hover:scale-110 duration-500 relative h-full p-8 flex flex-col justify-center gap-3 shadow-sm bg-primary-800"}>
+                            <div className="absolute -right-6 top-2 w-6 h-full skew-y-32 border-t-2 border-r-2 border-primary-800 border-b-2 border-b-grey-200 border-t-grey-200 bg-primary-50 flex items-center justify-center gap-1">
+                                <div className="w-px h-full bg-grey-200"></div>
+                                <div className="w-px h-4/5 bg-grey-200"></div>
+                                <div className="w-px h-full bg-grey-200"></div>
+                                <div className="w-px h-3/5 bg-grey-200"></div>
+                                <div className="w-px h-9/10 bg-grey-200"></div>
+                            </div>
+                            <div className="absolute -bottom-4 left-[13.5px] w-[calc(100%_-_1.5px)] h-4 border-l-4 border-b-2 border-primary-800 skew-x-58 bg-primary-50 flex flex-col items-center justify-center gap-1">
+                                <div className="h-px w-full bg-grey-200"></div>
+                                <div className="h-px w-4/5 bg-grey-200"></div>
+                                <div className="h-px w-full bg-grey-200"></div>
+                            </div>
+                            <div className={"absolute top-0 left-0 w-8 h-full flex items-center justify-center bg-primary-900"}>
+                                <p className="text-white -rotate-90 font-bold whitespace-nowrap">MENTOR BOOK</p>
+                            </div>
                             {/* Avatar */}
-                            <div className="flex-shrink-0">
-                                <div
-                                    className="flex items-center justify-center w-40 h-40 bg-blue-100 rounded-md bg-no-repeat bg-center bg-contain"
-                                    style={{
-                                        backgroundImage: `url('${image}')`,
-                                    }}
-                                >
-                                </div>
+                            <div className="flex-shrink-0 mx-auto" >
+                                <Image src={item.image} className="w-40 h-40 rounded-lg" width={160} height={160} alt={item.name} priority />
                             </div>
                             {/* Name and Title */}
-                            <div className="ml-4 mt-2">
-                                <h2 className="text-h5 text-gray-900">
-                                    {name}
+                            <div className="grid px-5 gap-0">
+                                <h2 className="text-h5 text-white text-center">
+                                    {item.name}
                                 </h2>
-                                <p className="text-red-700 text-s1 mt-2">
-                                    {position}
+                                <p className="text-primary-400 text-s1 mt-2 text-center">
+                                    {item.position}
                                 </p>
-                                <p className="mt-5 text-p1 text-grey-800">{description}</p>
-                                <div>
-                                    <div className="flex space-x-4 mt-5">
-                                        <a
-                                            href="#"
-                                            className="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full hover:bg-blue-100 transition-colors bg-cover bg-center"
-                                            style={{
-                                                backgroundImage:
-                                                    "url('https://i.pinimg.com/736x/5b/b0/f7/5bb0f73a7b3e0f976acad614a42e5040.jpg')",
-                                                backgroundSize: "cover",
-                                                backgroundPosition: "center",
-                                            }}
-                                        ></a>
-                                        <a
-                                            href="#"
-                                            className="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full hover:bg-blue-100 transition-colors bg-cover bg-center"
-                                            style={{
-                                                backgroundImage:
-                                                    "url('https://i.pinimg.com/736x/ec/3a/60/ec3a60c8c6539a07eb70b52f6737ea6e.jpg')",
-                                                backgroundSize: "cover",
-                                                backgroundPosition: "center",
-                                            }}
-                                        ></a>
-                                        <a
-                                            href="#"
-                                            className="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full hover:bg-blue-100 transition-colors bg-cover bg-center"
-                                            style={{
-                                                backgroundImage:
-                                                    "url('https://i.pinimg.com/736x/91/aa/f5/91aaf51ae3b6b52f73b2407383620bff.jpg')",
-                                                backgroundSize: "cover",
-                                                backgroundPosition: "center",
-                                            }}
-                                        ></a>
-                                    </div>
-                                </div>
+                                <p className="mt-5 text-p1 text-grey-100 text-center">{item.description}</p>
                             </div>
                         </div>
-                    </div>
-                </div>
-            </div>
-        </>
+                    )
+                })}
+            </section>
+        </article >
     );
 };
-export default MentorCard;

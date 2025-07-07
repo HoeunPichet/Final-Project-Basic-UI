@@ -1,7 +1,6 @@
 import HeadingTitle from "@/components/feature/label/heading-title";
 import { JSX } from "react";
-import MentorCard from "./_components/mentor-card";
-import { MENTORS } from "@/constants/mentors-data";
+import { MentorCard } from "./_components/mentor-card";
 import MemberCard from "./_components/member-card";
 import { MEMBERS } from "@/constants/members-data";
 import Image from "next/image";
@@ -119,35 +118,8 @@ export default function AboutUsPage(): JSX.Element {
                 <Image src={"/images/member.jpg"} className="col-span-5 row-span-4 object-cover rounded-md w-full h-[24rem]" width={551} height={350} alt="Korea" />
             </section> */}
 
-
-            <div className="pd-screen  mt-20 text-center">
-                <HeadingTitle titleKey="ourMentors.title" highlightKey="ourMentors.highlight"
-                    first={true}
-                    namespace="aboutUsPage"
-                />
-            </div>
-
-            <section className="pd-screen container mt-20 w-full  grid grid-cols-2 gap-8">
-                {MENTORS.map((data, index) => (
-                    <div
-                        key={data.id}
-                        className={
-                            MENTORS.length % 2 !== 0 &&
-                                index === MENTORS.length - 1
-                                ? "col-span-2 flex justify-center"
-                                : ""
-                        }
-                    >
-                        <MentorCard
-                            name={data.name}
-                            position={data.position}
-                            image={data.image}
-                            description={data.description || ""}
-                            id={data.id}
-                        />
-                    </div>
-                ))}
-            </section>
+            {/* Our Highlight */}
+            <MentorCard />
 
             <div className="pd-screen mt-20 text-center">
                 <HeadingTitle titleKey="ourTeamMember.title" highlightKey="ourTeamMember.highlight"
