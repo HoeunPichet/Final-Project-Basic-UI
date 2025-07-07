@@ -7,6 +7,7 @@ import type { Notification } from "@/hooks/use-notifications";
 import { useNotificationContext } from "../notification/notification-provider-client";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
+import { formatNotificationTime } from "@/utils/format";
 
 // Initialize dayjs plugin once
 dayjs.extend(relativeTime);
@@ -54,52 +55,6 @@ export const AdminNotification: React.FC<{ mark: boolean }> = ({ mark }) => {
         }
     }, [mark, notifications, markAsRead]);
 
-    // Enhanced time formatting function
-    const formatNotificationTime = (
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        createdAt: string | number | Date | any[] | null | undefined
-    ): string => {
-        if (!createdAt) return "Just now";
-
-        let dateStr = "";
-
-        if (typeof createdAt === "string") {
-            // Truncate microseconds beyond milliseconds
-            dateStr = createdAt.replace(/(\.\d{3})\d*/, "$1");
-        } else if (Array.isArray(createdAt)) {
-            // Handle array format: [year, month, day, hour, minute, second, ms]
-            const [
-                year,
-                month,
-                day,
-                hour = 0,
-                minute = 0,
-                second = 0,
-                millisecond = 0,
-            ] = createdAt;
-            const date = new Date(
-                Date.UTC(
-                    year,
-                    month - 1,
-                    day,
-                    hour,
-                    minute,
-                    second,
-                    millisecond
-                )
-            );
-            dateStr = date.toISOString();
-        } else if (createdAt instanceof Date) {
-            dateStr = createdAt.toISOString();
-        } else if (typeof createdAt === "number") {
-            dateStr = new Date(createdAt).toISOString();
-        } else {
-            return "Just now";
-        }
-
-        const parsedDate = dayjs(dateStr);
-        return parsedDate.isValid() ? parsedDate.fromNow() : "Just now";
-    };
 
     const handleNotificationClick = async (notification: Notification) => {
         try {
