@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 import { Metadata } from "next";
 import { Mission } from "./_components/mission";
 import { Vision } from "./_components/vision";
+import { Strategy } from "./_components/strategy";
 
 const siteUrl = process.env.SITE_URL || "";
 export const metadata: Metadata = {
@@ -91,6 +92,9 @@ export default function AboutUsPage(): JSX.Element {
             {/* Our Vision */}
             <Vision />
 
+            {/* Our Strategy */}
+            <Strategy />
+
             {/* <div className="pd-screen container mt-20 flex gap-5 ">
                 <div className=" border-l-10 border-red-700  py-12" />
                 <div className="flex flex-col justify-center items-center gap-y-8">
@@ -115,65 +119,7 @@ export default function AboutUsPage(): JSX.Element {
                 <Image src={"/images/member.jpg"} className="col-span-5 row-span-4 object-cover rounded-md w-full h-[24rem]" width={551} height={350} alt="Korea" />
             </section> */}
 
-            <div className="pd-screen  mt-20 text-center">
-                <HeadingTitle titleKey="ourStrategy.title" highlightKey="ourStrategy.highlight"
-                    first={true}
-                    namespace="aboutUsPage"
-                />
-            </div>
-            <div className="mt-10">
-                <h1 className="text-center text-h6 text-grey-900">
-                    {t("approach")}
-                </h1>
-                <div className="pd-screen container mt-10">
-                    <div>
-                        <div className="flex items-center mt-10 gap-2">
-                            <span className="text-s1 text-white bg-red-700 rounded-full w-10 h-10 flex items-center justify-center">
-                                1
-                            </span>
-                            <div></div>
-                            <h1 className="text-red-700 text-h4">
-                                {t("header1")}
-                            </h1>
-                        </div>
-                        <h1 className="pd-screen ml-4 text-h6 text-grey-900">
-                            {t("title1")}
-                        </h1>
-                    </div>
-                    <div>
-                        <div className="flex items-center mt-10 gap-2">
-                            <span className="text-s1 text-white bg-red-700 rounded-full w-10 h-10 flex items-center justify-center">
-                                2
-                            </span>
-                            <div></div>
-                            <h1 className="text-red-700 text-h4">
-                                {t("header2")}
 
-                            </h1>
-                        </div>
-                        <h1 className="pd-screen ml-4 text-h6 text-grey-900">
-                            {t("title2")}
-
-                        </h1>
-                    </div>
-                    <div>
-                        <div className="flex items-center mt-10 gap-2">
-                            <span className="text-s1 text-white bg-red-700 rounded-full w-10 h-10 flex items-center justify-center">
-                                3
-                            </span>
-                            <div></div>
-                            <h1 className="text-red-700 text-h4">
-                                {t("header3")}
-
-                            </h1>
-                        </div>
-                        <h1 className="pd-screen ml-4 text-h6 text-grey-900">
-                            {t("title3")}
-
-                        </h1>
-                    </div>
-                </div>
-            </div>
             <div className="pd-screen  mt-20 text-center">
                 <HeadingTitle titleKey="ourMentors.title" highlightKey="ourMentors.highlight"
                     first={true}
