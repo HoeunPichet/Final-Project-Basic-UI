@@ -9,6 +9,7 @@ import { Metadata } from "next";
 import { Mission } from "./_components/mission";
 import { Vision } from "./_components/vision";
 import { Strategy } from "./_components/strategy";
+// import TeamCard from "./_components/team-card";
 
 const siteUrl = process.env.SITE_URL || "";
 export const metadata: Metadata = {
@@ -120,6 +121,8 @@ export default function AboutUsPage(): JSX.Element {
 
             {/* Our Highlight */}
             <MentorCard />
+
+            {/* <TeamCard /> */}
 
             <div className="pd-screen mt-20 text-center">
                 <HeadingTitle titleKey="ourTeamMember.title" highlightKey="ourTeamMember.highlight"
