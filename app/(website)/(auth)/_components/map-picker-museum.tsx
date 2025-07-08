@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Gps } from "iconsax-reactjs";
 import { AnimatedSection } from "@/components/feature/animation/animation-section";
+import { useTranslations } from "next-intl";
 
 // Props
 type LatLng = {
@@ -52,7 +53,7 @@ export const MapPickerMuseumRegister: React.FC<MapPickerProps> = ({
         libraries: libraries,
         preventGoogleFontsLoading: true, // Prevents loading Google Fonts
     });
-
+    const t = useTranslations("extraMuseum");
     const [selectedPosition, setSelectedPosition] = useState<LatLng | null>(
         initialLocation ? formatLatLng(initialLocation) : null
     );
@@ -480,7 +481,7 @@ export const MapPickerMuseumRegister: React.FC<MapPickerProps> = ({
                                 placeholder={
                                     isLoadingAddress
                                         ? (hasInitialized ? "Loading address..." : "Getting your location...")
-                                        : "Enter your location or use current location"
+                                        : `${t("mapHolder")}`
                                 }
                                 value={selectedAddress}
                                 onChange={handleAddressChange}

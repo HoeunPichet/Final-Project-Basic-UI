@@ -89,6 +89,7 @@ export default async function DashboardVisitorLayout({
 
                 </>
             )}
+            {role != "ROLE_VISITOR" && <NotFoundPage />}
         </NotificationProvider>
     );
 }

@@ -7,6 +7,7 @@ import {
 
 export interface Notification {
     id: number;
+    notificationId: string;
     title: string;
     description: string;
     time: string;

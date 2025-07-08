@@ -1,18 +1,22 @@
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/ui/app-sidebar";
 import { RightDrawer } from "@/components/layout/right-drawer";
-import Image from "next/image";
 import DirectNotificationPermission from "@/components/feature/onesignal/direct-notification-permission-props";
 import { OneSignalLogoutHandler } from "@/components/feature/onesignal/onesignal-logout-handler";
-import { getUserRole } from "@/utils/session";
+import { getSession, getUserRole } from "@/utils/session";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import NotificationProvider from "@/components/feature/notification/notification-provider";
+import { AccessDeny } from "@/components/feature/permission/access-deny";
+import { redirect } from "next/navigation";
 
 export default async function DashboardLayout({
     children,
 }: Readonly<{
     children: React.ReactNode;
 }>) {
+    const session = await getSession();
+    if (typeof session === "undefined") redirect("/login");
+
     const role = await getUserRole();
     return (
         <NotificationProvider>
@@ -54,22 +58,7 @@ export default async function DashboardLayout({
                 </>
             )}
             {role != "ROLE_ADMIN" && (
-                <div className="w-full h-screen flex flex-col gap-3 items-center justify-center">
-                    <h5 className="text-h5 text-primary-700">
-                        Permission Denied
-                    </h5>
-                    <p className="text-grey-800">
-                        You don&apos;t have permission to view this feature.
-                    </p>
-                    <Image
-                        src={"/images/unauthorize.jpg"}
-                        className="h-1/2 max-h-72 w-auto"
-                        width={2000}
-                        height={2000}
-                        alt="Access Denied"
-                        priority
-                    />
-                </div>
+                <AccessDeny />
             )}
         </NotificationProvider>
     );

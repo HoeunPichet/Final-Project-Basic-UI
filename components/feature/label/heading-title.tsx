@@ -12,6 +12,7 @@ type HeadingTitleProps = {
     titleKey?: string;
     highlightKey?: string;
     namespace?: string; // e.g., 'navigation', 'explore', etc.
+    isWhite?: boolean;
 }
 
 const HeadingTitle: React.FC<HeadingTitleProps> = ({
@@ -21,7 +22,8 @@ const HeadingTitle: React.FC<HeadingTitleProps> = ({
     first = true,
     titleKey,
     highlightKey,
-    namespace = "explore" // default namespace
+    namespace = "explore", // default namespace
+    isWhite = false
 }) => {
     const t = useTranslations(namespace);
     // Use translated text if keys are provided, otherwise use the direct props
@@ -32,10 +34,9 @@ const HeadingTitle: React.FC<HeadingTitleProps> = ({
 
     return (
         <h2 className={`
-            text-lg
-            sm:text-xl
+            text-xl
             md:text-2xl
-            lg:text-h1
+            lg:text-4xl
             font-bold
             leading-tight
             sm:leading-snug
@@ -51,10 +52,10 @@ const HeadingTitle: React.FC<HeadingTitleProps> = ({
         `}>
             {first && (
                 <>
-                    <span className="text-grey-900 break-words lg:break-normal">{displayTitle}</span>
+                    <span className={`break-words lg:break-normal ${isWhite ? "text-white" : "text-grey-900"}`}>{displayTitle}</span>
                     {locale !== 'kh' && ' '}
                     {displayHighlight && (
-                        <span className="text-primary-700 underline underline-offset-2 sm:underline-offset-4 lg:underline-offset-4 break-words lg:break-normal">
+                        <span className={`underline underline-offset-2 sm:underline-offset-4 lg:underline-offset-4 break-words lg:break-normal ${isWhite ? "text-white" : "text-primary-700"}`}>
                             {displayHighlight}
                         </span>
                     )}
@@ -64,13 +65,13 @@ const HeadingTitle: React.FC<HeadingTitleProps> = ({
                 <>
                     {displayHighlight && (
                         <>
-                            <span className="text-primary-700 underline underline-offset-2 sm:underline-offset-4 lg:underline-offset-4 break-words lg:break-normal">
+                            <span className={`underline underline-offset-2 sm:underline-offset-4 lg:underline-offset-4 break-words lg:break-normal ${isWhite ? "text-white" : "text-primary-700"}`}>
                                 {displayHighlight}
                             </span>
                             {locale !== 'kh' && ' '}
                         </>
                     )}
-                    <span className="text-grey-900 break-words lg:break-normal">{displayTitle}</span>
+                    <span className={`break-words lg:break-normal ${isWhite ? "text-white" : "text-grey-900"}`}>{displayTitle}</span>
                 </>
             )}
         </h2>

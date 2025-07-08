@@ -13,12 +13,12 @@ import { InputLocation } from "./input-location";
 import { toast } from "sonner";
 
 import {
-    museumRegistrationStep2Schema,
     type MuseumRegistrationStep1Data,
     type MuseumRegistrationStep2Data,
     type CompleteMuseumRegistrationData,
     type LocationData,
-    createRegistrationStep1Schema
+    createRegistrationStep1Schema,
+    createMuseumRegistrationStep2Schema
 } from "../_lib/validators";
 import { registerMuseumAction, uploadMuseumImageAction } from "@/action/auth/logo-museum-action";
 import { useRouter } from "next/navigation";
@@ -32,9 +32,10 @@ interface RoleProps {
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
-    
+
     const t = useTranslations("loginMuseumDetailPage")
     const museumRegistrationStep1Schema = createRegistrationStep1Schema(t)
+    const museumRegistrationStep2Schema = createMuseumRegistrationStep2Schema(t);
     const [currentStep, setCurrentStep] = useState(1);
     const [defaultImage, setDefaultImage] = useState<{ url: string }[]>([]);
     const [isPending, startTransition] = useTransition();
@@ -73,10 +74,10 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
     const handleFileSelection = useCallback((files: File[]) => {
         if (files.length === 0) return;
         const file = files[0]; // Take only the first file for single upload
-        
+
         // Just update the form value without uploading
         step2Form.setValue('museumImage', [file], { shouldValidate: true });
-        
+
         // Clear any previous default images since we have a new file
         setDefaultImage([]);
     }, [step2Form]);
@@ -108,18 +109,18 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
             try {
                 // Get the image URL from defaultImage or upload new file
                 let imageUrl = "";
-                
+
                 if (defaultImage.length > 0) {
                     // Use existing uploaded image
                     imageUrl = defaultImage[0].url;
                 } else if (data.museumImage && data.museumImage.length > 0) {
                     // Upload new file
                     const fileToUpload = Array.isArray(data.museumImage) ? data.museumImage[0] : data.museumImage;
-                    
+
                     // Create FormData for upload
                     const uploadFormData = new FormData();
                     uploadFormData.append('file', fileToUpload);
-                    
+
                     const uploadResult = await uploadMuseumImageAction(uploadFormData);
                     if (uploadResult.success && uploadResult.data) {
                         imageUrl = uploadResult.data.fileUrl;
@@ -167,7 +168,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                     // You can add redirect logic here
 
                 } else {
-                    toast.error(result?.data?.errors?.email || result?.data?.errors?.description || result?.data?.errors?.location || result?.error ||  "Registration failed. Please try again.");
+                    toast.error(result?.data?.errors?.email || result?.data?.errors?.description || result?.data?.errors?.location || result?.error || "Registration failed. Please try again.");
                 }
 
             } catch (error) {
@@ -230,9 +231,9 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="museumName">
                         {t("label1")}
-                        <RequiredStar/>
+                        <RequiredStar />
                     </Label>
-                    
+
                     <Input
                         id="museumName"
                         type="text"
@@ -250,7 +251,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="email">
                         {t("label2")}
-                        <RequiredStar/>
+                        <RequiredStar />
                     </Label>
                     <Input
                         id="email"
@@ -269,7 +270,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="password">
                         {t("label3")}
-                        <RequiredStar/>
+                        <RequiredStar />
                     </Label>
                     <Input
                         id="password"
@@ -324,13 +325,13 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                     style={{ zIndex: 9999 }}
                 >
                     <ArrowLeft2 size={16} />
-                    <span>Back</span>
+                    <span>{t("back")}</span>
                 </button>
                 <h1 className="text-h4 lg:text-h4 text-primary-700">
-                    Extra Museum Details
+                    {t("extraDetail")}
                 </h1>
                 <p className="text-p1 text-grey-900">
-                    Enter your details to register
+                    {t("enterDetails")}
                 </p>
             </div>
 
@@ -345,7 +346,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                             // eslint-disable-next-line @typescript-eslint/no-unused-vars
                             render={({ field: { onChange }, fieldState: { error } }) => (
                                 <FileUpload
-                                    title="Museum Logo"
+                                    title={t("logo")}
                                     acceptedFileTypes="PNG, JPG, JPEG, and WEBP (MAX. 5MB)"
                                     multiple={false}
                                     maxFiles={1}
@@ -363,7 +364,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                             <p className="text-red-500 text-sm">
                                 {typeof step2Form.formState.errors.museumImage?.message === "string"
                                     ? step2Form.formState.errors.museumImage.message
-                                    : "Please select a valid image file"}
+                                    : `${t("images")}`}
                             </p>
                         )}
                     </div>
@@ -378,7 +379,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                             <p className="text-red-500 text-sm">
                                 {step2Form.formState.errors.location.message ||
                                     step2Form.formState.errors.location.address?.message ||
-                                    "Please select a valid location"}
+                                    `${t("validLocation")}`}
                             </p>
                         )}
                     </div>
@@ -386,12 +387,12 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                     {/* Description */}
                     <div className="flex flex-col w-full gap-2">
                         <Label htmlFor="description">
-                            Museum Description
-                            <RequiredStar/>
+                            {t("museumDescription")}
+                            <RequiredStar />
                         </Label>
                         <Textarea
                             id="description"
-                            placeholder="Description..."
+                            placeholder={t("placeholder")}
                             className="border-1 border-grey-400"
                             {...step2Form.register("description")}
                         />
@@ -407,7 +408,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                         className="w-full"
                         disabled={!step2Form.formState.isValid || isPending}
                     >
-                        <span>{isPending ? <LoadingForm title="Registering..." /> : "Register Museum"}</span>
+                        <span>{isPending ? <LoadingForm title={t("loading")} /> : `${t("button")}`}</span>
                     </Button>
                 </fieldset>
             </form>

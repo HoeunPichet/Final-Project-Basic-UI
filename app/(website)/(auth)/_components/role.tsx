@@ -122,7 +122,7 @@ export const RoleComponent: FC = () => {
         >
           {isLoading ? (
             <>
-              <LoadingForm title='Nexting...'/>
+              <LoadingForm title={t("nexting")}/>
             </>
           ) : (
             <>

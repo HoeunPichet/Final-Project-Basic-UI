@@ -97,18 +97,18 @@
     "para3":"At Selamonty, we believe that museums are more than just buildings; they are windows into the past, present, and future of humanity. Through   our platform, visitors can explore museum profiles, view cultural highlights, and gain insights into traditions and innovations across continents.",
     "para4":" Whether you&apos;re planning a visit, conducting research, or simply exploring out of curiosity, Selamonty is your gateway to the world's culture.",
     "goal1":"Global Reach",
-    "desc1":" : Showcasing museums from every corner of the world",
+    "desc1":"  Showcasing museums from every corner of the world",
     "goal2":"Knowledge",
-    "desc2":": Verified information you can trust",
+    "desc2":" Verified information you can trust",
     "goal3":" Stewardship",
-    "desc3":": Supporting museums through visibility",
+    "desc3":" Supporting museums through visibility",
     "goal4":"Seamless Tech",
-    "desc4":": Showcasing museums from every corner of the world",
+    "desc4":" Showcasing museums from every corner of the world",
     "goal5":"Knowledge",
-    "desc5":": Innovate for universal accessibility",
+    "desc5":" Innovate for universal accessibility",
     "goal6":"Stewardship",
-    "desc6":" : Technology that uplifts, not overwhelms",
-    "approach":"  Our approach combines rigorous research, technological innovation, and museum partnerships to create the definitive museum resource:",
+    "desc6":"  Technology that uplifts, not overwhelms",
+    "approach":" Our approach combines rigorous research, technological innovation, and museum partnerships to create the definitive museum resource:",
     "header1":"Comprehensive Coverage",
     "title1":" We're methodically documenting every museum worldwide, from major institutions to niche collections, ensuring no cultural gem goes undiscovered.",
     "header2":" Authentic Representation",
@@ -197,7 +197,8 @@
           "passwordRequired": "Password is required",
           "passwordMinLength": "Password must have at least 8 characters",
           "passwordMaxLength": "Password cannot exceed 20 characters",
-          "passwordComplexity": "Password must contain at least one lowercase letter, one uppercase letter, one number, and one special character"
+          "passwordComplexity": "Password must contain at least one lowercase letter, one uppercase letter, one number, and one special character",
+          "loading":"Logining..."
         
 
          
@@ -222,7 +223,8 @@
     "explore":"Explore new things",
     "museumOwner":"Control your museum",
     "next":"Next",
-    "required":"Please select a role to continue"
+    "required":"Please select a role to continue",
+    "nexting":"Nexting..."
    },
    "registerPage":{
     "title":" Registration",
@@ -236,7 +238,8 @@
     "inputFname":"Full Name",
     "inputEmail":"Email Address",
     "inputPass":"Enter password",
-     "fullNameRequired": "Full name is required",
+    "loading": "Registering...",
+    "fullNameRequired": "Full name is required",
     "fullNameMaxLength": "Full name must be less than 50 characters",
     "emailRequired": "Email is required",
     "emailInvalid": "Invalid email address",
@@ -266,7 +269,21 @@
     "passwordRequired":"Password is required",
     "passwordMinLength":"Password must have at least 8 characters",
     "passwordMaxLength":"Password cannot exceed 20 characters",
-    "passwordComplexity":" Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character"
+    "passwordComplexity":" Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character",
+    "extraDetail":"Extra Museum Details",
+    "back":"Back",
+    "enterDetails":"Enter your details to register",
+    "logo":"Museum Logo",
+    "museumDescription":"Museum Description",
+    "placeholder":"Description...",
+    "button":"Register Museum",
+    "loading":"Registering...",
+    "fileSizeError": "File size should be less than 5MB",
+    "fileTypeError": "Only SVG, PNG, JPG or GIF files are allowed",
+    "locationRequired":"Location is required",
+    "descriptionRequired":"Description is required",
+    "descriptionMinLength":"Description must be at least 10 characters",
+    "descriptionMaxLength":"Description cannot exceed 500 characters"
    
    },
    "googleSignin":{
@@ -305,6 +322,19 @@
    "navButtons":{
     "signUp":"Sign Up",
     "login":"Login"
+   },
+   "extraMuseum":{
+    "label":"Location Museum",
+    "cancel":"Cancel",
+    "save":"Save",
+    "placeholder":"Click to select location",
+    "selectLocation":"Choose Location",
+    "mapHolder":"Enter your location or use current location",
+    "images":"Please select a valid image file",
+    "validLocation":"Please select a valid location",
+    "upload":"Click to upload",
+    "drag":"or drag and drop",
+    "remove":"Remove"
    }
 }
   

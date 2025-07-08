@@ -1,12 +1,14 @@
 import HeadingTitle from "@/components/feature/label/heading-title";
 import { JSX } from "react";
-import MentorCard from "./_components/mentor-card";
-import { MENTORS } from "@/constants/mentors-data";
+import { MentorCard } from "./_components/mentor-card";
 import MemberCard from "./_components/member-card";
 import { MEMBERS } from "@/constants/members-data";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Metadata } from "next";
+import { Mission } from "./_components/mission";
+import { Vision } from "./_components/vision";
+import { Strategy } from "./_components/strategy";
 
 const siteUrl = process.env.SITE_URL || "";
 export const metadata: Metadata = {
@@ -36,7 +38,7 @@ export default function AboutUsPage(): JSX.Element {
         <>
             {/* Banner Section */}
             <section className="w-full relative">
-                <Image src={"/images/us.jpg"} className="w-full h-[33rem] object-cover" width={1440} height={534} alt="BTB Member" />
+                <Image src={"/images/us.jpg"} className="w-full h-[31rem] object-cover" width={1440} height={534} alt="BTB Member" priority />
                 <div className="absolute top-0 left-0 bg-black/40 w-full h-full flex justify-center items-center">
                     <div className="grid gap-5 text-center">
                         <h1 className="text-white text-h2 drop-shadow-600">{t("btbClass")}</h1>
@@ -52,173 +54,47 @@ export default function AboutUsPage(): JSX.Element {
             </section>
 
             {/* Content */}
-            <section className="pd-screen container mt-20 gap-8 grid grid-cols-12 ">
-                <div className="col-span-4 rounded-md bg-grey-100">
-                    <Image src={"/images/korean_team.jpg"} className="object-cover h-96 w-full rounded-md" width={459} height={459} alt="BTB Team" />
+            <section className="pd-screen container grid grid-cols-5 gap-10 mt-20">
+                <div className="col-span-2 relative rounded-lg">
+                    <Image src={"/images/btb-football.jpg"} className="object-cover outline-8 outline-white h-85 w-9/10 rounded-lg" width={459} height={459} alt="BTB Team" priority />
+                    <Image src={"/images/korean_team.jpg"} className="absolute bottom-0 right-0 outline-6 outline-white h-40 w-40 object-cover rounded-lg" width={459} height={459} alt="BTB Team" priority />
                 </div>
-                <div className="col-span-8">
+                <div className="col-span-3">
                     <div className="text-justify">
-                        <h1 className="font-bold text-h2 text-grey-900">
-                            {t("heading")}
-                        </h1>
-                        <div className="w-47.5 h-1 bg-red-700 rounded-full mb-5"></div>
-                        <p className="text-p1 text-justify">
-                            {t("para1")}
-                            <br></br>
-                            {t("para2")}
-                        </p>
-                        <p className="text-p1 text-justify">
-                            {t("para3")}
-                        </p>
-                        <p className="text-p1 text-justify">
-                            {t("para4")}
-                        </p>
+                        <div className="relative">
+                            <h1 className="font-bold text-h2 text-grey-900 pb-5">
+                                {t("heading")}
+                            </h1>
+                            <div className="absolute -bottom-2 left-0 w-48 h-1 bg-red-700 rounded-full mb-5"></div>
+                        </div>
+                        <div className="flex flex-col gap-3">
+                            <p className="text-p1 text-justify">
+                                {t("para1")}
+                            </p>
+                            <p className="text-p1 text-justify">
+                                {t("para2")}
+                            </p>
+                            <p className="text-p1 text-justify">
+                                {t("para3")}
+                            </p>
+                            <p className="text-p1 text-justify">
+                                {t("para4")}
+                            </p>
+                        </div>
                     </div>
                 </div>
             </section>
-            <div className="pd-screen mt-20 text-center">
-                <HeadingTitle titleKey="ourMission.title" highlightKey="ourMission.highlight"
-                    first={true}
-                    namespace="aboutUsPage"
-                />
-            </div>
-            <section className="pd-screen container mt-20 grid grid-cols-5 gap-5  ">
-                <div className=" border-l-10 border-red-700 px-15 py-20 col-span-3">
-                    <div className="flex gap-x-5 items-center">
-                        <div
-                            className="bg-black h-[55px]  w-[56px]"
-                            style={{
-                                backgroundImage:
-                                    "url('./images/mission-small.jpg')",
-                            }}
-                        ></div>
-                        <h1>
-                            <span className="text-red-700 text-h4">
 
-                                {t("goal1")}
-                            </span>
-                            <span className="text-h6 text-grey-900">
-                                {t("desc1")}
+            {/* Our Mission */}
+            <Mission />
 
-                            </span>
-                        </h1>
-                    </div>
-                    <div className="flex gap-x-5 mt-10 items-center">
-                        <div
-                            className="bg-black h-[55px]  w-[56px]"
-                            style={{
-                                backgroundImage:
-                                    "url('./images/mission-small.jpg')",
-                            }}
-                        ></div>
-                        <h1>
-                            <span className="text-red-700 text-h4">
+            {/* Our Vision */}
+            <Vision />
 
-                                {t("goal2")}
+            {/* Our Strategy */}
+            <Strategy />
 
-                            </span>
-                            <span className="text-h6 text-grey-900">
-                                {t("desc2")}
-                            </span>
-                        </h1>
-                    </div>
-                    <div className="flex gap-x-5 mt-10 items-center">
-                        <div
-                            className="bg-black h-[55px]  w-[56px]"
-                            style={{
-                                backgroundImage:
-                                    "url('./images/mission-small.jpg')",
-                            }}
-                        ></div>
-                        <h1>
-                            <span className="text-red-700 text-h4">
-
-                                {t("goal3")}
-                            </span>
-                            <span className="text-h6 text-grey-900">
-                                {t("desc3")}
-                            </span>
-                        </h1>
-                    </div>
-                </div>
-
-                <div
-                    className="col-span-2   bg-no-repeat bg-right "
-                    style={{
-                        backgroundImage: "url('./images/mission.jpg')",
-                        backgroundSize: "contain",
-                    }}
-                ></div>
-            </section>
-            <div className="pd-screen container mt-20 text-center">
-                <HeadingTitle titleKey="ourVision.title" highlightKey="ourVision.highlight"
-                    first={true}
-                    namespace="aboutUsPage"
-                />
-            </div>
-            <section className="pd-screen container mt-20 grid grid-cols-5   ">
-                <div
-                    className="col-span-2   bg-no-repeat  "
-                    style={{
-                        backgroundImage: "url('./images/vision2.jpg')",
-                        backgroundSize: "contain",
-                    }}
-                ></div>
-                <div className=" border-r-10 border-red-700 px-15 py-20 col-span-3">
-                    <div className="flex gap-x-5 items-center">
-                        <div
-                            className="bg-black h-[55px]  w-[56px]"
-                            style={{
-                                backgroundImage: "url('./images/vision1.jpg')",
-                            }}
-                        ></div>
-                        <h1>
-                            <span className="text-red-700 text-h4">
-                                {t("goal4")}
-                            </span>
-                            <span className="text-h6 text-grey-900">
-                                {t("desc4")}
-                            </span>
-                        </h1>
-                    </div>
-                    <div className="flex gap-x-5 mt-10 items-center">
-                        <div
-                            className="bg-black h-[55px]  w-[56px]"
-                            style={{
-                                backgroundImage: "url('./images/vision1.jpg')",
-                            }}
-                        ></div>
-                        <h1>
-                            <span className="text-red-700 text-h4">
-                                {t("goal5")}
-                            </span>
-                            <span className="text-h6 text-grey-900">
-                                {t("desc5")}
-
-                            </span>
-                        </h1>
-                    </div>
-                    <div className="flex gap-x-5 mt-10 items-center">
-                        <div
-                            className="bg-black h-[55px]  w-[56px]"
-                            style={{
-                                backgroundImage: "url('./images/vision1.jpg')",
-                            }}
-                        ></div>
-                        <h1>
-                            <span className="text-red-700 text-h4">
-                                {t("goal6")}
-
-                            </span>
-                            <span className="text-h6 text-grey-900">
-                                {t("desc6")}
-
-                            </span>
-                        </h1>
-                    </div>
-                </div>
-            </section>
-            <div className="pd-screen container mt-20 flex gap-5 ">
+            {/* <div className="pd-screen container mt-20 flex gap-5 ">
                 <div className=" border-l-10 border-red-700  py-12" />
                 <div className="flex flex-col justify-center items-center gap-y-8">
                     <h1 className="font-bold text-h4">
@@ -227,10 +103,10 @@ export default function AboutUsPage(): JSX.Element {
                         ACTIVITY
                     </h1>
                 </div>
-            </div>
+            </div> */}
 
             {/* KSHRD Activity */}
-            <section className="pd-screen container mt-10 grid grid-cols-12 grid-rows-8 gap-8">
+            {/* <section className="pd-screen container mt-10 grid grid-cols-12 grid-rows-8 gap-8">
                 <Image src={"/images/korea.jpg"} className="col-span-5 row-span-8 object-cover rounded-md w-full h-[24rem]" width={533} height={500} alt="Korea" />
                 <Image src={"/images/sem.jpg"} className="col-span-4 row-span-8 object-cover rounded-md w-full h-[24rem]" width={533} height={500} alt="Korea" />
                 <Image src={"/images/football.jpg"} className="col-span-3 row-span-8 object-cover rounded-md w-full h-[24rem]" width={312} height={412} alt="Korea" />
@@ -240,95 +116,10 @@ export default function AboutUsPage(): JSX.Element {
                 <Image src={"/images/kshrd.jpg"} className="col-span-5 row-span-4 object-cover rounded-md w-full h-[24rem]" width={551} height={367} alt="Korea" />
                 <Image src={"/images/group.jpg"} className="col-span-7 row-span-6 object-cover rounded-md w-full h-[37rem]" width={774} height={458} alt="Korea" />
                 <Image src={"/images/member.jpg"} className="col-span-5 row-span-4 object-cover rounded-md w-full h-[24rem]" width={551} height={350} alt="Korea" />
-            </section>
+            </section> */}
 
-            <div className="pd-screen  mt-20 text-center">
-                <HeadingTitle titleKey="ourStrategy.title" highlightKey="ourStrategy.highlight"
-                    first={true}
-                    namespace="aboutUsPage"
-                />
-            </div>
-            <div className="mt-10">
-                <h1 className="text-center text-h6 text-grey-900">
-                    {t("approach")}
-                </h1>
-                <div className="pd-screen container mt-10">
-                    <div>
-                        <div className="flex items-center mt-10 gap-2">
-                            <span className="text-s1 text-white bg-red-700 rounded-full w-10 h-10 flex items-center justify-center">
-                                1
-                            </span>
-                            <div></div>
-                            <h1 className="text-red-700 text-h4">
-                                {t("header1")}
-                            </h1>
-                        </div>
-                        <h1 className="pd-screen ml-4 text-h6 text-grey-900">
-                            {t("title1")}
-                        </h1>
-                    </div>
-                    <div>
-                        <div className="flex items-center mt-10 gap-2">
-                            <span className="text-s1 text-white bg-red-700 rounded-full w-10 h-10 flex items-center justify-center">
-                                2
-                            </span>
-                            <div></div>
-                            <h1 className="text-red-700 text-h4">
-                                {t("header2")}
-
-                            </h1>
-                        </div>
-                        <h1 className="pd-screen ml-4 text-h6 text-grey-900">
-                            {t("title2")}
-
-                        </h1>
-                    </div>
-                    <div>
-                        <div className="flex items-center mt-10 gap-2">
-                            <span className="text-s1 text-white bg-red-700 rounded-full w-10 h-10 flex items-center justify-center">
-                                3
-                            </span>
-                            <div></div>
-                            <h1 className="text-red-700 text-h4">
-                                {t("header3")}
-
-                            </h1>
-                        </div>
-                        <h1 className="pd-screen ml-4 text-h6 text-grey-900">
-                            {t("title3")}
-
-                        </h1>
-                    </div>
-                </div>
-            </div>
-            <div className="pd-screen  mt-20 text-center">
-                <HeadingTitle titleKey="ourMentors.title" highlightKey="ourMentors.highlight"
-                    first={true}
-                    namespace="aboutUsPage"
-                />
-            </div>
-
-            <section className="pd-screen container mt-20 w-full  grid grid-cols-2 gap-8">
-                {MENTORS.map((data, index) => (
-                    <div
-                        key={data.id}
-                        className={
-                            MENTORS.length % 2 !== 0 &&
-                                index === MENTORS.length - 1
-                                ? "col-span-2 flex justify-center"
-                                : ""
-                        }
-                    >
-                        <MentorCard
-                            name={data.name}
-                            position={data.position}
-                            image={data.image}
-                            description={data.description || ""}
-                            id={data.id}
-                        />
-                    </div>
-                ))}
-            </section>
+            {/* Our Highlight */}
+            <MentorCard />
 
             <div className="pd-screen mt-20 text-center">
                 <HeadingTitle titleKey="ourTeamMember.title" highlightKey="ourTeamMember.highlight"
