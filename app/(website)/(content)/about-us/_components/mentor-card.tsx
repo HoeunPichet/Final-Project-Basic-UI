@@ -4,55 +4,75 @@ import Image from "next/image";
 import { FC } from "react";
 
 export const MentorCard: FC = () => {
-
     return (
-        <article className="mt-32">
-            {/* Our Highlight */}
-            <div className="pd-screen text-center" >
-                <HeadingTitle titleKey="ourMentors.title" highlightKey="ourMentors.highlight"
-                    first={true}
-                    namespace="aboutUsPage"
-                />
-            </div>
+        <article className="mt-16 sm:mt-30 px-5 md:px-10">
+            <div className="pd-screen container bg-gradient-to-b from-primary-700 via-primary-800 to-primary-800 py-10 md:py-20 rounded-3xl relative overflow-hidden">
+                {/* Title Section */}
+                <div className="text-center relative z-10">
+                    <HeadingTitle
+                        titleKey="ourMentors.title"
+                        highlightKey="ourMentors.highlight"
+                        first={true}
+                        namespace="aboutUsPage"
+                        isWhite
+                    />
+                </div>
 
-            <section className="pd-screen container mt-16 w-full flex flex-wrap xl:flex-nowrap justify-center gap-y-12 sm:gap-y-18 gap-x-12">
-                {MENTORS.map((item, index) => {
+                {/* Mentor Cards Grid */}
+                <section className="mt-10 sm:mt-16 w-full flex flex-wrap xl:flex-nowrap justify-center gap-5 sm:gap-8 xl:gap-12 relative z-10">
+                    {MENTORS.map((item, index) => (
+                        <div
+                            key={index}
+                            className="group basis-75 md:basis-80 transition-all duration-700 hover:scale-105 relative"
+                        >
+                            {/* Main Card */}
+                            <div className="relative bg-white rounded-2xl p-3 md:p-8 shadow-2xl hover:shadow-3xl transition-all duration-700 backdrop-blur-sm border border-white/20 overflow-hidden">
+                                {/* Card Background Gradient */}
+                                <div className="absolute inset-0 bg-gradient-to-br from-white via-gray-50 to-primary-50/30 opacity-90"></div>
 
-                    return (
-                        <div key={index} className={"basis-80 lg:basis-85 mr-6 transition-all hover:scale-110 duration-500 relative h-full p-8 flex flex-col justify-center gap-3 shadow-sm bg-primary-800"}>
-                            <div className="absolute -right-6 top-2 w-6 h-full skew-y-32 border-t-2 border-r-2 border-primary-800 border-b-2 border-b-grey-200 border-t-grey-200 bg-primary-50 flex items-center justify-center gap-1">
-                                <div className="w-px h-full bg-grey-200"></div>
-                                <div className="w-px h-4/5 bg-grey-200"></div>
-                                <div className="w-px h-full bg-grey-200"></div>
-                                <div className="w-px h-3/5 bg-grey-200"></div>
-                                <div className="w-px h-9/10 bg-grey-200"></div>
-                            </div>
-                            <div className="absolute -bottom-4 left-[13.5px] w-[calc(100%_-_1.5px)] h-4 border-l-4 border-b-2 border-primary-800 skew-x-58 bg-primary-50 flex flex-col items-center justify-center gap-1">
-                                <div className="h-px w-full bg-grey-200"></div>
-                                <div className="h-px w-4/5 bg-grey-200"></div>
-                                <div className="h-px w-full bg-grey-200"></div>
-                            </div>
-                            <div className={"absolute top-0 left-0 w-8 h-full flex items-center justify-center bg-primary-900"}>
-                                <p className="text-white -rotate-90 font-bold whitespace-nowrap">MENTOR BOOK</p>
-                            </div>
-                            {/* Avatar */}
-                            <div className="flex-shrink-0 mx-auto" >
-                                <Image src={item.image} className="w-40 h-40 rounded-lg" width={160} height={160} alt={item.name} priority />
-                            </div>
-                            {/* Name and Title */}
-                            <div className="grid px-5 gap-0">
-                                <h2 className="text-h5 text-white text-center">
-                                    {item.name}
-                                </h2>
-                                <p className="text-primary-400 text-s1 mt-2 text-center">
-                                    {item.position}
-                                </p>
-                                <p className="mt-5 text-p1 text-grey-100 text-center">{item.description}</p>
+                                {/* Mentor Badge */}
+                                <div className="absolute -top-1 -left-1 bg-gradient-to-r from-primary-600 to-primary-700 text-white px-6 py-2 rounded-full text-sm font-semibold shadow-lg transform rotate-[-5deg] group-hover:rotate-0 transition-transform duration-500">
+                                    MENTOR
+                                </div>
+
+                                {/* Avatar Container */}
+                                <div className="relative z-10 flex justify-center mb-6">
+                                    <div className="relative">
+                                        <div className="absolute inset-0 bg-gradient-to-br from-primary-100 to-primary-300 rounded-xl blur-md opacity-50 group-hover:opacity-70 transition-opacity duration-500"></div>
+                                        <Image
+                                            src={item.image}
+                                            className="relative w-32 h-32 rounded-xl border-4 border-white shadow-xl object-cover"
+                                            width={128}
+                                            height={128}
+                                            alt={item.name}
+                                            priority
+                                        />
+                                    </div>
+                                </div>
+
+                                {/* Content */}
+                                <div className="relative z-10 text-center space-y-4">
+                                    <h2 className="text-2xl font-bold text-grey-900">
+                                        {item.name}
+                                    </h2>
+
+                                    <div className="inline-flex items-center justify-center bg-gradient-to-r from-primary-50 to-primary-100 text-primary-700 px-4 py-2 rounded-full text-sm font-medium shadow-sm">
+                                        {item.position}
+                                    </div>
+
+                                    <p className="text-grey-700 leading-relaxed font-medium italic">
+                                        {`"${item.description}"`}
+                                    </p>
+                                </div>
+
+                                {/* Decorative Elements */}
+                                <div className="absolute top-4 right-4 w-12 h-12 bg-primary-100 rounded-full opacity-50 group-hover:opacity-100 transition-opacity duration-500"></div>
+                                <div className="absolute bottom-4 left-4 w-8 h-8 bg-primary-200 rounded-full opacity-30 group-hover:opacity-60 transition-opacity duration-500"></div>
                             </div>
                         </div>
-                    )
-                })}
-            </section>
-        </article >
+                    ))}
+                </section>
+            </div>
+        </article>
     );
 };

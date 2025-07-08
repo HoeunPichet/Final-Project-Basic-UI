@@ -8,7 +8,7 @@ export const Vision: FC = () => {
 
     return (
         <>
-            <article className="py-12 px-5 md:px-12 sm:mt-20">
+            <article className="py-12 px-5 md:px-10 sm:mt-20">
                 <div className="pd-screen container overflow-hidden relative bg-primary-50 rounded-2xl py-10">
                     {/* Background */}
                     <div className="absolute -bottom-6 -left-1">
@@ -34,7 +34,7 @@ export const Vision: FC = () => {
                                     <span className="flex items-center justify-center bg-gradient-to-r from-orange-500 to-orange-600 w-10 h-10 rounded-lg text-lg">🚀</span>
                                     <p>{t("goal4")}</p>
                                 </h3>
-                                <p className="text-h6 text-grey-800">
+                                <p className="text-lg font-medium text-grey-800">
                                     {t("desc4")}
                                 </p>
                             </div>
@@ -43,7 +43,7 @@ export const Vision: FC = () => {
                                     <span className="flex items-center justify-center bg-gradient-to-r from-cyan-600 to-cyan-700 w-10 h-10 rounded-lg text-lg">💡</span>
                                     <p>{t("goal5")}</p>
                                 </h3>
-                                <p className="text-h6 text-grey-800">
+                                <p className="text-lg font-medium text-grey-800">
                                     {t("desc5")}
                                 </p>
                             </div>
@@ -52,7 +52,7 @@ export const Vision: FC = () => {
                                     <span className="flex items-center justify-center bg-gradient-to-r from-emerald-600 to-emerald-700 w-10 h-10 rounded-lg text-lg">🌱</span>
                                     <p>{t("goal6")}</p>
                                 </h3>
-                                <p className="text-h6 text-grey-800">
+                                <p className="text-lg font-medium text-grey-800">
                                     {t("desc6")}
                                 </p>
                             </div>
