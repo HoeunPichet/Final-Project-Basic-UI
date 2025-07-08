@@ -13,7 +13,6 @@ import { InputLocation } from "./input-location";
 import { toast } from "sonner";
 
 import {
-    museumRegistrationStep2Schema,
     type MuseumRegistrationStep1Data,
     type MuseumRegistrationStep2Data,
     type CompleteMuseumRegistrationData,
@@ -33,7 +32,7 @@ interface RoleProps {
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
-    
+
     const t = useTranslations("loginMuseumDetailPage")
     const museumRegistrationStep1Schema = createRegistrationStep1Schema(t)
     const museumRegistrationStep2Schema = createMuseumRegistrationStep2Schema(t);
@@ -75,10 +74,10 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
     const handleFileSelection = useCallback((files: File[]) => {
         if (files.length === 0) return;
         const file = files[0]; // Take only the first file for single upload
-        
+
         // Just update the form value without uploading
         step2Form.setValue('museumImage', [file], { shouldValidate: true });
-        
+
         // Clear any previous default images since we have a new file
         setDefaultImage([]);
     }, [step2Form]);
@@ -110,18 +109,18 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
             try {
                 // Get the image URL from defaultImage or upload new file
                 let imageUrl = "";
-                
+
                 if (defaultImage.length > 0) {
                     // Use existing uploaded image
                     imageUrl = defaultImage[0].url;
                 } else if (data.museumImage && data.museumImage.length > 0) {
                     // Upload new file
                     const fileToUpload = Array.isArray(data.museumImage) ? data.museumImage[0] : data.museumImage;
-                    
+
                     // Create FormData for upload
                     const uploadFormData = new FormData();
                     uploadFormData.append('file', fileToUpload);
-                    
+
                     const uploadResult = await uploadMuseumImageAction(uploadFormData);
                     if (uploadResult.success && uploadResult.data) {
                         imageUrl = uploadResult.data.fileUrl;
@@ -169,7 +168,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                     // You can add redirect logic here
 
                 } else {
-                    toast.error(result?.data?.errors?.email || result?.data?.errors?.description || result?.data?.errors?.location || result?.error ||  "Registration failed. Please try again.");
+                    toast.error(result?.data?.errors?.email || result?.data?.errors?.description || result?.data?.errors?.location || result?.error || "Registration failed. Please try again.");
                 }
 
             } catch (error) {
@@ -232,9 +231,9 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="museumName">
                         {t("label1")}
-                        <RequiredStar/>
+                        <RequiredStar />
                     </Label>
-                    
+
                     <Input
                         id="museumName"
                         type="text"
@@ -252,7 +251,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="email">
                         {t("label2")}
-                        <RequiredStar/>
+                        <RequiredStar />
                     </Label>
                     <Input
                         id="email"
@@ -271,7 +270,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="password">
                         {t("label3")}
-                        <RequiredStar/>
+                        <RequiredStar />
                     </Label>
                     <Input
                         id="password"
@@ -332,7 +331,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                     {t("extraDetail")}
                 </h1>
                 <p className="text-p1 text-grey-900">
-                  {t("enterDetails")}
+                    {t("enterDetails")}
                 </p>
             </div>
 
@@ -388,8 +387,8 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                     {/* Description */}
                     <div className="flex flex-col w-full gap-2">
                         <Label htmlFor="description">
-                          {t("museumDescription")}
-                            <RequiredStar/>
+                            {t("museumDescription")}
+                            <RequiredStar />
                         </Label>
                         <Textarea
                             id="description"
