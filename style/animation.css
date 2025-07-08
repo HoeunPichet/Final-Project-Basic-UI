@@ -1,0 +1,15 @@
+/* Float up and down */
+.float-up-down {
+    animation: 5s animate-up-down infinite ease-in-out;
+    transform: translate(0);
+}
+
+@keyframes animate-up-down {
+    0%,
+    100% {
+        transform: translateY(-0.5rem);
+    }
+    50% {
+        transform: translateY(0.5rem);
+    }
+}

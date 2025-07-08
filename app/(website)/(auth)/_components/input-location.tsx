@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Location } from "iconsax-reactjs"
 import { MapPickerMuseumRegister } from "./map-picker-museum"
+import { useTranslations } from "next-intl"
 
 type LatLng = {
     lat: number;
@@ -39,9 +40,9 @@ export function InputLocation({
     const [selectedLocation, setSelectedLocation] = useState<LocationData | null>(
         initialValue || null
     );
+    const t = useTranslations("extraMuseum");
     const [inputValue, setInputValue] = useState(initialValue?.address || "");
     const [isOpen, setIsOpen] = useState(false);
-
     // Update local state when initialValue changes (for form restoration)
     useEffect(() => {
         if (initialValue) {
@@ -87,13 +88,13 @@ export function InputLocation({
             <DialogTrigger asChild>
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="LocationMuseum">
-                        Location Museum <span className="text-red-700">*</span>
+                        {t("label")} <span className="text-red-700">*</span>
                     </Label>
                     <Input
                         id="LocationMuseum"
                         name="LocationMuseum"
                         type="text"
-                        placeholder="Click to select location"
+                        placeholder={t("placeholder")}
                         value={inputValue}
                         readOnly
                         startIcon={<Location className="h-5 w-5 text-gray-400" />}
@@ -112,7 +113,7 @@ export function InputLocation({
                 onEscapeKeyDown={(e) => e.preventDefault()}
             >
                 <DialogHeader>
-                    <DialogTitle className="text-grey-900 pb-3">Choose Location</DialogTitle>
+                    <DialogTitle className="text-grey-900 pb-3">{t("selectLocation")}</DialogTitle>
                 </DialogHeader>
                 <MapPickerMuseumRegister 
                     onLocationSelect={handleLocationSelect}
@@ -124,7 +125,7 @@ export function InputLocation({
                         variant={"outline"}
                         onClick={handleCancel}
                     >
-                        Cancel
+                        {t("cancel")}
                     </Button>
                     <Button 
                         size={"md"} 
@@ -132,7 +133,7 @@ export function InputLocation({
                         onClick={handleSave}
                         disabled={!selectedLocation}
                     >
-                        Save
+                       {t("save")}
                     </Button>
                 </DialogFooter>
             </DialogContent>

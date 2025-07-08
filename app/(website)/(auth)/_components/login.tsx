@@ -145,7 +145,7 @@ export const LoginForm: FC = () => {
           className="w-full text-white"
           disabled={isLoading}
         >
-          {isLoading ? <LoadingForm title="Logining..." /> : `${t("login1")}`}
+          {isLoading ? <LoadingForm title={t("loading")} /> : `${t("login1")}`}
         </Button>
 
         {/* Registration and Google Sign-in */}

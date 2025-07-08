@@ -1,10 +1,17 @@
-import { MentorCardProps } from "@/app/(website)/(content)/about-us/_components/mentor-card";
+type MentorCardProps = {
+    id: number;
+    name: string;
+    position: string;
+    image: string;
+    description: string;
+};
+
 export const MENTORS: MentorCardProps[] = [
     {
         id: 1,
         name: "Vong Yuoyi",
         position: "Full-Stack Developer",
-        image: "images/cher_yi.jpg",
+        image: "/images/cher-yuoyi.jpg",
         description:
             "First version might not be good but at least we have started.",
     },
@@ -12,16 +19,16 @@ export const MENTORS: MentorCardProps[] = [
     {
         id: 2,
         name: "Meng Chantha",
-        position: "UX/UI Designer, Android Developer",
-        image: "images/cher_chantha.jpg",
+        position: "Full-Stack Developer",
+        image: "/images/cher-chantha.jpg",
         description:
             "People can talk about your life but they can't design your life.",
     },
     {
         id: 3,
         name: "Sovann Lyna",
-        position: "Web Developer",
-        image: "images/cher_lyna.jpg",
+        position: "Full-Stack Developer",
+        image: "/images/cher-lyna.jpg",
         description: "Everyone is different. I love NextJS but you might not.",
     },
 ];

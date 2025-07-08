@@ -153,7 +153,7 @@ const handleRegister = async (data: RegisterFormData) => {
                         disabled={isLoading}
                     >
                         {isLoading ? (
-                            <LoadingForm title='Registrationing...'/>
+                            <LoadingForm title={t("loading")}/>
                         ) : (
                             <span>{t("title")}</span>
                         )}

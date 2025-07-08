@@ -5,6 +5,13 @@ import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import type { Notification } from "@/hooks/use-notifications";
 import { useNotificationContext } from "../notification/notification-provider-client";
+import { formatNotificationTime } from "@/utils/format";
+import dayjs from "dayjs";
+import relativeTime from "dayjs/plugin/relativeTime";
+
+
+// Initialize dayjs plugin once
+dayjs.extend(relativeTime);
 
 export const OwnerNotification: React.FC<{ mark: boolean }> = ({ mark }) => {
     const { 
@@ -140,7 +147,9 @@ export const OwnerNotification: React.FC<{ mark: boolean }> = ({ mark }) => {
                                 {notification.description}
                             </p>
                             <p className="text-c2 text-grey-500">
-                                {notification.time}
+                                {formatNotificationTime(
+                                    notification.createdAt || ""
+                                )}
                             </p>
                         </div>
                     </div>
