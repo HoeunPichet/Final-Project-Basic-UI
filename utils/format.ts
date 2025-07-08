@@ -1,3 +1,5 @@
+import dayjs from "dayjs";
+
 // Format time "Ex: 14:30:00 to 2:30PM"
 export const convertTo12Hour = (time24: string): string => {
     if (!time24) return "";
@@ -153,3 +155,50 @@ export const convertToLocalDate = (dateString: string): string => {
         throw new Error(`Failed to convert date: ${dateString}`);
     }
 };
+
+// Enhanced time formatting function
+export const formatNotificationTime = (
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        createdAt: string | number | Date | any[] | null | undefined
+    ): string => {
+        if (!createdAt) return "Just now";
+
+        let dateStr = "";
+
+        if (typeof createdAt === "string") {
+            // Truncate microseconds beyond milliseconds
+            dateStr = createdAt.replace(/(\.\d{3})\d*/, "$1");
+        } else if (Array.isArray(createdAt)) {
+            // Handle array format: [year, month, day, hour, minute, second, ms]
+            const [
+                year,
+                month,
+                day,
+                hour = 0,
+                minute = 0,
+                second = 0,
+                millisecond = 0,
+            ] = createdAt;
+            const date = new Date(
+                Date.UTC(
+                    year,
+                    month - 1,
+                    day,
+                    hour,
+                    minute,
+                    second,
+                    millisecond
+                )
+            );
+            dateStr = date.toISOString();
+        } else if (createdAt instanceof Date) {
+            dateStr = createdAt.toISOString();
+        } else if (typeof createdAt === "number") {
+            dateStr = new Date(createdAt).toISOString();
+        } else {
+            return "Just now";
+        }
+
+        const parsedDate = dayjs(dateStr);
+        return parsedDate.isValid() ? parsedDate.fromNow() : "Just now";
+    };
