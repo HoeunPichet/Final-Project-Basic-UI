@@ -1,15 +1,14 @@
-import HeadingTitle from "@/components/feature/label/heading-title";
 import { JSX } from "react";
 import { MentorCard } from "./_components/mentor-card";
-import MemberCard from "./_components/member-card";
-import { MEMBERS } from "@/constants/members-data";
+// import MemberCard from "./_components/member-card";
+// import { MEMBERS } from "@/constants/members-data";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Metadata } from "next";
 import { Mission } from "./_components/mission";
 import { Vision } from "./_components/vision";
 import { Strategy } from "./_components/strategy";
-// import TeamCard from "./_components/team-card";
+import TeamCard from "./_components/team-card";
 
 const siteUrl = process.env.SITE_URL || "";
 export const metadata: Metadata = {
@@ -122,15 +121,16 @@ export default function AboutUsPage(): JSX.Element {
             {/* Our Highlight */}
             <MentorCard />
 
-            {/* <TeamCard /> */}
+            {/* Team Member Card */}
+            <TeamCard />
 
-            <div className="pd-screen mt-20 text-center">
+            {/* <div className="pd-screen mt-20 text-center">
                 <HeadingTitle titleKey="ourTeamMember.title" highlightKey="ourTeamMember.highlight"
                     first={true}
                     namespace="aboutUsPage"
                 />
-            </div>
-            <section className="mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full pd-screen container gap-8">
+            </div> */}
+            {/* <section className="mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full pd-screen container gap-8">
                 {MEMBERS.map((data) => (
                     <div
                         key={data.id}
@@ -144,7 +144,7 @@ export default function AboutUsPage(): JSX.Element {
                         />
                     </div>
                 ))}
-            </section>
+            </section> */}
         </>
     );
 }

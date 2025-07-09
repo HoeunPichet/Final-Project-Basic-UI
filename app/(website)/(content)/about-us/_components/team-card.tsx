@@ -1,172 +1,20 @@
-import { Card, CardContent } from "@/components/ui/card"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Github, Send, Facebook } from "lucide-react"
 import HeadingTitle from "@/components/feature/label/heading-title"
-
-interface TeamMember {
-    id: number
-    name: string
-    position: string
-    slogan: string
-    avatar: string
-    social: {
-        github?: string
-        telegram?: string
-        facebook?: string
-    }
-}
-
-const teamMembers: TeamMember[] = [
-    {
-        id: 1,
-        name: "Alex Johnson",
-        position: "Lead Developer",
-        slogan: "Code is poetry in motion",
-        avatar: "/placeholder.svg?height=120&width=120",
-        social: {
-            github: "https://github.com/alexjohnson",
-            telegram: "https://t.me/alexjohnson",
-            facebook: "https://facebook.com/alexjohnson",
-        },
-    },
-    {
-        id: 2,
-        name: "Sarah Chen",
-        position: "UI/UX Designer",
-        slogan: "Design with purpose, create with passion",
-        avatar: "/placeholder.svg?height=120&width=120",
-        social: {
-            github: "https://github.com/sarahchen",
-            telegram: "https://t.me/sarahchen",
-            facebook: "https://facebook.com/sarahchen",
-        },
-    },
-    {
-        id: 3,
-        name: "Mike Rodriguez",
-        position: "Backend Engineer",
-        slogan: "Building scalable solutions",
-        avatar: "/placeholder.svg?height=120&width=120",
-        social: {
-            github: "https://github.com/mikerodriguez",
-            telegram: "https://t.me/mikerodriguez",
-            facebook: "https://facebook.com/mikerodriguez",
-        },
-    },
-    {
-        id: 4,
-        name: "Emily Davis",
-        position: "Product Manager",
-        slogan: "Turning ideas into reality",
-        avatar: "/placeholder.svg?height=120&width=120",
-        social: {
-            github: "https://github.com/emilydavis",
-            telegram: "https://t.me/emilydavis",
-            facebook: "https://facebook.com/emilydavis",
-        },
-    },
-    {
-        id: 5,
-        name: "David Kim",
-        position: "DevOps Engineer",
-        slogan: "Automating the future",
-        avatar: "/placeholder.svg?height=120&width=120",
-        social: {
-            github: "https://github.com/davidkim",
-            telegram: "https://t.me/davidkim",
-            facebook: "https://facebook.com/davidkim",
-        },
-    },
-    {
-        id: 6,
-        name: "Lisa Wang",
-        position: "QA Engineer",
-        slogan: "Quality is not an accident",
-        avatar: "/placeholder.svg?height=120&width=120",
-        social: {
-            github: "https://github.com/lisawang",
-            telegram: "https://t.me/lisawang",
-            facebook: "https://facebook.com/lisawang",
-        },
-    },
-]
-
-function TeamMemberCard({ member }: { member: TeamMember }) {
-    const getInitials = (name: string) => {
-        return name
-            .split(" ")
-            .map((n) => n[0])
-            .join("")
-            .toUpperCase()
-    }
-
-    return (
-        <Card className="group hover:shadow-xl transition-all duration-300 border-0 shadow-lg hover:-translate-y-2 bg-white">
-            <CardContent className="p-6 text-center">
-                {/* Avatar */}
-                <div className="flex justify-center mb-4">
-                    <Avatar className="w-20 h-20 border-4 border-red-100 group-hover:border-red-200 transition-colors">
-                        <AvatarImage src={member.avatar || "/placeholder.svg"} alt={member.name} />
-                        <AvatarFallback className="text-lg font-semibold bg-red-50 text-red-600">
-                            {getInitials(member.name)}
-                        </AvatarFallback>
-                    </Avatar>
-                </div>
-
-                {/* Member Info */}
-                <div className="mb-4">
-                    <h3 className="text-xl font-bold text-gray-900 mb-1">{member.name}</h3>
-                    <p className="text-red-600 font-medium mb-2">{member.position}</p>
-                    <p className="text-sm text-gray-600 italic">{`"${member.slogan}"`}</p>
-                </div>
-
-
-                {/* Social Media Links */}
-                <div className="flex justify-center gap-2">
-                    {member.social.github && (
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            className="w-10 h-10 p-0 border-gray-200 hover:border-red-300 hover:bg-red-50 hover:text-red-600 bg-transparent"
-                            asChild
-                        >
-                            <a href={member.social.github} target="_blank" rel="noopener noreferrer">
-                                <Github className="w-4 h-4" />
-                            </a>
-                        </Button>
-                    )}
-                    {member.social.telegram && (
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            className="w-10 h-10 p-0 border-gray-200 hover:border-red-300 hover:bg-red-50 hover:text-red-600 bg-transparent"
-                            asChild
-                        >
-                            <a href={member.social.telegram} target="_blank" rel="noopener noreferrer">
-                                <Send className="w-4 h-4" />
-                            </a>
-                        </Button>
-                    )}
-                    {member.social.facebook && (
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            className="w-10 h-10 p-0 border-gray-200 hover:border-red-300 hover:bg-red-50 hover:text-red-600 bg-transparent"
-                            asChild
-                        >
-                            <a href={member.social.facebook} target="_blank" rel="noopener noreferrer">
-                                <Facebook className="w-4 h-4" />
-                            </a>
-                        </Button>
-                    )}
-                </div>
-            </CardContent>
-        </Card>
-    )
-}
+import { MEMBERS } from "@/constants/members-data"
+import Image from "next/image"
 
 export default function TeamCard() {
+    function getInitials(name: string): React.ReactNode {
+        if (!name) return "";
+        const words = name.trim().split(" ");
+        if (words.length === 1) {
+            return words[0][0]?.toUpperCase() || "";
+        }
+        return (words[0][0] + words[words.length - 1][0]).toUpperCase();
+    }
+
     return (
         <section className="py-16 bg-gray-50">
             <div className="pd-screen container mx-auto px-4">
@@ -183,9 +31,88 @@ export default function TeamCard() {
                 </div>
 
                 {/* Team Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {teamMembers.map((member) => (
-                        <TeamMemberCard key={member.id} member={member} />
+                <div className="flex flex-wrap items-center justify-center gap-8">
+                    {MEMBERS.map((member) => (
+                        <div key={member.id} className="basis-full min-[500px]:basis-75 md:basis-80 h-full group rounded-2xl pb-5 transition-all duration-300 border-0 shadow-lg hover:-translate-y-3 bg-white">
+                            {/* Avatar */}
+                            <div className="relative h-24 w-full bg-primary-100 rounded-tl-2xl rounded-tr-2xl">
+                                <div className="absolute top-0 left-0 w-full h-full">
+                                    <Image src={"/images/background/hexagon.svg"} className="rounded-tl-2xl rounded-tr-2xl" fill alt="Hexagon" />
+                                </div>
+                                <Avatar className="w-24 h-24 mx-auto translate-y-6 border-4 border-white group-hover:border-white transition-colors">
+                                    <AvatarImage src={member.image || "/placeholder.svg"} alt={member.name} />
+                                    <AvatarFallback className="text-lg font-semibold bg-red-50 text-red-600">
+                                        {getInitials(member.name || "")}
+                                    </AvatarFallback>
+                                </Avatar>
+                            </div>
+
+                            {/* Member Info */}
+                            <div className="mb-4 mt-12 text-center px-4">
+                                <h3 className="text-lg font-bold text-grey-900 mb-1">{member.name}</h3>
+                                <div className="flex items-center justify-center gap-2 my-5">
+                                    {member.roles.map((role, index) => {
+                                        return (
+                                            <h1
+                                                className={`${role === "Project Leader" ||
+                                                    role === "Leader-Fronted" ||
+                                                    role === "Frontend"
+                                                    ? "text-red-700 text-p4 bg-primary-50 px-2"
+                                                    : role.includes("Backend")
+                                                        ? "text-blue-700 text-p4 bg-light-blue px-2"
+                                                        : "text-green-700 text-p4 bg-light-green px-2"
+                                                    }  p-1 rounded-lg`}
+                                                key={index}
+                                            >
+                                                {role}
+                                            </h1>
+                                        );
+                                    })}
+                                </div>
+                                <p className="text-sm text-grey-600 italic h-12">{`"${member.description}"`}</p>
+                            </div>
+
+
+                            {/* Social Media Links */}
+                            <div className="flex justify-center gap-2">
+                                {member.social.github && (
+                                    <Button
+                                        variant="outline"
+                                        size="sm"
+                                        className="w-10 h-10 p-0 border-gray-200 hover:border-red-300 hover:bg-red-50 hover:text-red-600 bg-transparent"
+                                        asChild
+                                    >
+                                        <a href={member.social.github} target="_blank" rel="noopener noreferrer">
+                                            <Github className="w-4 h-4" />
+                                        </a>
+                                    </Button>
+                                )}
+                                {member.social.telegram && (
+                                    <Button
+                                        variant="outline"
+                                        size="sm"
+                                        className="w-10 h-10 p-0 border-gray-200 hover:border-red-300 hover:bg-red-50 hover:text-red-600 bg-transparent"
+                                        asChild
+                                    >
+                                        <a href={member.social.telegram} target="_blank" rel="noopener noreferrer">
+                                            <Send className="w-4 h-4" />
+                                        </a>
+                                    </Button>
+                                )}
+                                {member.social.facebook && (
+                                    <Button
+                                        variant="outline"
+                                        size="sm"
+                                        className="w-10 h-10 p-0 border-gray-200 hover:border-red-300 hover:bg-red-50 hover:text-red-600 bg-transparent"
+                                        asChild
+                                    >
+                                        <a href={member.social.facebook} target="_blank" rel="noopener noreferrer">
+                                            <Facebook className="w-4 h-4" />
+                                        </a>
+                                    </Button>
+                                )}
+                            </div>
+                        </div>
                     ))}
                 </div>
             </div>

@@ -5,19 +5,27 @@ export const MEMBERS: MemberCardProps[] = [
         id: 1,
         roles: ["Project Leader", "Backend", "UX/UI"],
         name: "Deap ReakSmey",
-        image: "smey1.png",
+        image: "/images/smey1.png",
         description:
             "Why do Java developers wear glasses? Because they can't C#.",
+        social: {
+            github: "https://github.com/smxyy",
+            telegram: "https://t.me/davidkim",
+            facebook: "https://facebook.com/davidkim",
+        },
     },
     {
         id: 2,
-
         roles: ["Leader-Frontend", "UX/UI", "Backend"],
-
-        name: "Houen Pichet",
-        image: "pichet.png",
+        name: "Hoeun Pichet",
+        image: "/images/pichet.png",
         description:
             "Why frontend devs eat lunch alone? cuz they don’t know how to join table.",
+        social: {
+            github: "https://github.com/HoeunPichet",
+            telegram: "https://t.me/davidkim",
+            facebook: "https://facebook.com/davidkim",
+        },
     },
     {
         id: 3,
@@ -25,38 +33,63 @@ export const MEMBERS: MemberCardProps[] = [
         roles: ["Leader-UX/UI", "Frontend"],
 
         name: "Pheng Bunath",
-        image: "bunath.png",
+        image: "/images/bunath.png",
         description:
             "Why do frontend devs leave the restaurant? cuz they couldn’t find table",
+        social: {
+            github: "https://github.com/BunathPheng",
+            telegram: "https://t.me/davidkim",
+            facebook: "https://facebook.com/davidkim",
+        },
     },
     {
         id: 4,
         roles: ["UX/UI", "Backend"],
         name: "Thun Mengse",
-        image: "mengse.png",
+        image: "/images/mengse.png",
         description: "Commit, push and pray.",
+        social: {
+            github: "https://github.com/M3NGSZE",
+            telegram: "https://t.me/davidkim",
+            facebook: "https://facebook.com/davidkim",
+        },
     },
     {
         id: 5,
         roles: ["UX/UI", "Backend"],
 
         name: "Lo Thireach",
-        image: "thireach.png",
+        image: "/images/thireach.png",
         description: "You don’t give up yet, doesn’t mean you will make it.",
+        social: {
+            github: "https://github.com/REACH-DEL",
+            telegram: "https://t.me/davidkim",
+            facebook: "https://facebook.com/davidkim",
+        },
     },
     {
         id: 6,
         roles: ["UX/UI", "Frontend"],
-
-        name: "San Neasa",
-        image: "neasa.png",
-        description: "What does JavaScript call its son? Json.",
+        name: "Ouch Tikea",
+        image: "/images/tikea.png",
+        description: "What’s computer favorite snack? Microchips.",
+        social: {
+            github: "https://github.com/Takitaki007",
+            telegram: "https://t.me/davidkim",
+            facebook: "https://facebook.com/davidkim",
+        },
     },
     {
         id: 7,
         roles: ["UX/UI", "Frontend"],
-        name: "Ouch Tikea",
-        image: "tikea.png",
-        description: "What’s computer favorite snack? Microchips.",
+
+        name: "San Neasa",
+        image: "/images/neasa.png",
+        description: "What does JavaScript call its son? Json.",
+        social: {
+            github: "https://github.com/Sanneasa",
+            telegram: "https://t.me/davidkim",
+            facebook: "https://facebook.com/davidkim",
+        },
     },
 ];
