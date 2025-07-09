@@ -4,13 +4,14 @@ import { VisuallyHidden } from "@radix-ui/react-visually-hidden"
 
 type MdodelQrProps = {
     khqrData: string;
-    billNo:string;
+    billNo: string;
     isOpen: boolean;
-    dollar:number;
+    dollar: number;
     onClose: () => void;
+    isCheckingPayment?: boolean;
 }
 
-export function MdodelQr({ khqrData, billNo , isOpen, onClose , dollar }: MdodelQrProps) {
+export function MdodelQr({ khqrData, billNo, isOpen, onClose, dollar, isCheckingPayment = false }: MdodelQrProps) {
     return (
         <Dialog 
             open={isOpen} 
@@ -21,23 +22,14 @@ export function MdodelQr({ khqrData, billNo , isOpen, onClose , dollar }: Mdodel
             }}
         >
             <DialogContent  
-                className="sm:max-w-4xl bg-white"
-                // eslint-disable-next-line @typescript-eslint/no-unused-vars
-                onPointerDownOutside={(e) => {
-                    // Allow closing by clicking outside
-                    onClose();
-                }}
-                // eslint-disable-next-line @typescript-eslint/no-unused-vars
-                onEscapeKeyDown={(e) => {
-                    // Allow closing with escape key
-                    onClose();
-                }}
+                className="md:max-w-4xl lg:max-w-4xl max-w-md  max-h-[800px] sm:h-auto sm:max-h-[90vh] overflow-auto hidden-scroll bg-white mx-auto sm:my-8 p-4 sm:p-6"
+                onPointerDownOutside={onClose}
+                onEscapeKeyDown={onClose}
             >
-                {/* Visually hidden DialogTitle to satisfy accessibility requirements */}
                 <DialogTitle asChild>
                     <VisuallyHidden>QR Code Payment</VisuallyHidden>
                 </DialogTitle>
-                <QrCode khqrData={khqrData} billNo={billNo}  dollar={dollar}/>
+                <QrCode khqrData={khqrData} billNo={billNo} dollar={dollar} isCheckingPayment={isCheckingPayment}/>
             </DialogContent>
         </Dialog>
     )

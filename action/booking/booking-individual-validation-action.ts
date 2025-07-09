@@ -17,6 +17,7 @@ export const bookingIndividualTicketAction = async ({ ticketPrice, slotAmount , 
   try {
     if (!ticketPrice || !slotAmount || !bookingDate) {
       toast.error("ticketPrice and slotAmount and ticketPrice are required");
+      return { success: false, message: "Missing required fields" };
     }
 
     const response = await apiRequest<ApiResponse<ValidationBookingProps>>(
@@ -26,9 +27,11 @@ export const bookingIndividualTicketAction = async ({ ticketPrice, slotAmount , 
                 body: { ticketPrice: ticketPrice, slotAmount: slotAmount , bookingDate:bookingDate},
             }
         );
+        console.log("Validation API response:", response);
         return response;
     }
    catch (error) {
-    toast.error(error instanceof Error ? error.message : "Booking  failed")
+    toast.error(error instanceof Error ? error.message : "Booking  failed");
+    return { success: false, message: error instanceof Error ? error.message : "Booking validation failed" };
   }
  };
