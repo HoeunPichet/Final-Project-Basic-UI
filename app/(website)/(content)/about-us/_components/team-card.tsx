@@ -16,7 +16,7 @@ export default function TeamCard() {
     }
 
     return (
-        <section className="py-16 bg-gray-50">
+        <section className="pt-16">
             <div className="pd-screen container mx-auto px-4">
                 {/* Section Header */}
                 <div className="text-center space-y-8 mb-12">
@@ -33,7 +33,7 @@ export default function TeamCard() {
                 {/* Team Grid */}
                 <div className="flex flex-wrap items-center justify-center gap-5 md:gap-10">
                     {MEMBERS.map((member) => (
-                        <div key={member.id} className="basis-full min-[500px]:basis-75 md:basis-80 h-full group rounded-2xl pb-5 transition-all duration-300 border-0 shadow-lg hover:-translate-y-3 bg-white">
+                        <div key={member.id} className="basis-full min-[500px]:basis-75 md:basis-80 h-full group rounded-2xl pb-5 transition-all duration-700 border-0 shadow-lg hover:scale-105 bg-white">
                             {/* Avatar */}
                             <div className="relative h-24 w-full bg-primary-100 rounded-tl-2xl rounded-tr-2xl">
                                 <div className="absolute top-0 left-0 w-full h-full">
