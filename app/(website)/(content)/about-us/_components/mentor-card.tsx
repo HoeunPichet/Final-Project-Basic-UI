@@ -7,6 +7,9 @@ export const MentorCard: FC = () => {
     return (
         <article className="mt-16 sm:mt-30 px-5 md:px-10">
             <div className="pd-screen container bg-gradient-to-b from-primary-700 via-primary-800 to-primary-800 py-10 md:py-20 rounded-3xl relative overflow-hidden">
+                <div className=" absolute left-0 top-0 w-full h-full z-0">
+                    <Image src={"/images/background/shiny.svg"} className="w-full h-full" width={1440} height={560} alt="Shiny" priority />
+                </div>
                 {/* Title Section */}
                 <div className="text-center relative z-10">
                     <HeadingTitle
