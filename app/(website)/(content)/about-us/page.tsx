@@ -1,14 +1,12 @@
-import HeadingTitle from "@/components/feature/label/heading-title";
 import { JSX } from "react";
 import { MentorCard } from "./_components/mentor-card";
-import MemberCard from "./_components/member-card";
-import { MEMBERS } from "@/constants/members-data";
-import Image from "next/image";
-import { useTranslations } from "next-intl";
 import { Metadata } from "next";
 import { Mission } from "./_components/mission";
 import { Vision } from "./_components/vision";
 import { Strategy } from "./_components/strategy";
+import TeamCard from "./_components/team-card";
+import { FewWord } from "./_components/few-word";
+import { Banner } from "./_components/banner";
 
 const siteUrl = process.env.SITE_URL || "";
 export const metadata: Metadata = {
@@ -33,57 +31,13 @@ export const metadata: Metadata = {
 };
 
 export default function AboutUsPage(): JSX.Element {
-    const t = useTranslations("aboutUsPage")
     return (
         <>
             {/* Banner Section */}
-            <section className="w-full relative">
-                <Image src={"/images/us.jpg"} className="w-full h-[31rem] object-cover" width={1440} height={534} alt="BTB Member" priority />
-                <div className="absolute top-0 left-0 bg-black/40 w-full h-full flex justify-center items-center">
-                    <div className="grid gap-5 text-center">
-                        <h1 className="text-white text-h2 drop-shadow-600">{t("btbClass")}</h1>
-                        <div className="w-28 h-1 bg-yellow-600 rounded-full mx-auto"></div>
-                        <p className="text-white text-2xl italic text-h4 !font-normal drop-shadow-600">
-                            <q>{t("p1")} <br></br>{t("p2")}</q>
-                        </p>
-                        <div className="bg-white/30 border-2 w-fit px-5 py-2 drop-shadow-600 mx-auto rounded-full text-s2 border-white text-white">
-                            {t("class")}
-                        </div>
-                    </div>
-                </div>
-            </section>
+            <Banner />
 
-            {/* Content */}
-            <section className="pd-screen container grid grid-cols-5 gap-10 mt-20">
-                <div className="col-span-2 relative rounded-lg">
-                    <Image src={"/images/btb-football.jpg"} className="object-cover outline-8 outline-white h-85 w-9/10 rounded-lg" width={459} height={459} alt="BTB Team" priority />
-                    <Image src={"/images/korean_team.jpg"} className="absolute bottom-0 right-0 outline-6 outline-white h-40 w-40 object-cover rounded-lg" width={459} height={459} alt="BTB Team" priority />
-                </div>
-                <div className="col-span-3">
-                    <div className="text-justify">
-                        <div className="relative">
-                            <h1 className="font-bold text-h2 text-grey-900 pb-5">
-                                {t("heading")}
-                            </h1>
-                            <div className="absolute -bottom-2 left-0 w-48 h-1 bg-red-700 rounded-full mb-5"></div>
-                        </div>
-                        <div className="flex flex-col gap-3">
-                            <p className="text-p1 text-justify">
-                                {t("para1")}
-                            </p>
-                            <p className="text-p1 text-justify">
-                                {t("para2")}
-                            </p>
-                            <p className="text-p1 text-justify">
-                                {t("para3")}
-                            </p>
-                            <p className="text-p1 text-justify">
-                                {t("para4")}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
+            {/* About us */}
+            <FewWord />
 
             {/* Our Mission */}
             <Mission />
@@ -121,27 +75,8 @@ export default function AboutUsPage(): JSX.Element {
             {/* Our Highlight */}
             <MentorCard />
 
-            <div className="pd-screen mt-20 text-center">
-                <HeadingTitle titleKey="ourTeamMember.title" highlightKey="ourTeamMember.highlight"
-                    first={true}
-                    namespace="aboutUsPage"
-                />
-            </div>
-            <section className="mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full pd-screen container gap-8">
-                {MEMBERS.map((data) => (
-                    <div
-                        key={data.id}
-                        className="">
-                        <MemberCard
-                            name={data.name}
-                            roles={data.roles}
-                            image={data.image}
-                            description={data.description || ""}
-                            id={data.id}
-                        />
-                    </div>
-                ))}
-            </section>
+            {/* Team Member Card */}
+            <TeamCard />
         </>
     );
 }

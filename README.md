@@ -1,7 +1,7 @@
 # SelaMonty
 
 <p align="center">
-  <img src="http://34.129.192.53:3000/logo.svg" alt="SelaMonty Logo" width="300"/>
+  <img src="https://www.selamonty.art/logo.svg" alt="SelaMonty Logo" width="300"/>
   <br>
   <span>A modern platform for museum management and visitor engagement</span>
 </p>
@@ -22,8 +22,8 @@ git clone https://github.com/13-Generation-Basic-Course-Projects/selamunty-ui.gi
 # Start
 
 1. Open the folder of the cloned project with VS Code
-2. You can run: ``npm install``
-3. Then run: ``npm run dev``
+2. You can run: `npm install`
+3. Then run: `npm run dev`
 4. Open http://localhost:3000 to view it in your browser
 
 # Testing

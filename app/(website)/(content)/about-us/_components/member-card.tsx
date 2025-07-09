@@ -7,6 +7,11 @@ export interface MemberCardProps {
     roles: string[];
     image: string;
     description: string;
+    social: {
+        github: string,
+        telegram: string,
+        facebook: string,
+    },
 }
 const MemberCard = ({ name, roles, image, description }: MemberCardProps) => {
     return (
@@ -38,7 +43,6 @@ const MemberCard = ({ name, roles, image, description }: MemberCardProps) => {
                                     : "text-green-700 text-p4 bg-light-green px-2"
                                 }  p-1 rounded-lg`}
                             key={index}
-                        // className={`text-${role.includes("Frontend") ? "blue" : role.includes("Backend") ? "green" : "red"}-700 bg-${role.includes("Frontend") ? "blue" : role.includes("Backend") ? "green" : "red"}-200 p-1 rounded-lg`}
                         >
                             {role}
                         </h1>
