@@ -10,8 +10,8 @@ export const MEMBERS: MemberCardProps[] = [
             "Why do Java developers wear glasses? Because they can't C#.",
         social: {
             github: "https://github.com/smxyy",
-            telegram: "https://t.me/davidkim",
-            facebook: "https://facebook.com/davidkim",
+            telegram: "https://t.me/smxyy",
+            facebook: "https://www.facebook.com/share/19KeppxHDK",
         },
     },
     {
@@ -23,8 +23,8 @@ export const MEMBERS: MemberCardProps[] = [
             "Why frontend devs eat lunch alone? cuz they don’t know how to join table.",
         social: {
             github: "https://github.com/HoeunPichet",
-            telegram: "https://t.me/davidkim",
-            facebook: "https://facebook.com/davidkim",
+            telegram: "https://t.me/zire_frizzy",
+            facebook: "https://www.facebook.com/share/1FEZirbcjC",
         },
     },
     {
@@ -38,8 +38,8 @@ export const MEMBERS: MemberCardProps[] = [
             "Why do frontend devs leave the restaurant? cuz they couldn’t find table",
         social: {
             github: "https://github.com/BunathPheng",
-            telegram: "https://t.me/davidkim",
-            facebook: "https://facebook.com/davidkim",
+            telegram: "https://t.me/pheng_bunath",
+            facebook: "https://www.facebook.com/share/1CJRg3gY8o",
         },
     },
     {
@@ -50,8 +50,8 @@ export const MEMBERS: MemberCardProps[] = [
         description: "Commit, push and pray.",
         social: {
             github: "https://github.com/M3NGSZE",
-            telegram: "https://t.me/davidkim",
-            facebook: "https://facebook.com/davidkim",
+            telegram: "https://t.me/Thun_Mengse",
+            facebook: "https://www.facebook.com/share/19Pkuf5nBh",
         },
     },
     {
@@ -63,8 +63,8 @@ export const MEMBERS: MemberCardProps[] = [
         description: "You don’t give up yet, doesn’t mean you will make it.",
         social: {
             github: "https://github.com/REACH-DEL",
-            telegram: "https://t.me/davidkim",
-            facebook: "https://facebook.com/davidkim",
+            telegram: "https://t.me/Omega_Reach",
+            facebook: "https://www.facebook.com/share/16cUeTWvPW",
         },
     },
     {
@@ -75,8 +75,8 @@ export const MEMBERS: MemberCardProps[] = [
         description: "What’s computer favorite snack? Microchips.",
         social: {
             github: "https://github.com/Takitaki007",
-            telegram: "https://t.me/davidkim",
-            facebook: "https://facebook.com/davidkim",
+            telegram: "https://t.me/TiiKea",
+            facebook: "https://www.facebook.com/share/1GzoV2HLsQ",
         },
     },
     {
@@ -88,8 +88,8 @@ export const MEMBERS: MemberCardProps[] = [
         description: "What does JavaScript call its son? Json.",
         social: {
             github: "https://github.com/Sanneasa",
-            telegram: "https://t.me/davidkim",
-            facebook: "https://facebook.com/davidkim",
+            telegram: "https://t.me/San_Neasa",
+            facebook: "https://www.facebook.com/share/15zZrRFQa2",
         },
     },
 ];

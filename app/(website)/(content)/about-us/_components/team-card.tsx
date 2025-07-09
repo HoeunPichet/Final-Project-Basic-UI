@@ -31,7 +31,7 @@ export default function TeamCard() {
                 </div>
 
                 {/* Team Grid */}
-                <div className="flex flex-wrap items-center justify-center gap-8">
+                <div className="flex flex-wrap items-center justify-center gap-5 md:gap-10">
                     {MEMBERS.map((member) => (
                         <div key={member.id} className="basis-full min-[500px]:basis-75 md:basis-80 h-full group rounded-2xl pb-5 transition-all duration-300 border-0 shadow-lg hover:-translate-y-3 bg-white">
                             {/* Avatar */}
