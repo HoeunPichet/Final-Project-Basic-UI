@@ -24,7 +24,7 @@ export const loginSchema = z.object({
     .email("Invalid email address"),
   password: z
     .string().trim()
-    .min(8, "Password must have at least 8 characters")
+    .min(8, "Password is required")
     .max(20, "Password cannot exceed 20 characters")
     .regex(
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9])[\S]{8,20}$/,
