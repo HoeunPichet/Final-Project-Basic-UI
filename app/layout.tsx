@@ -494,6 +494,8 @@ export default async function RootLayout({
                         __html: JSON.stringify(breadcrumbData),
                     }}
                 />
+                {/* Web App Manifest */}
+                <link rel="manifest" href="/manifest.json"></link>
                 {/* Additional meta tags for better SEO and performance */}
                 <meta
                     name="robots"

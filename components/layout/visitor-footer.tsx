@@ -54,12 +54,9 @@ export const VisitorFooter: FC = () => {
                 {/* Sponsor */}
                 <div className="lg:col-span-3 2xl:col-span-2 flex flex-col gap-6">
                     <h3 className="text-h6 !font-bold text-grey-900">{t("sponsor")}</h3>
-                    <div className="flex flex-col gap-5">
-                        <div className="flex gap-5">
-                            <Image src="/footer/kb.svg" height={35} width={108} alt="KB" />
-                            <Image src="/footer/webcash.svg" height={37} width={190} alt="Webcash" />
-                        </div>
-                        <Image src="/footer/ptc.svg" height={42} width={50} alt="PTC" />
+                    <div className="flex gap-5">
+                        <Image src="/footer/kosign.svg" height={50} width={164} alt="KB" />
+                        <Image src="/footer/webcash.svg" height={38} width={191} alt="Webcash" />
                     </div>
                 </div>
             </section>

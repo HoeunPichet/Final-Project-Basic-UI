@@ -93,17 +93,17 @@
     "para3": "셀라몬티에서 우리는 박물관이 단순한 건물 이상이라고 믿습니다. 박물관은 인류의 과거, 현재, 미래를 들여다보는 창문입니다. 우리 플랫폼을 통해 방문자들은 박물관 프로필을 탐색하고, 문화적 하이라이트를 보고, 대륙 전반에 걸친 전통과 혁신에 대한 통찰을 얻을 수 있습니다.",
     "para4": "방문을 계획하거나, 연구를 수행하거나, 단순히 호기심으로 탐험하든, 셀라몬티는 세계 문화로의 관문입니다.",
     "goal1": "글로벌 도달",
-    "desc1": " : 세계 모든 곳의 박물관 전시",
+    "desc1": "  세계 모든 곳의 박물관 전시",
     "goal2": "지식",
-    "desc2": ": 신뢰할 수 있는 검증된 정보",
+    "desc2": " 신뢰할 수 있는 검증된 정보",
     "goal3": " 관리",
-    "desc3": ": 가시성을 통한 박물관 지원",
+    "desc3": " 가시성을 통한 박물관 지원",
     "goal4": "원활한 기술",
-    "desc4": ": 세계 모든 곳의 박물관 전시",
+    "desc4": " 세계 모든 곳의 박물관 전시",
     "goal5": "지식",
-    "desc5": ": 보편적 접근성을 위한 혁신",
+    "desc5": " 보편적 접근성을 위한 혁신",
     "goal6": "관리",
-    "desc6": " : 압도하지 않고 향상시키는 기술",
+    "desc6": "  압도하지 않고 향상시키는 기술",
     "approach": "  우리의 접근법은 엄격한 연구, 기술 혁신, 박물관 파트너십을 결합하여 최고의 박물관 리소스를 만듭니다:",
     "header1": "포괄적 범위",
     "title1": " 우리는 주요 기관부터 틈새 컬렉션까지 전 세계 모든 박물관을 체계적으로 문서화하여 어떤 문화적 보석도 발견되지 않은 채로 남지 않도록 합니다.",
@@ -185,6 +185,7 @@
     "continue1": "구글로 계속하기",
     "placeEmail": "이메일...",
     "placePass": "비밀번호 입력",
+    "loading":"로딩 중...",
     "emailRequired": "이메일은 필수입니다",
     "emailInvalid": "유효하지 않은 이메일 주소입니다",
     "passwordRequired": "비밀번호는 필수입니다", 
@@ -213,7 +214,8 @@
     "explore": "새로운 것들 탐험하기",
     "museumOwner": "박물관 관리하기",
     "next": "다음",
-    "required":"계속하려면 역할을 선택하세요"
+    "required":"계속하려면 역할을 선택하세요",
+    "nexting":"처리 중..."
   },
   "registerPage": {
     "title": " 회원가입",
@@ -227,6 +229,7 @@
     "inputFname": "전체 이름",
     "inputEmail": "이메일 주소",
     "inputPass": "비밀번호 입력",
+    "loading": "등록중...",
     "fullNameRequired": "전체 이름은 필수입니다",
     "fullNameMaxLength": "전체 이름은 50자 미만이어야 합니다",
     "emailRequired": "이메일은 필수입니다",
@@ -257,7 +260,22 @@
     "passwordRequired": "비밀번호를 입력해주세요",
     "passwordMinLength": "비밀번호는 최소 8자 이상이어야 합니다",
     "passwordMaxLength": "비밀번호는 20자를 초과할 수 없습니다",
-     "passwordComplexity": "비밀번호는 대문자, 소문자, 숫자, 특수문자를 각각 최소 1개씩 포함해야 합니다"
+    "passwordComplexity": "비밀번호는 대문자, 소문자, 숫자, 특수문자를 각각 최소 1개씩 포함해야 합니다",
+    "extraDetail":"박물관 추가 정보",
+    "back":"뒤로",
+    "enterDetails":"등록을 위해 세부 정보를 입력하세요",
+    "logo":"박물관 로고",
+    "museumDescription":"박물관 설명",
+    "placeholder": "설명...",
+    "button": "박물관 등록",
+    "loading":"등록 중...",
+    "fileSizeError": "파일 크기는 5MB 미만이어야 합니다",
+    "fileTypeError": "SVG, PNG, JPG 또는 GIF 파일만 허용됩니다",
+    "locationRequired": "위치는 필수입니다",
+    "descriptionRequired": "설명은 필수입니다",
+    "descriptionMinLength": "설명은 최소 10자 이상이어야 합니다",
+    "descriptionMaxLength": "설명은 500자를 초과할 수 없습니다"
+
   },
   "googleSignin": {
     "title": "Google로 로그인"
@@ -295,6 +313,18 @@
     "navButtons":{
     "signUp":"가입",
     "login":"로그인"
-   }
-
+   },
+    "extraMuseum": {
+    "label": "박물관 위치",
+    "cancel": "취소",
+    "save": "저장",
+    "selectLocation":"위치 선택",
+    "mapHolder":"위치를 입력하거나 현재 위치를 사용하세요",
+    "images": "유효한 이미지 파일을 선택해 주세요",
+    "validLocation": "유효한 위치를 선택해 주세요",
+    "placeholder":"위치를 선택하려면 클릭하세요",
+    "upload": "클릭하여 업로드",
+    "drag": "또는 드래그 앤 드롭",
+    "remove":" 제거"
+}
 }

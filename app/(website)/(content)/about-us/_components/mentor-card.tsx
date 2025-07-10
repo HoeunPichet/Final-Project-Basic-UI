@@ -1,90 +1,81 @@
-export interface MentorCardProps {
-    id: number;
-    name: string;
-    position: string;
-    image: string;
-    description: string;
-}
-const MentorCard = ({
-    name,
-    position,
-    image,
-    description,
-}: MentorCardProps) => {
+import HeadingTitle from "@/components/feature/label/heading-title";
+import { MENTORS } from "@/constants/mentors-data";
+import Image from "next/image";
+import { FC } from "react";
+
+export const MentorCard: FC = () => {
     return (
-        <>
-            <div >
-                {/* Card Container */}
-                <div className=" bg-white rounded-xl overflow-hidden shadow-sm"
-                //  style={{
-                //     boxShadow: "rgba(149, 157, 165, 0.2) 0px 8px 24px"
-                // }}
-                >
-                    {/* Card Header with Gradient Background */}
-                    <div className="h-2 bg-gradient-to-r from-red-700 to-red-500" />
-                    {/* Card Content */}
-                    <div className="p-8">
-                        {/* Profile Section */}
-                        <div className="flex ">
-                            {/* Avatar */}
-                            <div className="flex-shrink-0">
-                                <div
-                                    className="flex items-center justify-center w-40 h-40 bg-blue-100 rounded-md bg-no-repeat bg-center bg-contain"
-                                    style={{
-                                        backgroundImage: `url('${image}')`,
-                                    }}
-                                >
+        <article className="mt-16 sm:mt-30 px-5 md:px-10">
+            <div className="pd-screen container bg-gradient-to-b from-primary-700 via-primary-800 to-primary-800 py-10 md:py-20 rounded-3xl relative overflow-hidden">
+                <div className=" absolute left-0 top-0 w-full h-full z-0">
+                    <Image src={"/images/background/shiny.svg"} className="w-full h-full" width={1440} height={560} alt="Shiny" priority />
+                </div>
+                {/* Title Section */}
+                <div className="text-center relative z-10">
+                    <HeadingTitle
+                        titleKey="ourMentors.title"
+                        highlightKey="ourMentors.highlight"
+                        first={true}
+                        namespace="aboutUsPage"
+                        isWhite
+                    />
+                </div>
+
+                {/* Mentor Cards Grid */}
+                <section className="mt-10 sm:mt-16 w-full flex flex-wrap xl:flex-nowrap justify-center gap-5 sm:gap-8 xl:gap-12 relative z-10">
+                    {MENTORS.map((item, index) => (
+                        <div
+                            key={index}
+                            className="group basis-75 md:basis-80 transition-all duration-700 hover:scale-105 relative"
+                        >
+                            {/* Main Card */}
+                            <div className="relative bg-white rounded-2xl p-3 md:p-8 shadow-2xl hover:shadow-3xl transition-all duration-700 backdrop-blur-sm border border-white/20 overflow-hidden">
+                                {/* Card Background Gradient */}
+                                <div className="absolute inset-0 bg-gradient-to-br from-white via-gray-50 to-primary-50/30 opacity-90"></div>
+
+                                {/* Mentor Badge */}
+                                <div className="absolute -top-1 -left-1 bg-gradient-to-r from-primary-600 to-primary-700 text-white px-6 py-2 rounded-full text-sm font-semibold shadow-lg transform rotate-[-5deg] group-hover:rotate-0 transition-transform duration-500">
+                                    MENTOR
                                 </div>
-                            </div>
-                            {/* Name and Title */}
-                            <div className="ml-4 mt-2">
-                                <h2 className="text-h5 text-gray-900">
-                                    {name}
-                                </h2>
-                                <p className="text-red-700 text-s1 mt-2">
-                                    {position}
-                                </p>
-                                <p className="mt-5 text-p1 text-grey-800">{description}</p>
-                                <div>
-                                    <div className="flex space-x-4 mt-5">
-                                        <a
-                                            href="#"
-                                            className="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full hover:bg-blue-100 transition-colors bg-cover bg-center"
-                                            style={{
-                                                backgroundImage:
-                                                    "url('https://i.pinimg.com/736x/5b/b0/f7/5bb0f73a7b3e0f976acad614a42e5040.jpg')",
-                                                backgroundSize: "cover",
-                                                backgroundPosition: "center",
-                                            }}
-                                        ></a>
-                                        <a
-                                            href="#"
-                                            className="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full hover:bg-blue-100 transition-colors bg-cover bg-center"
-                                            style={{
-                                                backgroundImage:
-                                                    "url('https://i.pinimg.com/736x/ec/3a/60/ec3a60c8c6539a07eb70b52f6737ea6e.jpg')",
-                                                backgroundSize: "cover",
-                                                backgroundPosition: "center",
-                                            }}
-                                        ></a>
-                                        <a
-                                            href="#"
-                                            className="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full hover:bg-blue-100 transition-colors bg-cover bg-center"
-                                            style={{
-                                                backgroundImage:
-                                                    "url('https://i.pinimg.com/736x/91/aa/f5/91aaf51ae3b6b52f73b2407383620bff.jpg')",
-                                                backgroundSize: "cover",
-                                                backgroundPosition: "center",
-                                            }}
-                                        ></a>
+
+                                {/* Avatar Container */}
+                                <div className="relative z-10 flex justify-center mb-6">
+                                    <div className="relative">
+                                        <div className="absolute inset-0 bg-gradient-to-br from-primary-100 to-primary-300 rounded-xl blur-md opacity-50 group-hover:opacity-70 transition-opacity duration-500"></div>
+                                        <Image
+                                            src={item.image}
+                                            className="relative w-32 h-32 rounded-xl border-4 border-white shadow-xl object-cover"
+                                            width={128}
+                                            height={128}
+                                            alt={item.name}
+                                            priority
+                                        />
                                     </div>
                                 </div>
+
+                                {/* Content */}
+                                <div className="relative z-10 text-center space-y-4">
+                                    <h2 className="text-2xl font-bold text-grey-900">
+                                        {item.name}
+                                    </h2>
+
+                                    <div className="inline-flex items-center justify-center bg-gradient-to-r from-primary-50 to-primary-100 text-primary-700 px-4 py-2 rounded-full text-sm font-medium shadow-sm">
+                                        {item.position}
+                                    </div>
+
+                                    <p className="text-grey-700 leading-relaxed font-medium italic">
+                                        {`"${item.description}"`}
+                                    </p>
+                                </div>
+
+                                {/* Decorative Elements */}
+                                <div className="absolute top-4 right-4 w-12 h-12 bg-primary-100 rounded-full opacity-50 group-hover:opacity-100 transition-opacity duration-500"></div>
+                                <div className="absolute bottom-4 left-4 w-8 h-8 bg-primary-200 rounded-full opacity-30 group-hover:opacity-60 transition-opacity duration-500"></div>
                             </div>
                         </div>
-                    </div>
-                </div>
+                    ))}
+                </section>
             </div>
-        </>
+        </article>
     );
 };
-export default MentorCard;
