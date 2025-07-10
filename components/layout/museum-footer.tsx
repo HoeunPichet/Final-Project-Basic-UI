@@ -63,8 +63,8 @@ export const MuseumFooter: React.FC<{ payload: MuseumDetailProps | null }> = ({ 
             </div>
 
             {/* All Rights Reserved */}
-            <div className="h-10 sm:h-12 bg-primary-700 flex items-center justify-center">
-                <p className="text-p1 text-white text-center px-2">
+            <div className="h-auto sm:h-12 bg-primary-700 flex items-center justify-center">
+                <p className="text-p1 text-white text-center px-2 py-1">
                     © 2025 Korea Software HRD Center | All Rights Reserved
                 </p>
             </div>
