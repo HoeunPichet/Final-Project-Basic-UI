@@ -13,10 +13,11 @@ export default async function MuseumOwnerRegisterPage({ searchParams }: RoleProp
 
     return (
         <>
-            <AuthHeader isWhite={true} />
-            <div className="grid grid-cols-12 min-h-screen overflow-hidden">
-                <div className="col-span-5 bg-primary-700 relative min-h-screen z-1000">
-                    <div className="absolute bottom-0 right-[80%] w-fit h-[70px] overflow-hidden hidden lg:block">
+            <AuthHeader isWhite={false} />
+            <div className="grid grid-cols-1 lg:grid-cols-12 min-h-screen overflow-hidden">
+                {/* Left side with images - hidden on mobile */}
+                <div className="hidden lg:block lg:col-span-5 bg-primary-700 relative min-h-screen z-1000">
+                    <div className="absolute bottom-0 right-[80%] w-fit h-[70px] overflow-hidden">
                         <Image
                             src="/auth/romdolwhite.png"
                             className="object-cover"
@@ -25,7 +26,7 @@ export default async function MuseumOwnerRegisterPage({ searchParams }: RoleProp
                             alt="romdom"
                         />
                     </div>
-                    <div className="absolute top-0 left-[80%] w-fit h-fit hidden lg:block">
+                    <div className="absolute top-0 left-[80%] w-fit h-fit">
                         <Image
                             src="/auth/romdolwhite.png"
                             className="object-cover"
@@ -34,20 +35,24 @@ export default async function MuseumOwnerRegisterPage({ searchParams }: RoleProp
                             alt="Romdom"
                         />
                     </div>
-                    <div className="absolute ml-auto w-4/5   bottom-0 right-0">
+                    <div className="absolute ml-auto w-4/5 bottom-0 right-0">
                         <Image
                             src="/auth/museum-owner.png"
-                            className="object-cover w-[30rem] hidden md:block"
+                            className="object-cover w-[30rem]"
                             width={900}
                             height={900}
                             alt="artifactsS"
                         />
                     </div>
                 </div>
-                <div className="col-span-7 my-auto relative">
+                
+                {/* Right side with form - full width on mobile */}
+                <div className="col-span-1 lg:col-span-7 my-auto relative px-4 sm:px-6 lg:px-8 ">
                     <RegisterMuseumOwnerForm role={roles} />
                 </div>
-                <div className="absolute bottom-0  w-[25rem] right-0">
+                
+                {/* Bottom image - hidden on mobile */}
+                <div className="hidden lg:block absolute bottom-0 w-[25rem] right-0">
                     <Image
                         src="/auth/angkor.svg"
                         className="object-cover w-4/6 h-auto"
@@ -56,10 +61,7 @@ export default async function MuseumOwnerRegisterPage({ searchParams }: RoleProp
                         alt="angkor"
                     />
                 </div>
-
             </div>
         </>
-
     );
-
 }

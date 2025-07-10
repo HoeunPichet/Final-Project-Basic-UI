@@ -217,7 +217,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
 
     // Step 1 - Personal Details Form
     const renderStep1 = () => (
-        <form className="mx-auto w-[33.5rem] justify-content-center" onSubmit={step1Form.handleSubmit(onStep1Submit)}>
+        <form className="mx-auto md:w-xl max-w-mdb mt-20 sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-3xl justify-content-center" onSubmit={step1Form.handleSubmit(onStep1Submit)}>
             <div className="flex flex-col gap-1">
                 <h1 className="text-h4 lg:text-h4 text-primary-700">
                     {t("title")}
@@ -227,7 +227,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
                 </p>
             </div>
 
-            <fieldset className="flex flex-col gap-8 mt-5 relative z-10 w-full">
+            <fieldset className="flex flex-col gap-6 sm:gap-8 mt-5 relative z-10 w-full">
                 <div className="flex flex-col w-full gap-2">
                     <Label htmlFor="museumName">
                         {t("label1")}
@@ -316,13 +316,13 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
 
     // Step 2 - Museum Details Form with Your Registration Service
     const renderStep2 = () => (
-        <div className="mx-auto w-[33.5rem] justify-content-center">
+        <div className="mx-auto md:w-xl mt-10 w-full z-100 max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-3xl justify-content-center">
             <div className="flex flex-col gap-2">
                 <button
                     type="button"
                     onClick={handleBackClick}
-                    className="flex items-center gap-2 text-grey-700 hover:text-grey-900 transition-colors cursor-pointer self-start mb-2 relative z-50 pointer-events-auto bg-transparent border-none p-2 -ml-2"
-                    style={{ zIndex: 9999 }}
+                    className="flex items-center gap-2 text-grey-700 hover:text-grey-900 sm:mt-20 mt-20 md:mt-0 lg:mt-0 transition-colors cursor-pointer self-start mb-2 relative z-50 pointer-events-auto bg-transparent border-none p-2 -ml-2"
+                    style={{ zIndex: 1000 }}
                 >
                     <ArrowLeft2 size={16} />
                     <span>{t("back")}</span>
@@ -337,7 +337,7 @@ export const RegisterMuseumOwnerForm: FC<RoleProps> = ({ role }) => {
 
             {/* Using React Hook Form with your registration service */}
             <form onSubmit={step2Form.handleSubmit(onStep2Submit)}>
-                <fieldset className="flex flex-col gap-8 mt-5 relative z-10 w-full">
+                <fieldset className="flex flex-col gap-6 sm:gap-8 mt-5 relative z-10 w-full">
                     {/* Single Image Upload Component */}
                     <div className="flex flex-col w-full gap-2">
                         <Controller
