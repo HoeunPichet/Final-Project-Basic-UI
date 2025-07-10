@@ -1,4 +1,12 @@
 import dayjs from "dayjs";
+import relativeTime from "dayjs/plugin/relativeTime";
+import utc from "dayjs/plugin/utc";
+import timezone from "dayjs/plugin/timezone";
+
+// Extend dayjs with the plugins
+dayjs.extend(relativeTime);
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 // Format time "Ex: 14:30:00 to 2:30PM"
 export const convertTo12Hour = (time24: string): string => {
@@ -163,11 +171,11 @@ export const formatNotificationTime = (
     ): string => {
         if (!createdAt) return "Just now";
 
-        let dateStr = "";
+        let parsedDate;
 
         if (typeof createdAt === "string") {
-            // Truncate microseconds beyond milliseconds
-            dateStr = createdAt.replace(/(\.\d{3})\d*/, "$1");
+            // Handle string format - assume it's already in the correct timezone
+            parsedDate = dayjs(createdAt);
         } else if (Array.isArray(createdAt)) {
             // Handle array format: [year, month, day, hour, minute, second, ms]
             const [
@@ -179,26 +187,15 @@ export const formatNotificationTime = (
                 second = 0,
                 millisecond = 0,
             ] = createdAt;
-            const date = new Date(
-                Date.UTC(
-                    year,
-                    month - 1,
-                    day,
-                    hour,
-                    minute,
-                    second,
-                    millisecond
-                )
-            );
-            dateStr = date.toISOString();
+            // Create date in local timezone
+            parsedDate = dayjs(new Date(year, month - 1, day, hour, minute, second, millisecond));
         } else if (createdAt instanceof Date) {
-            dateStr = createdAt.toISOString();
+            parsedDate = dayjs(createdAt);
         } else if (typeof createdAt === "number") {
-            dateStr = new Date(createdAt).toISOString();
+            parsedDate = dayjs(createdAt);
         } else {
             return "Just now";
         }
 
-        const parsedDate = dayjs(dateStr);
         return parsedDate.isValid() ? parsedDate.fromNow() : "Just now";
     };
