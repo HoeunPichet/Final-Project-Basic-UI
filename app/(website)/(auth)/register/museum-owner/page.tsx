@@ -15,7 +15,7 @@ export default async function MuseumOwnerRegisterPage({ searchParams }: RoleProp
         <>
             <AuthHeader isWhite={true} />
             <div className="grid grid-cols-12 min-h-screen overflow-hidden">
-                <div className="col-span-5 bg-primary-700 relative min-h-screen">
+                <div className="col-span-5 bg-primary-700 relative min-h-screen z-1000">
                     <div className="absolute bottom-0 right-[80%] w-fit h-[70px] overflow-hidden hidden lg:block">
                         <Image
                             src="/auth/romdolwhite.png"
