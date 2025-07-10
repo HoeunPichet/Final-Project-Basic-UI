@@ -102,7 +102,7 @@ export const BookingPopupClient: FC<BookingPopupClientProps> = ({
                         />
                     </div>
                 ) : (
-                    <div className="flex justify-center items-center  sm:p-6 md:p-6 min-h-[200px] sm:min-h-[300px]">
+                    <div className="sm:p-6 md:p-6 min-h-[200px] sm:min-h-[300px]">
                         {/* Modal Content */}
                         <div className="text-center space-y-3 sm:space-y-4 w-full max-w-md">
                             <div className="flex justify-center mb-3 sm:mb-4">
