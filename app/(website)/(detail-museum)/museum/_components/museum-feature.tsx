@@ -61,8 +61,8 @@ export const MuseumFeature: React.FC<{ payload: MuseumDetailProps | null }> = ({
                 <>
                     <EmptyData
                         title="No museum artifact found"
-                        description="Museum artifact not found"
-                        icon={ <Image src="icon/artifact.png" className="[&>*]:stroke-grey-800" width={500} height={500} alt="Museum artifact not found" /> }
+                        description="Museum artifact is not found"
+                        icon={ <Image src="/icon/artifact.png" className="[&>*]:stroke-grey-800" width={500} height={500} alt="Museum artifact not found" /> }
                     />
                 </>
             )}
