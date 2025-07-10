@@ -79,7 +79,7 @@ export const LoginForm: FC = () => {
   return (
     <form
       onSubmit={handleSubmit(handleLogin)}
-      className="mx-auto max-w-[33.5rem] sm:mt-20 mt-30 md:mt-40 lg:mt-0 flex flex-col justify-start"
+      className="mx-auto max-w-[33.5rem] sm:mt-20 mt-30 md:mt-40 lg:mt-10 flex flex-col justify-start"
     >
       <div className="flex flex-col">
         <h2 className="text-h4 md:text-4xl text-primary-700">
