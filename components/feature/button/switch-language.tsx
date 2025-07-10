@@ -73,7 +73,7 @@ export const SwitchLanguage: React.FC<SwitchLanguageProps> = ({ color }) => {
     };
 
     return (
-        <div className="relative z-60" ref={dropdownRef}>
+        <div className="relative z-50" ref={dropdownRef}>
             <div className="flex relative w-27 z-50">
                 <button
                     type="button"
