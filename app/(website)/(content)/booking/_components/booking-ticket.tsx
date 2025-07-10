@@ -9,11 +9,11 @@ import { DatePicker } from '@/components/ui/date-picker';
 import { toast } from 'sonner';
 import { createQuickBillAction } from '@/action/webill/quick-bills-action';
 import getCurrentDateTime from '@/action/webill/get-date';
-import { MdodelQr } from '@/components/feature/qr-code/model-qr';
 import { statusWebillAction } from '@/action/webill/status -payment-action';
 import { bookingIndividualTicketAction as validateBookingIndividualTicket } from '@/action/booking/booking-individual-validation-action';
 import { bookingIndividualTicketAction as createBookingIndividualTicket } from '@/action/booking/booking-individual-action';
 import { bookingTourTicketAction } from '@/action/booking/booking-tour-action';
+import { MdodelQr } from '@/components/feature/qr-code/model-qr';
 
 // Type definitions
 type TicketType = 'Local' | 'Foreigner';
@@ -102,7 +102,7 @@ const BookingTicket: React.FC<BookingTicketProps> = ({ museumId, Local, Foreigne
     const createIndividualBookingAfterPayment = async () => {
         try {
             const bookingParams = {
-                ticketPrice: Local || Foreigner,
+                ticketPrice: ticketPrices[ticketType].toString(),
                 slotAmount: quantity,
                 typeBooking: activeTab.toLowerCase(), // 'individual' or 'tour'
                 bookingDate: toISOStringFromReadable(bookingDate),
@@ -151,7 +151,6 @@ const BookingTicket: React.FC<BookingTicketProps> = ({ museumId, Local, Foreigne
                 if (bookingResponse?.errors) {
                         const errors = bookingResponse.errors;
                         if (errors.message) toast.error(errors.message);
-                        if (errors.bookingDateReasonable) toast.error(errors.bookingDateReasonable);
                         if (errors.slotAmount) toast.error(errors.slotAmount);
                         if (errors.bookingDate) toast.error(errors.bookingDate);
                     } else if (bookingResponse?.message) {
@@ -183,20 +182,46 @@ const BookingTicket: React.FC<BookingTicketProps> = ({ museumId, Local, Foreigne
                             clearInterval(interval);
 
                             // Create individual booking after payment confirmation
-                            await createBookingIndividualTicket({
-                                ticketPrice: Local || Foreigner,
+                            const bookingResponse = await createBookingIndividualTicket({
+                                ticketPrice: ticketPrices[ticketType].toString(),
                                 slotAmount: quantity,
                                 typeBooking: activeTab.toLowerCase(),
                                 bookingDate: toISOStringFromReadable(bookingDate),
                                 museumId: museumId.toString(),
                                 typeTicket: ticketType.toUpperCase()
                             });
+
+                            console.log("Booking response after payment:", bookingResponse);
+
+                            // Handle booking creation result
+                            console.log("Checking booking response success:", bookingResponse?.success);
+                            console.log("Full booking response:", bookingResponse);
+                            
+                            // Check multiple possible success indicators
+                            const isSuccess = bookingResponse?.success === true || 
+                                            bookingResponse?.status === "OK" || 
+                                            bookingResponse?.status === 200 ||
+                                            (bookingResponse?.payload && !bookingResponse?.error);
+                            
+                            if (isSuccess) {
+                                toast.success("Payment confirmed! Booking created successfully!");
+                                // Close QR modal and parent dialog
+                                setShowQrModal(false);
+                                setKhqrData('');
+                                setBillNo('');
+                                if (onClose) {
+                                    onClose();
+                                }
+                            } else {
+                                console.error("Booking creation failed:", bookingResponse);
+                                toast.error("Payment confirmed but booking creation failed. Please contact support.");
+                            }
                         }
                     }
                 } catch (error) {
                 }
             });
-        }, 10000); // Check every 10 seconds
+        }, 2000);
 
         return () => clearInterval(interval);
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -228,9 +253,9 @@ const BookingTicket: React.FC<BookingTicketProps> = ({ museumId, Local, Foreigne
         startTransition(async () => {
             try {
                 // 1. Validate booking with server (validation only, not booking)
-                console.log("ticketPrices", ticketPrices.Foreigner || ticketPrices.Local);
+                console.log("ticketPrices", ticketPrices[ticketType]);
                 const validationResponse = await validateBookingIndividualTicket({
-                    ticketPrice: Local || Foreigner,
+                    ticketPrice: ticketPrices[ticketType].toString(),
                     slotAmount: quantity,
                     typeBooking: activeTab.toLowerCase(),
                     bookingDate: toISOStringFromReadable(bookingDate),
@@ -243,7 +268,6 @@ const BookingTicket: React.FC<BookingTicketProps> = ({ museumId, Local, Foreigne
                     if (validationResponse?.errors) {
                         const errors = validationResponse.errors;
                         if (errors.message) toast.error(errors.message);
-                        if (errors.bookingDateReasonable) toast.error(errors.bookingDateReasonable);
                         if (errors.slotAmount) toast.error(errors.slotAmount);
                         if (errors.bookingDate) toast.error(errors.bookingDate);
                     } else if (validationResponse?.message) {
@@ -256,12 +280,12 @@ const BookingTicket: React.FC<BookingTicketProps> = ({ museumId, Local, Foreigne
 
                 // 2. Proceed to payment/QR generation as before (do NOT create booking yet)
                 const quickBillParams = {
-                    account_name: "THYDY DANETH",
+                    account_name: "DOEUN KONGDEN",
                     payment_type: "1",
                     currency_code: "USD",
                     issue_datetime: getCurrentDateTime(),
                     payment_term: "1",
-                    parent_account_no: "1120000106664",
+                    parent_account_no: "1120001415416",
                     amount: totalPriceInUSD,
                     remark: `Museum Ticket - ${activeTab} | ${ticketType} | Qty: ${quantity} | Museum ID: ${museumId} | Date: ${bookingDate}`
                 };
