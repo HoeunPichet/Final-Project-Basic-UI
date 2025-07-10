@@ -20,7 +20,7 @@ const Favorite: React.FC<FavoriteProps> = ({ id, isFavorite, visitorId, isButton
         console.log("status" ,status)
         await updateFavorite({ museumId, status, visitorId });
     }
-    
+
 
     return (
         <>
@@ -49,7 +49,7 @@ const Favorite: React.FC<FavoriteProps> = ({ id, isFavorite, visitorId, isButton
                         className="sr-only peer"
                         defaultChecked={isFavorite}
                     />
-                    <div className="peer-checked:[&>svg]:fill-primary-700 hover:peer-checked:[&>svg]:fill-white flex items-center gap-3 text-btn-md border-2 border-primary-700 bg-white text-primary-700 hover:text-white hover:bg-primary-700 h-12 rounded-sm px-4">
+                    <div className="peer-checked:[&>svg]:fill-primary-700 hover:peer-checked:[&>svg]:fill-white w-full flex items-center gap-3 text-btn-md border-2 border-primary-700 bg-white text-primary-700 hover:text-white hover:bg-primary-700 h-12 rounded-sm px-3 sm:px-4">
                         <Heart className="group-hover:[&>*]:stroke-white" />
                         Favorite
                     </div>

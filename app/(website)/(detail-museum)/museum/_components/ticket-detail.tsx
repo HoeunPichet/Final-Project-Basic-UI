@@ -18,7 +18,7 @@ export const TicketDetail: React.FC<{ payload: MuseumDetailProps | null }> = asy
                 <Ticket2 size={32} className="[&>*]:stroke-primary-700" />
                 <h4 className="text-h4 text-grey-900">TICKET PRICES</h4>
             </div>
-            
+
             {/* Ticket Price */}
             <div className="grid gap-5 w-full max-w-sm lg:max-w-96">
                 {/* Local Ticket */}
@@ -41,7 +41,7 @@ export const TicketDetail: React.FC<{ payload: MuseumDetailProps | null }> = asy
                         </div>
                     </div>
                 </div>
-                
+
                 {/* Foreign Ticket */}
                 <div className="overflow-hidden flex flex-col gap-3 bg-primary-700 mx-auto lg:ml-auto w-full relative px-5 py-3">
                     <div className="absolute left-[7px] -top-px z-10 bg-primary-700 w-6 h-6 rounded-full"></div>
@@ -63,7 +63,7 @@ export const TicketDetail: React.FC<{ payload: MuseumDetailProps | null }> = asy
                     </div>
                 </div>
             </div>
-            
+
             {/* Schedule */}
             {(schedule && schedule.length > 0) && schedule.map((item, idx) => (
                 <div key={idx} className="flex flex-col items-center lg:items-end gap-5">

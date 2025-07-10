@@ -22,39 +22,39 @@ export const ReviewRating: React.FC<{ museumId: string }> = async ({ museumId })
             {/* Star Rating Progress */}
             <ul className="lg:col-span-5 grid w-full gap-3 sm:gap-4 md:gap-5 pt-4 lg:pt-0">
                 <li className="flex gap-2 sm:gap-3 md:gap-5 w-full justify-center items-center">
-                    <p className="text-p1 text-grey-900 w-12 sm:w-14">5 Stars</p>
+                    <p className="text-p1 text-grey-900 w-14">5 Stars</p>
                     <div className="flex-1 sm:basis-2/3 h-2 sm:h-3 rounded-full bg-grey-100 relative">
                         <div className="absolute top-0 left-0 h-full bg-yellow rounded-full" style={{ width: (reviews?.fiveStarPercentage || 0) + "%" }}></div>
                     </div>
-                    <span className="text-p1 text-grey-900 w-8 sm:w-14 text-right">{reviews?.fiveStarPercentage || 0}%</span>
+                    <span className="text-p1 text-grey-900 w-14 text-right">{reviews?.fiveStarPercentage || 0}%</span>
                 </li>
                 <li className="flex gap-2 sm:gap-3 md:gap-5 w-full justify-center items-center">
-                    <p className="text-p1 text-grey-900 w-12 sm:w-14">4 Stars</p>
+                    <p className="text-p1 text-grey-900 w-14">4 Stars</p>
                     <div className="flex-1 sm:basis-2/3 h-2 sm:h-3 rounded-full bg-grey-100 relative">
                         <div className="h-full w-[20%] bg-yellow rounded-full" style={{ width: (reviews?.fourStarPercentage || 0) + "%" }}></div>
                     </div>
-                    <span className="text-p1 text-grey-900 w-8 sm:w-14 text-right">{reviews?.fourStarPercentage || 0}%</span>
+                    <span className="text-p1 text-grey-900 w-14 text-right">{reviews?.fourStarPercentage || 0}%</span>
                 </li>
                 <li className="flex gap-2 sm:gap-3 md:gap-5 w-full justify-center items-center">
-                    <p className="text-p1 text-grey-900 w-12 sm:w-14">3 Stars</p>
+                    <p className="text-p1 text-grey-900 w-14">3 Stars</p>
                     <div className="flex-1 sm:basis-2/3 h-2 sm:h-3 rounded-full bg-grey-100 relative">
                         <div className="h-full w-[10%] bg-yellow rounded-full" style={{ width: (reviews?.threeStarPercentage || 0) + "%" }}></div>
                     </div>
-                    <span className="text-p1 text-grey-900 w-8 sm:w-14 text-right">{reviews?.threeStarPercentage || 0}%</span>
+                    <span className="text-p1 text-grey-900 w-14 text-right">{reviews?.threeStarPercentage || 0}%</span>
                 </li>
                 <li className="flex gap-2 sm:gap-3 md:gap-5 w-full justify-center items-center">
-                    <p className="text-p1 text-grey-900 w-12 sm:w-14">2 Stars</p>
+                    <p className="text-p1 text-grey-900 w-14">2 Stars</p>
                     <div className="flex-1 sm:basis-2/3 h-2 sm:h-3 rounded-full bg-grey-100 relative">
                         <div className="h-full w-[3%] bg-yellow rounded-full" style={{ width: (reviews?.twoStarPercentage || 0) + "%" }}></div>
                     </div>
-                    <span className="text-p1 text-grey-900 w-8 sm:w-14 text-right">{reviews?.twoStarPercentage || 0}%</span>
+                    <span className="text-p1 text-grey-900 w-14 text-right">{reviews?.twoStarPercentage || 0}%</span>
                 </li>
                 <li className="flex gap-2 sm:gap-3 md:gap-5 w-full justify-center items-center">
-                    <p className="text-p1 text-grey-900 w-12 sm:w-14">1 Star</p>
+                    <p className="text-p1 text-grey-900 w-14">1 Star</p>
                     <div className="flex-1 sm:basis-2/3 h-2 sm:h-3 rounded-full bg-grey-100 relative">
                         <div className="h-full w-[2%] bg-yellow rounded-full" style={{ width: (reviews?.oneStarPercentage || 0) + "%" }}></div>
                     </div>
-                    <span className="text-p1 text-grey-900 w-8 sm:w-14 text-right">{reviews?.oneStarPercentage || 0}%</span>
+                    <span className="text-p1 text-grey-900 w-14 text-right">{reviews?.oneStarPercentage || 0}%</span>
                 </li>
             </ul>
         </section>
