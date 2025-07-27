@@ -110,7 +110,7 @@ export const SwitchLanguage: React.FC<SwitchLanguageProps> = ({ color }) => {
                         }}
                         type="button"
                         disabled={isPending || currentLocale === "kh"}
-                        className={`flex items-center gap-2 p-3 w-full text-left hover:bg-gray-200 transition-colors touch-manipulation ${currentLocale === "kh" ? "bg-gray-100 opacity-75" : ""
+                        className={`flex items-center gap-2 p-3 w-full z-100 text-left hover:bg-gray-200 transition-colors touch-manipulation ${currentLocale === "kh" ? "bg-gray-100 opacity-75" : ""
                             } ${isPending ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
                         style={{ minHeight: '44px' }} // Minimum touch target size
                     >

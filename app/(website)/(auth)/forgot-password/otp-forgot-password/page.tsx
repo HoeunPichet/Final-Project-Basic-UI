@@ -42,7 +42,7 @@ export default async function OtpPage({ searchParams }: OtpPageProps){
                     alt="Angkor"
                 />      
             </div>
-            <div className="absolute top-1/2 -left-14 w-fit h-fit hidden lg:block">
+            <div className="absolute top-1/2 -left-14 w-fit h-fit hidden sm:hidden md:block">
                 <Image
                     src="/auth/romdol.svg"
                     className="object-cover"
@@ -51,7 +51,7 @@ export default async function OtpPage({ searchParams }: OtpPageProps){
                     alt="Romdom"
                 />
             </div>
-            <div className="absolute top-1/7 right-10 lg:right-10 w-fit h-fit">
+            <div className="absolute top-1/7 right-10 lg:right-10 w-fit h-fit hidden sm:hidden md:block">
                 <Image
                     src="/auth/romdol.svg"
                     className="object-cover rotate-10"

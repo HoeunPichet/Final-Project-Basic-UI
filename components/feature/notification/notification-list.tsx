@@ -3,7 +3,7 @@
 import { Notification } from "@/hooks/use-notifications";
 import { ProfileCircle, Warning2, Ticket, ArchiveAdd, TickCircle, HeartTick, ShopAdd, NotificationBing } from "iconsax-reactjs";
 import { useRouter } from "next/navigation";
-import { formatDistanceToNow } from "date-fns";
+import { formatNotificationTime } from "@/utils/format";
 import { useNotificationContext } from "./notification-provider-client";
 
 interface NotificationListProps {
@@ -77,7 +77,7 @@ function NotificationItem({ notification, onMarkAsRead }: {
                         {notification.description}
                     </p>
                     <p className="text-c2 text-grey-500">
-                        {notification.createdAt ? formatDistanceToNow(new Date(notification.createdAt), { addSuffix: true }) : ""}
+                        {formatNotificationTime(notification.createdAt)}
                     </p>
                 </div>
             </div>

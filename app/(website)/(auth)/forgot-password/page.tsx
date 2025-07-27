@@ -28,7 +28,7 @@ export default function ForgetPasswordPage(): JSX.Element {
                     />
                 </div>
 
-                <div className="absolute top-1/7 right-10 lg:right-10 w-fit h-fit">
+                <div className="absolute top-1/7 right-10 lg:right-10 w-fit h-fit hidden sm:hidden md:block">
                     <Image
                         src="/auth/romdol.svg"
                         className="object-cover rotate-10"

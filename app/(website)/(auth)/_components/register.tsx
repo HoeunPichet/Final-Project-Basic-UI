@@ -80,7 +80,7 @@ const handleRegister = async (data: RegisterFormData) => {
 
     return (
         <div className="relative w-full min-h-screen p-6 flex items-center justify-center">
-            <form onSubmit={handleSubmit(handleRegister)} className="mx-auto w-[33.5rem]">
+            <form onSubmit={handleSubmit(handleRegister)} className="mx-auto w-[33.5rem] sm:mt-20 mt-20 md:mt-40 lg:mt-15">
                 <div className="flex flex-col gap-1">
                     <h1 className="text-h4 lg:text-h4 text-primary-700">
                         {t("title")}

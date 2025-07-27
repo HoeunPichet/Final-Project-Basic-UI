@@ -56,7 +56,7 @@ export const BookingPopupClient: FC<BookingPopupClientProps> = ({
                 client_secret: result?.payload?.clientSecret
             });
         
-            const accessToken = tokenWebill?.data?.access_token || "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJidW5hdGhwaGVuZzQ1QGdtYWlsLmNvbSIsInVzZXJJZCI6ImEyYTgyMTA3LWEyMzItNDA2Mi1iYzRlLTk0MDI0ZjZkZTU5ZCIsInJvbGVzIjpbIlJPTEVfTVVTRVVNX09XTkVSIl0sImlhdCI6MTc1MTU5NTU0NiwiZXhwIjoxNzUxNjgxOTQ2fQ.8vK0dJddZqzoAaOh_SZckZTrRxO8ebSGhVdDQz203g4";
+            const accessToken = tokenWebill?.data?.access_token;
             if (accessToken) {
                 setToken(accessToken);
             } else {
@@ -77,7 +77,7 @@ export const BookingPopupClient: FC<BookingPopupClientProps> = ({
                 {triggerButton}
             </DialogTrigger>
             <DialogContent
-                className="w-[95vw] max-w-[800px] h-[90vh] max-h-[800px] sm:h-auto sm:max-h-[90vh] overflow-auto hidden-scroll bg-white mx-auto my-4 sm:my-8 p-4 sm:p-6"
+                className="w-[95vw] max-w-[800px] h-[90vh] max-h-[800px] sm:h-auto sm:max-h-[90vh] overflow-auto hidden-scroll bg-white mx-auto sm:my-8 p-4 sm:p-6"
                 onPointerDownOutside={(e) => e.preventDefault()}
                 onEscapeKeyDown={(e) => e.preventDefault()}
             >
@@ -102,7 +102,7 @@ export const BookingPopupClient: FC<BookingPopupClientProps> = ({
                         />
                     </div>
                 ) : (
-                    <div className="flex justify-center items-center  sm:p-6 md:p-6 min-h-[200px] sm:min-h-[300px]">
+                    <div className="sm:p-6 md:p-6 min-h-[200px] sm:min-h-[300px]">
                         {/* Modal Content */}
                         <div className="text-center space-y-3 sm:space-y-4 w-full max-w-md">
                             <div className="flex justify-center mb-3 sm:mb-4">

@@ -43,8 +43,8 @@ export const RoleComponent: FC = () => {
   };
 
   return (
-    <div className="text-center lg:text-left flex flex-col items-center lg:items-start gap-10 mx-auto">
-      <form onSubmit={handleSubmit} className="w-full">
+    <div className="text-center  lg:text-left flex flex-col items-center lg:items-start gap-10 mx-auto">
+      <form onSubmit={handleSubmit} className="w-full sm:mt-20 mt-20 md:mt-40 lg:mt-0">
         <h1 className="text-h5 lg:text-h4 text-primary-700 mb-6">
           {t("pick")}
         </h1>
